@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
 - **Volumen y actuación** (feedback 2026-12-05 "la animación es muy mala"): rig Toon con 12 principios y boca sincronizada.
 - **Identidad por video** (2026-12-06, juez visual): el protagonista nunca repite color + accesorio + vestuario del video anterior; siempre `outfit` y `hold` del oficio (tabla en `animacion-personajes.md`). El lint del storyboard lo comprueba.
 - **Un gesto cada 1,5–3 s** y planos variados (entero, medio, detalle).

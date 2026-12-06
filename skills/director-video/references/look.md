@@ -35,6 +35,13 @@ Por qué no repite los anteriores y qué hay en pantalla que nunca hemos mostrad
 | Giro | ... | ... | ... | ... |
 | Cierre | ... | ... | ... | ... |
 
+## Color por tramo (`knowledge/color.md`)
+| Tramo | Ambiente (`set.ambiente`) | Color del protagonista | `grade` | Por qué cambia |
+|---|---|---|---|---|
+| Gancho |  |  |  |  |
+| … |  |  |  |  |
+Reglas: personaje complementario al ambiente (tabla §4), al menos un tramo cálido y uno frío, ningún ambiente > 60 %, dos actos seguidos nunca con el mismo `grade`.
+
 ## Peso de la marca (marca como firma, `knowledge/marca-firma.md`)
 | Elemento | Peso del acento | Cómo |
 |---|---|---|

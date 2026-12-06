@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
 - **Duración y densidad** (feedback 2026-12-05): shorts de 45–70 s, 12–20 tomas, algo cambia cada ≤ 3 s, escenas con capas.
 - **Lint antes de renderizar** (2026-12-06): `scripts/lint_storyboard.py` sin errores. En los videos ya hechos marcó `character` al 47-48 % (tope 40 %), tomas de hasta 6,5 s sin cambios, mismo set y variante que el anterior y colores hex.
 - **Gancho visual en 3 planos** (feedback "mejora el gancho"): 0–6 s con 3 cortes y un cambio visual cada ~2 s.

@@ -303,6 +303,32 @@ const AMBIENTES_BASE: Record<string, Ambiente> = {
 };
 export const AMBIENTES: Record<string, Ambiente> = { ...AMBIENTES_BASE, ...((brand as { ambientes?: Record<string, Ambiente> }).ambientes ?? {}) };
 
+const hsl = (h: string): [number, number, number] | null => {
+  if (!/^#[0-9a-f]{6}$/i.test(h)) return null;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(hh * 60 + 360) % 360, s, l];
+};
+/** Distancia de tono en grados (0..180); con `signed`, signo de a respecto a b. */
+export const distTono = (a: string, b: string, signed = false): number => {
+  const A = hsl(a), B = hsl(b);
+  if (!A || !B) return 180;
+  const d = ((A[0] - B[0] + 540) % 360) - 180;
+  return signed ? d : Math.abs(d);
+};
+export const girarTono = (h: string, deg: number): string => {
+  const c = hsl(h);
+  if (!c) return h;
+  const [hh, s, l] = [(c[0] + deg + 360) % 360, c[1], c[2]];
+  const k = (n: number) => (n + hh / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return "#" + [f(0), f(8), f(4)].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+};
+
 /** Aplica un ambiente a un estilo: paredes, piso y muebles toman el color del lugar; el acento (palette[0]) queda para letreros y UI. */
 export const conAmbiente = (s: VisualStyle, nombre?: string, fuerza = 0.68): VisualStyle => {
   const a = nombre && nombre !== "marca" ? AMBIENTES[nombre] : undefined;
@@ -313,15 +339,17 @@ export const conAmbiente = (s: VisualStyle, nombre?: string, fuerza = 0.68): Vis
     if (!A || !B) return x;
     return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
   };
+  // el acento es la firma: si la luz cálida del lugar cae en su mismo tono, se gira 40° para no robarle significado
+  const warm = distTono(a.calido, s.palette[0]) < 20 ? girarTono(a.calido, distTono(a.calido, s.palette[0], true) >= 0 ? 40 : -40) : a.calido;
   return {
     ...s,
     bgTop: m(s.bgTop, a.pared, fuerza),
     bgBottom: m(s.bgBottom, a.zocalo, fuerza),
     ground: m(s.ground, a.mueble, fuerza * 0.9),
     floor: m(s.ground, a.piso, fuerza * 0.85),
-    palette: [s.palette[0], a.calido, a.frio, s.palette[3] ?? a.mueble],
+    palette: [s.palette[0], warm, a.frio, s.palette[3] ?? a.mueble],
     glow: a.luz,
-    warm: a.calido,
+    warm,
     cold: a.frio,
   };
 };

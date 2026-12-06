@@ -31,6 +31,11 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
 - Ninguna plantilla > 40 % de las escenas; ≥ 4 plantillas; algo cambia cada ≤ 3 s (pose, popup, cámara o corte); alterna transiciones.
 - Personajes con `outfit` y `hold` del oficio (`knowledge/animacion-personajes.md`).
 
+## Color y contraste (`knowledge/color.md`)
+- Cada escena con locación tiene ambiente (de la receta o `set.ambiente`); alterna ambientes y temperatura entre tramos.
+- `characters[].color` complementario al ambiente (tabla §4 de la guía); el lint sugiere el color si el personaje se funde.
+- `grade`: un color distinto por acto, fuerza 0,15-0,3.
+
 ## Marca como firma y variedad interna (2026-12-06, `knowledge/marca-firma.md`)
 - **Acento escaso:** el acento vive en UI, señalización, énfasis, llamadas, transiciones y firma; datos, contexto y escenas narrativas respiran (luz de contexto en `grade`: `warm`, `cold`, `muted`; no todo `signal`).
 - **Placas por función:** cada popup de texto lleva `role` (`enfasis` escaso, `dato`, `contexto`, `llamada`, `transicion`); ningún molde > 50 %; sellos inclinados máx. 2 (o `rotate` distinto); nunca dos escenas seguidas de palabra centrada.

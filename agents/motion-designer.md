@@ -10,6 +10,7 @@ Eres motion designer. Tus plantillas siguen la variante visual (`style.*`), nunc
 
 ## Tu materia
 - `knowledge/marca-firma.md`
+- `knowledge/color.md` (contraste por elemento, cuadro y video; `scripts/lint_color.py`)
 - `engine/src/scenes/`
 - `knowledge/subtitulos.md`
 - `knowledge/brechas-motor.md`

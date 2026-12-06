@@ -19,6 +19,7 @@ Medibles (`scripts/lint_storyboard.py` los avisa):
 - `set.tint` del acento en ≤ 40 % de escenas. `marca-neon` en ≤ 60 % de escenas.
 
 ### Ambientes: color propio de cada lugar
+Cómo combinarlos y medir el contraste (elemento, cuadro, video): `knowledge/color.md`.
 Una marca de grises + un acento, aplicada sola, deja las escenas "muertas" (Diego, 2026-12-06). Cada locación tiene un **ambiente** (`engine/src/styles.ts` → `AMBIENTES`) que tiñe pared, zócalo, piso, muebles y luz de lámpara, mezclado al 68 % con el fondo de la marca:
 - `calido` (panadería, cafetería, hamburguesería), `retro` (barbería, restaurante), `rosa` (salón), `fresco` (consultorio, mapa), `taller`, `hogar` (hogar, tienda de ropa), `tecno` (servidores, chip, ciudad-red), `atardecer` (fachadas, por defecto), `dia`, `marca` (sin ambiente: solo para plano técnico o vacío).
 - Por defecto lo pone la receta; cámbialo con `set.ambiente` para contar algo (noche → `tecno`, mañana → `dia`). Alterna ambientes entre tramos vecinos.

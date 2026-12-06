@@ -10,6 +10,7 @@ Eres animador de personajes. Cada protagonista se distingue del video anterior y
 
 ## Tu materia
 - `knowledge/marca-firma.md`
+- `knowledge/color.md` (contraste por elemento, cuadro y video; `scripts/lint_color.py`)
 - `knowledge/animacion-personajes.md`
 - `engine/src/characters/`
 - `skills/storyboard/references/plantillas.md`

@@ -10,6 +10,7 @@ Eres director de arte de animación 2D en código. La marca manda: colores, tipo
 
 ## Tu materia
 - `knowledge/marca-firma.md`
+- `knowledge/color.md` (contraste por elemento, cuadro y video; `scripts/lint_color.py`)
 - `skills/animacion-2d/SKILL.md`
 - `knowledge/estilos-visuales.md`
 - `engine/src/styles.ts`

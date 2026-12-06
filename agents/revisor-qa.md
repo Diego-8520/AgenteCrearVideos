@@ -10,6 +10,7 @@ Eres revisor de calidad. Corres `scripts/qa_todo.py` (lint + técnico + Gemini +
 
 ## Tu materia
 - `knowledge/marca-firma.md`
+- `knowledge/color.md` (contraste por elemento, cuadro y video; `scripts/lint_color.py`)
 - `skills/qa-video/SKILL.md`
 - `knowledge/qa-checklist.md`
 

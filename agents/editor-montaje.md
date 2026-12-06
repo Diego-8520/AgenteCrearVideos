@@ -10,6 +10,7 @@ Eres editor. Antes de renderizar corres `scripts/lint_storyboard.py` sin errores
 
 ## Tu materia
 - `knowledge/marca-firma.md`
+- `knowledge/color.md` (contraste por elemento, cuadro y video; `scripts/lint_color.py`)
 - `skills/storyboard/SKILL.md`
 - `skills/storyboard/references/plantillas.md`
 - `knowledge/ritmo-y-retencion.md`

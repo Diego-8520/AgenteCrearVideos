@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
 - **Un solo comando:** `scripts/qa_todo.py` (lint + técnico + Gemini defectos + juez visual en paralelo). Claude abre imágenes solo para verificar hallazgos (2026-12-06, ahorro de tokens).
 - **Juez visual aprobado** (promedio ≥ 4, ningún criterio < 3) además de cero defectos: un video sin errores pero igual al anterior no está listo.
 - **Nunca revisa quien animó.**

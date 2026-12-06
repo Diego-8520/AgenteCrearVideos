@@ -26,6 +26,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lint_color import marca_de, revisar_color  # noqa: E402  (contraste y color: knowledge/color.md)
+
 ROOT = Path(__file__).resolve().parent.parent
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 SETS = ROOT / "engine" / "src" / "sets"
@@ -259,6 +262,7 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> lis
 
     revisar_planos(sc, prev, err, warn, ok)
     revisar_firma(sb, prev, warn, ok)
+    revisar_color(sb, marca_de(proj, None), err, warn, ok)
 
     # frente al video anterior
     if prev:
