@@ -1,0 +1,72 @@
+{
+ "rondas": [
+  {
+   "linea_mas_debil": "\"Ahora tiene una página con un botón: *agendar*. El cliente elige barbero, día y hora, sin llamar. El sistema aparta ese turno para que nadie más lo tome. Y un día antes, le llega un *recordatorio* por WhatsApp.\" — Rompe la historia de golpe para recitar un folleto de producto; convierte un relato humano en un comercial de SaaS.",
+   "lo_mejor": "El detalle sensorial de la escalada (\"Ya se había motilado en otro lado\" y las *once* llamadas perdidas frente a la segunda silla vacía) junto con el motivo del celular vibrando en el mostrador mientras sostiene la máquina.",
+   "lo_predecible": [
+    "En el gancho (\"Andrés perdía *siete* clientes por semana. Y todo por tener las manos ocupadas.\") + el título/tema, el espectador deduce al instante que es un barbero que no puede contestar el teléfono mientras trabaja.",
+    "En la escalada (\"El lunes...\", \"El miércoles...\", \"Y el sábado...\"), los tres golpes siguen exactamente la misma estructura mecánica (cliente intenta contactar → Andrés no responde → cliente se va), así que desde el miércoles ya se sabe qué pasará el sábado.",
+    "En \"# giro\" (\"Pero aquí está el detalle. Andrés decidió que su barbería contestara sola.\"), se adivina de inmediato que viene la explicación de un sistema de reservas online y un final feliz donde la segunda silla se llena."
+   ],
+   "puntajes": {
+    "emocion": {
+     "nota": 3,
+     "por_que": "Se entiende lo que está en juego con la silla vacía para Mateo (\"un sueño: que su hijo Mateo trabaje en la segunda silla\"), pero está contado como ficha biográfica y no como tensión sentida; además, la emoción se enfría por completo cuando el giro se vuelve un listado de funciones de software."
+    },
+    "especificidad": {
+     "nota": 4,
+     "por_que": "Tiene buenas cifras, lugares y palabras concretas (\"Medellín\", \"dos sillas, un espejo grande\", \"*tres* veces\", \"motilado\", \"*once* llamadas perdidas\"), aunque pierde concreción física en el bloque \"# giro\" al describir \"el sistema\" de forma genérica."
+    },
+    "gancho": {
+     "nota": 3,
+     "por_que": "\"Andrés perdía *siete* clientes por semana. Y todo por tener las manos ocupadas.\" tiene cifra y una causa curiosa, pero carece de imagen visual potente y pregunta abierta en los primeros 3 s; además, el bloque siguiente (\"Andrés tiene una barbería en Medellín...\") es expositivo y no funciona como segundo gancho en los 3-8 s."
+    },
+    "marca": {
+     "nota": 2,
+     "por_que": "Aunque no nombra la marca, el bloque \"# giro\" (\"Ahora tiene una página con un botón: *agendar*... El sistema aparta ese turno...\") y el remate (\"Si quieres que tu negocio agende solo, escríbeme.\") suenan a anuncio directo y rompen el tono narrativo."
+    },
+    "novedad": {
+     "nota": 1,
+     "por_que": "Repite exactamente el mismo formato (F01), punto de vista (3.ª persona), tono (emotivo), arquetipo (trabajador independiente en ciudad colombiana) y recurso de motivo sonoro/objetual que los dos videos anteriores (Laura en Cali y Carlos con la campanita de la puerta). Solo cambia el oficio y la ciudad."
+    },
+    "ritmo": {
+     "nota": 3,
+     "por_que": "La mayoría de las líneas son cortas y visuales, pero hay frases cargadas que rompen el ritmo de una toma por frase (\"Dos sillas, un espejo grande y un sueño: que su hijo Mateo trabaje en la segunda silla.\") y cuatro líneas seguidas de explicación de producto en \"# giro\" que frenan el clímax."
+    },
+    "sorpresa": {
+     "nota": 2,
+     "por_que": "No hay ningún giro inesperado: desde los primeros 5 segundos se intuye el problema (no contestar por estar cortando) y la solución (agenda automática). La regla de tres en la escalada y la muletilla \"Pero aquí está el detalle\" telegrafían todo el desenlace."
+    }
+   },
+   "reescrituras": [
+    {
+     "original": "Andrés perdía *siete* clientes por semana. Y todo por tener las manos ocupadas.\nAndrés tiene una barbería en Medellín. Dos sillas, un espejo grande y un sueño: que su hijo Mateo trabaje en la segunda silla.",
+     "por_que": "Sube Gancho, Novedad y Ritmo: cambia la 3.ª persona expositiva por un arranque in media res en 2.ª/1.ª tensión visual (imagen dibujable + pérdida concreta + pregunta implícita) que engancha en los primeros 3-8 s.",
+     "propuesta": "¿Dejarías caer una máquina encendida por contestar una llamada?\nAndrés tampoco. Y esa decisión le costaba *siete* clientes cada semana en su barbería de Medellín.\nMientras rapaba en la silla uno, el celular vibraba en el mostrador. Y frente a él, la silla de su hijo Mateo seguía vacía."
+    },
+    {
+     "original": "Y el sábado, su día más lleno, miró el celular: *once* llamadas perdidas. La silla de Mateo seguía vacía.\n[pausa]\nAndrés no tenía pocos clientes. Tenía las manos ocupadas.",
+     "por_que": "Sube Sorpresa y Emoción: evita repetir la frase del gancho (\"tenía las manos ocupadas\") y muestra la contradicción real —el negocio parece lleno, pero está sangrando clientes— con un golpe emocional seco antes del giro.",
+     "propuesta": "El sábado cerró con la espalda molida y el mostrador lleno de pelo. Miró la pantalla: *once* llamadas perdidas.\nNo le faltaba gente en la puerta. Le sobraba trabajo para una sola pareja de manos.\nY mientras no alcanzara para dos, Mateo no podía sentarse en la silla de al lado."
+    },
+    {
+     "original": "Pero aquí está el detalle. Andrés decidió que su barbería contestara sola.\nAhora tiene una página con un botón: *agendar*.\nEl cliente elige barbero, día y hora, sin llamar.\nEl sistema aparta ese turno para que nadie más lo tome.\nY un día antes, le llega un *recordatorio* por WhatsApp.",
+     "por_que": "Sube Marca natural, Sorpresa y Ritmo: elimina la muletilla telegrafiada y el tono de catálogo SaaS; integra la solución dentro de la escena del corte y la vibración del celular sin sonar a comercial.",
+     "propuesta": "Así que dejó de intentar contestar con las manos llenas.\nAhora los clientes entran a un enlace, tocan *agendar*, escogen hora y reciben un *recordatorio* por WhatsApp un día antes.\nSin llamadas interrumpidas. Sin turnos cruzados."
+    }
+   ],
+   "veredicto": "Reprobado (promedio 2,57/5): es la misma plantilla F01 en 3.ª persona emotiva repetida por tercera vez, con un giro completamente predecible que a mitad del guion se convierte en un comercial de funciones de software.",
+   "promedio": 2.57,
+   "aprobado": false,
+   "modelo": "gemini-4-hydrogen-medium",
+   "uso_gemini": {
+    "input_tokens": 20295,
+    "output_tokens": 5896,
+    "thinking_tokens": 2916,
+    "cache_read_tokens": 0,
+    "total_tokens": 26191
+   },
+   "ronda": 1
+  }
+ ]
+}

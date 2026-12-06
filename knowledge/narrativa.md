@@ -2,7 +2,9 @@
 
 Complementa `guiones-formulas.md` (estructuras) con lo que hace que el espectador *sienta*. Nace del feedback "la historia es buena pero le falta algo más".
 
-## Los 6 ingredientes (todos obligatorios en un narrativo)
+> **Alcance (2026-12-06):** estos 6 ingredientes son el molde del formato **F01 · Historia de protagonista** de `formatos.md`, no una regla para todo video. Usarlos en todos los videos los volvió iguales. Para otros formatos se aplica su propio molde. La conexión emocional (abajo) sí sirve para cualquiera.
+
+## Los 6 ingredientes (obligatorios en el formato F01)
 1. **Protagonista con nombre y rasgo visible** (Carlos, panadero, delantal con harina). El espectador se identifica con una persona, no con "un negocio".
 2. **Deseo concreto** en los primeros 8 s: qué quiere y por qué le importa (pagar el local, que su hija estudie, que el pan de su abuela no desaparezca).
 3. **Mundo y rutina** en 1–2 tomas: cómo era su día antes del problema (la campana de la puerta, el horno a las 4 a.m.). Esto permite notar la pérdida después.

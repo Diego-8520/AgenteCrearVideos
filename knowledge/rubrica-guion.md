@@ -1,0 +1,16 @@
+# Rúbrica de guion
+
+La usan el guionista (autoevaluación) y el crítico Gemini (`scripts/critica_guion.py`), cada uno sin ver la nota del otro. Escala de 1 a 5.
+
+| # | Criterio | 1 | 3 | 5 |
+|---|---|---|---|---|
+| 1 | **Gancho** (0-3 s) | genérico, sin imagen ni pregunta | concreto pero predecible | detiene el pulgar: imagen dibujable + pérdida o paradoja + pregunta abierta; segundo gancho a 3-8 s |
+| 2 | **Sorpresa** | el espectador adivina todo | un giro que se intuye | al menos un momento que nadie predice, justo y coherente |
+| 3 | **Especificidad** | adjetivos y generalidades | algunos detalles | cifras, objetos, lugares y sensaciones concretas en cada bloque |
+| 4 | **Emoción / tensión** | informativo plano | se entiende lo que está en juego | se siente (risa, inquietud, ternura, rabia) y sube hasta el clímax |
+| 5 | **Novedad** frente al registro | mismo formato, tono y PdV que los últimos videos | cambia 1-2 ejes | cambia ≥ 3 ejes y trae un recurso que nunca usamos |
+| 6 | **Ritmo para voz y pantalla** | frases largas, ideas abstractas, se pasa de duración | correcto | frases de 4-14 palabras; cada una es una toma; duración dentro del objetivo |
+| 7 | **Marca natural** | suena a anuncio o la marca es la heroína | aceptable | la marca entra por una de las formas de `caja-creativa.md` §5 sin romper la historia |
+
+**Aprobado:** promedio ≥ 4,0 y ningún criterio < 3.
+**Si no pasa:** reescribe atacando primero el criterio más bajo y las reescrituras del crítico (2 rondas como máximo). Si tras 2 rondas no llega, se muestra a Diego con la nota y lo que falla.

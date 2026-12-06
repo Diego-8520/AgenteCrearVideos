@@ -1,29 +1,30 @@
-# Bitácora — Guionista y narrativa
+# Bitácora — Guionista
 
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- (se suben aquí las lecciones confirmadas en 2+ videos)
+- **Nunca la primera idea:** proceso divergente + crítico Gemini (`skills/guion`). Diego, 2026-12-06: "siguen siendo planos… quiero más ganchos, más creatividad, diferentes formatos, que cada video se sienta diferente al anterior".
+- **F01 no es ley:** la historia de protagonista es un formato más. 3 de los 4 primeros videos la usaron y por eso se sienten iguales.
+- **Gancho con pérdida o amenaza + pregunta abierta** (confirmado en Carlos v2 y Andrés): "casi nadie lo sabe" solo da curiosidad débil.
+- **Duración:** 60 s ≈ 185 palabras a la velocidad de voz actual. 209-211 palabras quedan en 59-68 s, en el tope.
+- **La frase del gancho puede volver como cierre del punto bajo o como callback** (Andrés: "No tenía pocos clientes. Tenía las manos ocupadas."). Funciona y da sensación de diseño.
+
+## Puntos débiles que marca el crítico
+Conteo del criterio más bajo en cada crítica (`critica.json`). Antes de escribir, ataca el que más se repite.
+| Criterio | Veces | Último ejemplo |
+|---|---|---|
+| novedad | 1 | 2026-12-06, crítica base de barbería (video ya hecho): "repite F01, 3.ª persona, tono emotivo y motivo objetual; solo cambia oficio y ciudad". También: 3 golpes con la misma forma y la solución contada como folleto. |
 
 ## Lecciones
-- 2026-12-05, prueba-plantilla (feedback de Diego): "la historia es buena pero le falta algo más, más conexión o más historia". El guion era una secuencia de hechos sin protagonista con nombre, sin deseo ni momento emocional. Regla nueva: todo short narrativo lleva protagonista con nombre y deseo concreto, un momento de pérdida o vergüenza que se *ve*, un giro y una resolución que el espectador sienta; duración 45–70 s.
+- 2026-12-05, prueba-plantilla (feedback de Diego): "la historia es buena pero le falta algo más, más conexión o más historia". El guion era una secuencia de hechos sin protagonista ni momento emocional. Se creó `narrativa.md` (6 ingredientes).
+- 2026-12-05, Piloto 2 v2 (Carlos el panadero). Feedback v1: "demasiado corto, le falta conexión/historia". Reescrito con narrativa.md: rutina sensorial (4 a.m., horno de la abuela), motivo recurrente (campanita), deseo concreto, 3 golpes, punto bajo con [pausa], decisión, callback. 211 palabras → 58,7 s a +10 %.
+- 2026-12-06, feedback "mejora el gancho": v2 "Este panadero hace el mejor pan de Cali… y casi pierde la panadería de su abuela por algo que no tiene nada que ver con el pan." Amenaza concreta + misterio en 6 s; el nombre pasa al 2.º gancho.
+- 2026-12-06, Andrés (barbería): gancho "cifra + causa inocente"; motivo recurrente el celular que vibra; deseo concreto (el hijo en la segunda silla). 209 palabras → 68,3 s a +20 %. "Motilarse" suena local y cercano: usarlo con moderación.
+- 2026-12-06, rediseño del rol: el problema ya no es falta de historia sino **repetición de la misma historia**. Corregir cada "falta conexión" con más F01 convirtió una plantilla en ley. Desde ahora: formatos (`formatos.md`), caja creativa, rúbrica y crítico independiente.
 
 ## Actualizaciones
 
 ## Fuentes que sigue
 - Save the Cat / estructura en 3 actos (Blake Snyder)
 - Pixar story spine (Emma Coats, 22 reglas)
-- knowledge/referencias (ganchos medidos)
-
-## 2026-12-05 — Piloto 2 v2 (Carlos el panadero)
-- Feedback Diego (v1): "demasiado corto, le falta conexión/historia". Se reescribió con narrativa.md: nombre + rutina sensorial (4 a.m., horno de la abuela), motivo recurrente (campanita), deseo concreto (50 años), escalada de 3 golpes, punto bajo con [pausa], decisión del protagonista, callback. 211 palabras → 58,7 s a +10 %.
-
-## 2026-12-06 — Feedback: "mejora el gancho"
-- Gancho v2 (molde hooks.md "Este [arquetipo] + logro + paradoja"): "Este panadero hace el mejor pan de Cali… y casi pierde la panadería de su abuela por algo que no tiene nada que ver con el pan." Amenaza concreta + misterio en 6 s; presentación del nombre pasa a ser el 2.º gancho ("Se llama Carlos…").
-- Regla: el gancho debe tener pérdida/amenaza + pregunta abierta; "casi nadie lo sabe" solo era curiosidad débil.
-
-## 2026-12-06 — Andrés, la barbería que agenda sola (sesión nueva, costo medido)
-- Gancho "cifra + causa inocente": "Andrés perdía siete clientes por semana. Y todo por tener las manos ocupadas." La frase del gancho vuelve como cierre del punto bajo ("No tenía pocos clientes. Tenía las manos ocupadas.").
-- Motivo recurrente: el celular que vibra en el mostrador (mundo → sábado con 11 llamadas → callback "cada vibración es una cita confirmada"). Deseo concreto: el hijo Mateo en la segunda silla, que cierra el callback.
-- 209 palabras → 68,3 s a +20 % (3,06 pal/s): está en el tope; para 60 s apuntar a ~185 palabras.
-- Regionalismo: "motilarse" (Colombia) suena local y cercano; usarlo con moderación.
+- knowledge/referencias y knowledge/referencias/creativa-* (ganchos y moldes medidos)

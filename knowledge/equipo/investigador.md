@@ -3,12 +3,18 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- (se suben aquí las lecciones confirmadas en 2+ videos)
+- **Variedad 1:** nunca el mismo formato (`formatos.md`) dos videos seguidos.
+- **Variedad 2:** frente a los últimos 3 videos del registro, cada video cambia al menos 3 de: formato, patrón de gancho, punto de vista, tipo de protagonista, tono, escenario.
+- **Variedad 3:** cada video lleva 1 experimento (formato `nuevo` o gancho nunca usado). Regla 80/20: lo probado sostiene y el experimento hace evolucionar.
+- **Variedad falsa no cuenta:** cambiar nombre, ciudad u oficio con la misma estructura es repetir.
+- Diego pidió (2026-12-06): "más ganchos, más creatividad, diferentes formatos; que cada video se sienta diferente al anterior y que la creatividad evolucione constantemente".
 
 ## Lecciones
+- 2026-12-06, rediseño del rol: el investigador pasa a explorador creativo. Diagnóstico: 3 de 4 videos usaron F01 (historia de protagonista) en tono emotivo, con dueño de negocio colombiano en 3.ª persona. Las ~50 fichas tenían variedad que nunca llegó al guion porque nadie registraba ni proponía formatos.
 
 ## Actualizaciones
 
 ## Fuentes que sigue
 - blogs oficiales de YouTube Creators, TikTok Creators e Instagram @creators
 - knowledge/referencias
+- research/bandeja/links.txt (links que deja Diego)

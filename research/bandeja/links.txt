@@ -1,0 +1,4 @@
+# Bandeja de referencias: pega aquí links (TikTok, Reels, Shorts) de videos que te llamen la atención,
+# uno por línea; opcional: un comentario después del link ("me gustó el gancho").
+# El investigador los ficha con: python scripts/ficha_creativa.py --bandeja
+# Los procesados quedan marcados con ✓.

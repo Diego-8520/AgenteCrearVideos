@@ -1,0 +1,57 @@
+# Caja creativa del guionista
+
+Repertorio para que cada guion se sienta distinto. El **formato** (estructura) viene de `formatos.md`. Aquí se eligen el tono, el punto de vista, los recursos y cómo entra la marca. Al escribir, anota en `guion.md` qué elegiste de cada eje: es lo que el investigador pasa al registro.
+
+## 1. Tono (cambia frente al video anterior)
+| Tono | Cuándo | Señal en el guion |
+|---|---|---|
+| Humor / absurdo | errores cotidianos, frustraciones compartidas | exageración, remate seco de una línea, personaje que se defiende |
+| Ironía | creencias comunes, "lo que todos hacen" | dice lo contrario de lo que muestra; antítesis al cierre |
+| Tensión / misterio | pérdidas, riesgos, cuentas atrás | regla temporal, pistas, frases cortas, `[pausa]` |
+| Ternura | historias de familia u oficio | detalle sensorial pequeño, silencio |
+| Didáctico rápido | "por dentro", mitos | cifra + mecanismo en 3 pasos |
+| Desafiante | retos, "¿tú lo harías?" | 2.ª persona, preguntas directas |
+
+## 2. Punto de vista
+- **2.ª persona (tú):** el espectador vive la situación. Engancha más rápido.
+- **1.ª persona de objeto:** "Soy el celular de Andrés…" (F13).
+- **Diálogo:** dos personajes o persona + herramienta (F10).
+- **Narrador experto:** habla a cámara y explica (F09, F06).
+- **3.ª persona con protagonista:** F01. Ya está muy usado, solo con un ángulo distinto.
+
+## 3. Recursos de estructura
+- **In medias res / flash-forward:** empieza en el peor momento y luego "tres horas antes…".
+- **Regla temporal o cuenta atrás:** "antes de que suba la marea", "tienes 24 horas".
+- **Ironía dramática:** el espectador sabe algo que el personaje no.
+- **Falsa pista:** el gancho apunta a una causa y la real es otra (cuidado: sin engañar sobre datos).
+- **Callback invertido:** un detalle del inicio vuelve con el significado al revés.
+- **Regla de tres rota:** dos ejemplos esperables y un tercero absurdo.
+- **Bucle final:** la última frase reconecta con la primera y el video se ve dos veces.
+- **Elección A/B:** el espectador decide en comentarios (F11).
+- **Bisagra a mitad:** "Lo que casi nadie sabe…" / "¿Su secreto?" para reenganchar al 45-55 %.
+- **Segundo gancho a 3-8 s:** la anomalía escala ("Y la única salida se la acaba de tragar el mar").
+
+## 4. Recursos de lenguaje
+- Cifra concreta en el gancho o antes de 20 s ("siete clientes", "tres centímetros").
+- Detalle sensorial en lugar de adjetivo ("el horno a las cuatro de la mañana" en vez de "trabajador").
+- Remate en antítesis: "No tenía pocos clientes. Tenía las manos ocupadas."
+- Frases de 4-14 palabras; una frase = una toma.
+- Regionalismo con moderación: suena cercano.
+
+## 5. Formas de meter la marca (rotarlas)
+1. **Herramienta que elige el protagonista** (F01). La más usada: evitarla dos videos seguidos.
+2. **El experto que explica** sin vender; el CTA de oficio va al final.
+3. **La herramienta como personaje** que se defiende con humor (F10).
+4. **La pregunta del oficio:** el video responde una duda del cliente, y la marca es quien responde.
+5. **El camino que gana** en un "dos caminos" (F14), nombrada solo al final.
+6. **El error que la marca evita**, en tríada o mito (F06, F07).
+7. **Solo en el cierre o la descripción:** el video entrega valor puro y la marca firma.
+8. **Serie:** la marca es la anfitriona recurrente (ritual de apertura, votación).
+
+## 6. Lo obvio (si aparece, táchalo o dale la vuelta)
+- Dueño de pequeño negocio en Colombia que pierde clientes y se salva con la herramienta: ya se usó en 3 de 4 videos.
+- "Imagina que…", "¿Sabías que…?" sin cifra, "En el mundo actual…".
+- El celular que no suena / suena demasiado como única imagen del problema.
+- Solución que llega sin decisión ni costo.
+- Final "¿Y tú qué esperas?" o CTA de anuncio.
+- Tres golpes que escalan siempre con la misma forma (cliente perdido, cliente perdido, cliente perdido).
