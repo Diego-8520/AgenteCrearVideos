@@ -66,6 +66,7 @@ def main() -> None:
     ap.add_argument("--frames")
     ap.add_argument("--out")
     ap.add_argument("--composition", default="Video")
+    ap.add_argument("--style", help="sobrescribe meta.style (muestras de estilo del director de arte)")
     a = ap.parse_args()
 
     proj = Path(a.project).resolve()
@@ -74,6 +75,8 @@ def main() -> None:
         sys.exit(f"Falta {sb_path}")
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
     meta = sb.setdefault("meta", {})
+    if a.style:
+        meta["style"] = a.style
     slug = meta.get("slug") or proj.name
     meta["slug"] = slug
     brand_slug = a.brand or meta.get("brand") or "_plantilla"
@@ -119,7 +122,7 @@ def main() -> None:
 
     out = proj / "out"
     out.mkdir(exist_ok=True)
-    props = out / "props.json"
+    props = out / (f"props-{a.style}.json" if a.style else "props.json")  # las muestras no pisan props.json
     props.write_text(json.dumps({"storyboard": sb, "captions": captions, "brand": brand}, ensure_ascii=False), encoding="utf-8")
     print(f"props -> {props}  (marca {brand_slug}, {meta['durationSeconds']} s, {len(sb.get('scenes', []))} escenas, {len(captions)} palabras)")
     if a.only_props:
@@ -127,7 +130,8 @@ def main() -> None:
 
     if a.still is not None:
         fps = meta.get("fps", 30)
-        png = out / "miniatura.png"
+        png = (proj / a.out) if a.out else out / "miniatura.png"
+        png.parent.mkdir(parents=True, exist_ok=True)
         npx(["still", "src/index.ts", a.composition, str(png), f"--props={props}", f"--frame={int(a.still * fps)}"])
         print(f"miniatura -> {png}")
         return

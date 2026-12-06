@@ -55,7 +55,8 @@ const DEFAULT_POS: Record<Exclude<CaptionStyle, "none">, CaptionPos> = {
   block: "upper-middle",
 };
 
-const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none"> }> = ({ tokens, startMs, position, mode }) => {
+const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none">; ink?: string; paper?: string }> = ({ tokens, startMs, position, mode, ink, paper: paperIn }) => {
+  const paper = paperIn ?? color.paper;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = useFormat();
@@ -72,7 +73,7 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
     lower: f.height - f.safe.bottom - size * 2.6,
   }[position];
   const accent = pick(cfg.activeColor, color.signal);
-  const base = pick(cfg.textColor, color.ink);
+  const base = ink ?? pick(cfg.textColor, color.ink);
   const isKey = (t: string) => t.includes(KEY_MARK);
   const clean = (t: string) => t.split(KEY_MARK).join("");
 
@@ -97,10 +98,10 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
             textTransform: upper ? "uppercase" : "none",
             textAlign: "center",
             whiteSpace: "pre-wrap",
-            WebkitTextStroke: outline ? `${outline}px ${color.paper}` : undefined,
+            WebkitTextStroke: outline ? `${outline}px ${paper}` : undefined,
             paintOrder: "stroke fill",
             textShadow: outline ? undefined : "0 3px 12px rgba(0,0,0,0.55)",
-            background: boxedPage ? color.paper : undefined,
+            background: boxedPage ? paper : undefined,
             padding: boxedPage ? "10px 22px" : undefined,
             borderRadius: boxedPage ? shape.radius : undefined,
           }}
@@ -160,7 +161,8 @@ export const captionBand = (style: CaptionStyle | undefined, position: CaptionPo
   return [(top - 20) / height, (top + size * lh * lines + 30) / height];
 };
 
-export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; style?: CaptionStyle }> = ({ captions, position, style }) => {
+/** ink/paper: colores de subtítulo según la variante visual (p. ej. marca-claro invierte tinta y fondo). */
+export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; style?: CaptionStyle; ink?: string; paper?: string }> = ({ captions, position, style, ink, paper }) => {
   const { fps } = useVideoConfig();
   const cfg = brand.captions ?? {};
   const mode = (style ?? (cfg.style as CaptionStyle | undefined) ?? "karaoke") as CaptionStyle;
@@ -180,7 +182,7 @@ export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; st
         const dur = Math.max(1, Math.round(((endMs - page.startMs) / 1000) * fps));
         return (
           <Sequence key={i} from={from} durationInFrames={dur} layout="none">
-            <Page tokens={page.tokens} startMs={page.startMs} position={pos} mode={mode} />
+            <Page tokens={page.tokens} startMs={page.startMs} position={pos} mode={mode} ink={ink} paper={paper} />
           </Sequence>
         );
       })}

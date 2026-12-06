@@ -36,6 +36,21 @@ Lectura clave: el stickman clásico es raro (1/14 en TikTok). Lo que funciona es
 
 Estilos ya en `engine/src/styles.ts`: flat-ink, dusk, midnight, storybook, neon (paletas). Los tres anteriores requieren además las capacidades de `brechas-motor.md`.
 
+## Variantes de la marca en el motor (2026-12-06)
+Mismos colores del brand pack, distinto tratamiento (`engine/src/styles.ts`). Se elige en `meta.style`; una escena puede usar otra variante con su campo `style`. El tinte por acto va en `grade` (color script).
+
+| Variante | Tratamiento | Formatos sugeridos (`formatos.md`) |
+|---|---|---|
+| `marca` | degradado oscuro, halo suave, personajes hueso | F01 (si no se usó en el anterior) |
+| `marca-ui` | fondo plano con retícula, trazo fino, sin halo | F06 mito, F07 tríada, F08 lista, F09 por dentro, F03 "¿qué pasa si?" |
+| `marca-neon` | fondo más oscuro, halo fuerte del acento, contornos de acento, puntos | F05 objeto inocente, F02 segunda persona (misterio), F11 A/B |
+| `marca-cabezon` | fondo medio, contorno grueso oscuro, cartoon | F01, F10 diálogo, F14 dos caminos, F12 ironía |
+| `marca-claro` | marca invertida: fondo hueso, tinta oscura, líneas | F04 caso real, F09, F13 objeto narrador. Máximo contraste con los videos oscuros |
+
+Límites conocidos: `marca-claro` necesita un acento que contraste sobre hueso (con el lima de Diego, no). El modo chat de la plantilla `phone` y las plantillas de marca (code, cta, title-card) no siguen la variante.
+
+Regla: nunca la misma variante dos videos seguidos. Muestras + juicio en un comando: `scripts/muestras_estilo.py projects/X --brand <slug>`.
+
 ## Reglas transversales
 - Color = significado, constante en todo el video: rojo peligro/gasto, verde bien/ahorro, amarillo atención/titular, acento de marca = acción.
 - Un acento dominante por escena; tinte o luz global puede cambiar en el último acto (4/18 IG).

@@ -30,6 +30,28 @@ export type VisualStyle = {
   warm: string;
   cold: string;
   text: string;
+  /** Textura de fondo estática (sin animación): retícula de interfaz, puntos o líneas. */
+  pattern?: "none" | "dots" | "grid" | "lines";
+  patternOpacity?: number;
+  /** Subtítulos: tinta y fondo/contorno si la variante invierte la marca (si no, los de la marca). */
+  captionInk?: string;
+  captionPaper?: string;
+};
+
+/**
+ * Colores con nombre para storyboards (nunca hex sueltos: principio de marca independiente).
+ * Tokens de la marca (signal, ink, muted…) y semánticos (danger, ok, warn) que la marca puede
+ * definir en brand.color; si no, valores neutros por defecto.
+ */
+const SEMANTIC: Record<string, string> = { danger: "#E5484D", ok: "#3DD68C", warn: "#F5C542" };
+export const resolveColor = (c?: string): string | undefined =>
+  c === undefined ? undefined : (color as Record<string, string>)[c] ?? SEMANTIC[c] ?? c;
+
+/** Mezcla un color hex hacia negro (amt < 0) o blanco (amt > 0). */
+export const shade = (hex: string, amt: number): string => {
+  const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => Math.round(amt < 0 ? c * (1 + amt) : c + (255 - c) * amt));
+  return "#" + ch.map((c) => Math.max(0, Math.min(255, c)).toString(16).padStart(2, "0")).join("");
 };
 
 const base = {
@@ -61,6 +83,102 @@ export const STYLES: Record<string, VisualStyle> = {
     warm: color.signal,
     cold: color.muted,
     text: color.ink,
+  },
+  /**
+   * Variantes de la marca (mismos colores del brand pack, distinto tratamiento) para que cada
+   * video se vea distinto sin salirse de la marca. Mapa formato → variante en knowledge/estilos-visuales.md.
+   */
+  /** Interfaz/tarjetas: fondo plano con retícula, trazo fino, sin halo. Mito vs. realidad, listas, "¿qué pasa si?". */
+  "marca-ui": {
+    ...base,
+    id: "marca-ui",
+    label: "Marca · interfaz",
+    lineWidth: 4,
+    bgTop: color.paper,
+    bgBottom: color.paper,
+    ground: color.surface,
+    groundLine: color.line,
+    ink: color.ink,
+    skin: color.elevated,
+    charLine: color.ink,
+    palette: [color.signal, color.ink, color.muted, color.highlight],
+    glow: color.signal,
+    glowStrength: 0,
+    vignette: 0.15,
+    warm: color.signal,
+    cold: color.muted,
+    text: color.ink,
+    pattern: "grid",
+    patternOpacity: 0.07,
+  },
+  /** Neón: fondo más oscuro, halo fuerte del acento, contornos de acento. Objeto central que cambia de estado, misterio. */
+  "marca-neon": {
+    ...base,
+    id: "marca-neon",
+    label: "Marca · neón",
+    lineWidth: 6,
+    bgTop: shade(color.paper, -0.5),
+    bgBottom: color.paper,
+    ground: shade(color.paper, -0.3),
+    groundLine: color.signal,
+    ink: color.ink,
+    skin: color.surface,
+    charLine: color.signal,
+    palette: [color.signal, color.ink, color.muted, color.lineFocus],
+    glow: color.signal,
+    glowStrength: 0.3,
+    vignette: 0.65,
+    warm: color.signal,
+    cold: color.muted,
+    text: color.ink,
+    pattern: "dots",
+    patternOpacity: 0.06,
+  },
+  /** Cartoon de contorno grueso sobre fondo medio: narrativo con personajes (F01, F10, F14). */
+  "marca-cabezon": {
+    ...base,
+    id: "marca-cabezon",
+    label: "Marca · cartoon grueso",
+    lineWidth: 12,
+    bgTop: color.highlight,
+    bgBottom: color.elevated,
+    ground: color.surface,
+    groundLine: color.paper,
+    ink: color.paper,
+    skin: color.ink,
+    charLine: color.paper,
+    palette: [color.signal, color.ink, color.muted, color.subtle],
+    glow: color.ink,
+    glowStrength: 0.05,
+    vignette: 0.25,
+    warm: color.signal,
+    cold: color.muted,
+    text: color.ink,
+  },
+  /** Claro: la marca invertida (fondo hueso, tinta oscura). Contraste fuerte con los videos oscuros; explicativos y casos reales. */
+  "marca-claro": {
+    ...base,
+    id: "marca-claro",
+    label: "Marca · claro",
+    lineWidth: 7,
+    bgTop: color.ink,
+    bgBottom: shade(color.ink, -0.06),
+    ground: shade(color.ink, -0.12),
+    groundLine: color.paper,
+    ink: color.paper,
+    skin: shade(color.ink, 0.6),
+    charLine: color.paper,
+    palette: [color.signal, color.paper, color.subtle, color.muted],
+    glow: color.signal,
+    glowStrength: 0.05,
+    vignette: 0.12,
+    warm: color.signal,
+    cold: color.subtle,
+    text: color.paper,
+    pattern: "lines",
+    patternOpacity: 0.05,
+    captionInk: color.paper,
+    captionPaper: color.ink,
   },
   /** Fondo y tinta de la marca activa: plano, sin degradado real. */
   "flat-ink": {

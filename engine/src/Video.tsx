@@ -7,7 +7,7 @@ import { Grain, useCurrentFrame, useFormat } from "./kit/primitives";
 import { ProgressBar } from "./kit/viral";
 import { brand, color, SITE } from "./kit/tokens";
 import { StoryboardSchema, type Scene, type Storyboard } from "./storyboard";
-import { getStyle, type VisualStyle } from "./styles";
+import { getStyle, resolveColor, type VisualStyle } from "./styles";
 import { Camera } from "./camera";
 import { Captions, captionBand } from "./captions/Captions";
 import { TEMPLATES } from "./scenes";
@@ -78,7 +78,7 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   if (frame < t0 || frame >= t1) return null;
   const s = spring({ frame: frame - t0, fps, config: { damping: 9, stiffness: 180, mass: 0.6 } });
   const out = interpolate(frame, [t1 - 6, t1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const accent = p.color ?? style.palette[0];
+  const accent = resolveColor(p.color) ?? style.palette[0];
   const base = (f.name === "landscape" ? 46 : 54) * p.size;
   const [bx, br] = p.shake ? buzz((frame - t0) / fps, frame) : [0, 0]; // vibra junto con el sonido
   const rot = (p.kind === "stamp" ? -8 : 0) + br;
@@ -152,6 +152,29 @@ const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; wo
   );
 };
 
+/** Tinte global por acto: cada clave entra con un fundido de 0,8 s sobre la anterior. */
+const Grade: React.FC<{ keys: NonNullable<Storyboard["grade"]> }> = ({ keys }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sorted = [...keys].sort((a, b) => a.at - b.at);
+  const t = frame / fps;
+  const i = sorted.reduce((acc, k, idx) => (k.at <= t ? idx : acc), -1);
+  if (i < 0) return null;
+  const cur = sorted[i];
+  const prev = i > 0 ? sorted[i - 1] : null;
+  const k = interpolate(t, [cur.at, cur.at + 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const resolve = (c: string) => resolveColor(c) ?? c;
+  const layer = (g: typeof cur, op: number) => (
+    <AbsoluteFill style={{ background: resolve(g.color), mixBlendMode: g.blend, opacity: op, pointerEvents: "none" }} />
+  );
+  return (
+    <>
+      {prev && k < 1 && layer(prev, prev.strength * (1 - k))}
+      {layer(cur, cur.strength * k)}
+    </>
+  );
+};
+
 export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const sb = useMemo(() => StoryboardSchema.parse(storyboard), [storyboard]);
@@ -179,11 +202,12 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
         const frames = Math.max(1, end - from);
         return (
           <Sequence key={sc.id} from={from} durationInFrames={frames} name={`${sc.id} · ${sc.template}`}>
-            <SceneView scene={sc} style={style} frames={frames} words={words} band={band} />
+            <SceneView scene={sc} style={sc.style ? getStyle(sc.style) : style} frames={frames} words={words} band={band} />
           </Sequence>
         );
       })}
-      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} />}
+      {sb.grade && sb.grade.length > 0 && <Grade keys={sb.grade} />}
+      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={style.captionInk} paper={style.captionPaper} />}
       {sb.watermark && <Watermark />}
       {sb.progressBar && <ProgressBar />}
       <Grain opacity={0.04} />

@@ -34,3 +34,24 @@ La boca se abre según las palabras de la voz (`voz.json`): abierta en vocales, 
 | Tristeza/derrota | torso caído, cabeza baja, brazos colgando | cejas caídas, ojos medio cerrados |
 | Sorpresa | salto atrás, brazos arriba | ojos y boca enormes |
 | Decisión | paso adelante, puño cerrado | cejas bajas, boca firme |
+
+## Vestuario y utilería (2026-12-06): el oficio se lee de un vistazo
+El juez visual marcó que Laura, Carlos y Andrés eran "el mismo muñeco base". Cada protagonista lleva:
+- `color` identitario distinto al del protagonista del video anterior,
+- `accessory` (cabeza/cara) + `outfit` (torso: `apron`, `coat`, `vest`, `hoodie`, `uniform`),
+- `hold` (objeto en la mano: `phone`, `scissors`, `clipper`, `cup`, `document`, `tablet`, `bag`, `wrench`, `coin`, `pen`, `megaphone`); puede cambiar por pose (`poses[].hold`).
+
+| Oficio | accessory | outfit | hold |
+|---|---|---|---|
+| Barbero | beard / cap | apron | clipper, scissors |
+| Panadero | chef | apron | bag |
+| Fisioterapeuta / médico | glasses | coat | document, tablet |
+| Mecánico | cap | uniform | wrench |
+| Oficinista / emprendedor | tie / glasses | vest | phone, laptop |
+| Repartidor | helmet | hoodie | bag |
+| Vendedor / comerciante | none | uniform | coin |
+
+## Actuación por tiempos
+- Un cambio de pose o gesto cada 1,5–3 s en tomas con personaje (el lint del storyboard avisa si una toma pasa 3 s sin cambios).
+- La emoción del punto bajo se ve en el cuerpo (pose `sad`/`worried`) **y** en la cara; el giro con `decide`.
+- Variar planos: entero, medio y detalle de manos/objeto (con `scale` y cámara); no siempre de cuerpo entero en la esquina.

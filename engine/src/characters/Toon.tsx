@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { interpolate, random, spring, useVideoConfig } from "remotion";
 import { useCurrentFrame } from "../kit/primitives";
 import type { CharacterSpec } from "../storyboard";
-import type { VisualStyle } from "../styles";
+import { resolveColor, type VisualStyle } from "../styles";
 import { VoiceContext, wordAt } from "../voice-context";
 
 /**
@@ -131,7 +131,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const lw = Math.max(5, style.lineWidth * 0.75);
   const line = style.charLine;
   const skin = style.skin;
-  const cloth = spec.color ?? style.palette[0];
+  const cloth = resolveColor(spec.color) ?? style.palette[0];
   const hipY = -98 + j.crouch * 46 + bob;
   const torsoH = 80;
   const top = hipY - torsoH;
@@ -203,6 +203,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
         {spec.accessory === "apron" && (
           <path d={`M-22,${top + 26} h44 v${torsoH - 10} q-22,12 -44,0 Z M-22,${top + 26} L-14,${top + 6} M22,${top + 26} L14,${top + 6}`} fill={skin} stroke={line} strokeWidth={lw * 0.7} />
         )}
+        <Outfit kind={spec.outfit ?? "none"} top={top} hipY={hipY} torsoH={torsoH} skin={skin} line={line} lw={lw} cloth={cloth} dark={style.palette[3] ?? line} />
         {spec.accessory === "tie" && <path d={`M0,${top + 4} l-8,10 l8,40 l8,-40 z`} fill={style.palette[3] ?? line} stroke={line} strokeWidth={lw * 0.6} />}
         {spec.cape && (
           // capa de barbería: del cuello hasta las rodillas, cubre brazos y regazo (como en una barbería real)
@@ -215,6 +216,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
           <Head cx={0} cy={top - headR + 18} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
         </g>
         {!spec.cape && <Limb d={armF.d} w={17} color={cloth} />}
+        <HeldProp kind={cur.hold ?? spec.hold ?? "none"} p={armF.end} angle={armF.angle} line={line} lw={lw} accent={style.palette[0]} light={skin} dark={style.palette[3] ?? line} />
         {!spec.cape && <Hand p={armF.end} />}
       </g>
     </g>
@@ -223,6 +225,64 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
 };
 
 const SEATED = new Set(["sit", "type"]);
+
+/** Vestuario sobre el torso: delantal, bata, chaleco, buzo con capucha, uniforme con bolsillo. */
+const Outfit: React.FC<{ kind: string; top: number; hipY: number; torsoH: number; skin: string; line: string; lw: number; cloth: string; dark: string }> = ({ kind, top, hipY, torsoH, skin, line, lw, cloth, dark }) => {
+  const st = { stroke: line, strokeWidth: lw * 0.7, strokeLinejoin: "round" as const };
+  switch (kind) {
+    case "apron":
+      return <path d={`M-22,${top + 26} h44 v${torsoH - 10} q-22,12 -44,0 Z M-22,${top + 26} L-14,${top + 6} M22,${top + 26} L14,${top + 6}`} fill={dark} {...st} />;
+    case "coat":
+      return (
+        <g>
+          <path d={`M-40,${hipY + 18} C-48,${hipY - 30} -36,${top + 8} -22,${top} L0,${top + 40} L22,${top} C36,${top + 8} 48,${hipY - 30} 40,${hipY + 18} Z`} fill={skin} {...st} />
+          <path d={`M0,${top + 40} V${hipY + 14}`} {...st} fill="none" />
+          <rect x={14} y={top + 52} width={14} height={10} rx={2} fill={cloth} {...st} />
+        </g>
+      );
+    case "vest":
+      return <path d={`M-34,${hipY + 4} C-44,${hipY - 30} -34,${top + 10} -22,${top + 2} L-6,${top + 44} L-6,${hipY + 10} Z M34,${hipY + 4} C44,${hipY - 30} 34,${top + 10} 22,${top + 2} L6,${top + 44} L6,${hipY + 10} Z`} fill={dark} {...st} />;
+    case "hoodie":
+      return (
+        <g>
+          <path d={`M-26,${top + 2} Q0,${top - 18} 26,${top + 2} Q0,${top + 16} -26,${top + 2} Z`} fill={cloth} {...st} />
+          <path d={`M-20,${hipY - 30} h40 v18 h-40 Z`} fill={cloth} {...st} />
+          <path d={`M-6,${top + 8} v18 M6,${top + 8} v18`} {...st} fill="none" />
+        </g>
+      );
+    case "uniform":
+      return (
+        <g>
+          <path d={`M-24,${top + 2} L0,${top + 22} L24,${top + 2}`} {...st} fill="none" />
+          <rect x={10} y={top + 30} width={16} height={14} rx={3} fill={dark} {...st} />
+          <circle cx={0} cy={top + 34} r={3} fill={line} />
+          <circle cx={0} cy={top + 50} r={3} fill={line} />
+        </g>
+      );
+    default:
+      return null;
+  }
+};
+
+/** Utilería en la mano delantera, girada con el antebrazo (`angle` en grados del segmento inferior). */
+const HeldProp: React.FC<{ kind: string; p: readonly [number, number]; angle: number; line: string; lw: number; accent: string; light: string; dark: string }> = ({ kind, p, angle, line, lw, accent, light, dark }) => {
+  if (kind === "none") return null;
+  const st = { stroke: line, strokeWidth: lw * 0.7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const shapes: Record<string, React.ReactNode> = {
+    phone: (<g><rect x={-12} y={-6} width={24} height={42} rx={5} fill={dark} {...st} /><rect x={-7} y={0} width={14} height={28} rx={2} fill={accent} opacity={0.85} /></g>),
+    scissors: (<g><circle cx={-7} cy={-4} r={7} fill="none" {...st} /><circle cx={7} cy={-4} r={7} fill="none" {...st} /><path d="M-3,2 L10,40 M3,2 L-10,40" {...st} fill="none" /></g>),
+    clipper: (<g><rect x={-11} y={-4} width={22} height={44} rx={9} fill={dark} {...st} /><rect x={-12} y={36} width={24} height={8} rx={2} fill={light} {...st} /><circle cx={0} cy={12} r={3} fill={accent} /></g>),
+    cup: (<g><path d="M-14,4 h28 l-4,30 h-20 Z" fill={light} {...st} /><path d="M14,10 q10,2 0,14" fill="none" {...st} /><rect x={-14} y={12} width={28} height={7} fill={accent} /></g>),
+    document: (<g><rect x={-16} y={-4} width={32} height={42} rx={3} fill={light} {...st} /><path d="M-9,8 h18 M-9,16 h18 M-9,24 h12" {...st} fill="none" /></g>),
+    tablet: (<g><rect x={-22} y={-6} width={44} height={56} rx={6} fill={dark} {...st} /><rect x={-16} y={0} width={32} height={42} rx={2} fill={accent} opacity={0.8} /></g>),
+    bag: (<g><path d="M-8,6 q8,-16 16,0" fill="none" {...st} /><rect x={-18} y={6} width={36} height={32} rx={5} fill={accent} {...st} /></g>),
+    wrench: (<path d="M-4,0 h8 v34 a10,10 0 1 1 -8,0 Z" fill={light} {...st} />),
+    coin: (<g><circle cx={0} cy={14} r={15} fill={accent} {...st} /><path d="M0,6 v16" {...st} fill="none" /></g>),
+    pen: (<g><rect x={-4} y={-6} width={8} height={40} rx={3} fill={accent} {...st} /><path d="M-4,34 l4,10 l4,-10" fill={light} {...st} /></g>),
+    megaphone: (<g><path d="M-6,0 l26,-14 v40 l-26,-14 Z" fill={accent} {...st} /><rect x={-14} y={0} width={10} height={12} rx={2} fill={dark} {...st} /></g>),
+  };
+  return <g transform={`translate(${p[0]} ${p[1]}) rotate(${-angle}) scale(1.5)`}>{shapes[kind]}</g>;
+};
 
 /** Silla de barbería: pedestal cromado, base redonda, cojín y respaldo acolchados, cabecero, apoyabrazos y reposapiés. */
 const BarberChair: React.FC<{ line: string; lw: number; leather: string; chrome: string; front: boolean }> = ({ line, lw, leather, chrome, front }) => {

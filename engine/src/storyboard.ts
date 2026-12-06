@@ -50,6 +50,10 @@ export const CharacterSchema = z.object({
   /** "toon" (cabezón con volumen, por defecto) o "stick" (palitos). */
   rig: z.enum(["toon", "stick"]).default("toon"),
   accessory: z.enum(["none", "cap", "glasses", "tie", "laptop", "helmet", "bow", "beard", "hair-long", "hair-bun", "chef", "apron", "mustache"]).default("none"),
+  /** Vestuario sobre el torso (se combina con `accessory`): dice el oficio de un vistazo. */
+  outfit: z.enum(["none", "apron", "coat", "vest", "hoodie", "uniform"]).default("none"),
+  /** Objeto en la mano delantera (utilería de oficio). */
+  hold: z.enum(["none", "phone", "scissors", "clipper", "cup", "document", "tablet", "bag", "wrench", "coin", "pen", "megaphone"]).default("none"),
   /** Secuencia de poses: cada una empieza en `at` (segundos relativos a la escena). */
   poses: z
     .array(
@@ -60,6 +64,8 @@ export const CharacterSchema = z.object({
         facing: z.enum(["left", "right", "front"]).default("front"),
         /** Desplazamiento hasta x destino durante la pose (para walk/run). */
         toX: z.number().optional(),
+        /** Cambia el objeto en la mano desde esta pose (si no, el `hold` del personaje). */
+        hold: z.enum(["none", "phone", "scissors", "clipper", "cup", "document", "tablet", "bag", "wrench", "coin", "pen", "megaphone"]).optional(),
       }),
     )
     .default([{ at: 0, pose: "idle", face: "neutral", facing: "front" }]),

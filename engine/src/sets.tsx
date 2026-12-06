@@ -11,8 +11,18 @@ import type { VisualStyle } from "./styles";
  */
 export type SetKind = "none" | "ground" | "room" | "street" | "office" | "night" | "space" | "desk" | "city" | "shop" | "storefront";
 
+const PATTERN: Record<string, (c: string) => { backgroundImage: string; backgroundSize: string }> = {
+  dots: (c) => ({ backgroundImage: `radial-gradient(${c} 1.6px, transparent 1.8px)`, backgroundSize: "30px 30px" }),
+  grid: (c) => ({ backgroundImage: `linear-gradient(${c} 1px, transparent 1px), linear-gradient(90deg, ${c} 1px, transparent 1px)`, backgroundSize: "54px 54px" }),
+  lines: (c) => ({ backgroundImage: `repeating-linear-gradient(0deg, ${c} 0 1px, transparent 1px 24px)`, backgroundSize: "auto" }),
+};
+
 export const Sky: React.FC<{ style: VisualStyle; flat?: boolean }> = ({ style, flat }) => (
-  <AbsoluteFill style={{ background: flat ? style.bgTop : `linear-gradient(180deg, ${style.bgTop} 0%, ${style.bgBottom} 100%)` }} />
+  <AbsoluteFill style={{ background: flat ? style.bgTop : `linear-gradient(180deg, ${style.bgTop} 0%, ${style.bgBottom} 100%)` }}>
+    {style.pattern && style.pattern !== "none" && (
+      <AbsoluteFill style={{ ...PATTERN[style.pattern](style.ink), opacity: style.patternOpacity ?? 0.05 }} />
+    )}
+  </AbsoluteFill>
 );
 
 export const Glow: React.FC<{ style: VisualStyle; x?: number; y?: number; r?: number }> = ({ style, x = 0.5, y = 0.35, r = 0.6 }) => {
