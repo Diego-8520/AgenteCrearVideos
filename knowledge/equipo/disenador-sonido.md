@@ -28,3 +28,8 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## 2026-12-06 — Diego prefiere la voz Alonso SIN procesado viral
 - Diego: "La voz del segundo video me encantó… La voz de Alonso me encantó, deja esa." El preset fx viral + tight 0.1 NO le gustó tanto. Voz fija de la marca: es-US-AlonsoNeural, +20 %, fx natural, sin recorte de comas (3,33 pal/s).
 - No volver a cambiar la cadena de voz sin muestra A/B aprobada por Diego. Para "sonar más viral", probar primero música + efectos, no EQ/compresión de la voz.
+
+## 2026-12-06 — Música procedural por defecto (`scripts/musica.py`)
+- Diego: si la música depende de que él la genere a mano (Flow Music no tiene API), no sirve. Ahora la música sale sola: numpy + ffmpeg, sin IA ni descargas ni licencias de terceros. Ánimos: calido, esperanza, tension, energico (ver `knowledge/musica.md`).
+- Como no se puede escuchar, se verifica con números: ebur128 ≈ −20 LUFS (medido −19,6), pico ≈ −6 dBFS, energía casi toda en 250 Hz–2 kHz (2–5 kHz a −28/−38 dB del total, >5 kHz a −41/−53 dB) y croma del primer acorde = notas esperadas. Mezcla final del video con voz: −14,4 LUFS, pico −1,7 dBTP.
+- Pendiente: que Diego la escuche y diga si el ánimo "calido" le gusta; si no, ajustar progresión/timbre antes de cambiar la voz.

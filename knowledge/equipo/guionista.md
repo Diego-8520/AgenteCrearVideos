@@ -21,3 +21,9 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## 2026-12-06 — Feedback: "mejora el gancho"
 - Gancho v2 (molde hooks.md "Este [arquetipo] + logro + paradoja"): "Este panadero hace el mejor pan de Cali… y casi pierde la panadería de su abuela por algo que no tiene nada que ver con el pan." Amenaza concreta + misterio en 6 s; presentación del nombre pasa a ser el 2.º gancho ("Se llama Carlos…").
 - Regla: el gancho debe tener pérdida/amenaza + pregunta abierta; "casi nadie lo sabe" solo era curiosidad débil.
+
+## 2026-12-06 — Andrés, la barbería que agenda sola (sesión nueva, costo medido)
+- Gancho "cifra + causa inocente": "Andrés perdía siete clientes por semana. Y todo por tener las manos ocupadas." La frase del gancho vuelve como cierre del punto bajo ("No tenía pocos clientes. Tenía las manos ocupadas.").
+- Motivo recurrente: el celular que vibra en el mostrador (mundo → sábado con 11 llamadas → callback "cada vibración es una cita confirmada"). Deseo concreto: el hijo Mateo en la segunda silla, que cierra el callback.
+- 209 palabras → 68,3 s a +20 % (3,06 pal/s): está en el tope; para 60 s apuntar a ~185 palabras.
+- Regionalismo: "motilarse" (Colombia) suena local y cercano; usarlo con moderación.
