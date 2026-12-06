@@ -8,7 +8,9 @@ import { CodeBlock } from "../kit/primitives";
 import { Terminal, FollowCTA, EndScreenYouTube } from "../kit/viral";
 import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
-import { SetBackground, Sky, Glow, Vignette } from "../sets";
+import { SetBackground, Sky, Glow, Vignette, resolveSet } from "../sets";
+import { Stage, useStage, shotsOf } from "../Stage";
+import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
 import { Toon } from "../characters/Toon";
 import { clamp, displayCss, bodyCss, monoCss, Icon, Panel, Emph, useP, stagePad, buzz } from "./common";
@@ -93,31 +95,58 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
   const chars = scene.characters ?? [];
   const size = (f.name === "landscape" ? height * 0.42 : height * 0.26) * (P(scene).charScale ?? 1);
   const t = frame / fps;
+  // cajas de personajes en px de locación (para encuadrar planos)
+  const boxes: Record<string, Box> = Object.fromEntries(chars.map((c) => {
+    const h = size * 1.15 * (c.scale ?? 1);
+    return [c.id, { x: c.x * width - h * 0.3, y: c.y * height - h, w: h * 0.6, h }];
+  }));
+  const st = useStage(scene, boxes);
+  const staged = !!resolveSet(scene.set ?? { kind: "ground" }) || shotsOf(scene).length > 0;
+  const draw = (c: (typeof chars)[number], extra?: Partial<(typeof chars)[number]>) => {
+    const spec = { ...c, ...extra };
+    return c.rig === "stick" ? <Stick key={c.id} spec={spec} style={style} sceneFrames={frames} size={size} /> : <Toon key={c.id} spec={spec} style={style} sceneFrames={frames} size={size * 1.15} />;
+  };
+  // sobre-hombro / pov: el primer personaje que no es sujeto va en primer término, grande y cortado por el borde
+  const sh = st.shot && (st.shot.type === "sobre-hombro" || st.shot.type === "pov") ? st.shot : null;
+  const observer = sh ? chars.find((c) => c.id !== sh.subject) : undefined;
+  const subjectSide = sh?.side ?? "der";
+  const fg = observer && sh ? draw(observer, {
+    x: subjectSide === "der" ? 0.12 : 0.88,
+    y: sh.type === "pov" ? 1.45 : 1.18,
+    scale: (observer.scale ?? 1) * (sh.type === "pov" ? 2.6 : 1.9),
+    poses: observer.poses.map((p) => ({ ...p, facing: subjectSide === "der" ? "right" : "left", toX: undefined })),
+    say: undefined, label: undefined,
+  }) : null;
+  const pos = (c: (typeof chars)[number]) => (staged ? st.toFrame(c.x * width, c.y * height) : { x: c.x * width, y: c.y * height, s: 1 });
   return (
     <AbsoluteFill>
-      <SetBackground kind={scene.set?.kind ?? "ground"} style={style} flat={flat} tint={scene.set?.tint} dim={scene.set?.dim} spec={scene.set} />
-      <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
-        {chars.map((c) => (
-          c.rig === "stick" ? <Stick key={c.id} spec={c} style={style} sceneFrames={frames} size={size} /> : <Toon key={c.id} spec={c} style={style} sceneFrames={frames} size={size * 1.15} />
-        ))}
-      </svg>
-      {chars
-        .filter((c) => c.say && t >= c.say.at && t < (c.say.until ?? 99))
+      {staged ? (
+        <Stage scene={scene} style={style} flat={flat} st={st} mid={chars.filter((c) => c !== observer).map((c) => draw(c))} foreground={fg} />
+      ) : (
+        <>
+          <SetBackground kind={scene.set?.kind ?? "ground"} style={style} flat={flat} tint={scene.set?.tint} dim={scene.set?.dim} spec={scene.set} />
+          <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>{chars.map((c) => draw(c))}</svg>
+        </>
+      )}
+      {!st.insert && chars
+        .filter((c) => c !== observer && c.say && t >= c.say.at && t < (c.say.until ?? 99))
         .map((c) => {
           const k = interpolate(frame - c.say!.at * fps, [0, 6], [0, 1], clamp);
-          const left = Math.min(Math.max(c.x * width - 260, f.safe.left), width - f.safe.right - 520);
+          const q = pos(c);
+          const left = Math.min(Math.max(q.x - 260, f.safe.left), width - f.safe.right - 520);
+          const top = Math.max(f.safe.top, q.y - size * 1.12 * q.s - 120);
           return (
-            <div key={c.id} style={{ position: "absolute", left, top: c.y * height - size * 1.12 - 120, width: 520, display: "flex", justifyContent: "center", transform: `scale(${k})`, transformOrigin: "50% 100%" }}>
+            <div key={c.id} style={{ position: "absolute", left, top, width: 520, display: "flex", justifyContent: "center", transform: `scale(${k})`, transformOrigin: "50% 100%" }}>
               <Panel bg={style.text} border={style.ink} style={{ padding: "18px 26px", borderRadius: 28 }}>
                 <div style={{ ...bodyCss(44, style.bgTop === style.text ? "#111" : style.ink === style.text ? "#111" : style.ink), fontWeight: 700, textAlign: "center" }}>{c.say!.text}</div>
               </Panel>
             </div>
           );
         })}
-      {chars
-        .filter((c) => c.label)
+      {!st.insert && chars
+        .filter((c) => c.label && c !== observer)
         .map((c) => (
-          <div key={`l-${c.id}`} style={{ position: "absolute", left: c.x * width - 200, width: 400, top: c.y * height + 24, textAlign: "center", ...monoCss(30, style.text) }}>
+          <div key={`l-${c.id}`} style={{ position: "absolute", left: pos(c).x - 200, width: 400, top: Math.min(pos(c).y + 24, height - f.safe.bottom - 40), textAlign: "center", ...monoCss(30, style.text) }}>
             {c.label}
           </div>
         ))}

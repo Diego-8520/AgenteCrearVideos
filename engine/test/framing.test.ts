@@ -7,7 +7,8 @@ const andres = { x: 1200, y: 1000, w: 300, h: 540 };
 
 test("primer plano agranda más que medio", () => assert.ok(frameShot({ type: "primer-plano" }, andres, view).scale > frameShot({ type: "medio" }, andres, view).scale));
 test("medio agranda más que entero", () => assert.ok(frameShot({ type: "medio" }, andres, view).scale > frameShot({ type: "entero" }, andres, view).scale));
-test("general encaja la locación", () => assert.equal(frameShot({ type: "general" }, null, view).scale, view.W / view.locW));
+test("general vertical muestra casi toda la locación", () => { const g = frameShot({ type: "general" }, null, view); assert.equal(g.scale, 0.7); assert.ok(Math.abs(g.x - (view.W - view.locW * 0.7) / 2) < 1e-6); });
+test("general horizontal encaja el ancho", () => assert.equal(frameShot({ type: "general" }, null, { ...view, W: 1920, H: 1080, locW: 3840 }).scale, 0.5));
 test("sujeto nulo → general", () => assert.deepEqual(frameShot({ type: "medio" }, null, view), frameShot({ type: "general" }, null, view)));
 test("no tapa subtítulos", () => {
   const t = frameShot({ type: "primer-plano" }, andres, view);

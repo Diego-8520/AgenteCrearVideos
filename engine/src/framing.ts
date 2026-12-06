@@ -11,7 +11,8 @@ export type View = { W: number; H: number; locW: number; safeBottom: number; saf
 export type Framing = { scale: number; x: number; y: number; horizonShift: number };
 
 /** Alto del sujeto como fracción del alto del cuadro. */
-const FRAC: Record<string, number> = { entero: 0.55, americano: 0.75, medio: 1.1, "sobre-hombro": 0.9, pov: 0.8, "primer-plano": 2.2 };
+// calibrado con el rig Toon (cabeza ≈ 45 % del alto): medio = cintura arriba, primer plano = cara
+const FRAC: Record<string, number> = { entero: 0.45, americano: 0.6, medio: 0.8, "sobre-hombro": 0.7, pov: 0.65, "primer-plano": 1.4 };
 /** Dónde cae el ojo del sujeto (15 % superior de su caja), en fracción del alto. */
 const EYE: Record<string, number> = { "primer-plano": 0.3 };
 
@@ -31,9 +32,10 @@ export function frameShot(shot: Shot, subject: Box | null, v: View): Framing {
   let ay: number; // punto de la locación que va a targetY
   let targetY: number;
   if (type === "general" || !subject) {
-    scale = minScale;
-    const x = 0;
-    const y = (H - H * scale) * 0.55;
+    // vertical: mostrar casi toda la locación sin que todo quede diminuto (mín. 0,7); horizontal: encajar el ancho
+    scale = Math.min(1, Math.max(minScale, W < H ? 0.7 : 0));
+    const x = (W - locW * scale) / 2;
+    const y = scale < 1 ? H * 0.86 - H * 0.8 * scale : 0;
     return { scale, x, y, horizonShift: 0 };
   }
   if (type === "conjunto") {

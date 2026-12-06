@@ -94,6 +94,13 @@ export const PlacedItemSchema = z.object({
   color: z.string().optional(),
 });
 
+export const ShotSchema = z.object({
+  type: z.enum(["general", "conjunto", "entero", "americano", "medio", "primer-plano", "detalle", "sobre-hombro", "pov"]),
+  subject: z.string().optional(),
+  angle: z.enum(["normal", "picado", "contrapicado"]).optional(),
+  side: z.enum(["izq", "der"]).optional(),
+});
+
 export const SceneSchema = z.object({
   id: z.string(),
   start: z.number(),
@@ -120,6 +127,10 @@ export const SceneSchema = z.object({
       dim: z.number().optional(),
     })
     .optional(),
+  /** Plano de la escena: encuadra al sujeto (id de personaje o de pieza). Ver engine/src/framing.ts. */
+  shot: ShotSchema.optional(),
+  /** Cortes internos: varios planos en la misma locación (at en segundos relativos a la escena). */
+  shots: z.array(ShotSchema.extend({ at: z.number(), change: z.enum(["corte", "barrido", "zoom"]).default("corte") })).optional(),
   camera: CameraSchema.optional(),
   transitionIn: z.enum(["cut", "fade", "crossfade", "slide", "wipe", "curtain", "zoom", "whip"]).default("cut"),
   popups: z.array(PopupSchema).optional(),
