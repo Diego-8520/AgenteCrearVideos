@@ -12,7 +12,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Lecciones
 
 ### 2026-12-06 · Locaciones + planos frente a la línea base del juez
-- Línea base (barbería con `shop`): promedio 2.6, distinción 1. Con recetas + planos (validación con 4 escenas de la barbería + 1 explicativa): distinción 2, promedio 2,6–2,8. Planos de prueba aislados: 3.0; explicativo wifi: 3.2 (marca 5).
+- Línea base (barbería con `shop`): promedio 2.6, distinción 1. Con recetas + planos (validación con 4 escenas de la barbería + 1 explicativa): distinción 2 y luego 1 (dos rondas), promedio 2,8 y 2,6 — sin mejora estable. Planos de prueba aislados: 3.0; explicativo wifi: 3.2 (marca 5).
 - Lo que el juez sigue marcando ya no es el escenario sino **los mismos personajes** (barbero con barba café, cliente con gorra lima) y el **fondo oscuro con halo**: la distinción ≥ 3 exige personajes nuevos (color, vestuario, accesorio) y variar la variante/luz, no solo la locación.
 - Piezas oscuras sobre fondo oscuro se hunden en celular: los insertos de detalle ya usan contorno más claro; en piezas nuevas, contorno visible siempre.
 - Tercio superior vacío en planos abiertos: las recetas llevan lámparas/letreros arriba; seguir llenándolo con intención (luz, rótulos).
