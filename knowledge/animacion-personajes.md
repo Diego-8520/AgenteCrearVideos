@@ -43,13 +43,18 @@ El juez visual marcó que Laura, Carlos y Andrés eran "el mismo muñeco base". 
 
 | Oficio | accessory | outfit | hold |
 |---|---|---|---|
-| Barbero | beard / cap | apron | clipper, scissors |
+| Barbero | beard / cap | apron | clipper, scissors (pose `cut`; cliente con `cape: true` en `chair: "barberia"`) |
 | Panadero | chef | apron | bag |
 | Fisioterapeuta / médico | glasses | coat | document, tablet |
 | Mecánico | cap | uniform | wrench |
 | Oficinista / emprendedor | tie / glasses | vest | phone, laptop |
 | Repartidor | helmet | hoodie | bag |
 | Vendedor / comerciante | none | uniform | coin |
+
+## Muebles y composición (feedback de Diego, 2026-12-06)
+- `sit`/`type` dibujan silla automática; `chair: "barberia"` es la silla del oficio y `empty: true` la deja vacía (la ausencia también se ve). `chair: false` si el escenario ya trae asiento.
+- Barbero + cliente: cliente de perfil (`facing: right`, `scale` ≈ 0,86, `cape: true`) en silla de barbería; barbero detrás (va antes en el arreglo), a Δx ≈ 0,16, pose `cut`. Personajes en x ≥ 0,22 si la cámara hace push.
+- Lo que suena se mueve: `shake` en popups y celular al ritmo de la vibración; entrada caminando cuando suena la puerta.
 
 ## Actuación por tiempos
 - Un cambio de pose o gesto cada 1,5–3 s en tomas con personaje (el lint del storyboard avisa si una toma pasa 3 s sin cambios).
