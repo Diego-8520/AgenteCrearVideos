@@ -103,7 +103,8 @@
        "face": "happy",
        "at": 4.07
       }
-     ]
+     ],
+     "outfit": "apron"
     },
     {
      "id": "mateo",
@@ -121,7 +122,8 @@
        "face": "happy",
        "at": 5.2
       }
-     ]
+     ],
+     "outfit": "apron"
     }
    ],
    "camera": {
@@ -131,7 +133,7 @@
    "popups": [
     {
      "until": 2.0,
-     "text": "Barbería · Medellín",
+     "text": "Medellín",
      "icon": "scissors",
      "x": 0.5,
      "y": 0.3,
@@ -192,20 +194,37 @@
    },
    "characters": [
     {
-     "id": "andres",
-     "x": 0.4,
-     "accessory": "beard",
+     "id": "cliente1",
+     "x": 0.36,
+     "accessory": "glasses",
+     "chair": "barberia",
      "poses": [
       {
        "at": 0,
-       "pose": "type",
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ],
+     "scale": 0.92
+    },
+    {
+     "id": "andres",
+     "x": 0.6,
+     "accessory": "beard",
+     "outfit": "apron",
+     "hold": "clipper",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "cut",
        "face": "neutral",
        "facing": "left"
       },
       {
-       "pose": "worried",
+       "pose": "cut",
        "face": "worried",
-       "facing": "right",
+       "facing": "left",
        "at": 3.64
       }
      ]
@@ -221,8 +240,8 @@
    "popups": [
     {
      "icon": "smartphone",
-     "x": 0.76,
-     "y": 0.5,
+     "x": 0.86,
+     "y": 0.6,
      "kind": "icon",
      "at": 1.65
     },
@@ -489,8 +508,9 @@
    "characters": [
     {
      "id": "andres",
-     "x": 0.35,
+     "x": 0.3,
      "accessory": "beard",
+     "outfit": "apron",
      "poses": [
       {
        "at": 0,
@@ -501,6 +521,19 @@
        "pose": "facepalm",
        "face": "sad",
        "at": 2.93
+      }
+     ]
+    },
+    {
+     "id": "silla2",
+     "x": 0.72,
+     "chair": "barberia",
+     "empty": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "facing": "front"
       }
      ]
     }
@@ -595,7 +628,8 @@
        "face": "happy",
        "at": 2.07
       }
-     ]
+     ],
+     "outfit": "apron"
     }
    ],
    "popups": [
@@ -762,19 +796,38 @@
    },
    "characters": [
     {
-     "id": "andres",
-     "x": 0.4,
-     "accessory": "beard",
+     "id": "cliente2",
+     "x": 0.36,
+     "accessory": "cap",
+     "chair": "barberia",
      "poses": [
       {
        "at": 0,
-       "pose": "type",
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ],
+     "scale": 0.92
+    },
+    {
+     "id": "andres",
+     "x": 0.6,
+     "accessory": "beard",
+     "outfit": "apron",
+     "hold": "scissors",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "cut",
        "face": "happy",
        "facing": "left"
       },
       {
        "pose": "proud",
        "face": "happy",
+       "facing": "front",
+       "hold": "none",
        "at": 2.67
       }
      ]
@@ -790,8 +843,8 @@
    "popups": [
     {
      "icon": "smartphone",
-     "x": 0.76,
-     "y": 0.5,
+     "x": 0.86,
+     "y": 0.6,
      "kind": "icon",
      "at": 1.09
     },
@@ -852,8 +905,9 @@
    "characters": [
     {
      "id": "andres",
-     "x": 0.32,
+     "x": 0.23,
      "accessory": "beard",
+     "outfit": "apron",
      "poses": [
       {
        "at": 0,
@@ -864,20 +918,38 @@
      ]
     },
     {
-     "id": "mateo",
-     "x": 0.7,
-     "scale": 0.85,
-     "accessory": "cap",
+     "id": "cliente3",
+     "x": 0.5,
+     "accessory": "mustache",
+     "chair": "barberia",
      "poses": [
       {
        "at": 0,
-       "pose": "type",
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ],
+     "scale": 0.92
+    },
+    {
+     "id": "mateo",
+     "x": 0.75,
+     "scale": 0.9,
+     "accessory": "cap",
+     "outfit": "apron",
+     "hold": "scissors",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "cut",
        "face": "happy",
        "facing": "left"
       },
       {
-       "pose": "celebrate",
+       "pose": "cut",
        "face": "happy",
+       "facing": "left",
        "at": 1.66
       }
      ]

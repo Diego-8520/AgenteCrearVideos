@@ -42,6 +42,8 @@ export const TOON_POSES: Record<string, J> = {
   decide: P({ lean: 6, head: 2, fU: 62, fL: 150, bU: -14, bL: -4, flU: 14, blU: -10, crouch: 0.03 }),
   phone: P({ head: 8, fU: 30, fL: 176, bU: -10, bL: -4 }),
   worried: P({ head: 4, fU: 16, fL: 72, bU: 24, bL: 76, crouch: 0.02 }),
+  /** De pie cortando pelo: brazo delantero a la altura de la cabeza del cliente sentado, el otro sujeta (peine). */
+  cut: P({ lean: 12, head: 6, fU: 128, fL: 150, bU: 95, bL: 120 }),
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -101,6 +103,10 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const breath = Math.sin(t * Math.PI * 2 * 0.3 + seed) ;
   j.lean += Math.sin(t * 0.9 + seed) * 1.4;
   j.head += Math.sin(t * 1.3 + seed * 0.5) * 2;
+  if (cur.pose === "cut") {
+    j.fL += Math.sin(t * 9 + seed) * 7; // tijereteo
+    j.fU += Math.sin(t * 2.1 + seed) * 4;
+  }
   if (cur.pose === "talk") {
     j.fL += Math.sin(t * 7.5 + seed) * 14;
     j.fU += Math.sin(t * 3.7 + seed) * 6;
@@ -170,9 +176,15 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const seatIdx = spec.chair === false ? -1 : poses.findIndex((p) => SEATED.has(p.pose));
   const chair = seatIdx >= 0 && (
     <g transform={`translate(${prevX(poses, seatIdx + 1, spec.x) * width} ${py}) scale(${scale * (poses[seatIdx].facing === "left" ? -1 : 1)} ${scale})`}>
-      <Chair line={line} lw={lw} fill={style.ground} accent={style.palette[1] ?? style.ground} front={poses[seatIdx].facing === "front"} />
+      {spec.chair === "barberia" ? (
+        <BarberChair line={line} lw={lw} leather={style.palette[3] ?? line} chrome={style.palette[1] ?? style.ground} front={poses[seatIdx].facing === "front"} />
+      ) : (
+        <Chair line={line} lw={lw} fill={style.ground} accent={style.palette[1] ?? style.ground} front={poses[seatIdx].facing === "front"} />
+      )}
     </g>
   );
+
+  if (spec.empty) return <g>{chair}</g>; // solo el mueble (p. ej. "la silla de Mateo seguía vacía")
 
   return (
     <g>
@@ -204,6 +216,39 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
 };
 
 const SEATED = new Set(["sit", "type"]);
+
+/** Silla de barbería: pedestal cromado, base redonda, cojín y respaldo acolchados, cabecero, apoyabrazos y reposapiés. */
+const BarberChair: React.FC<{ line: string; lw: number; leather: string; chrome: string; front: boolean }> = ({ line, lw, leather, chrome, front }) => {
+  const seatY = -70;
+  const st = { stroke: line, strokeWidth: lw, strokeLinejoin: "round" as const };
+  const base = (
+    <g>
+      <ellipse cx={0} cy={2} rx={66} ry={12} fill="#000" opacity={0.25} />
+      <ellipse cx={0} cy={-4} rx={46} ry={10} fill={chrome} {...st} />
+      <rect x={-9} y={seatY + 14} width={18} height={-seatY - 18} fill={chrome} {...st} />
+    </g>
+  );
+  return front ? (
+    <g>
+      {base}
+      <rect x={-50} y={seatY - 128} width={100} height={124} rx={20} fill={leather} {...st} />
+      <rect x={-30} y={seatY - 168} width={60} height={36} rx={14} fill={leather} {...st} />
+      <rect x={-60} y={seatY - 6} width={120} height={26} rx={12} fill={leather} {...st} />
+      <rect x={-74} y={seatY - 40} width={20} height={52} rx={8} fill={chrome} {...st} />
+      <rect x={54} y={seatY - 40} width={20} height={52} rx={8} fill={chrome} {...st} />
+      <rect x={-34} y={-30} width={68} height={10} rx={4} fill={chrome} {...st} />
+    </g>
+  ) : (
+    <g>
+      {base}
+      <rect x={-78} y={seatY - 132} width={30} height={142} rx={12} fill={leather} {...st} transform={`rotate(-8 -63 ${seatY})`} />
+      <rect x={-90} y={seatY - 172} width={34} height={36} rx={12} fill={leather} {...st} transform={`rotate(-8 -63 ${seatY})`} />
+      <rect x={-70} y={seatY - 6} width={128} height={26} rx={12} fill={leather} {...st} />
+      <rect x={-50} y={seatY - 42} width={86} height={14} rx={7} fill={chrome} {...st} />
+      <path d={`M48,${seatY + 18} L64,-28 h22`} fill="none" {...st} strokeWidth={lw * 1.6} strokeLinecap="round" />
+    </g>
+  );
+};
 
 /** Silla simple (asiento a la altura de la cadera de las poses sentadas: crouch 0,48 → cadera en y ≈ −76). */
 const Chair: React.FC<{ line: string; lw: number; fill: string; accent: string; front: boolean }> = ({ line, lw, fill, accent, front }) => {

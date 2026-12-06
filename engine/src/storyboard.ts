@@ -53,7 +53,7 @@ export const CharacterSchema = z.object({
     .array(
       z.object({
         at: z.number().default(0),
-        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried"]).default("idle"),
+        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried", "cut"]).default("idle"),
         face: z.enum(["neutral", "happy", "sad", "angry", "surprised", "worried", "smirk", "dead", "sleep"]).default("neutral"),
         facing: z.enum(["left", "right", "front"]).default("front"),
         /** Desplazamiento hasta x destino durante la pose (para walk/run). */
@@ -64,8 +64,10 @@ export const CharacterSchema = z.object({
   /** Bocadillo opcional. */
   say: z.object({ text: z.string(), at: z.number().default(0), until: z.number().optional() }).optional(),
   label: z.string().optional(),
-  /** Silla automática si alguna pose es sit/type (false para quitarla, p. ej. si el escenario ya trae asiento). */
-  chair: z.boolean().optional(),
+  /** Silla automática si alguna pose es sit/type: true/"silla" (comedor), "barberia", o false para quitarla. */
+  chair: z.union([z.boolean(), z.enum(["silla", "barberia"])]).optional(),
+  /** Solo dibuja la silla, sin persona (una silla vacía que cuenta algo). Requiere una pose sit. */
+  empty: z.boolean().optional(),
 });
 
 export const SceneSchema = z.object({
