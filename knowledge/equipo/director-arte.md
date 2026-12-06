@@ -3,13 +3,20 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- **Siempre desde la marca** (feedback de Diego 2026-12-05): colores del brand pack. Estilos ajenos (dusk, neon, storybook…) solo si Diego los pide.
+- **Siempre desde la marca** (feedback de Diego 2026-12-05): colores del brand pack. Estilos ajenos (dusk, neon, storybook…) solo si Diego los pide. Desde la marca ≠ todo en el acento (2026-12-06): las escenas narrativas usan luz de contexto con tokens (`warm`, `cold`, `muted`) y el acento queda en las anclas.
+- **Escenas con color propio** (2026-12-06, "se ve muy muerto"): cada locación con ambiente (`set.ambiente`: calido, retro, rosa, fresco, taller, hogar, tecno, atardecer, dia). Nunca escena narrativa en ambiente `marca` (solo grises); alterna ambientes entre tramos.
 - **Marca no es un solo look** (2026-12-06): Diego pidió que "cada video se sienta diferente al anterior". Se varía dentro de la marca: variante (`marca-ui`, `marca-neon`, `marca-cabezon`, `marca-claro`, `marca`), mundo, color script, composición y motivo visual.
 - **Variedad visual:** nunca la misma variante ni el mismo mundo (`set.kind` principal) dos videos seguidos; la plantilla dominante no pasa del 40 % de las escenas; cada video tiene `look.md` con metáfora visual y color script (`grade`).
 - **Muestras antes de decidir:** `scripts/muestras_estilo.py projects/X --brand <slug>` (3 variantes + juez, funciona antes del storyboard). Luego, juez visual sobre el borrador (aprobado: promedio ≥ 4, ningún criterio < 3).
 - **Locación por receta** (2026-12-06, `engine/src/sets/presets.ts`): cada video elige receta (oficio, fachada o conceptual) y cambia pared/piso/piezas respecto al video anterior aunque el oficio se repita; al menos una pieza en capa `frente` por locación (profundidad). Revisa recetas nuevas con `python scripts/catalogo_sets.py --brand <slug> [--presets a,b]` (hoja + juez). Nunca reciclar una receta de otro oficio (la barbería no usa la panadería).
+- **Lo que el guion nombra se ve y se reconoce** (Diego, 2026-12-06, local-o-google: "mejora el anuncio para que sí parezca un anuncio luminoso, las sillas no se ven"): si la voz dice "aviso de luz", la pieza brilla y titila (`aviso-luminoso`); si dice "sillas patas arriba", hay sillas volteadas en cuadro (`mesa-sillas`). Revisar cada sustantivo visual del guion contra un cuadro antes del preview.
+- **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? Define en look.md el peso del color de marca por elemento (alto en UI/señalización/firma, medido en escenas narrativas), la luz de contexto de cada acto (warm/cold/muted, no todo signal), al menos un tramo de respiro visual y cómo se leen los exteriores (cielo, aire, plano abierto).
 
 ## Lecciones
+
+### 2026-12-06 · Marca como firma (feedback de Diego: identidad vs. saturación)
+- Diego pidió tratar la marca como firma y anclaje, no como cobertura total. El lint nuevo, corrido sobre los videos ya hechos, confirma el patrón: local-o-google tenía el acento en 16/17 placas y 8 sellos inclinados idénticos; la barbería, 20/25 placas en acento, 14/25 con el mismo molde de chip y el mismo molde dominante que el video anterior.
+- Cambios: `knowledge/marca-firma.md` (peso del acento por elemento), `role` en popups (jerarquía tipográfica), cielo y aire en exteriores (`fachada-*`), criterios `equilibrio_marca` y `variedad_interna` en el juez visual.
 
 ### 2026-12-06 · Locaciones + planos frente a la línea base del juez
 - Línea base (barbería con `shop`): promedio 2.6, distinción 1. Con recetas + planos (validación con 4 escenas de la barbería + 1 explicativa): distinción 2 y luego 1 (dos rondas), promedio 2,8 y 2,6 — sin mejora estable. Planos de prueba aislados: 3.0; explicativo wifi: 3.2 (marca 5).
@@ -33,3 +40,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Fuentes que sigue
 - brand.json y guía de marca
 - knowledge/estilos-visuales.md
+
+- 2026-12-06 · Diego: "se sigue viendo muy muerto". Causa raíz: todos los estilos `marca-*` salían de grises + lima (warm = acento), así que paredes, piso y muebles eran grises y los props lima. Arreglo: ambientes por locación (`set.ambiente`, ver knowledge/marca-firma.md §1) y warm/cold como luz de contexto. Regla: ninguna escena narrativa en ambiente `marca`; alterna ambientes entre tramos.

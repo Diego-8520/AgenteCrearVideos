@@ -32,6 +32,10 @@ Herramientas: FFmpeg (extracción de frames, `tile`, `silencedetect`, `ebur128`/
 - [ ] **Texto donde no debe haberlo** (texto espurio en la escena) [Gratis-Stickman]. *Detectar:* OCR opcional (Tesseract) frente al texto esperado del storyboard.
 
 ## 3. Luz, color y estilo
+- [ ] **Saturación de marca** (Diego, 2026-12-06): el acento cubre fondos, placas y color script a la vez; monocromía que vuelve todo igual. *Detectar:* lint (acento > 70 % de placas, `grade` todo `signal`, `tint` de acento > 40 %, `marca-neon` > 60 %) + juez `equilibrio_marca` < 3. Regla: `knowledge/marca-firma.md`.
+- [ ] **Placas idénticas / etiqueta inclinada de muletilla / palabra centrada repetida.** *Detectar:* lint (molde > 50 %, sin `role`, > 2 sellos −8°, dos escenas seguidas de palabra centrada).
+- [ ] **Poses frontales repetidas y vistas estáticas.** *Detectar:* lint (> 50 % `facing: front`, misma pose 3 escenas seguidas, sin picado/contrapicado) + juez `variedad_interna`.
+- [ ] **Exterior que parece interior** (sin cielo, aire ni plano abierto). *Detectar:* lint (exterior solo en planos cerrados, `dim` > 0,35) + hoja de escenas.
 
 - [ ] **Demasiado claro o "día de campo"** frente a la referencia o el tono [Medir-3D]. *Detectar:* luminancia media, desviación (contraste) y saturación por toma. Comparar con el objetivo del estilo o con la emoción de la toma.
 - [ ] **La luz no sigue a la historia** (cálida en el planteamiento, fría en la explicación) [Medir-3D]. *Detectar:* temperatura de color media por sección frente a la indicada en el storyboard.

@@ -5,9 +5,9 @@ La usan el guionista (autoevaluación) y el crítico Gemini (`scripts/critica_gu
 | # | Criterio | 1 | 3 | 5 |
 |---|---|---|---|---|
 | 1 | **Gancho** (0-3 s) | genérico, sin imagen ni pregunta | concreto pero predecible | detiene el pulgar: imagen dibujable + pérdida o paradoja + pregunta abierta; segundo gancho a 3-8 s |
-| 2 | **Sorpresa** | el espectador adivina todo | un giro que se intuye | al menos un momento que nadie predice, justo y coherente |
+| 2 | **Sorpresa / intriga** | el espectador adivina todo; el giro se anuncia antes (título, placa o imagen lo delatan) | un giro que se intuye | al menos un momento que nadie predice, justo y coherente; la comparación o contraste se sostiene en suspenso hasta su revelación (nada en pantalla la adelanta) |
 | 3 | **Especificidad** | adjetivos y generalidades | algunos detalles | cifras, objetos, lugares y sensaciones concretas en cada bloque |
-| 4 | **Emoción / tensión** | informativo plano | se entiende lo que está en juego | se siente (risa, inquietud, ternura, rabia) y sube hasta el clímax |
+| 4 | **Emoción / tensión** | informativo plano; misma intensidad de principio a fin | se entiende lo que está en juego | se siente (risa, inquietud, ternura, rabia), sube por escalones hasta el clímax y tiene al menos una pausa o cambio de intensidad que prepara el giro |
 | 5 | **Novedad** frente al registro | mismo formato, tono y PdV que los últimos videos | cambia 1-2 ejes | cambia ≥ 3 ejes y trae un recurso que nunca usamos |
 | 6 | **Ritmo para voz y pantalla** | frases largas, ideas abstractas, se pasa de duración | correcto | frases de 4-14 palabras; cada una es una toma; duración dentro del objetivo |
 | 7 | **Marca natural** | suena a anuncio o la marca es la heroína | aceptable | la marca entra por una de las formas de `caja-creativa.md` §5 sin romper la historia |

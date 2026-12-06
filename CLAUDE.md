@@ -7,7 +7,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 1. **Audio primero.** Guion → voz con tiempos por palabra → storyboard alineado a esos tiempos → render. Nunca al revés: si cambias el guion, regenera la voz y re-temporiza.
 2. **Medir, no opinar.** Antes de imitar un estilo nuevo, mide la referencia (`scripts/analyze_video.py`). Corrige con números ("cámara se mueve 62 % vs 93 % en la referencia"), no con impresiones.
 3. **No le creas al render: míralo.** Todo render pasa por `scripts/qa_todo.py` (técnico + Gemini mira las hojas + juez visual) antes de decir "listo"; Claude abre imágenes solo para verificar hallazgos.
-4. **Marca independiente.** Nada de colores, fuentes, handles ni CTAs en el código: todo viene de `brands/<slug>/brand.json`. Marca por defecto: `_plantilla`.
+4. **Marca independiente y como firma.** Nada de colores, fuentes, handles ni CTAs en el código: todo viene de `brands/<slug>/brand.json`. Marca por defecto: `_plantilla`. La marca ancla (UI, etiquetas clave, acentos, transiciones, firma), no cubre el 100 % de la escena: luz de contexto, respiro y placas con jerarquía por función (`knowledge/marca-firma.md`). Doble criterio en cada entrega: ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad?
 5. **Cada video, una historia propia** (políticas de contenido no auténtico de YouTube): sin guiones de plantilla en masa; dato verificado, ángulo propio y sello del creador.
 6. **Puntos de control con la persona (4):** brief + ángulo creativo, guion + look (muestras), preview y versión final.
 7. **El agente es un director que orquesta un equipo** que aprende: todo feedback de la persona se registra en la bitácora del rol afectado.
@@ -20,7 +20,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 - `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Locaciones: `engine/src/sets/` (piezas `items/`, recetas `presets.ts`). Planos: `engine/src/framing.ts` + `Stage.tsx` (`shot`/`shots`). Explicativos: plantilla `objects`. Estilos: `engine/src/styles.ts` (variantes de marca: marca, marca-ui, marca-neon, marca-cabezon, marca-claro; `grade` = color script; `style` por escena). Personaje: `engine/src/characters/Stick.tsx`.
 - `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, juez_visual.py, lint_storyboard.py, qa_todo.py, registrar_metricas.py, muestras_estilo.py, catalogo_sets.py, reglas_equipo.py, gemini.py (llamada común a agy).
 - `brands/` brand packs (`brand.schema.json`).
-- `knowledge/` reglas medidas y fórmulas; `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `caja-creativa.md` + `rubrica-guion.md` (guionista); `knowledge/referencias/` fichas de videos.
+- `knowledge/` reglas medidas y fórmulas; `marca-firma.md` (marca como firma, doble criterio de todos los roles); `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `caja-creativa.md` + `rubrica-guion.md` (guionista); `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
 
 ## Comandos clave (desde la raíz)

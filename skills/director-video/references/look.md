@@ -35,8 +35,16 @@ Por qué no repite los anteriores y qué hay en pantalla que nunca hemos mostrad
 | Giro | ... | ... | ... | ... |
 | Cierre | ... | ... | ... | ... |
 
+## Peso de la marca (marca como firma, `knowledge/marca-firma.md`)
+| Elemento | Peso del acento | Cómo |
+|---|---|---|
+| UI / señalización / firma / CTA | alto | ... |
+| Placas (énfasis y llamadas vs. dato, contexto, transición) | alto pero escaso / bajo | ... |
+| Escenas narrativas | medido: luz de contexto | qué 1-2 objetos llevan el acento |
+Tramo de respiro visual: dónde (s) y cómo (menos piezas, fondo limpio). Exteriores: cómo se leen abiertos (cielo, luz, plano general).
+
 ## Composición y cámara
-Plantilla dominante (máx. 40 % de las escenas), encuadres y gramática de cámara según el formato.
+Plantilla dominante (máx. 40 % de las escenas), encuadres y gramática de cámara según el formato. Ángulos (1-2 picado/contrapicado), orientación de poses (≤ 50 % de frente) y moldes de placa previstos.
 
 ## Motivo visual
 Objeto, forma o color que conecta inicio, punto bajo y final.

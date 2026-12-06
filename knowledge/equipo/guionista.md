@@ -8,6 +8,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Gancho con pérdida o amenaza + pregunta abierta** (confirmado en Carlos v2 y Andrés): "casi nadie lo sabe" solo da curiosidad débil.
 - **Duración:** 60 s ≈ 185 palabras a la velocidad de voz actual. 209-211 palabras quedan en 59-68 s, en el tope.
 - **La frase del gancho puede volver como cierre del punto bajo o como callback** (Andrés: "No tenía pocos clientes. Tenía las manos ocupadas."). Funciona y da sensación de diseño.
+- **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? Escribe giros y comparaciones que no se adelanten (ni el título ni una placa revelan la respuesta), con escalones de tensión y al menos una pausa que prepare el giro. Marca en el guion qué textos son énfasis, dato, contexto, llamada o transición.
 
 ## Puntos débiles que marca el crítico
 Conteo del criterio más bajo en cada crítica (`critica.json`). Antes de escribir, ataca el que más se repite.

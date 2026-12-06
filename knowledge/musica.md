@@ -15,7 +15,8 @@ Lee `voz.json` y escribe `projects/X/musica.mp3` (voz + 1,5 s, fade de salida, �
 | `tension` | La menor i–VI–III–VII | 92 | pad + arpegio + pulso de kick | misterio, pérdida, cuenta regresiva |
 | `energico` | Re mayor I–V–vi–IV | 108 | todo + batería completa | explicativos, listas, tips |
 
-- Arco incorporado: el piano entra tras el primer acorde, el arpegio/batería tras el segundo y la intensidad sube del 70 % al 100 % en el primer tercio (deja respirar el gancho).
+- Arco incorporado: el piano entra tras el primer acorde, el arpegio/batería tras el segundo.
+- **Arco por actos (2026-12-06):** si existe `storyboard.json`, la intensidad sigue los actos del color script (`grade[].at`, o los cambios de `style`): un escalón por acto (65 % → 100 %) y un respiro de ~0,6 s antes de los giros (máx. 3, separados ≥ 10 s). `--respiros 12.3,30.1` añade silencios a mano; `--sin-arco` vuelve a la rampa del primer tercio. Por eso la música se **regenera después del storyboard**.
 - `--seed` cambia la humanización y el arpegio sin cambiar el ánimo.
 - No se puede escuchar desde el agente: verificar con números (ebur128 ≈ −20 LUFS, pico < −3 dBFS, energía > 5 kHz muy baja). Medido en la primera versión: −19,6 LUFS, pico −6 dBFS, 2–5 kHz a −28/−38 dB del total.
 - Si la mezcla tapa la voz, bajar `audio.music.duckTo` en el storyboard.

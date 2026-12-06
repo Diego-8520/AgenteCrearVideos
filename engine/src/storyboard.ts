@@ -35,6 +35,15 @@ export const PopupSchema = z.object({
   kind: z.enum(["chip", "icon", "stamp"]).default("chip"),
   /** Vibra al aparecer (2 pulsos, como el sonido "vibracion"): celulares, campanas, avisos. */
   shake: z.boolean().optional(),
+  /**
+   * Función del texto → jerarquía tipográfica (knowledge/marca-firma.md §4). Sin role: chip clásico.
+   * enfasis: píldora de acento (la palabra clave; pocas por video) · dato: cifra grande sin caja, subrayado de acento ·
+   * contexto: etiqueta mono pequeña y sobria (lugar, hora, fuente) · llamada: contorno de acento con flecha (CTA, "mira esto") ·
+   * transicion: serif cursiva sin caja ("Mientras tanto…", "Pero…").
+   */
+  role: z.enum(["enfasis", "dato", "contexto", "llamada", "transicion"]).optional(),
+  /** Inclinación en grados (sustituye la del sello, −8). Úsala con intención: no toda etiqueta va torcida. */
+  rotate: z.number().optional(),
 });
 
 export const SfxSchema = z.object({ src: z.string(), at: z.number(), volume: z.number().default(0.6) });
@@ -90,8 +99,10 @@ export const PlacedItemSchema = z.object({
   flip: z.boolean().optional(),
   layer: z.enum(["fondo", "medio", "frente"]).optional(),
   at: z.number().optional(),
-  fx: z.enum(["pulse", "blink", "spin", "emit", "shake", "glow", "off"]).optional(),
+  fx: z.enum(["pulse", "blink", "spin", "emit", "shake", "glow", "off", "close", "open", "half"]).optional(),
   color: z.string().optional(),
+  /** Texto corto que algunas piezas muestran (aviso-luminoso, letrero). */
+  text: z.string().optional(),
 });
 
 export const ShotSchema = z.object({
@@ -125,6 +136,8 @@ export const SceneSchema = z.object({
       remove: z.array(z.string()).optional(),
       tint: z.string().optional(),
       dim: z.number().optional(),
+      /** Ambiente de color del lugar (styles.ts AMBIENTES: calido, fresco, retro, rosa, taller, hogar, tecno, atardecer, dia, marca). Por defecto, el de la receta. */
+      ambiente: z.string().optional(),
     })
     .optional(),
   /** Plano de la escena: encuadra al sujeto (id de personaje o de pieza). Ver engine/src/framing.ts. */
@@ -138,6 +151,8 @@ export const SceneSchema = z.object({
   popups: z.array(PopupSchema).optional(),
   sfx: z.array(SfxSchema).optional(),
   /** Texto en pantalla extra (además de subtítulos). */
+  /** Firma de la marca dentro de la escena (logo + handle desde brand.json): "sticker" pegado en el mundo o "firma" limpia. */
+  signature: z.object({ at: z.number(), x: z.number().default(0.5), y: z.number().default(0.7), size: z.number().default(1), kind: z.enum(["sticker", "firma"]).default("sticker"), rotate: z.number().default(-4) }).optional(),
   overlay: z.object({ text: z.string(), position: z.enum(["top", "center", "bottom"]).default("top") }).optional(),
   /** Variante visual solo para esta escena (p. ej. "marca-ui" para una explicación dentro de un narrativo). */
   style: z.string().optional(),

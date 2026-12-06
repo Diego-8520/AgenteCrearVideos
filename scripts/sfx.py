@@ -160,8 +160,26 @@ def tic() -> np.ndarray:  # tecla / clic suave
     return lp(rng.standard_normal(len(t)), 4000) * np.exp(-t * 200)
 
 
+def reja() -> np.ndarray:  # reja metálica enrollable bajando: traqueteo de láminas + golpe al final
+    t = T(1.3)
+    rat = lp(rng.standard_normal(len(t)), 2500) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t)))
+    rat *= np.minimum(1, t / 0.05) * np.where(t < 1.05, 1, 0)
+    t2 = T(0.25)
+    hit = lp(rng.standard_normal(len(t2)), 900) * np.exp(-t2 * 18) * 1.6
+    return at(1.4, (0, rat * 0.6), (1.05, hit))
+
+
+def parrilla() -> np.ndarray:  # chisporroteo de carne en la parrilla (1,8 s)
+    t = T(1.8)
+    n = rng.standard_normal(len(t))
+    x = n - lp(n, 3000)
+    crack = (rng.random(len(t)) > 0.9993) * rng.standard_normal(len(t)) * 6
+    x = x * 0.5 + lp(crack, 5000)
+    return x * np.minimum(1, t / 0.15) * np.minimum(1, (t[-1] - t) / 0.3) * (0.8 + 0.2 * np.sin(2 * np.pi * 1.3 * t))
+
+
 SFX = {f.__name__: f for f in (notificacion, mensaje, vibracion, llamada, puerta, campanita, whoosh, pop, golpe,
-                                tijeras, maquina, error, exito, tic)}
+                                tijeras, maquina, error, exito, tic, reja, parrilla)}
 
 
 def write(name: str, x: np.ndarray) -> Path:

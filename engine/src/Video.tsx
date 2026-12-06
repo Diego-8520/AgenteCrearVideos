@@ -3,9 +3,9 @@ import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useVideoConfig
 import { Audio } from "@remotion/media";
 import type { Caption } from "@remotion/captions";
 import "./kit/fonts";
-import { Grain, useCurrentFrame, useFormat } from "./kit/primitives";
+import { BrandMark, Grain, useCurrentFrame, useFormat } from "./kit/primitives";
 import { ProgressBar } from "./kit/viral";
-import { brand, color, SITE } from "./kit/tokens";
+import { brand, color, font, SITE } from "./kit/tokens";
 import { StoryboardSchema, type Scene, type Storyboard } from "./storyboard";
 import { getStyle, resolveColor, type VisualStyle } from "./styles";
 import { Camera } from "./camera";
@@ -85,7 +85,7 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   const accent = resolveColor(p.color) ?? style.palette[0];
   const base = (f.name === "landscape" ? 46 : 54) * p.size;
   const [bx, br] = p.shake ? buzz((frame - t0) / fps, frame) : [0, 0]; // vibra junto con el sonido
-  const rot = (p.kind === "stamp" ? -8 : 0) + br;
+  const rot = (p.rotate ?? (p.kind === "stamp" && !p.role ? -8 : 0)) + br;
   // esquiva la franja de subtítulos: si se solapa, baja (o sube) el popup fuera de ella
   const textW = (p.text?.length ?? 0) * base * 0.62 + (p.icon ? base * 1.4 : 0);
   const half = ((p.kind === "icon" || (!p.text && p.icon) ? base * 1.15 : base * 0.85) + (p.kind === "stamp" ? textW * 0.5 * Math.sin((8 * Math.PI) / 180) : 0)) / height;
@@ -95,8 +95,37 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
     const above = band[0] - half - 0.01;
     y = below <= 0.9 ? below : above;
   }
+  const box = { position: "absolute" as const, left: p.x * width, top: y * height, transform: `translate(calc(-50% + ${bx}px), -50%) scale(${s * out}) rotate(${rot}deg)`, display: "flex", alignItems: "center", gap: 14 };
+  if (p.role && p.text) {
+    // jerarquía por función: el acento pesa en énfasis y llamada; dato, contexto y transición respiran
+    const grow = interpolate(frame - t0, [4, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const icon = p.icon ? <Icon name={p.icon} size={base * 0.9} color={p.role === "contexto" ? style.palette[2] ?? accent : accent} /> : null;
+    const body: Record<string, React.ReactNode> = {
+      enfasis: (
+        <div style={{ ...displayCss(base, style.bgTop), background: accent, padding: "8px 22px", borderRadius: 999, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>{icon}{p.text}</div>
+      ),
+      dato: (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ ...displayCss(base * 1.9, color.ink), whiteSpace: "nowrap", textShadow: "0 4px 18px rgba(0,0,0,0.45)" }}>{p.text}</div>
+          <div style={{ height: base * 0.16, width: `${grow * 100}%`, background: accent, borderRadius: 99, marginTop: 4 }} />
+        </div>
+      ),
+      contexto: (
+        <div style={{ ...monoCss(base * 0.5, color.ink), background: style.bgTop, border: `2px solid ${style.palette[2] ?? color.muted}`, padding: "6px 14px", borderRadius: 6, display: "flex", alignItems: "center", gap: 10, whiteSpace: "nowrap", opacity: 0.94 }}>{icon}{p.text}</div>
+      ),
+      llamada: (
+        <div style={{ ...displayCss(base * 0.85, color.ink), background: style.bgTop, border: `5px solid ${accent}`, padding: "8px 22px", borderRadius: 14, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>
+          {icon ?? <Icon name="arrow-right" size={base * 0.8} color={accent} />}{p.text}
+        </div>
+      ),
+      transicion: (
+        <div style={{ fontFamily: font.serif, fontStyle: "italic", fontSize: base * 1.25, color: color.ink, whiteSpace: "nowrap", textShadow: "0 3px 14px rgba(0,0,0,0.5)", opacity: grow }}>{p.text}</div>
+      ),
+    };
+    return <div style={box}>{body[p.role]}</div>;
+  }
   return (
-    <div style={{ position: "absolute", left: p.x * width, top: y * height, transform: `translate(calc(-50% + ${bx}px), -50%) scale(${s * out}) rotate(${rot}deg)`, display: "flex", alignItems: "center", gap: 14 }}>
+    <div style={box}>
       {p.kind === "icon" || (!p.text && p.icon) ? (
         <div style={{ background: style.bgTop, border: `4px solid ${accent}`, borderRadius: 999, padding: base * 0.35, display: "flex" }}>
           <Icon name={p.icon} size={base * 1.6} color={accent} />
@@ -132,6 +161,26 @@ const Watermark: React.FC = () => {
   );
 };
 
+/** Firma de marca dentro de la historia: el logo aparece pegado (sticker) o firmado, con el cursor que parpadea. */
+const Signature: React.FC<{ sig: NonNullable<Scene["signature"]> }> = ({ sig }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const t0 = Math.round(sig.at * fps);
+  const k = spring({ frame: frame - t0, fps, config: { damping: 14, stiffness: 160 } });
+  if (frame < t0) return null;
+  const size = 150 * sig.size;
+  const sticker = sig.kind === "sticker";
+  return (
+    <div style={{ position: "absolute", left: sig.x * width, top: sig.y * height, transform: `translate(-50%,-50%) rotate(${sig.rotate * k}deg) scale(${0.6 + 0.4 * k})`, opacity: Math.min(1, k * 1.5), display: "flex", alignItems: "center", gap: size * 0.18, padding: sticker ? `${size * 0.16}px ${size * 0.24}px` : 0, background: sticker ? color.paper : "transparent", border: sticker ? `${Math.max(3, size * 0.03)}px solid ${color.ink}` : "none", borderRadius: sticker ? size * 0.12 : 0 }}>
+      <BrandMark size={size * 0.62} blinkFrom={t0 + 8} />
+      <div style={{ display: "flex", flexDirection: "column", gap: size * 0.04 }}>
+        <div style={{ ...monoCss(size * 0.2, color.ink) }}>{SITE.handle}</div>
+        {SITE.role && <div style={{ ...monoCss(size * 0.14, color.muted) }}>{SITE.role}</div>}
+      </div>
+    </div>
+  );
+};
+
 const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; words: VoiceWord[]; band: [number, number] | null }> = ({ scene, style, frames, words, band }) => {
   const { fps } = useVideoConfig();
   const Tpl = TEMPLATES[scene.template];
@@ -143,6 +192,7 @@ const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; wo
         <Tpl scene={scene} style={style} frames={frames} flat={flat} />
       </Camera>
       {scene.overlay && <Overlay overlay={scene.overlay} style={style} />}
+      {scene.signature && <Signature sig={scene.signature} />}
       {(scene.popups ?? []).map((p, i) => (
         <Popup key={i} p={p} style={style} frames={frames} band={sceneHasCaptions(scene) ? band : null} />
       ))}

@@ -1,0 +1,323 @@
+{
+ "meta": {
+  "title": "Prueba de color",
+  "slug": "2026-12-06-prueba-colores",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "platform": "multi",
+  "durationSeconds": 12.85
+ },
+ "audio": {},
+ "captions": {
+  "style": "word"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "warm",
+   "strength": 0.18
+  },
+  {
+   "at": 3.5,
+   "color": "muted",
+   "strength": 0.16
+  },
+  {
+   "at": 7,
+   "color": "cold",
+   "strength": 0.2
+  },
+  {
+   "at": 10,
+   "color": "signal",
+   "strength": 0.22
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 3.43,
+   "template": "character",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "ambiente": "dia"
+   },
+   "characters": [
+    {
+     "id": "ana",
+     "x": 0.3,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "pose": "idle",
+       "face": "happy",
+       "facing": "left",
+       "at": 2.32
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "entero",
+     "subject": "ana",
+     "change": "zoom",
+     "angle": "contrapicado",
+     "at": 2.32
+    }
+   ],
+   "popups": [
+    {
+     "text": "Martes · 6 p. m.",
+     "role": "contexto",
+     "x": 0.3,
+     "y": 0.2,
+     "until": 2.4,
+     "at": 0.03
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.03,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 3.43,
+   "end": 7.03,
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "hamburgueseria"
+   },
+   "characters": [
+    {
+     "id": "ana",
+     "x": 0.6,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "hold": "coin",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think",
+       "face": "neutral",
+       "facing": "left"
+      },
+      {
+       "pose": "proud",
+       "face": "happy",
+       "facing": "right",
+       "at": 2.0
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "medio",
+     "subject": "ana",
+     "angle": "picado"
+    },
+    {
+     "type": "entero",
+     "subject": "ana",
+     "change": "zoom",
+     "at": 2.0
+    }
+   ],
+   "popups": [
+    {
+     "text": "$ 30.000",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.0,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 7.03,
+   "end": 9.87,
+   "template": "phone",
+   "transitionIn": "wipe",
+   "props": {
+    "mode": "map",
+    "query": "hamburguesas cerca",
+    "typeAt": 0.43,
+    "resultsAt": 1.2,
+    "results": [
+     {
+      "title": "Burger del parque",
+      "sub": "★ 4,7 · 210 reseñas"
+     },
+     {
+      "title": "Hamburguesas Ana",
+      "sub": "Sin reseñas",
+      "highlight": true
+     },
+     {
+      "title": "La 14 grill",
+      "sub": "★ 4,5 · 96 reseñas"
+     }
+    ],
+    "pins": [
+     {
+      "x": 0.5,
+      "y": 0.55,
+      "label": "Ana",
+      "highlight": true
+     },
+     {
+      "x": 0.25,
+      "y": 0.3
+     },
+     {
+      "x": 0.78,
+      "y": 0.72
+     }
+    ],
+    "captions": false
+   },
+   "popups": [
+    {
+     "text": "Pero…",
+     "role": "transicion",
+     "x": 0.5,
+     "y": 0.12,
+     "until": 1.0,
+     "at": 0.08
+    },
+    {
+     "text": "0 reseñas",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.21,
+     "size": 1.5,
+     "at": 1.53
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.08,
+     "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.43,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.55,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.68,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.8,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.93,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.05,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.18,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.3,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.43,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.53,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 9.87,
+   "end": 12.85,
+   "template": "cta",
+   "transitionIn": "iris",
+   "props": {
+    "captions": false
+   },
+   "popups": [
+    {
+     "text": "Pídela hoy",
+     "role": "llamada",
+     "x": 0.5,
+     "y": 0.78,
+     "at": 1.61
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.61,
+     "volume": 0.44
+    }
+   ]
+  }
+ ],
+ "signature": {
+  "at": 11,
+  "kind": "firma"
+ }
+}

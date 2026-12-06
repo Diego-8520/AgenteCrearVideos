@@ -1,4 +1,4 @@
-import { color } from "./kit/tokens";
+import { brand, color } from "./kit/tokens";
 
 /**
  * Estilos visuales de animación (capa distinta a la marca).
@@ -13,6 +13,8 @@ export type VisualStyle = {
   bgTop: string;
   bgBottom: string;
   ground: string;
+  /** Piso de locación (si falta, `ground`). Lo pone el ambiente. */
+  floor?: string;
   groundLine: string;
   /** Trazo de personajes y objetos. */
   ink: string;
@@ -43,7 +45,10 @@ export type VisualStyle = {
  * Tokens de la marca (signal, ink, muted…) y semánticos (danger, ok, warn) que la marca puede
  * definir en brand.color; si no, valores neutros por defecto.
  */
-const SEMANTIC: Record<string, string> = { danger: "#E5484D", ok: "#3DD68C", warn: "#F5C542" };
+/** warm/cold: luz de contexto (día cálido, noche fría) para escenas narrativas, sin recurrir al acento (knowledge/marca-firma.md). */
+const SEMANTIC: Record<string, string> = { danger: "#FF4D57", ok: "#2EE59D", warn: "#FFC93C", warm: "#FF9F43", cold: "#3D8BFF" };
+/** Luz de contexto: la marca puede definir color.warm/cold; si no, los semánticos. */
+const ctx = (k: "warm" | "cold"): string => (color as Record<string, string>)[k] ?? SEMANTIC[k];
 export const resolveColor = (c?: string): string | undefined =>
   c === undefined ? undefined : (color as Record<string, string>)[c] ?? SEMANTIC[c] ?? c;
 
@@ -80,8 +85,8 @@ export const STYLES: Record<string, VisualStyle> = {
     glow: color.signal,
     glowStrength: 0.07,
     vignette: 0.45,
-    warm: color.signal,
-    cold: color.muted,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.ink,
   },
   /**
@@ -105,8 +110,8 @@ export const STYLES: Record<string, VisualStyle> = {
     glow: color.signal,
     glowStrength: 0,
     vignette: 0.15,
-    warm: color.signal,
-    cold: color.muted,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.ink,
     pattern: "grid",
     patternOpacity: 0.07,
@@ -128,8 +133,8 @@ export const STYLES: Record<string, VisualStyle> = {
     glow: color.signal,
     glowStrength: 0.3,
     vignette: 0.65,
-    warm: color.signal,
-    cold: color.muted,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.ink,
     pattern: "dots",
     patternOpacity: 0.06,
@@ -151,8 +156,8 @@ export const STYLES: Record<string, VisualStyle> = {
     glow: color.ink,
     glowStrength: 0.05,
     vignette: 0.25,
-    warm: color.signal,
-    cold: color.muted,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.ink,
   },
   /** Claro: la marca invertida (fondo hueso, tinta oscura). Contraste fuerte con los videos oscuros; explicativos y casos reales. */
@@ -172,8 +177,8 @@ export const STYLES: Record<string, VisualStyle> = {
     glow: color.signal,
     glowStrength: 0.05,
     vignette: 0.12,
-    warm: color.signal,
-    cold: color.subtle,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.paper,
     pattern: "lines",
     patternOpacity: 0.05,
@@ -195,8 +200,8 @@ export const STYLES: Record<string, VisualStyle> = {
     palette: [color.signal, color.ink, color.muted, color.subtle],
     glow: color.signal,
     glowStrength: 0.08,
-    warm: color.signal,
-    cold: color.muted,
+    warm: ctx("warm"),
+    cold: ctx("cold"),
     text: color.ink,
   },
   dusk: {
@@ -276,4 +281,47 @@ export const STYLES: Record<string, VisualStyle> = {
 
 export const getStyle = (id?: string): VisualStyle => {
   return STYLES[id ?? "marca"] ?? STYLES.marca;
+};
+
+/**
+ * Ambientes de locación: color propio de cada lugar (pared, zócalo, piso, muebles, luz) para que las
+ * escenas narrativas tengan vida sin usar el acento de marca (knowledge/marca-firma.md §1).
+ * Se mezclan con el fondo del estilo activo (`fuerza`), así el video sigue dentro de la marca.
+ * Valores por defecto; una marca puede redefinirlos en brand.json → "ambientes".
+ */
+export type Ambiente = { pared: string; zocalo: string; piso: string; mueble: string; luz: string; calido: string; frio: string; cieloArriba?: string; cieloAbajo?: string };
+const AMBIENTES_BASE: Record<string, Ambiente> = {
+  calido: { pared: "#E8673A", zocalo: "#B23A2E", piso: "#C98A45", mueble: "#9C4A2C", luz: "#FFC266", calido: "#FFA43A", frio: "#2EC4B6" },
+  fresco: { pared: "#2FA3D6", zocalo: "#1F6FA8", piso: "#A8D8E8", mueble: "#3E86B8", luz: "#D6F3FF", calido: "#FFC93C", frio: "#3ED1F0" },
+  retro: { pared: "#17B39B", zocalo: "#E0413A", piso: "#F2E2BE", mueble: "#B8302A", luz: "#FFE7A8", calido: "#FF7A3D", frio: "#22D3B6" },
+  rosa: { pared: "#F0679A", zocalo: "#B83A72", piso: "#F2C2A8", mueble: "#9E3A78", luz: "#FFD6E4", calido: "#FF8FAB", frio: "#52C7E0" },
+  taller: { pared: "#3F7FBF", zocalo: "#2A4F80", piso: "#7A7468", mueble: "#F2B21E", luz: "#FFDD8A", calido: "#FFB21E", frio: "#4D9BFF" },
+  hogar: { pared: "#7C8CF0", zocalo: "#5560C8", piso: "#C88A52", mueble: "#B0703F", luz: "#FFDCA0", calido: "#FFA94D", frio: "#6FC3FF" },
+  tecno: { pared: "#4B4FD9", zocalo: "#2A2C8F", piso: "#2E3170", mueble: "#6A5CF0", luz: "#A0A8FF", calido: "#FF7A59", frio: "#2FE0F5" },
+  atardecer: { pared: "#D9503A", zocalo: "#9C2E3A", piso: "#7A6C78", mueble: "#B23A48", luz: "#FFB866", calido: "#FFA43A", frio: "#7B6CFF", cieloArriba: "#4B3AA8", cieloAbajo: "#FF8A3D" },
+  dia: { pared: "#F2B33D", zocalo: "#D9622B", piso: "#A89A88", mueble: "#E0703A", luz: "#FFF4C8", calido: "#FFB13D", frio: "#3D9BFF", cieloArriba: "#3FA2FF", cieloAbajo: "#BDE6FF" },
+};
+export const AMBIENTES: Record<string, Ambiente> = { ...AMBIENTES_BASE, ...((brand as { ambientes?: Record<string, Ambiente> }).ambientes ?? {}) };
+
+/** Aplica un ambiente a un estilo: paredes, piso y muebles toman el color del lugar; el acento (palette[0]) queda para letreros y UI. */
+export const conAmbiente = (s: VisualStyle, nombre?: string, fuerza = 0.68): VisualStyle => {
+  const a = nombre && nombre !== "marca" ? AMBIENTES[nombre] : undefined;
+  if (!a) return s;
+  const m = (x: string, y: string, t: number) => {
+    const p = (h: string) => (/^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : null);
+    const A = p(x), B = p(y);
+    if (!A || !B) return x;
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  };
+  return {
+    ...s,
+    bgTop: m(s.bgTop, a.pared, fuerza),
+    bgBottom: m(s.bgBottom, a.zocalo, fuerza),
+    ground: m(s.ground, a.mueble, fuerza * 0.9),
+    floor: m(s.ground, a.piso, fuerza * 0.85),
+    palette: [s.palette[0], a.calido, a.frio, s.palette[3] ?? a.mueble],
+    glow: a.luz,
+    warm: a.calido,
+    cold: a.frio,
+  };
 };

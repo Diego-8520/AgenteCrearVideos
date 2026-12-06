@@ -1,0 +1,990 @@
+{
+ "meta": {
+  "title": "¿Local o Google? Parte 1",
+  "slug": "2026-12-06-local-o-google",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-ui",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "word"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "signal",
+   "strength": 0.22
+  },
+  {
+   "at": 7,
+   "color": "muted",
+   "strength": 0.2
+  },
+  {
+   "at": 12,
+   "color": "warm",
+   "strength": 0.2
+  },
+  {
+   "at": 20,
+   "color": "signal",
+   "strength": 0.2
+  },
+  {
+   "at": 27,
+   "color": "highlight",
+   "strength": 0.25
+  },
+  {
+   "at": 40,
+   "color": "danger",
+   "strength": 0.2
+  },
+  {
+   "at": 44,
+   "color": "signal",
+   "strength": 0.3
+  },
+  {
+   "at": 49,
+   "color": "cold",
+   "strength": 0.35
+  }
+ ],
+ "scenes": [
+  {
+   "from": "^",
+   "template": "character",
+   "set": {
+    "preset": "hamburgueseria"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.75,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "hold": "coin",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think",
+       "face": "worried",
+       "facing": "right"
+      },
+      {
+       "word": "parrilla",
+       "pose": "shrug",
+       "face": "worried",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "mesón",
+     "type": "medio",
+     "subject": "tu",
+     "change": "zoom"
+    },
+    {
+     "word": "parrilla",
+     "type": "detalle",
+     "subject": "parrilla",
+     "change": "barrido"
+    }
+   ],
+   "popups": [
+    {
+     "word": "millones",
+     "text": "$ 2.000.000",
+     "icon": "banknote",
+     "x": 0.5,
+     "y": 0.22,
+     "kind": "stamp",
+     "until": 2.2
+    },
+    {
+     "word": "apagada",
+     "text": "Parrilla fría",
+     "icon": "flame-kindling",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "golpe",
+     "word": "efectivo",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Si los gastas mal",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "items": [
+     {
+      "id": "reja",
+      "item": "reja",
+      "x": 1.45,
+      "y": 0.82,
+      "scale": 1.2,
+      "fx": "close",
+      "word": "bajas"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.85,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "worried",
+       "face": "worried",
+       "facing": "right"
+      },
+      {
+       "word": "reja",
+       "pose": "facepalm",
+       "face": "sad",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "bajas",
+     "type": "detalle",
+     "subject": "reja",
+     "change": "corte"
+    }
+   ],
+   "popups": [
+    {
+     "word": "tres",
+     "text": "3 meses",
+     "icon": "calendar-x",
+     "x": 0.5,
+     "y": 0.28,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "reja",
+     "word": "bajas",
+     "volume": 0.55
+    }
+   ]
+  },
+  {
+   "from": "Dónde los pones",
+   "template": "hook",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "¿Dónde los *pones?*",
+    "icon": "help-circle"
+   }
+  },
+  {
+   "from": "Acabas de abrir",
+   "template": "objects",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "hamburgueseria",
+    "remove": [
+     "mesa-sillas"
+    ]
+   },
+   "props": {
+    "items": [
+     {
+      "id": "burger",
+      "item": "hamburguesa",
+      "x": 1.05,
+      "y": 0.56,
+      "scale": 1.6,
+      "fx": "glow",
+      "word": "brioche"
+     },
+     {
+      "id": "mesas",
+      "item": "mesa-sillas",
+      "x": 1.62,
+      "y": 0.82,
+      "scale": 1.2
+     }
+    ],
+    "callouts": [
+     {
+      "target": "burger",
+      "text": "pan brioche",
+      "word": "brioche"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "brioche",
+     "type": "detalle",
+     "subject": "burger",
+     "change": "zoom"
+    },
+    {
+     "word": "sillas",
+     "type": "detalle",
+     "subject": "mesas",
+     "change": "corte"
+    }
+   ],
+   "popups": [
+    {
+     "word": "abrir",
+     "text": "Recién abierto",
+     "icon": "store",
+     "x": 0.5,
+     "y": 0.26,
+     "until": 1.6
+    },
+    {
+     "word": "patas",
+     "text": "0 clientes",
+     "icon": "users",
+     "x": 0.5,
+     "y": 0.2,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "parrilla",
+     "word": "Huele",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Opción A",
+   "template": "character",
+   "transitionIn": "slide",
+   "style": "marca",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "items": [
+     {
+      "item": "mesa-cafe",
+      "x": 0.72,
+      "y": 0.88
+     },
+     {
+      "item": "silla",
+      "x": 0.55,
+      "y": 0.88
+     },
+     {
+      "item": "mesa-cafe",
+      "x": 1.78,
+      "y": 0.88
+     },
+     {
+      "item": "silla",
+      "x": 1.95,
+      "y": 0.88,
+      "flip": true
+     }
+    ],
+    "remove": [
+     "parrilla"
+    ]
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 1.1,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "proud",
+       "face": "happy",
+       "facing": "front"
+      },
+      {
+       "word": "mesas",
+       "pose": "point",
+       "face": "happy",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "Aviso",
+     "type": "medio",
+     "subject": "aviso-luminoso",
+     "change": "zoom"
+    },
+    {
+     "word": "mesas",
+     "type": "conjunto",
+     "subject": "tu",
+     "change": "corte"
+    }
+   ],
+   "popups": [
+    {
+     "word": "A",
+     "text": "A · la calle",
+     "icon": "store",
+     "x": 0.5,
+     "y": 0.24,
+     "kind": "stamp",
+     "until": 1.4
+    },
+    {
+     "word": "pintura",
+     "text": "Pintura fresca",
+     "icon": "paintbrush",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "word": "luz",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "El que pase huele",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "style": "marca",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "items": [
+     {
+      "item": "parrilla",
+      "x": 0.35,
+      "y": 0.86,
+      "scale": 0.8
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "transeunte",
+     "x": 1.9,
+     "accessory": "cap",
+     "outfit": "hoodie",
+     "hold": "bag",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "left",
+       "toX": 1.0
+      },
+      {
+       "word": "carne",
+       "pose": "surprised",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "word": "entra",
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.45
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "carne",
+     "type": "primer-plano",
+     "subject": "transeunte",
+     "change": "corte"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "parrilla",
+     "word": "huele",
+     "volume": 0.4
+    },
+    {
+     "name": "puerta",
+     "word": "entra",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "from": "Opción B",
+   "template": "phone",
+   "transitionIn": "wipe",
+   "props": {
+    "mode": "map",
+    "query": "hamburguesas cerca",
+    "typeAt": {
+     "word": "celular"
+    },
+    "resultsAt": {
+     "word": "fotos"
+    },
+    "results": [
+     {
+      "title": "Tu hamburguesería",
+      "sub": "Abierto · 300 m · Pedir",
+      "highlight": true
+     },
+     {
+      "title": "Burger del parque",
+      "sub": "800 m"
+     },
+     {
+      "title": "La 14 grill",
+      "sub": "1,2 km"
+     }
+    ],
+    "pins": [
+     {
+      "x": 0.5,
+      "y": 0.55,
+      "label": "Tú",
+      "highlight": true
+     },
+     {
+      "x": 0.22,
+      "y": 0.3
+     },
+     {
+      "x": 0.8,
+      "y": 0.75
+     }
+    ],
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "B",
+     "text": "B · el celular",
+     "icon": "smartphone",
+     "x": 0.5,
+     "y": 0.14,
+     "kind": "stamp",
+     "until": 1.4
+    },
+    {
+     "word": "pedir",
+     "text": "Botón: pedir",
+     "icon": "mouse-pointer-click",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 1.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "celular",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "El que busque",
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "mapa",
+    "width": 1,
+    "wall": "reticula",
+    "remove": [
+     "casa",
+     "edificio",
+     "torre-antena"
+    ]
+   },
+   "props": {
+    "items": [
+     {
+      "id": "persona",
+      "item": "persona",
+      "x": 0.24,
+      "y": 0.78,
+      "scale": 1.3
+     },
+     {
+      "id": "cel",
+      "item": "telefono",
+      "x": 0.42,
+      "y": 0.7,
+      "scale": 1.1,
+      "fx": "pulse"
+     },
+     {
+      "id": "local",
+      "item": "casa",
+      "x": 0.74,
+      "y": 0.78,
+      "scale": 1.4
+     },
+     {
+      "id": "pin",
+      "item": "pin-mapa",
+      "x": 0.74,
+      "y": 0.56,
+      "scale": 1.6,
+      "word": "encuentra"
+     }
+    ],
+    "links": [
+     {
+      "from": "cel",
+      "to": "local",
+      "kind": "flecha",
+      "word": "cerca"
+     }
+    ],
+    "callouts": [
+     {
+      "target": "pin",
+      "text": "te encuentra",
+      "word": "encuentra"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "encuentra",
+     "type": "medio",
+     "subject": "local",
+     "change": "zoom"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "notificacion",
+     "word": "encuentra",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Parece que da igual",
+   "template": "kinetic",
+   "transitionIn": "fade",
+   "props": {
+    "lines": [
+     "Parece que da igual.",
+     "*No* da igual."
+    ],
+    "align": "center"
+   }
+  },
+  {
+   "from": "Una ficha sin reseñas",
+   "template": "phone",
+   "transitionIn": "cut",
+   "props": {
+    "mode": "search",
+    "query": "tu hamburguesería",
+    "typeAt": 0,
+    "resultsAt": {
+     "word": "reseñas"
+    },
+    "results": [
+     {
+      "title": "Tu hamburguesería",
+      "sub": "0 reseñas · sin fotos",
+      "missing": true
+     }
+    ],
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "reseñas",
+     "text": "0 ★",
+     "icon": "star-off",
+     "x": 0.5,
+     "y": 0.3,
+     "kind": "stamp"
+    },
+    {
+     "word": "nadie",
+     "text": "Aparece. Nadie entra.",
+     "icon": "door-closed",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "error",
+     "word": "nadie",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Y una calle sin gente",
+   "template": "character",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "items": [
+     {
+      "id": "reja",
+      "item": "reja",
+      "x": 1.45,
+      "y": 0.82,
+      "scale": 1.2,
+      "fx": "close",
+      "word": "nadie"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 1.55,
+     "scale": 0.8,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "arms-crossed",
+       "face": "sad",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general",
+     "angle": "picado"
+    },
+    {
+     "word": "hermosa",
+     "type": "medio",
+     "subject": "aviso-luminoso",
+     "change": "zoom"
+    },
+    {
+     "word": "nadie",
+     "type": "conjunto",
+     "subject": "reja",
+     "change": "corte"
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "rate": 0.03
+   },
+   "popups": [
+    {
+     "word": "calle",
+     "text": "0 transeúntes",
+     "icon": "footprints",
+     "x": 0.5,
+     "y": 0.24,
+     "until": 2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "reja",
+     "word": "nadie",
+     "volume": 0.55
+    }
+   ]
+  },
+  {
+   "from": "Una de las dos",
+   "template": "versus",
+   "transitionIn": "slide",
+   "props": {
+    "left": {
+     "title": "Sábado",
+     "icon": "calendar-heart",
+     "items": [
+      "¿A o B?"
+     ]
+    },
+    "right": {
+     "title": "Martes",
+     "icon": "calendar-clock",
+     "items": [
+      "¿A o B?"
+     ]
+    },
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "sábado",
+     "text": "lleno el finde",
+     "icon": "users",
+     "x": 0.5,
+     "y": 0.3,
+     "until": 1.6
+    },
+    {
+     "word": "martes",
+     "text": "lleno entre semana",
+     "icon": "users",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Y si las haces",
+   "template": "stat",
+   "transitionIn": "cut",
+   "props": {
+    "value": 0,
+    "from": 2000000,
+    "prefix": "$ ",
+    "label": "orden equivocado",
+    "icon": "flame",
+    "duration": 2.4,
+    "captions": false
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     {
+      "word": "quemas"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "error",
+     "word": "quemas",
+     "volume": 0.35
+    }
+   ],
+   "popups": [
+    {
+     "word": "millones",
+     "text": "−$ 2.000.000",
+     "icon": "trending-down",
+     "x": 0.5,
+     "y": 0.86,
+     "kind": "stamp",
+     "color": "danger"
+    }
+   ]
+  },
+  {
+   "from": "A o B",
+   "template": "versus",
+   "transitionIn": "whip",
+   "props": {
+    "left": {
+     "title": "A · la calle",
+     "icon": "store",
+     "items": [
+      "aviso de luz",
+      "mesas en la acera"
+     ]
+    },
+    "right": {
+     "title": "B · el celular",
+     "icon": "smartphone",
+     "items": [
+      "Google Maps",
+      "botón pedir"
+     ]
+    },
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "comentarios",
+     "text": "Comenta A o B",
+     "icon": "message-circle",
+     "x": 0.5,
+     "y": 0.3,
+     "kind": "stamp"
+    }
+   ]
+  },
+  {
+   "from": "En la parte dos",
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "style": "marca",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "items": [
+     {
+      "id": "reja",
+      "item": "reja",
+      "x": 1.45,
+      "y": 0.82,
+      "scale": 1.2,
+      "fx": "half",
+      "at": 0
+     },
+     {
+      "id": "parte2",
+      "item": "aviso-luminoso",
+      "x": 1,
+      "y": 0.4,
+      "scale": 1.6,
+      "text": "Parte 2",
+      "word": "parte"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.75,
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "arms-crossed",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "word": "parte",
+       "pose": "point",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "elegiría",
+       "pose": "think",
+       "face": "smirk",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "cuentas",
+     "type": "medio",
+     "subject": "parte2",
+     "change": "zoom"
+    },
+    {
+     "word": "elegiría",
+     "type": "general",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "cuentas",
+     "text": "números reales",
+     "icon": "calculator",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 2.2
+    }
+   ],
+   "signature": {
+    "word": "yo",
+    "x": 0.66,
+    "y": 0.64,
+    "size": 0.9,
+    "kind": "sticker",
+    "rotate": -5
+   },
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "parte",
+     "volume": 0.35
+    },
+    {
+     "name": "golpe",
+     "word": "yo",
+     "volume": 0.35
+    }
+   ]
+  }
+ ]
+}

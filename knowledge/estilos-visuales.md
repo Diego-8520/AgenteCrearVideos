@@ -47,6 +47,8 @@ Mismos colores del brand pack, distinto tratamiento (`engine/src/styles.ts`). Se
 | `marca-cabezon` | fondo medio, contorno grueso oscuro, cartoon | F01, F10 diálogo, F14 dos caminos, F12 ironía |
 | `marca-claro` | marca invertida: fondo hueso, tinta oscura, líneas | F04 caso real, F09, F13 objeto narrador. Máximo contraste con los videos oscuros |
 
+**Marca como firma (2026-12-06, `knowledge/marca-firma.md`):** ninguna variante debe cubrir el 100 % de los cuadros con el acento. La variante fija tipografía, trazo y firma; la luz de cada escena puede venir del contexto (`grade` en `warm`, `cold`, `muted`). `marca-neon` en ≤ 60 % de escenas.
+
 Límites conocidos: `marca-claro` necesita un acento que contraste sobre hueso (con el lima de Diego, no). El modo chat de la plantilla `phone` y las plantillas de marca (code, cta, title-card) no siguen la variante.
 
 Regla: nunca la misma variante dos videos seguidos. Muestras + juicio en un comando: `scripts/muestras_estilo.py projects/X --brand <slug>`.

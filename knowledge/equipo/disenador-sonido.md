@@ -8,8 +8,12 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Efectos:** todo sonido que la voz nombra se ancla a su palabra; los efectos de historia quedan 3–6 dB bajo la voz (`sfxGain` 2,0).
 - **Lo que se mueve suena y lo que suena se mueve** (feedback de Diego sobre la barbería): toda acción nombrada lleva su sonido en la palabra exacta y todo sonido tiene algo que se mueve (`shake` sincronizado con la vibración). Si suena recargado, quitar primero los pops automáticos.
 - **Variedad (2026-12-06):** música, pausas y efectos siguen el tono del guion (tabla en `skills/voz`). Nunca el mismo `--mood` dos videos seguidos. Ánimos nuevos: `misterio`, `jugueton`.
+- **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? La música sigue los actos (`musica.py` lee `grade` del storyboard: escalones + respiros antes de los giros); pausas de voz y acentos sonoros marcan contrastes y transiciones sin competir con la voz. Nada de cama plana de principio a fin.
 
 ## Lecciones
+
+### 2026-12-06 — Música que sigue la tensión
+- Diego pidió que tono, cadencia y dinámica sigan la tensión y los cambios de escena. `musica.py` ahora lee los actos del storyboard (`grade`): escalones de intensidad + respiro de 0,6 s antes de hasta 3 giros. Se regenera después del storyboard.
 - 2026-12-05, prueba-plantilla (feedback de Diego): voz es-CO-GonzaloNeural aprobada "por el momento". Mantener +10 % de velocidad; pendiente música y efectos para dar emoción.
 
 ### 2026-12-05 — Sonoridad mono→estéreo

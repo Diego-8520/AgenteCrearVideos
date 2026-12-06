@@ -9,6 +9,10 @@ Uso:
   python scripts/musica.py projects/X --mood calido|tension|esperanza|energico [--bpm N] [--seed N]
 
 Lee projects/X/voz.json (durationSeconds) y escribe projects/X/musica.mp3 (≥ voz + 1 s).
+Si existe storyboard.json, la música sigue la tensión del video (`arco`): cada acto del color
+script (`grade[].at`) sube un escalón de intensidad y, justo antes de cada cambio de acto, la cama
+se retira ~0,6 s (respiro) para que el giro pegue. Sin storyboard: rampa suave del primer tercio.
+Flags: --sin-arco (cama plana como antes), --respiros 12.3,30.1 (silencios extra en segundos).
 """
 from __future__ import annotations
 
@@ -121,7 +125,47 @@ def hat(rng: np.random.Generator) -> np.ndarray:
     return noise * np.exp(-t * 70) * 0.5
 
 
-def render(duration: float, mood: str, bpm: float | None, seed: int) -> np.ndarray:
+def actos_de(proj: Path) -> list[float]:
+    """Cambios de acto del storyboard: `grade[].at` (> 0,5 s), o los cambios de `style` por escena."""
+    sb = proj / "storyboard.json"
+    if not sb.exists():
+        return []
+    d = json.loads(sb.read_text(encoding="utf-8"))
+    ats = sorted({float(g["at"]) for g in d.get("grade") or [] if float(g.get("at", 0)) > 0.5})
+    if not ats:
+        prev = None
+        for s in d.get("scenes", []):
+            st = s.get("style") or d.get("meta", {}).get("style")
+            if prev is not None and st != prev:
+                ats.append(float(s["start"]))
+            prev = st
+    return ats
+
+
+def arco(n: int, duration: float, actos: list[float], respiros: list[float]) -> np.ndarray:
+    """Envolvente de intensidad: escalones por acto (0,65 → 1,0) y caídas cortas antes de cada giro."""
+    t = np.arange(n) / SR
+    if not actos:
+        env = np.clip(0.7 + 0.3 * t / max(1.0, duration / 3), 0.7, 1.0)
+    else:
+        niveles = np.linspace(0.65, 1.0, len(actos) + 1)
+        env = np.full(n, niveles[0])
+        for i, a in enumerate(actos):
+            sube = np.clip((t - a) / 0.25, 0, 1)  # el acto nuevo entra en 0,25 s
+            env = env + (niveles[i + 1] - niveles[i]) * sube
+    # respiros en los giros, sin saturar: máximo 3, separados ≥ 10 s (más se vuelve mecánico)
+    giros: list[float] = []
+    for a in actos:
+        if len(giros) < 3 and (not giros or a - giros[-1] >= 10):
+            giros.append(a)
+    for r in giros + list(respiros):
+        # respiro: baja al 35 % en los 0,6 s previos al giro y vuelve en 0,15 s
+        caida = np.clip((t - (r - 0.6)) / 0.2, 0, 1) * np.clip((r + 0.15 - t) / 0.15, 0, 1)
+        env = env * (1 - 0.65 * caida)
+    return env
+
+
+def render(duration: float, mood: str, bpm: float | None, seed: int, env_fn=None) -> np.ndarray:
     cfg = MOODS[mood]
     rng = np.random.default_rng(seed)
     bpm = bpm or cfg["bpm"]
@@ -176,9 +220,8 @@ def render(duration: float, mood: str, bpm: float | None, seed: int) -> np.ndarr
         k += 1
 
     mix = 0.55 * pads + 0.45 * ep + 0.35 * bass + 0.5 * drums
-    # arco de intensidad: arranca al 70 % y sube a 100 % en el primer tercio
-    t = np.arange(n) / SR
-    mix *= np.clip(0.7 + 0.3 * t / max(1.0, duration / 3), 0.7, 1.0)
+    # arco de intensidad: sigue los actos del storyboard (o rampa del primer tercio)
+    mix *= env_fn(n) if env_fn else arco(n, duration, [], [])
     mix /= max(1e-9, np.max(np.abs(mix)))
     # estéreo: leve retardo (Haas) en el canal derecho para dar amplitud
     d = int(0.011 * SR)
@@ -202,6 +245,8 @@ def main() -> int:
     ap.add_argument("--bpm", type=float)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--lufs", type=float, default=-20.0)
+    ap.add_argument("--sin-arco", action="store_true", help="cama plana (ignora los actos del storyboard)")
+    ap.add_argument("--respiros", default="", help="segundos extra donde la música se retira, separados por coma")
     args = ap.parse_args()
 
     proj = Path(args.project)
@@ -210,7 +255,9 @@ def main() -> int:
         print(f"Falta {voz}: corre primero scripts/tts.py", file=sys.stderr)
         return 1
     dur = float(json.loads(voz.read_text(encoding="utf-8"))["durationSeconds"]) + 1.5
-    stereo = render(dur, args.mood, args.bpm, args.seed)
+    actos = [] if args.sin_arco else actos_de(proj)
+    respiros = [float(x) for x in args.respiros.split(",") if x.strip()]
+    stereo = render(dur, args.mood, args.bpm, args.seed, lambda n: arco(n, dur, actos, respiros))
     out = proj / "musica.mp3"
     with tempfile.TemporaryDirectory() as td:
         raw = Path(td) / "raw.wav"
@@ -220,7 +267,8 @@ def main() -> int:
               f"loudnorm=I={args.lufs}:TP=-2:LRA=11")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", af,
                         "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", str(out)], check=True)
-    print(f"{out}  ({dur:.1f} s, ánimo {args.mood}, {args.bpm or MOODS[args.mood]['bpm']} BPM)")
+    print(f"{out}  ({dur:.1f} s, ánimo {args.mood}, {args.bpm or MOODS[args.mood]['bpm']} BPM, "
+          f"arco: {len(actos)} actos {[round(a, 1) for a in actos]}, respiros extra {respiros})")
     return 0
 
 

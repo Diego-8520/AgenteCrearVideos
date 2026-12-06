@@ -82,6 +82,9 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
   const upper = mode === "word" ? true : mode === "karaoke" ? cfg.uppercase ?? displayType.uppercase : false;
   const outline = mode === "word" ? Math.max(cfg.outline ?? 10, 12) : mode === "karaoke" ? cfg.outline ?? 10 : 0;
   const boxedPage = mode === "karaoke" && !!cfg.background;
+  // modo word: una palabra larga ("HAMBURGUESERÍA") no puede salirse del cuadro → encoge hasta caber
+  const longest = Math.max(1, ...tokens.map((t) => clean(t.text).trim().length));
+  const fit = mode === "word" ? Math.min(size, (f.width - f.safe.left - f.safe.right - outline * 2) / (longest * 0.66)) : size;
 
   return (
     <AbsoluteFill>
@@ -92,7 +95,7 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
             fontWeight: mode === "word" || mode === "karaoke" ? (cfg.font === "body" ? 800 : displayType.weight) : 700,
             fontStyle: mode === "word" ? "italic" : "normal",
             fontVariationSettings: `"wdth" ${Math.min(displayType.width, 112)}`,
-            fontSize: size,
+            fontSize: fit,
             lineHeight: mode === "keyword" || mode === "phrase" ? 1.25 : 1.02,
             letterSpacing: mode === "word" ? "-0.01em" : "-0.015em",
             textTransform: upper ? "uppercase" : "none",

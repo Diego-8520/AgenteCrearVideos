@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from gemini import MODELO, preguntar  # noqa: E402
-CRITERIOS = ["marca", "distincion", "legibilidad", "composicion", "coherencia_look"]
+CRITERIOS = ["marca", "equilibrio_marca", "distincion", "variedad_interna", "legibilidad", "composicion", "coherencia_look"]
 
 SCHEMA = {
     "type": "object",
@@ -54,13 +54,23 @@ PALETA DE LA MARCA (los colores deben salir de aquí; el acento es "signal"):
 LOOK PLANEADO PARA ESTE VIDEO (look.md):
 {look}
 
+La marca es un sistema de FIRMA y ANCLAJE (interfaz, etiquetas clave, acentos, transiciones), no una capa que cubre
+el 100 % de cada cuadro. Escenas narrativas pueden tener luz y color del contexto (día, noche, cálido, frío) mientras
+la firma de marca siga presente en UI, textos clave y cierres.
+
 Puntúa de 1 a 5 con una razón concreta (cita imagen y posición o tiempo):
-- marca: ¿todo sale de la paleta y se reconoce la marca? (5 = inconfundible, sin colores ajenos)
+- marca: ¿se reconoce la marca (firma, tipografía, acento, cierre) sin colores ajenos que la contradigan? (5 = inconfundible)
+- equilibrio_marca: ¿la marca ancla sin ahogar? 5 = el acento aparece en interfaz/etiquetas clave/transiciones y las escenas
+  narrativas respiran con luz de contexto y contraste; 1 = el acento o el fondo de marca cubre casi todo, monocromía,
+  todo se ve igual de "marcado" y el mensaje pierde impacto.
 - distincion: ¿se ve claramente distinto a los anteriores en fondo, luz, escenarios, composición, personajes y plantillas? (1 = parece el mismo video)
+- variedad_interna: dentro de ESTE video, ¿cambian ángulos, escalas, profundidad, poses y placas? 1 = mismas vistas frontales
+  estáticas, misma pose de un tramo a otro, misma placa/etiqueta inclinada o palabra centrada repetida; exteriores que se
+  ven como interiores cerrados.
 - legibilidad: jerarquía, contraste y lectura en pantalla de celular.
 - composicion: encuadres variados, uso del espacio, foco claro en cada cuadro.
 - coherencia_look: ¿cumple el look.md (metáfora, color por acto, mundo)? Si no hay look.md, pon 3 y dilo.
-- lo_repetido: qué se ve igual que en los anteriores.
+- lo_repetido: qué se ve igual que en los anteriores o repetido dentro del video (poses, placas, encuadres, color).
 - mejoras: 3 cambios concretos (dónde, problema, propuesta) realizables en animación 2D vectorial.
 - mejor_muestra: si las imágenes actuales son muestras de varios estilos, cuál conviene y por qué; si no, "-".
 - veredicto: una frase."""

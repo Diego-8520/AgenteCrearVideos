@@ -1,0 +1,211 @@
+{
+ "durationSeconds": 12.252,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Martes",
+   "startMs": 30,
+   "endMs": 534,
+   "key": false
+  },
+  {
+   "text": "seis",
+   "startMs": 754,
+   "endMs": 1061,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 1072,
+   "endMs": 1137,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 1148,
+   "endMs": 1236,
+   "key": false
+  },
+  {
+   "text": "tarde",
+   "startMs": 1247,
+   "endMs": 1620,
+   "key": false
+  },
+  {
+   "text": "La",
+   "startMs": 1880,
+   "endMs": 2022,
+   "key": false
+  },
+  {
+   "text": "calle",
+   "startMs": 2033,
+   "endMs": 2307,
+   "key": false
+  },
+  {
+   "text": "huele",
+   "startMs": 2318,
+   "endMs": 2593,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 2604,
+   "endMs": 2647,
+   "key": false
+  },
+  {
+   "text": "hamburguesa",
+   "startMs": 2658,
+   "endMs": 3250,
+   "key": false
+  },
+  {
+   "text": "Adentro",
+   "startMs": 3510,
+   "endMs": 4004,
+   "key": false
+  },
+  {
+   "text": "Ana",
+   "startMs": 4223,
+   "endMs": 4410,
+   "key": false
+  },
+  {
+   "text": "cuenta",
+   "startMs": 4421,
+   "endMs": 4706,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 4717,
+   "endMs": 4804,
+   "key": false
+  },
+  {
+   "text": "caja",
+   "startMs": 4815,
+   "endMs": 5166,
+   "key": false
+  },
+  {
+   "text": "treinta",
+   "startMs": 5429,
+   "endMs": 5725,
+   "key": false
+  },
+  {
+   "text": "mil",
+   "startMs": 5736,
+   "endMs": 5945,
+   "key": false
+  },
+  {
+   "text": "pesos",
+   "startMs": 5956,
+   "endMs": 6296,
+   "key": false
+  },
+  {
+   "text": "hoy",
+   "startMs": 6307,
+   "endMs": 6515,
+   "key": false
+  },
+  {
+   "text": "Pero",
+   "startMs": 7105,
+   "endMs": 7269,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 7280,
+   "endMs": 7346,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 7357,
+   "endMs": 7445,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 7456,
+   "endMs": 7861,
+   "key": false
+  },
+  {
+   "text": "su",
+   "startMs": 8103,
+   "endMs": 8223,
+   "key": false
+  },
+  {
+   "text": "local",
+   "startMs": 8234,
+   "endMs": 8552,
+   "key": false
+  },
+  {
+   "text": "tiene",
+   "startMs": 8563,
+   "endMs": 8804,
+   "key": false
+  },
+  {
+   "text": "cero",
+   "startMs": 8815,
+   "endMs": 9089,
+   "key": false
+  },
+  {
+   "text": "reseñas",
+   "startMs": 9100,
+   "endMs": 9693,
+   "key": false
+  },
+  {
+   "text": "Una",
+   "startMs": 9953,
+   "endMs": 10150,
+   "key": false
+  },
+  {
+   "text": "reseña",
+   "startMs": 10161,
+   "endMs": 10545,
+   "key": false
+  },
+  {
+   "text": "cambia",
+   "startMs": 10556,
+   "endMs": 10874,
+   "key": false
+  },
+  {
+   "text": "todo",
+   "startMs": 10885,
+   "endMs": 11224,
+   "key": false
+  },
+  {
+   "text": "Pídela",
+   "startMs": 11484,
+   "endMs": 11890,
+   "key": false
+  },
+  {
+   "text": "hoy",
+   "startMs": 11901,
+   "endMs": 12142,
+   "key": false
+  }
+ ]
+}

@@ -1,0 +1,1045 @@
+{
+ "durationSeconds": 53.577,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Tienes",
+   "startMs": 30,
+   "endMs": 326,
+   "key": false
+  },
+  {
+   "text": "dos",
+   "startMs": 337,
+   "endMs": 512,
+   "key": false
+  },
+  {
+   "text": "millones",
+   "startMs": 523,
+   "endMs": 918,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 929,
+   "endMs": 1006,
+   "key": false
+  },
+  {
+   "text": "efectivo",
+   "startMs": 1017,
+   "endMs": 1488,
+   "key": false
+  },
+  {
+   "text": "sobre",
+   "startMs": 1499,
+   "endMs": 1762,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 1773,
+   "endMs": 1850,
+   "key": false
+  },
+  {
+   "text": "mesón",
+   "startMs": 1861,
+   "endMs": 2267,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 2527,
+   "endMs": 2636,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 2647,
+   "endMs": 2768,
+   "key": false
+  },
+  {
+   "text": "parrilla",
+   "startMs": 2779,
+   "endMs": 3174,
+   "key": false
+  },
+  {
+   "text": "apagada",
+   "startMs": 3185,
+   "endMs": 3667,
+   "key": false
+  },
+  {
+   "text": "Si",
+   "startMs": 3927,
+   "endMs": 4146,
+   "key": false
+  },
+  {
+   "text": "los",
+   "startMs": 4157,
+   "endMs": 4311,
+   "key": false
+  },
+  {
+   "text": "gastas",
+   "startMs": 4322,
+   "endMs": 4662,
+   "key": false
+  },
+  {
+   "text": "mal",
+   "startMs": 4673,
+   "endMs": 4892,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 5111,
+   "endMs": 5232,
+   "key": false
+  },
+  {
+   "text": "tres",
+   "startMs": 5243,
+   "endMs": 5495,
+   "key": false
+  },
+  {
+   "text": "meses",
+   "startMs": 5506,
+   "endMs": 5846,
+   "key": false
+  },
+  {
+   "text": "bajas",
+   "startMs": 5857,
+   "endMs": 6186,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 6197,
+   "endMs": 6274,
+   "key": false
+  },
+  {
+   "text": "reja",
+   "startMs": 6285,
+   "endMs": 6657,
+   "key": false
+  },
+  {
+   "text": "Dónde",
+   "startMs": 6917,
+   "endMs": 7192,
+   "key": false
+  },
+  {
+   "text": "los",
+   "startMs": 7203,
+   "endMs": 7356,
+   "key": false
+  },
+  {
+   "text": "pones",
+   "startMs": 7367,
+   "endMs": 7849,
+   "key": false
+  },
+  {
+   "text": "Acabas",
+   "startMs": 8109,
+   "endMs": 8537,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 8548,
+   "endMs": 8603,
+   "key": false
+  },
+  {
+   "text": "abrir",
+   "startMs": 8614,
+   "endMs": 8877,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 8888,
+   "endMs": 8954,
+   "key": false
+  },
+  {
+   "text": "hamburguesería",
+   "startMs": 8965,
+   "endMs": 9699,
+   "key": false
+  },
+  {
+   "text": "Huele",
+   "startMs": 9959,
+   "endMs": 10212,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 10222,
+   "endMs": 10277,
+   "key": false
+  },
+  {
+   "text": "pan",
+   "startMs": 10288,
+   "endMs": 10508,
+   "key": false
+  },
+  {
+   "text": "brioche",
+   "startMs": 10519,
+   "endMs": 10858,
+   "key": false
+  },
+  {
+   "text": "tostado",
+   "startMs": 10869,
+   "endMs": 11374,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 11634,
+   "endMs": 11754,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 11765,
+   "endMs": 11919,
+   "key": false
+  },
+  {
+   "text": "sillas",
+   "startMs": 11930,
+   "endMs": 12226,
+   "key": false
+  },
+  {
+   "text": "siguen",
+   "startMs": 12237,
+   "endMs": 12544,
+   "key": false
+  },
+  {
+   "text": "patas",
+   "startMs": 12555,
+   "endMs": 12895,
+   "key": false
+  },
+  {
+   "text": "arriba",
+   "startMs": 12906,
+   "endMs": 13311,
+   "key": false
+  },
+  {
+   "text": "Opción",
+   "startMs": 13571,
+   "endMs": 13966,
+   "key": false
+  },
+  {
+   "text": "A",
+   "startMs": 13977,
+   "endMs": 14098,
+   "key": true
+  },
+  {
+   "text": "la",
+   "startMs": 14372,
+   "endMs": 14449,
+   "key": false
+  },
+  {
+   "text": "calle",
+   "startMs": 14460,
+   "endMs": 14821,
+   "key": false
+  },
+  {
+   "text": "Aviso",
+   "startMs": 15081,
+   "endMs": 15465,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 15476,
+   "endMs": 15564,
+   "key": false
+  },
+  {
+   "text": "luz",
+   "startMs": 15575,
+   "endMs": 15849,
+   "key": false
+  },
+  {
+   "text": "pintura",
+   "startMs": 16079,
+   "endMs": 16474,
+   "key": false
+  },
+  {
+   "text": "fresca",
+   "startMs": 16485,
+   "endMs": 16836,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 16847,
+   "endMs": 16902,
+   "key": false
+  },
+  {
+   "text": "dos",
+   "startMs": 16913,
+   "endMs": 17132,
+   "key": false
+  },
+  {
+   "text": "mesas",
+   "startMs": 17143,
+   "endMs": 17494,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 17505,
+   "endMs": 17581,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 17592,
+   "endMs": 17658,
+   "key": false
+  },
+  {
+   "text": "acera",
+   "startMs": 17669,
+   "endMs": 18064,
+   "key": false
+  },
+  {
+   "text": "El",
+   "startMs": 18324,
+   "endMs": 18488,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 18499,
+   "endMs": 18609,
+   "key": false
+  },
+  {
+   "text": "pase",
+   "startMs": 18620,
+   "endMs": 18872,
+   "key": false
+  },
+  {
+   "text": "huele",
+   "startMs": 18883,
+   "endMs": 19135,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 19146,
+   "endMs": 19245,
+   "key": false
+  },
+  {
+   "text": "carne",
+   "startMs": 19256,
+   "endMs": 19552,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 19563,
+   "endMs": 19585,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 19596,
+   "endMs": 19683,
+   "key": false
+  },
+  {
+   "text": "parrilla",
+   "startMs": 19694,
+   "endMs": 20144,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 20404,
+   "endMs": 20557,
+   "key": false
+  },
+  {
+   "text": "entra",
+   "startMs": 20568,
+   "endMs": 20952,
+   "key": false
+  },
+  {
+   "text": "Opción",
+   "startMs": 21212,
+   "endMs": 21618,
+   "key": false
+  },
+  {
+   "text": "B",
+   "startMs": 21629,
+   "endMs": 21815,
+   "key": true
+  },
+  {
+   "text": "el",
+   "startMs": 22046,
+   "endMs": 22177,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 22188,
+   "endMs": 22692,
+   "key": false
+  },
+  {
+   "text": "Tu",
+   "startMs": 22952,
+   "endMs": 23062,
+   "key": false
+  },
+  {
+   "text": "ficha",
+   "startMs": 23073,
+   "endMs": 23325,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 23336,
+   "endMs": 23413,
+   "key": false
+  },
+  {
+   "text": "Google",
+   "startMs": 23424,
+   "endMs": 23676,
+   "key": false
+  },
+  {
+   "text": "Maps",
+   "startMs": 23687,
+   "endMs": 23983,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 24202,
+   "endMs": 24575,
+   "key": false
+  },
+  {
+   "text": "horario",
+   "startMs": 24795,
+   "endMs": 25255,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 25266,
+   "endMs": 25376,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 25387,
+   "endMs": 25496,
+   "key": false
+  },
+  {
+   "text": "botón",
+   "startMs": 25507,
+   "endMs": 25836,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 25847,
+   "endMs": 26023,
+   "key": false
+  },
+  {
+   "text": "pedir",
+   "startMs": 26034,
+   "endMs": 26428,
+   "key": false
+  },
+  {
+   "text": "El",
+   "startMs": 26688,
+   "endMs": 26853,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 26864,
+   "endMs": 26962,
+   "key": false
+  },
+  {
+   "text": "busque",
+   "startMs": 26973,
+   "endMs": 27237,
+   "key": false
+  },
+  {
+   "text": "hamburguesas",
+   "startMs": 27248,
+   "endMs": 27763,
+   "key": false
+  },
+  {
+   "text": "cerca",
+   "startMs": 27774,
+   "endMs": 28059,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 28070,
+   "endMs": 28147,
+   "key": false
+  },
+  {
+   "text": "encuentra",
+   "startMs": 28158,
+   "endMs": 28640,
+   "key": false
+  },
+  {
+   "text": "Parece",
+   "startMs": 28900,
+   "endMs": 29284,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 29295,
+   "endMs": 29404,
+   "key": false
+  },
+  {
+   "text": "da",
+   "startMs": 29415,
+   "endMs": 29569,
+   "key": false
+  },
+  {
+   "text": "igual",
+   "startMs": 29580,
+   "endMs": 29975,
+   "key": false
+  },
+  {
+   "text": "No",
+   "startMs": 30235,
+   "endMs": 30432,
+   "key": false
+  },
+  {
+   "text": "da",
+   "startMs": 30443,
+   "endMs": 30564,
+   "key": false
+  },
+  {
+   "text": "igual",
+   "startMs": 30575,
+   "endMs": 30969,
+   "key": false
+  },
+  {
+   "text": "Una",
+   "startMs": 31229,
+   "endMs": 31427,
+   "key": false
+  },
+  {
+   "text": "ficha",
+   "startMs": 31438,
+   "endMs": 31712,
+   "key": false
+  },
+  {
+   "text": "sin",
+   "startMs": 31723,
+   "endMs": 31898,
+   "key": false
+  },
+  {
+   "text": "reseñas",
+   "startMs": 31909,
+   "endMs": 32359,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 32370,
+   "endMs": 32479,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 32490,
+   "endMs": 32567,
+   "key": false
+  },
+  {
+   "text": "local",
+   "startMs": 32578,
+   "endMs": 32874,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 32885,
+   "endMs": 33017,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 33028,
+   "endMs": 33104,
+   "key": false
+  },
+  {
+   "text": "reja",
+   "startMs": 33115,
+   "endMs": 33389,
+   "key": false
+  },
+  {
+   "text": "abajo",
+   "startMs": 33400,
+   "endMs": 33740,
+   "key": false
+  },
+  {
+   "text": "aparece",
+   "startMs": 33949,
+   "endMs": 34486,
+   "key": false
+  },
+  {
+   "text": "pero",
+   "startMs": 34727,
+   "endMs": 34903,
+   "key": false
+  },
+  {
+   "text": "nadie",
+   "startMs": 34914,
+   "endMs": 35199,
+   "key": false
+  },
+  {
+   "text": "entra",
+   "startMs": 35210,
+   "endMs": 35549,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 35809,
+   "endMs": 35919,
+   "key": false
+  },
+  {
+   "text": "una",
+   "startMs": 35930,
+   "endMs": 36095,
+   "key": false
+  },
+  {
+   "text": "calle",
+   "startMs": 36106,
+   "endMs": 36369,
+   "key": false
+  },
+  {
+   "text": "sin",
+   "startMs": 36380,
+   "endMs": 36577,
+   "key": false
+  },
+  {
+   "text": "gente",
+   "startMs": 36588,
+   "endMs": 36928,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 36939,
+   "endMs": 37059,
+   "key": false
+  },
+  {
+   "text": "una",
+   "startMs": 37070,
+   "endMs": 37202,
+   "key": false
+  },
+  {
+   "text": "vitrina",
+   "startMs": 37213,
+   "endMs": 37575,
+   "key": false
+  },
+  {
+   "text": "hermosa",
+   "startMs": 37586,
+   "endMs": 38013,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 38273,
+   "endMs": 38394,
+   "key": false
+  },
+  {
+   "text": "nadie",
+   "startMs": 38405,
+   "endMs": 38723,
+   "key": false
+  },
+  {
+   "text": "ve",
+   "startMs": 38734,
+   "endMs": 38975,
+   "key": false
+  },
+  {
+   "text": "Una",
+   "startMs": 39715,
+   "endMs": 39891,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 39901,
+   "endMs": 40011,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 40022,
+   "endMs": 40187,
+   "key": false
+  },
+  {
+   "text": "dos",
+   "startMs": 40198,
+   "endMs": 40384,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 40395,
+   "endMs": 40472,
+   "key": false
+  },
+  {
+   "text": "llena",
+   "startMs": 40483,
+   "endMs": 40724,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 40735,
+   "endMs": 40812,
+   "key": false
+  },
+  {
+   "text": "sábado",
+   "startMs": 40823,
+   "endMs": 41261,
+   "key": false
+  },
+  {
+   "text": "La",
+   "startMs": 41521,
+   "endMs": 41697,
+   "key": false
+  },
+  {
+   "text": "otra",
+   "startMs": 41708,
+   "endMs": 41949,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 41960,
+   "endMs": 42058,
+   "key": false
+  },
+  {
+   "text": "llena",
+   "startMs": 42069,
+   "endMs": 42311,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 42322,
+   "endMs": 42398,
+   "key": false
+  },
+  {
+   "text": "martes",
+   "startMs": 42409,
+   "endMs": 42914,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 43174,
+   "endMs": 43283,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 43294,
+   "endMs": 43437,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 43448,
+   "endMs": 43634,
+   "key": false
+  },
+  {
+   "text": "haces",
+   "startMs": 43645,
+   "endMs": 43908,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 43919,
+   "endMs": 43996,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 44007,
+   "endMs": 44117,
+   "key": false
+  },
+  {
+   "text": "orden",
+   "startMs": 44128,
+   "endMs": 44358,
+   "key": false
+  },
+  {
+   "text": "equivocado",
+   "startMs": 44369,
+   "endMs": 44939,
+   "key": false
+  },
+  {
+   "text": "quemas",
+   "startMs": 45180,
+   "endMs": 45498,
+   "key": false
+  },
+  {
+   "text": "los",
+   "startMs": 45509,
+   "endMs": 45652,
+   "key": false
+  },
+  {
+   "text": "dos",
+   "startMs": 45663,
+   "endMs": 45838,
+   "key": false
+  },
+  {
+   "text": "millones",
+   "startMs": 45849,
+   "endMs": 46408,
+   "key": false
+  },
+  {
+   "text": "A",
+   "startMs": 46668,
+   "endMs": 46822,
+   "key": true
+  },
+  {
+   "text": "o",
+   "startMs": 46833,
+   "endMs": 46942,
+   "key": false
+  },
+  {
+   "text": "B",
+   "startMs": 46953,
+   "endMs": 47206,
+   "key": true
+  },
+  {
+   "text": "Escríbelo",
+   "startMs": 47466,
+   "endMs": 48025,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 48036,
+   "endMs": 48091,
+   "key": false
+  },
+  {
+   "text": "los",
+   "startMs": 48102,
+   "endMs": 48211,
+   "key": false
+  },
+  {
+   "text": "comentarios",
+   "startMs": 48222,
+   "endMs": 48946,
+   "key": false
+  },
+  {
+   "text": "En",
+   "startMs": 49206,
+   "endMs": 49370,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 49381,
+   "endMs": 49469,
+   "key": false
+  },
+  {
+   "text": "parte",
+   "startMs": 49480,
+   "endMs": 49754,
+   "key": false
+  },
+  {
+   "text": "dos",
+   "startMs": 49765,
+   "endMs": 49973,
+   "key": false
+  },
+  {
+   "text": "hago",
+   "startMs": 49984,
+   "endMs": 50160,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 50171,
+   "endMs": 50324,
+   "key": false
+  },
+  {
+   "text": "cuentas",
+   "startMs": 50335,
+   "endMs": 50686,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 50697,
+   "endMs": 50851,
+   "key": false
+  },
+  {
+   "text": "números",
+   "startMs": 50861,
+   "endMs": 51234,
+   "key": false
+  },
+  {
+   "text": "reales",
+   "startMs": 51245,
+   "endMs": 51728,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 51988,
+   "endMs": 52108,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 52119,
+   "endMs": 52207,
+   "key": false
+  },
+  {
+   "text": "digo",
+   "startMs": 52218,
+   "endMs": 52492,
+   "key": false
+  },
+  {
+   "text": "cuál",
+   "startMs": 52503,
+   "endMs": 52711,
+   "key": false
+  },
+  {
+   "text": "elegiría",
+   "startMs": 52722,
+   "endMs": 53183,
+   "key": false
+  },
+  {
+   "text": "yo",
+   "startMs": 53194,
+   "endMs": 53468,
+   "key": false
+  }
+ ]
+}

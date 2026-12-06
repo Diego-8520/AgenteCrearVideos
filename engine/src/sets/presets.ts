@@ -6,15 +6,15 @@
 import type { ItemFx, Layer } from "./items/types";
 import type { FloorKind, WallKind } from "./walls";
 
-export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; fx?: ItemFx; color?: string };
+export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; fx?: ItemFx; color?: string; text?: string };
 /** `hero`: pieza protagonista de la receta (detalle por defecto en catálogo y muestras). */
 export type Preset = { wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor?: boolean; horizon?: number; hero?: string };
 export type SetSpec = {
   kind?: string; preset?: string; wall?: WallKind; floor?: FloorKind; width?: number;
-  items?: PlacedItem[]; remove?: string[]; tint?: string; dim?: number;
+  items?: PlacedItem[]; remove?: string[]; tint?: string; dim?: number; ambiente?: string;
 };
 /** `frameOffset`: storyboards legados (`kind: "shop"`) escriben x de personajes en 0..1 del cuadro; se suma para centrarlos en la locación. */
-export type ResolvedSet = { preset: string; wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor: boolean; horizon: number; conceptual: boolean; frameOffset: number };
+export type ResolvedSet = { ambiente?: string; preset: string; wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor: boolean; horizon: number; conceptual: boolean; frameOffset: number };
 
 const i = (item: string, x: number, extra: Omit<PlacedItem, "item" | "x"> = {}): PlacedItem => ({ item, x, ...extra });
 
@@ -40,8 +40,10 @@ export const PRESETS: Record<string, Preset> = {
   "fachada-taller": fachada([i("llanta", 1.8, { y: 0.84 }), i("llanta", 1.72, { y: 0.84, scale: 0.9 })]),
   "fachada-restaurante": fachada([i("mesa-cafe", 1.8, { y: 0.84 }), i("lampara", 0.6, { y: 0.5 })], "warm"),
   "fachada-salon-belleza": fachada([i("espejo", 0.6, { y: 0.68, scale: 0.7 }), i("planta", 1.8, { y: 0.84 })], "warm"),
+  "fachada-hamburgueseria": { ...fachada([]), hero: "aviso-luminoso", wall: "franja", items: [i("aviso-luminoso", 1, { y: 0.4, scale: 1.6 }), i("ventana", 0.55, { y: 0.72, scale: 1.7 }), i("puerta", 1.45, { y: 0.8 }), i("pizarra-menu", 1.85, { y: 0.8, scale: 0.8 }), i("parrilla", 0.3, { y: 0.86, scale: 0.8 }), i("planta", 0.05, { layer: "frente" })] },
   "fachada-tienda-ropa": fachada([i("maniqui", 0.6, { y: 0.72, scale: 0.8 })]),
 
+  "hamburgueseria": { hero: "parrilla", wall: "franja", floor: "tablas", width: 2, items: [i("letrero", 0.55, { y: 0.14, scale: 0.7, color: "warm" }), i("pizarra-menu", 1.45, { y: 0.4 }), i("mostrador", 0.55), i("parrilla", 1.05, { y: 0.66, scale: 0.9 }), i("caja-registradora", 0.35, { y: 0.63 }), i("mesa-sillas", 1.65), i("lampara", 1.0, { y: 0.16 }), i("planta", 1.95, { layer: "frente" })] },
   "vacio": { wall: "ninguna", floor: "ninguno", width: 1, items: [] },
   "plano-tecnico": { wall: "reticula", floor: "ninguno", width: 2, items: [] },
   "mapa": { hero: "casa", wall: "mapa", floor: "ninguno", width: 2, items: [i("casa", 0.4, { y: 0.45, scale: 0.6 }), i("edificio", 1.5, { y: 0.4, scale: 0.4 }), i("torre-antena", 1, { y: 0.62, scale: 0.5 })] },
@@ -53,6 +55,12 @@ export const PRESETS: Record<string, Preset> = {
 
 const CONCEPTUAL = new Set(["vacio", "plano-tecnico", "mapa", "interior-chip", "sala-servidores", "hogar", "ciudad-red"]);
 const ALIAS: Record<string, string> = { shop: "panaderia" };
+/** Color propio de cada lugar (styles.ts AMBIENTES); "marca" = sin ambiente (solo grises de la marca). */
+export const AMBIENTE_DE: Record<string, string> = {
+  panaderia: "calido", barberia: "retro", cafeteria: "calido", consultorio: "fresco", taller: "taller", restaurante: "retro",
+  "salon-belleza": "rosa", "tienda-ropa": "hogar", hamburgueseria: "calido", hogar: "hogar", "sala-servidores": "tecno",
+  "interior-chip": "tecno", "ciudad-red": "tecno", mapa: "fresco", "plano-tecnico": "marca", vacio: "marca",
+};
 
 /** Receta + overrides del storyboard. `null` = escenario legado (ruta antigua de SetBackground) o receta desconocida. */
 export function resolveSet(set: SetSpec): ResolvedSet | null {
@@ -65,6 +73,7 @@ export function resolveSet(set: SetSpec): ResolvedSet | null {
   const width = Math.min(3, Math.max(1, set.width ?? p.width));
   return {
     preset: name,
+    ambiente: set.ambiente ?? AMBIENTE_DE[name] ?? (p.outdoor ? "atardecer" : undefined),
     wall: set.wall ?? p.wall,
     floor: set.floor ?? p.floor,
     width,

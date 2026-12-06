@@ -25,6 +25,9 @@ const Backdrop: React.FC<{ style: VisualStyle; flat: boolean }> = ({ style, flat
   <>
     <Sky style={style} flat={flat} />
     <Glow style={style} y={0.4} r={0.7} />
+    {/* luz de contexto: fondo con color sin teñir con el acento (knowledge/marca-firma.md) */}
+    <Glow style={{ ...style, glow: style.cold, glowStrength: 0.42 }} x={0.1} y={0.05} r={0.75} />
+    <Glow style={{ ...style, glow: style.warm, glowStrength: 0.34 }} x={0.95} y={1} r={0.7} />
     <Vignette strength={style.vignette} />
   </>
 );
@@ -167,13 +170,11 @@ const Versus: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
   return (
     <AbsoluteFill>
       <Backdrop style={style} flat={flat} />
-      <AbsoluteFill style={{ flexDirection: vertical ? "column" : "row", padding: stagePad(f), gap: 28 }}>
-        {sides.map((s, i) => (
-          <Side key={i} side={s} accent={colors[i]} delay={i * Math.min(20, frames / 4)} style={style} winner={p.winner === (i === 0 ? "left" : "right")} />
-        ))}
-      </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
-        <div style={{ ...displayCss(90, style.bgTop), background: style.palette[0], padding: "8px 26px", borderRadius: 999 }}>VS</div>
+      {/* El VS va en el flujo, entre las dos tarjetas: nunca las tapa */}
+      <AbsoluteFill style={{ flexDirection: vertical ? "column" : "row", padding: stagePad(f), gap: 24, alignItems: "stretch" }}>
+        <Side side={sides[0]} accent={colors[0]} delay={0} style={style} winner={p.winner === "left"} />
+        <div style={{ alignSelf: "center", ...displayCss(64, style.bgTop), background: style.palette[0], padding: "6px 22px", borderRadius: 999, flex: "none" }}>VS</div>
+        <Side side={sides[1]} accent={colors[1]} delay={Math.min(20, frames / 4)} style={style} winner={p.winner === "right"} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -386,7 +387,7 @@ const Chart: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
 };
 
 /* ---------- CTA (marca) ---------- */
-const Cta: React.FC<SceneProps> = ({ scene }) => {
+const Cta: React.FC<SceneProps> = ({ scene, style }) => {
   const p = P(scene);
   const f = useFormat();
   if (f.name === "landscape" && p.endscreen) {
@@ -398,6 +399,9 @@ const Cta: React.FC<SceneProps> = ({ scene }) => {
   }
   return (
     <AbsoluteFill style={{ background: brandColor.paper, justifyContent: "center", padding: stagePad(f) }}>
+      {/* cierre = ancla de marca: halo del acento + luz fría de contexto para que no quede plano */}
+      <Glow style={{ ...style, glow: brandColor.signal, glowStrength: 0.26 }} x={0.85} y={0.15} r={0.65} />
+      <Glow style={{ ...style, glow: style.cold, glowStrength: 0.34 }} x={0.1} y={0.95} r={0.7} />
       <FollowCTA text={p.text ?? "Sígueme para *más*"} handle={p.handle ?? SITE.handle} button={p.button ?? "Seguir"} />
       {p.sub && <div style={{ ...bodyCss(40, brandColor.muted), marginTop: 40 }}>{p.sub}</div>}
     </AbsoluteFill>
@@ -460,7 +464,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
     const ki = interpolate(t - resultsAt - i * 0.18, [0, 0.25], [0, 1], clamp);
     const hl = r.highlight && t > resultsAt + 0.5;
     return (
-      <div key={i} style={{ opacity: ki * (r.missing ? 0.35 : 1), transform: `translateY(${(1 - ki) * 30}px) scale(${hl ? 1.04 : 1})`, display: "flex", gap: 18, alignItems: "center", padding: "20px 22px", borderRadius: 22, background: hl ? accent + "26" : style.bgBottom, border: `3px solid ${hl ? accent : style.ink + "22"}`, borderStyle: r.missing ? "dashed" : "solid" }}>
+      <div key={i} style={{ opacity: ki * (r.missing ? 0.7 : 1), transform: `translateY(${(1 - ki) * 30}px) scale(${hl ? 1.04 : 1})`, display: "flex", gap: 18, alignItems: "center", padding: "20px 22px", borderRadius: 22, background: hl ? accent + "26" : style.bgBottom, border: `3px solid ${hl ? accent : style.ink + "22"}`, borderStyle: r.missing ? "dashed" : "solid" }}>
         <Icon name={r.icon ?? (p.mode === "map" ? "map-pin" : "store")} size={60} color={hl ? accent : style.text} stroke={2} />
         <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
           <div style={{ ...bodyCss(44, style.text), fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.title}</div>
@@ -492,6 +496,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
                 return (
                   <div key={i} style={{ position: "absolute", left: `${pin.x * 100}%`, top: `${pin.y * 100}%`, transform: `translate(-50%,-100%) scale(${kp})`, transformOrigin: "50% 100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
                     {pin.label && <div style={{ ...monoCss(26, "#fff"), background: pin.highlight ? accent : "#0009", padding: "4px 10px", borderRadius: 10, marginBottom: 4, whiteSpace: "nowrap" }}>{pin.label}</div>}
+                    {pin.highlight && [0, 1].map((r) => { const q = ((frame / fps + r * 0.5) % 1); return <div key={r} style={{ position: "absolute", bottom: -10, width: 30 + q * 120, height: (30 + q * 120) * 0.45, borderRadius: "50%", border: `3px solid ${accent}`, opacity: 1 - q }} />; })}
                     <Icon name="map-pin" size={pin.highlight ? 64 : 46} color={pin.highlight ? accent : style.text} stroke={2.2} />
                   </div>
                 );

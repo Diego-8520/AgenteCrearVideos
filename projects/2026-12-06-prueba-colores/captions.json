@@ -1,0 +1,240 @@
+[
+ {
+  "text": "Martes",
+  "startMs": 30,
+  "endMs": 534,
+  "timestampMs": 30,
+  "confidence": null
+ },
+ {
+  "text": " seis",
+  "startMs": 754,
+  "endMs": 1072,
+  "timestampMs": 754,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 1072,
+  "endMs": 1148,
+  "timestampMs": 1072,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 1148,
+  "endMs": 1247,
+  "timestampMs": 1148,
+  "confidence": null
+ },
+ {
+  "text": " tarde",
+  "startMs": 1247,
+  "endMs": 1620,
+  "timestampMs": 1247,
+  "confidence": null
+ },
+ {
+  "text": " La",
+  "startMs": 1880,
+  "endMs": 2033,
+  "timestampMs": 1880,
+  "confidence": null
+ },
+ {
+  "text": " calle",
+  "startMs": 2033,
+  "endMs": 2318,
+  "timestampMs": 2033,
+  "confidence": null
+ },
+ {
+  "text": " huele",
+  "startMs": 2318,
+  "endMs": 2604,
+  "timestampMs": 2318,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 2604,
+  "endMs": 2658,
+  "timestampMs": 2604,
+  "confidence": null
+ },
+ {
+  "text": " hamburguesa",
+  "startMs": 2658,
+  "endMs": 3250,
+  "timestampMs": 2658,
+  "confidence": null
+ },
+ {
+  "text": " Adentro",
+  "startMs": 3510,
+  "endMs": 4004,
+  "timestampMs": 3510,
+  "confidence": null
+ },
+ {
+  "text": " Ana",
+  "startMs": 4223,
+  "endMs": 4421,
+  "timestampMs": 4223,
+  "confidence": null
+ },
+ {
+  "text": " cuenta",
+  "startMs": 4421,
+  "endMs": 4717,
+  "timestampMs": 4421,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 4717,
+  "endMs": 4815,
+  "timestampMs": 4717,
+  "confidence": null
+ },
+ {
+  "text": " caja",
+  "startMs": 4815,
+  "endMs": 5166,
+  "timestampMs": 4815,
+  "confidence": null
+ },
+ {
+  "text": " treinta",
+  "startMs": 5429,
+  "endMs": 5736,
+  "timestampMs": 5429,
+  "confidence": null
+ },
+ {
+  "text": " mil",
+  "startMs": 5736,
+  "endMs": 5956,
+  "timestampMs": 5736,
+  "confidence": null
+ },
+ {
+  "text": " pesos",
+  "startMs": 5956,
+  "endMs": 6307,
+  "timestampMs": 5956,
+  "confidence": null
+ },
+ {
+  "text": " hoy",
+  "startMs": 6307,
+  "endMs": 6515,
+  "timestampMs": 6307,
+  "confidence": null
+ },
+ {
+  "text": " Pero",
+  "startMs": 7105,
+  "endMs": 7280,
+  "timestampMs": 7105,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 7280,
+  "endMs": 7357,
+  "timestampMs": 7280,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 7357,
+  "endMs": 7456,
+  "timestampMs": 7357,
+  "confidence": null
+ },
+ {
+  "text": " celular",
+  "startMs": 7456,
+  "endMs": 7861,
+  "timestampMs": 7456,
+  "confidence": null
+ },
+ {
+  "text": " su",
+  "startMs": 8103,
+  "endMs": 8234,
+  "timestampMs": 8103,
+  "confidence": null
+ },
+ {
+  "text": " local",
+  "startMs": 8234,
+  "endMs": 8563,
+  "timestampMs": 8234,
+  "confidence": null
+ },
+ {
+  "text": " tiene",
+  "startMs": 8563,
+  "endMs": 8815,
+  "timestampMs": 8563,
+  "confidence": null
+ },
+ {
+  "text": " cero",
+  "startMs": 8815,
+  "endMs": 9100,
+  "timestampMs": 8815,
+  "confidence": null
+ },
+ {
+  "text": " reseñas",
+  "startMs": 9100,
+  "endMs": 9693,
+  "timestampMs": 9100,
+  "confidence": null
+ },
+ {
+  "text": " Una",
+  "startMs": 9953,
+  "endMs": 10161,
+  "timestampMs": 9953,
+  "confidence": null
+ },
+ {
+  "text": " reseña",
+  "startMs": 10161,
+  "endMs": 10556,
+  "timestampMs": 10161,
+  "confidence": null
+ },
+ {
+  "text": " cambia",
+  "startMs": 10556,
+  "endMs": 10885,
+  "timestampMs": 10556,
+  "confidence": null
+ },
+ {
+  "text": " todo",
+  "startMs": 10885,
+  "endMs": 11224,
+  "timestampMs": 10885,
+  "confidence": null
+ },
+ {
+  "text": " Pídela",
+  "startMs": 11484,
+  "endMs": 11901,
+  "timestampMs": 11484,
+  "confidence": null
+ },
+ {
+  "text": " hoy",
+  "startMs": 11901,
+  "endMs": 12142,
+  "timestampMs": 11901,
+  "confidence": null
+ }
+]

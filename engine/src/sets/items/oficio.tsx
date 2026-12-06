@@ -1,5 +1,6 @@
 import React from "react";
 import { accent, pen, type ItemDef, type ItemProps } from "./types";
+import { font } from "../../kit/tokens";
 import type { OFICIO_NAMES } from "./names";
 
 /* Piezas de oficio: formas planas con el trazo del estilo, base apoyada en y = h. */
@@ -298,6 +299,131 @@ const Letrero: D = ({ style: s, w, h, color }) => (
   </g>
 );
 
+
+/** Reja metálica enrollable de local. fx "close": baja en 1,2 s desde el inicio de la escena; "open": sube; sin fx: medio abierta. */
+const Reja: D = ({ style: s, w, h, frame, fx }) => {
+  const t = Math.min(1, Math.max(0, frame / 36));
+  const e = t * t * (3 - 2 * t);
+  const down = fx === "close" ? e : fx === "open" ? 1 - e : fx === "half" ? 0.5 * e : 0.12;
+  const box = h * 0.1;
+  const bottom = box + (h - box) * down;
+  const slats = Math.max(1, Math.floor((bottom - box) / (h * 0.06)));
+  return (
+    <g>
+      <path d={`M${w * 0.02},${box} V${h} M${w * 0.98},${box} V${h}`} {...pen(s, 1.2)} />
+      {bottom > box + 1 && <rect x={w * 0.03} y={box} width={w * 0.94} height={bottom - box} fill={s.ground} {...pen(s, 0.8)} />}
+      {Array.from({ length: slats }).map((_, k) => (
+        <path key={k} d={`M${w * 0.04},${box + ((k + 1) * (bottom - box)) / (slats + 1)} H${w * 0.96}`} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.45} />
+      ))}
+      {bottom > box + 1 && <rect x={w * 0.42} y={bottom - h * 0.035} width={w * 0.16} height={h * 0.025} rx={3} fill={s.warm} />}
+      <rect x={0} y={0} width={w} height={box} rx={box * 0.25} fill={s.bgBottom} {...pen(s, 1.1)} />
+    </g>
+  );
+};
+
+/** Hamburguesa de frente: pan brioche con ajonjolí, lechuga, queso, carne. */
+const Hamburguesa: D = ({ style: s, w, h, color }) => (
+  <g>
+    <path d={`M${w * 0.06},${h * 0.42} Q${w * 0.06},0 ${w * 0.5},0 Q${w * 0.94},0 ${w * 0.94},${h * 0.42} Z`} fill={s.warm} {...pen(s)} />
+    {[0.3, 0.45, 0.6, 0.38, 0.53, 0.68].map((x, k) => <ellipse key={k} cx={w * x} cy={h * (k < 3 ? 0.14 : 0.26)} rx={w * 0.025} ry={h * 0.02} fill={s.bgTop} />)}
+    <path d={`M${w * 0.03},${h * 0.46} q${w * 0.08},${h * 0.08} ${w * 0.16},0 t${w * 0.16},0 t${w * 0.16},0 t${w * 0.16},0 t${w * 0.16},0 t${w * 0.13},0`} fill="none" stroke={s.cold} strokeWidth={s.lineWidth * 0.9} strokeLinecap="round" />
+    <path d={`M${w * 0.08},${h * 0.52} H${w * 0.92} L${w * 0.7},${h * 0.62} L${w * 0.55},${h * 0.56} L${w * 0.3},${h * 0.63} Z`} fill={accent(s, color)} {...pen(s, 0.8)} />
+    <rect x={w * 0.05} y={h * 0.56} width={w * 0.9} height={h * 0.16} rx={h * 0.07} fill={s.groundLine} {...pen(s)} />
+    <path d={`M${w * 0.07},${h * 0.76} H${w * 0.93} Q${w * 0.93},${h} ${w * 0.5},${h} Q${w * 0.07},${h} ${w * 0.07},${h * 0.76} Z`} fill={s.warm} {...pen(s)} />
+  </g>
+);
+
+/** Parrilla de carbón con humo; fx "off" = apagada (sin humo ni brasas). */
+const Parrilla: D = ({ style: s, w, h, frame, fx }) => (
+  <g>
+    {fx !== "off" && [0, 1, 2].map((k) => {
+      const y = ((frame * 1.2 + k * 22) % 66) / 66;
+      return <path key={k} d={`M${w * (0.3 + k * 0.2)},${h * (0.36 - y * 0.34)} q${w * 0.05},${-h * 0.04} 0,${-h * 0.08}`} fill="none" stroke={s.groundLine} strokeWidth={s.lineWidth * 0.6} strokeLinecap="round" opacity={0.6 * (1 - y)} />;
+    })}
+    <rect x={w * 0.04} y={h * 0.4} width={w * 0.92} height={h * 0.08} rx={4} fill={s.bgBottom} {...pen(s)} />
+    {Array.from({ length: 7 }).map((_, k) => <path key={k} d={`M${w * (0.1 + k * 0.13)},${h * 0.4} v${h * 0.08}`} {...pen(s, 0.6)} />)}
+    <path d={`M${w * 0.06},${h * 0.48} L${w * 0.18},${h * 0.72} H${w * 0.82} L${w * 0.94},${h * 0.48} Z`} fill={s.ground} {...pen(s)} />
+    {fx !== "off" && [0.3, 0.5, 0.7].map((x, k) => <circle key={k} cx={w * x} cy={h * 0.56} r={w * 0.04} fill={s.warm} opacity={0.6 + 0.4 * Math.abs(Math.sin(frame / 7 + k))} />)}
+    <path d={`M${w * 0.25},${h * 0.72} L${w * 0.15},${h} M${w * 0.75},${h * 0.72} L${w * 0.85},${h}`} {...pen(s, 1.1)} />
+  </g>
+);
+
+/** Aviso luminoso de local: caja de luz con bombillos que titilan alternados, halo y hamburguesa al centro. fx "off": apagado. */
+const AvisoLuminoso: D = ({ style: s, w, h, frame, fx, color, text }) => {
+  const on = fx !== "off";
+  const c = accent(s, color);
+  const n = 14;
+  const bulbs = Array.from({ length: n }).map((_, k) => {
+    const per = 2 * (w + h * 0.78);
+    let d = (k / n) * per;
+    const pt = d < w * 0.94 ? [w * 0.03 + d, h * 0.08] : (d -= w * 0.94) < h * 0.7 ? [w * 0.97, h * 0.08 + d] : (d -= h * 0.7) < w * 0.94 ? [w * 0.97 - d, h * 0.78] : [w * 0.03, h * 0.78 - (d - w * 0.94)];
+    const lit = on && (Math.floor(frame / 6) + k) % 2 === 0;
+    return <circle key={k} cx={pt[0]} cy={pt[1]} r={h * 0.045} fill={lit ? s.warm : s.ground} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.3} />;
+  });
+  const flick = on ? 0.85 + 0.15 * Math.abs(Math.sin(frame / 9)) : 0.2;
+  return (
+    <g>
+      {on && <rect x={-w * 0.08} y={-h * 0.15} width={w * 1.16} height={h * 1.15} rx={h * 0.3} fill={c} opacity={0.16 * flick} />}
+      <path d={`M${w * 0.2},${h * 0.86} V${h} M${w * 0.8},${h * 0.86} V${h}`} {...pen(s, 1.2)} />
+      <rect x={0} y={0} width={w} height={h * 0.86} rx={h * 0.08} fill={s.bgBottom} {...pen(s, 1.2)} />
+      <rect x={w * 0.07} y={h * 0.17} width={w * 0.86} height={h * 0.52} rx={h * 0.06} fill={c} opacity={0.22 * flick} stroke={c} strokeWidth={s.lineWidth * 0.6} />
+      {text ? (
+        <text x={w / 2} y={h * 0.43} textAnchor="middle" dominantBaseline="central" fontFamily={font.display} fontWeight={800} fontSize={h * 0.36} fill={s.warm} opacity={flick} style={{ textTransform: "uppercase" }}>{text}</text>
+      ) : <g transform={`translate(${w * 0.5 - h * 0.32} ${h * 0.2}) `} opacity={flick}>
+        <path d={`M0,${h * 0.2} Q0,0 ${h * 0.32},0 Q${h * 0.64},0 ${h * 0.64},${h * 0.2} Z`} fill={s.warm} />
+        <rect x={-h * 0.02} y={h * 0.23} width={h * 0.68} height={h * 0.08} rx={h * 0.04} fill={c} />
+        <path d={`M0,${h * 0.34} H${h * 0.64} Q${h * 0.64},${h * 0.44} ${h * 0.32},${h * 0.44} Q0,${h * 0.44} 0,${h * 0.34} Z`} fill={s.warm} />
+      </g>}
+      {bulbs}
+    </g>
+  );
+};
+
+/** Silla de bistró de perfil. */
+const Silla: D = ({ style: s, w, h, color }) => (
+  <g>
+    <path d={`M${w * 0.15},0 V${h * 0.55}`} {...pen(s, 1.3)} />
+    <rect x={w * 0.1} y={h * 0.5} width={w * 0.8} height={h * 0.08} rx={4} fill={accent(s, color)} {...pen(s)} />
+    <path d={`M${w * 0.15},${h * 0.58} L${w * 0.1},${h} M${w * 0.85},${h * 0.58} L${w * 0.9},${h}`} {...pen(s, 1.2)} />
+    <path d={`M${w * 0.15},${h * 0.12} H${w * 0.4}`} {...pen(s, 1.1)} />
+  </g>
+);
+
+/** Mesa con dos sillas patas arriba encima: local que todavía no abre o no tiene clientes. */
+const MesaSillas: D = ({ style: s, w, h, color }) => {
+  const chair = (x: number, flip: number) => (
+    <g transform={`translate(${x} ${h * 0.42}) scale(${flip} -1)`}>
+      <path d={`M${-w * 0.2},${-h * 0.02} V${h * 0.3}`} {...pen(s, 1.5)} />
+      <rect x={-w * 0.24} y={-h * 0.03} width={w * 0.42} height={h * 0.06} rx={4} fill={accent(s, color)} {...pen(s)} />
+      <path d={`M${-w * 0.2},${h * 0.03} L${-w * 0.22},${h * 0.42} M${w * 0.15},${h * 0.03} L${w * 0.17},${h * 0.42}`} {...pen(s, 1.4)} />
+    </g>
+  );
+  return (
+    <g>
+      {chair(w * 0.3, 1)}
+      {chair(w * 0.7, -1)}
+      <ellipse cx={w / 2} cy={h * 0.47} rx={w * 0.48} ry={h * 0.05} fill={s.bgTop} {...pen(s)} />
+      <path d={`M${w / 2},${h * 0.52} V${h * 0.96}`} {...pen(s, 1.4)} />
+      <path d={`M${w * 0.3},${h} L${w / 2},${h * 0.93} L${w * 0.7},${h}`} fill="none" {...pen(s)} />
+    </g>
+  );
+};
+
+/** Pin de mapa que late (anillos en el suelo). */
+const PinMapa: D = ({ style: s, w, h, frame, color }) => {
+  const c = accent(s, color);
+  return (
+    <g>
+      {[0, 1].map((r) => {
+        const q = ((frame / 30 + r * 0.5) % 1);
+        return <ellipse key={r} cx={w / 2} cy={h * 0.97} rx={w * (0.2 + q * 0.9)} ry={h * (0.05 + q * 0.18)} fill="none" stroke={c} strokeWidth={s.lineWidth * 0.5} opacity={1 - q} />;
+      })}
+      <path d={`M${w / 2},${h * 0.95} C${w * 0.1},${h * 0.55} 0,${h * 0.38} 0,${h * 0.36} A${w / 2},${w / 2} 0 1 1 ${w},${h * 0.36} C${w},${h * 0.38} ${w * 0.9},${h * 0.55} ${w / 2},${h * 0.95} Z`} fill={c} {...pen(s)} />
+      <circle cx={w / 2} cy={h * 0.36} r={w * 0.18} fill={s.bgTop} />
+    </g>
+  );
+};
+
 const Secador: D = ({ style: s, w, h, color, frame }) => (
   <g>
     {/* secador de casco de salón: casco, brazo, asiento */}
@@ -339,4 +465,11 @@ export const OFICIO = {
   puerta: def(Puerta, 0.5, 0.36, "fondo"),
   letrero: def(Letrero, 3, 0.06, "fondo"),
   secador: def(Secador, 0.85, 0.28),
+  reja: def(Reja, 1.6, 0.36, "frente"),
+  hamburguesa: def(Hamburguesa, 1.3, 0.1),
+  parrilla: def(Parrilla, 1.4, 0.2),
+  "aviso-luminoso": def(AvisoLuminoso, 2.2, 0.13, "fondo"),
+  silla: def(Silla, 0.55, 0.15),
+  "mesa-sillas": def(MesaSillas, 1.1, 0.26),
+  "pin-mapa": def(PinMapa, 0.7, 0.1),
 } satisfies Record<(typeof OFICIO_NAMES)[number], ItemDef>;

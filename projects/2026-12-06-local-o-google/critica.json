@@ -1,0 +1,140 @@
+{
+ "rondas": [
+  {
+   "linea_mas_debil": "\"Parece fácil. No lo es.\" — Promete complejidad y tensión, pero inmediatamente da paso a dos obviedades simétricas sobre la calle vs. internet que cualquier espectador ya anticipa.",
+   "lo_mejor": "El formato F11 en 2.ª persona con dilema A/B serializado: rompe por fin el molde de \"historia emotiva de un dueño en 3.ª persona\", tiene duración ideal y plantea una marca anfitriona que no suena a anuncio.",
+   "lo_predecible": [
+    "Desde \"Opción A: el local\" y \"Opción B: internet\", el espectador adivina al instante la comparación (\"calle vs. gente buscando\") y nota que el guion empuja hacia la B.",
+    "En la bisagra (\"Una se ve desde el primer día. La otra sigue trabajando cuando cierras la reja.\"), la conclusión está cantada: el remate de \"trabaja cuando cierras\" es el cliché clásico para justificar la opción digital.",
+    "En la parte de situación (\"Acabas de abrir tu arepera. Buena masa, buen queso… *cero* clientes.\"), se intuye de inmediato que viene la dicotomía tradicional físico vs. digital."
+   ],
+   "puntajes": {
+    "emocion": {
+     "nota": 3,
+     "por_que": "Se entiende lo que está en juego (\"en tres meses nadie sabrá que existes\", \"*cero* clientes\"), pero el desarrollo es explicativo y simétrico (\"Todo el que pase...\", \"Todo el que busque...\"), sin escalar hacia un clímax de angustia o dilema real."
+    },
+    "especificidad": {
+     "nota": 3,
+     "por_que": "Aporta objetos y montos concretos (\"dos millones de pesos\", \"arepera\", \"letrero de luz\", \"Google Maps\", \"cierras la reja\"), pero la bisagra cae en generalidades (\"cuánta gente camina\", \"cuánta gente ya te está buscando\") y faltan sensaciones físicas del negocio o contexto de lugar."
+    },
+    "gancho": {
+     "nota": 3,
+     "por_que": "Tiene cifra y amenaza (\"Tienes dos millones de pesos y una sola regla... Elige mal, y en tres meses nadie sabrá que existes\"), pero carece de imagen dibujable en 0-3 s (\"una cosa\", \"nadie sabrá que existes\" son abstractos) y no abre con pregunta ni paradoja."
+    },
+    "marca": {
+     "nota": 4,
+     "por_que": "Entra de forma orgánica como anfitriona del reto (\"En la parte dos hago las cuentas con números reales. Y te digo cuál elegiría yo.\") sin vender servicios, aunque su sesgo hacia la opción B se nota antes de tiempo en \"sigue trabajando cuando cierras la reja\"."
+    },
+    "novedad": {
+     "nota": 4,
+     "por_que": "Cambia 4 ejes frente a los 3 F01 anteriores (formato F11, 2.ª persona, tono desafiante, protagonista en \"tú\") e introduce el recurso inédito de serie con votación en comentarios; no llega a 5 porque el conflicto de fondo (local físico vs. internet) sigue cerca del registro previo."
+    },
+    "ritmo": {
+     "nota": 4,
+     "por_que": "El texto completo ronda ~152 palabras (dentro de 45-70 s) con frases cortas y visuales en la bisagra (\"Parece fácil. No lo es.\"), aunque las enumeraciones de Opción A y B se alargan a 15-16 palabras y repiten estructura (\"Todo el que...\")."
+    },
+    "sorpresa": {
+     "nota": 2,
+     "por_que": "No hay ningún giro inesperado ni dato que rompa el pronóstico: tras \"Parece fácil. No lo es.\", el guion entrega exactamente la dicotomía previsible entre tráfico peatonal y búsqueda en Maps, dejando el desenlace obvio inclinado a B."
+    }
+   },
+   "reescrituras": [
+    {
+     "original": "Tienes dos millones de pesos y una sola regla: solo puedes gastarlos en *una* cosa.\nElige mal, y en tres meses nadie sabrá que existes.",
+     "por_que": "Convierte un arranque abstracto en una imagen dibujable en 0-3 s (billetes sobre el mesón, plancha fría), conserva las cifras originales sin inventar datos y cierra con pregunta abierta.",
+     "propuesta": "Tienes dos millones en efectivo sobre el mesón y la plancha fría.\nSi los gastas mal hoy, en tres meses bajas la reja. ¿Dónde los pones?"
+    },
+    {
+     "original": "Parece fácil. No lo es.\nLa A depende de cuánta gente camina por tu cuadra.\nLa B depende de cuánta gente ya te está buscando… y todavía no te encuentra.",
+     "por_que": "Ataca la falta de sorpresa exponiendo en voz alta el sesgo evidente hacia internet e introduce una desventaja real en B para que la elección sea un dilema honesto y no una trampa obvia.",
+     "propuesta": "Suena obvio elegir internet, ¿cierto? Ahí está la trampa.\nCon la A llenas mesas el sábado si tu calle tiene paso; con la B compras visibilidad, pero sin reseñas ni fotos reales compites contra veinte más."
+    },
+    {
+     "original": "Opción *A*: el local. Letrero de luz, mesas nuevas, una fachada que se vea desde la esquina.\nTodo el que pase por tu calle va a voltear a mirar.",
+     "por_que": "Mejora especificidad sensorial (olor a masa asada) y ritmo oral, reemplazando una promesa vaga (\"voltear a mirar\") por una acción concreta de compra (\"entra\").",
+     "propuesta": "Opción *A*: la calle. Aviso luminoso, pintura fresca y mesas afuera.\nEl que pase por la acera huele la masa asada y entra."
+    }
+   ],
+   "veredicto": "No aprueba (promedio 3,29/5 y Sorpresa en 2): el cambio de formato a dilema A/B en 2.ª persona es un acierto necesario, pero el guion se queda en una comparación previsible con sesgo evidente hacia la opción digital y sin imagen potente en los primeros 3 segundos.",
+   "promedio": 3.29,
+   "aprobado": false,
+   "modelo": "gemini-4-hydrogen-medium",
+   "uso_gemini": {
+    "input_tokens": 21023,
+    "output_tokens": 5207,
+    "thinking_tokens": 3850,
+    "cache_read_tokens": 0,
+    "total_tokens": 26230
+   },
+   "ronda": 1
+  },
+  {
+   "linea_mas_debil": "\"Suena obvio elegir la B, ¿cierto? Ahí está la trampa.\" — Asume que el espectador eligió Google Maps para una arepera de barrio (cuando lo intuitivo es el aviso en la calle) y telegrafía el giro con una frase hecha de consultor.",
+   "lo_mejor": "La imagen inicial (\"Tienes dos millones en efectivo sobre el mesón. Y la plancha fría.\") y la línea bisagra (\"Una de las dos te llena el sábado. La otra te llena el martes.\"), que condensa el dilema comercial sin sonar a clase teórica.",
+   "lo_predecible": [
+    "En el bloque de Opción A y Opción B: al plantear un dilema binario en un canal de marketing/tecnología, el espectador intuye de inmediato que ambas opciones tienen un defecto y que la respuesta real será un punto medio o un orden específico.",
+    "En la bisagra (\"Suena obvio elegir la B, ¿cierto? Ahí está la trampa.\"): anuncia explícitamente que viene una objeción y la crítica a \"una ficha sin reseñas\" es el argumento estándar de cualquier video de marketing local.",
+    "En el cierre (\"¿A o B? Escríbelo en los comentarios. En la parte dos...\"): se adivina desde la mitad del video que no va a resolver el problema aquí y que terminará pidiendo comentarios para inflar interacción."
+   ],
+   "puntajes": {
+    "emocion": {
+     "nota": 3,
+     "por_que": "Se entiende lo que está en juego desde el inicio (\"en tres meses bajas la reja\"), pero la tensión cae en el tramo central expositivo (\"Opción A... Opción B...\") y se corta en seco con un CTA genérico (\"Escríbelo en los comentarios\") en lugar de escalar hasta un clímax."
+    },
+    "especificidad": {
+     "nota": 3,
+     "por_que": "Tiene buenos objetos y sensaciones (\"plancha fría\", \"huele el queso derretido\", \"reja abajo\"), pero cae en generalidades en \"Buena masa, buen queso… *cero* clientes\" y rompe la lógica de los \"dos millones\" en la Opción B (\"Tu ficha en Google Maps, fotos, horario y un botón para pedir\" no explica en qué se gasta ese dinero)."
+    },
+    "gancho": {
+     "nota": 4,
+     "por_que": "Cumple con imagen dibujable (\"dos millones en efectivo sobre el mesón. Y la plancha fría.\"), amenaza de pérdida y pregunta en el segundo gancho (\"en tres meses bajas la reja. ¿Dónde los pones?\"), aunque \"bajar la reja en tres meses\" roza el lugar común."
+    },
+    "marca": {
+     "nota": 4,
+     "por_que": "No suena a anuncio ni se pone como heroína; la voz anfitriona entra al final con criterio propio (\"En la parte dos hago las cuentas con números reales. Y te digo cuál elegiría yo.\") sin romper el dilema."
+    },
+    "novedad": {
+     "nota": 4,
+     "por_que": "Cambia al menos 3 ejes frente a los tres F01 anteriores en 3.ª persona y tono emotivo: pasa a F11 (elección A/B serializada), 2.ª persona y tono desafiante, aunque repite el entorno de comida de barrio (similar al panadero)."
+    },
+    "ritmo": {
+     "nota": 4,
+     "por_que": "Frases cortas, visuales y dentro de la duración objetivo (~152 palabras, ~55-60 s), aunque la línea \"Una ficha sin reseñas es un local con la reja abajo: aparece, pero nadie entra.\" (15 palabras) y el cierre de 15 palabras se sienten ligeramente más cargados que el resto."
+    },
+    "sorpresa": {
+     "nota": 3,
+     "por_que": "El giro de \"Suena obvio elegir la B, ¿cierto? Ahí está la trampa\" se intuye desde que se presentan A y B, y la pieza cierra sin entregar un dato o quiebre inesperado que no pueda predecirse."
+    }
+   },
+   "reescrituras": [
+    {
+     "original": "Acabas de abrir tu arepera. Buena masa, buen queso… *cero* clientes.",
+     "por_que": "Sube especificidad y emoción: cambia adjetivos planos (\"buena\", \"buen\") por una imagen sensorial y una escena visual concreta de local vacío.",
+     "propuesta": "Acabas de abrir tu arepera. Huele a maíz tostado y queso fundido… pero las sillas siguen patas arriba."
+    },
+    {
+     "original": "Opción *B*: el celular. Tu ficha en Google Maps, fotos, horario y un botón para pedir.",
+     "por_que": "Sube especificidad y coherencia con los dos millones del gancho: una ficha en Google Maps es gratuita, por lo que sin pauta o producción no se entiende en qué se invierte el efectivo.",
+     "propuesta": "Opción *B*: el celular. Pauta local, fotos que abran el apetito, ficha en Google Maps y botón para pedir."
+    },
+    {
+     "original": "Suena obvio elegir la B, ¿cierto? Ahí está la trampa.",
+     "por_que": "Sube sorpresa y tensión: deja de asumir que el espectador eligió B y evita anunciar \"la trampa\" de forma predecible, devolviendo el riesgo al dinero sobre el mesón.",
+     "propuesta": "Parece que una anula a la otra. Pero si inviertes el orden, quemas los dos millones."
+    }
+   ],
+   "veredicto": "Buen cambio de formato, punto de vista y gancho visual, pero no aprueba (3,57/5) porque el tramo medio se vuelve expositivo, la Opción B no justifica el gasto de los dos millones y el giro se telegrafía antes de tiempo.",
+   "promedio": 3.57,
+   "aprobado": false,
+   "modelo": "gemini-4-hydrogen-medium",
+   "uso_gemini": {
+    "input_tokens": 21034,
+    "output_tokens": 5807,
+    "thinking_tokens": 4544,
+    "cache_read_tokens": 0,
+    "total_tokens": 26841
+   },
+   "ronda": 2
+  }
+ ]
+}

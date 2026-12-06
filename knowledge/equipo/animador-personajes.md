@@ -11,6 +11,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **El oficio manda la acción:** antes de sentar a alguien, ¿quién se sienta en la vida real? Silla del oficio (`chair: "barberia"`), el protagonista trabaja (pose `cut`), el cliente se sienta con `cape`.
 - **Lo que suena se mueve:** puerta → alguien entra caminando; llamada → saca el celular en la palabra; vibración → `shake` (ver `knowledge/sonido-efectos.md`).
 - **Composiciones descritas por Diego:** pedir o usar foto de referencia; resolvió en un intento lo que la descripción no.
+- **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? ≤ 50 % de poses de frente: usa 3/4 y perfil (`facing`) en diálogos, caminatas y reacciones; nunca la misma pose + orientación 3 escenas seguidas. El acento de marca en el personaje va en un solo detalle (prenda o accesorio), no en todo.
 
 ## Lecciones
 - 2026-12-05, prueba-plantilla (feedback de Diego): "la animación de los personajes es muy mala". El stickman de líneas finas solo cambiaba de pose, sin anticipación, sin peso, sin manos ni boca sincronizada, con cuerpo invisible. Regla nueva: personaje con volumen (cabeza grande, torso relleno, extremidades gruesas con manos), actuación con los 12 principios y boca sincronizada a la voz. Ver knowledge/animacion-personajes.md.

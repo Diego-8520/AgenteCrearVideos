@@ -28,6 +28,7 @@ Revisa `knowledge/qa-checklist.md` completo; lo mínimo:
 - Legibilidad: texto grande (≥ 60 px en vertical), contraste suficiente, ≤ 7 palabras en pantalla a la vez además del subtítulo.
 - Ritmo: algo cambia al menos cada ~3 s; no hay "diapositivas" estáticas; la cámara se mueve suave.
 - Coherencia: personaje y estilo iguales en todo el video; colores de marca correctos en CTA; handle y CTA correctos.
+- **Doble criterio** (`knowledge/marca-firma.md`): ¿se reconoce la marca sin que ahogue el contenido? ¿se sostiene interés, claridad y variedad frente a los anteriores y dentro del video? El juez visual lo puntúa como `equilibrio_marca` y `variedad_interna`. Fallas recurrentes que bloquean la entrega (no son pulido): poses frontales repetidas, exteriores que parecen interiores, placas idénticas, saturación cromática.
 - Gancho: el primer cuadro (0 s) ya comunica algo — muchas plataformas lo usan de portada.
 Para dudas de sincronía, extrae cuadros en tiempos exactos de palabras de `voz.json`: `ffmpeg -ss <t> -i video.mp4 -frames:v 1 f.png`.
 

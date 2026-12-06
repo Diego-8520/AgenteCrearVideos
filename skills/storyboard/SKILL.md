@@ -31,12 +31,19 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
 - Ninguna plantilla > 40 % de las escenas; ≥ 4 plantillas; algo cambia cada ≤ 3 s (pose, popup, cámara o corte); alterna transiciones.
 - Personajes con `outfit` y `hold` del oficio (`knowledge/animacion-personajes.md`).
 
+## Marca como firma y variedad interna (2026-12-06, `knowledge/marca-firma.md`)
+- **Acento escaso:** el acento vive en UI, señalización, énfasis, llamadas, transiciones y firma; datos, contexto y escenas narrativas respiran (luz de contexto en `grade`: `warm`, `cold`, `muted`; no todo `signal`).
+- **Placas por función:** cada popup de texto lleva `role` (`enfasis` escaso, `dato`, `contexto`, `llamada`, `transicion`); ningún molde > 50 %; sellos inclinados máx. 2 (o `rotate` distinto); nunca dos escenas seguidas de palabra centrada.
+- **Poses y ángulos:** ≤ 50 % de poses `facing: front`; nunca la misma pose + orientación 3 escenas seguidas; 1-2 planos en `picado`/`contrapicado`.
+- **Exteriores abiertos:** `fachada-*`/calle entran en general o conjunto, sin `dim` > 0,35.
+- **Tensión e intriga:** escalones por acto (densidad, escala y luz suben hacia el clímax), un respiro antes del giro; ninguna placa ni imagen adelanta la respuesta de una comparación antes de la voz.
+
 ## Locaciones y planos (2026-12-06)
 - **Locación:** `set: { "preset": "<receta>", "wall": ..., "floor": ..., "width": 1-3, "items": [...], "remove": [...] }`. Recetas: oficios (`panaderia, barberia, cafeteria, consultorio, taller, restaurante, salon-belleza, tienda-ropa`), `fachada-<oficio>` y conceptuales (`vacio, plano-tecnico, mapa, interior-chip, sala-servidores, hogar, ciudad-red`). En una locación con receta, `x` de personajes y piezas va en anchos de cuadro (0..width).
 - **Planos:** `shot: { type, subject, angle?, side? }` o cortes internos `shots: [{ at, type, subject, change: corte|barrido|zoom }]`. Tipos: `general, conjunto, entero, americano, medio, primer-plano, detalle` (sobre una pieza = inserto nítido), `sobre-hombro, pov`. `angle`: `picado`/`contrapicado`. El sujeto es un id de personaje, un id de pieza o el nombre de una pieza de la receta.
 - **Explicativos sin personajes:** plantilla `objects` con `props.items` (piezas con id, `fx`: pulse/blink/spin/emit/shake/glow/off), `props.links` y `props.callouts`. Ver `engine/src/scenes/objects.tsx`.
 - **Transiciones:** `iris` y `match` usan `focus: {x, y}` (fracción del cuadro donde está el sujeto).
-- Reglas de gramática: bitácora del editor; el lint avisa planos repetidos, < 4 tipos, locación sin general.
+- Reglas de gramática: bitácora del editor; el lint avisa planos repetidos, < 4 tipos, locación sin general, y los avisos de firma (poses frontales, placas idénticas, acento saturado, exteriores cerrados).
 
 ```json
 { "id": "s4", "template": "objects", "set": { "preset": "hogar", "remove": ["router"] },

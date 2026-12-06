@@ -21,8 +21,8 @@ export const getItem = (name: string): ItemDef | undefined => (ITEMS as Record<s
  */
 export const ItemNode: React.FC<{
   name: string; x: number; y: number; hPx: number; style: VisualStyle; frame: number;
-  fx?: ItemFx; color?: string; flip?: boolean; appear?: number;
-}> = ({ name, x, y, hPx, style, frame, fx, color, flip, appear }) => {
+  fx?: ItemFx; color?: string; flip?: boolean; appear?: number; text?: string;
+}> = ({ name, x, y, hPx, style, frame, fx, color, flip, appear, text }) => {
   const d = getItem(name);
   if (!d) {
     if (frame === 0) console.warn(`[sets] pieza desconocida: ${name}`);
@@ -46,7 +46,7 @@ export const ItemNode: React.FC<{
           const p = ((frame / 30 + i / 3) % 1);
           return <circle key={i} cx={w / 2} cy={h / 2} r={Math.max(w, h) * (0.5 + p)} fill="none" stroke={style.palette[0]} strokeWidth={style.lineWidth * 0.5} opacity={1 - p} />;
         })}
-      <Draw style={fx === "off" ? { ...style, palette: style.palette.map(() => style.ground), warm: style.ground } : style} w={w} h={h} frame={frame} fx={fx} color={color === "warm" ? style.warm : color === "cold" ? style.cold : resolveColor(color)} />
+      <Draw style={fx === "off" ? { ...style, palette: style.palette.map(() => style.ground), warm: style.ground } : style} w={w} h={h} frame={appear === undefined ? frame : frame - appear} fx={fx} text={text} color={color === "warm" ? style.warm : color === "cold" ? style.cold : resolveColor(color)} />
     </g>
   );
 };

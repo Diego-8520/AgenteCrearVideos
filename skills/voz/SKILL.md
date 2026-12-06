@@ -44,3 +44,5 @@ La voz de la marca es fija (Diego aprobó es-US-AlonsoNeural +20 %, fx natural: 
 | Desafiante | `energico` | cortas | golpes en las preguntas |
 
 Regla: no repetir el mismo `--mood` dos videos seguidos (anótalo en tu bitácora en la lección del video).
+
+**Dinámica con la pantalla (2026-12-06, `knowledge/marca-firma.md` §5):** tras el storyboard, regenera `musica.py` para que siga los actos (escalones + respiros antes de los giros). Las pausas de voz (`[pausa]`) caen en los giros y contrastes, no repartidas parejo; los acentos sonoros marcan transiciones y revelaciones sin tapar la voz. Una cama plana de principio a fin es falla.

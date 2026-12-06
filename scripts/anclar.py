@@ -70,6 +70,8 @@ def main() -> None:
                 at(c["say"])
         for p in sc.get("popups", []):
             at(p)
+        if isinstance(sc.get("signature"), dict):
+            at(sc["signature"])
         pr = sc.get("props", {})
         if pr.get("shakes"):  # el celular vibra: [{"word": "vibra"}] → [s]
             pr["shakes"] = [(lambda o: (at(o), o["at"])[1])(dict(x)) if isinstance(x, dict) else x for x in pr["shakes"]]
@@ -83,6 +85,11 @@ def main() -> None:
                 at(it)
         for m in pr.get("messages", []):
             at(m)
+        # planos (shots), conexiones, rótulos y piezas de objects/set también aceptan "word"
+        for lst in (sc.get("shots", []), pr.get("links", []), pr.get("callouts", []), pr.get("items", []), (sc.get("set") or {}).get("items", [])):
+            for o in lst:
+                if isinstance(o, dict):
+                    at(o)
         # efectos de sonido: {"name": "vibracion", "word": "vibra"} → {"src": "audio/sfx/vibracion.wav", "at": …}
         sfx = []
         for s in sc.get("sfx", []):

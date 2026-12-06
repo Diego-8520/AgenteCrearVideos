@@ -56,7 +56,7 @@ export const Wall: React.FC<{ kind: WallKind; style: VisualStyle; W: number; hor
       {kind === "franja" && (
         <g>
           <rect x={0} y={horizon * 0.62} width={W} height={horizon * 0.38} fill={s.ground} opacity={0.7} />
-          <path d={`M0,${horizon * 0.62} H${W}`} stroke={s.palette[0]} strokeWidth={s.lineWidth * 0.8} />
+          <path d={`M0,${horizon * 0.62} H${W}`} stroke={s.warm} strokeWidth={s.lineWidth * 0.8} />
         </g>
       )}
       <rect x={0} y={horizon - 14} width={W} height={14} fill={s.ground} />
@@ -70,7 +70,7 @@ export const Floor: React.FC<{ kind: FloorKind; style: VisualStyle; W: number; H
   if (kind === "ninguno") return null;
   return (
     <g>
-      <rect x={0} y={horizon} width={W} height={H - horizon} fill={s.ground} />
+      <rect x={0} y={horizon} width={W} height={H - horizon} fill={s.floor ?? s.ground} />
       {kind === "damero" &&
         Array.from({ length: Math.ceil((H - horizon) / 60) }, (_, r) =>
           Array.from({ length: Math.ceil(W / 60) }, (_, c) => ((r + c) % 2 ? <rect key={`${r}-${c}`} x={c * 60} y={horizon + r * 60} width={60} height={60} fill={s.bgTop} opacity={0.35} /> : null)),

@@ -1,11 +1,11 @@
 import type React from "react";
 import type { VisualStyle } from "../../styles";
 
-export type ItemFx = "pulse" | "blink" | "spin" | "emit" | "shake" | "glow" | "off";
+export type ItemFx = "pulse" | "blink" | "spin" | "emit" | "shake" | "glow" | "off" | "close" | "open" | "half";
 export type Layer = "fondo" | "medio" | "frente";
 
 /** Dibuja la pieza en la caja (0,0)-(w,h), apoyada en y = h. `frame` viene de useCurrentFrame(). */
-export type ItemProps = { style: VisualStyle; w: number; h: number; frame: number; fx?: ItemFx; color?: string };
+export type ItemProps = { style: VisualStyle; w: number; h: number; frame: number; fx?: ItemFx; color?: string; text?: string };
 
 export type ItemDef = {
   draw: React.FC<ItemProps>;

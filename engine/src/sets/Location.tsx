@@ -3,6 +3,7 @@ import type { VisualStyle } from "../styles";
 import { getItem, ItemNode, type Layer } from "./items";
 import type { PlacedItem, ResolvedSet } from "./presets";
 import { Floor, Wall } from "./walls";
+import { AMBIENTES, conAmbiente, resolveColor } from "../styles";
 
 export type Box = { x: number; y: number; w: number; h: number };
 
@@ -36,7 +37,9 @@ export const Location: React.FC<{
   layers?: Layer[]; offset?: (layer: Layer) => { x: number; y: number };
 }> = ({ spec, style: base, frame, fps, W, H, layers = ["fondo", "medio", "frente"], offset }) => {
   // contorno de piezas más visible que la línea de escenario (legibilidad en celular)
-  const s = { ...base, groundLine: mix(base.groundLine, base.ink, 0.3) };
+  const amb = spec.ambiente ? AMBIENTES[spec.ambiente] : undefined;
+  const sa = conAmbiente(base, spec.ambiente);
+  const s = { ...sa, groundLine: mix(sa.groundLine, sa.ink, 0.3) };
   const locW = spec.width * W;
   const horizon = spec.horizon * H;
   const fid = `blur-${React.useId().replace(/:/g, "")}`;
@@ -46,9 +49,12 @@ export const Location: React.FC<{
     spec.items.map((it, k) => {
       const b = itemBox(it, spec, W, H);
       if (!b || b.layer !== l) return null;
-      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} />;
+      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />;
     });
   const top = H * 0.18;
+  // luz de contexto (no el acento de marca): el exterior respira con cielo propio; la marca queda en el letrero
+  const sky = { warm: amb?.cieloAbajo ?? resolveColor("warm") ?? s.ground, cold: amb?.cieloArriba ?? resolveColor("cold") ?? s.ground };
+  const kSky = amb?.cieloArriba ? 0.62 : 0.3;
   return (
     <g>
       <defs>
@@ -57,11 +63,29 @@ export const Location: React.FC<{
       </defs>
       {layers.includes("fondo") && (
         <g transform={`translate(${o("fondo").x} ${o("fondo").y})`}>
+          {spec.outdoor && (
+            // exterior que se lee abierto: cielo más claro que el fondo, sol difuso y siluetas de edificios lejanos
+            <g>
+              <defs>
+                <linearGradient id={`${cid}-sky`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor={mix(base.bgTop, sky.cold, kSky)} />
+                  <stop offset="1" stopColor={mix(base.bgTop, sky.warm, kSky + 0.05)} />
+                </linearGradient>
+              </defs>
+              <rect x={0} y={-H} width={locW} height={top + H} fill={`url(#${cid}-sky)`} />
+              <circle cx={locW * 0.78} cy={top - H * 0.07} r={H * 0.05} fill={mix(base.bgTop, sky.warm, 0.85)} opacity={0.75} />
+              <circle cx={locW * 0.78} cy={top - H * 0.07} r={H * 0.1} fill={mix(base.bgTop, sky.warm, 0.7)} opacity={0.25} />
+              {Array.from({ length: Math.ceil(locW / 150) + 1 }, (_, k) => {
+                const h = H * (0.03 + ((k * 37) % 5) * 0.012);
+                return <rect key={`sk${k}`} x={k * 150 - 20} y={top - h} width={130} height={h} fill={mix(base.bgTop, sky.cold, 0.35)} opacity={0.8} />;
+              })}
+            </g>
+          )}
           {spec.outdoor && spec.wall !== "ninguna" && (
             <g>
               <rect x={0} y={top} width={locW} height={horizon - top} fill={s.ground} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.7} />
               {Array.from({ length: Math.ceil(locW / 120) }, (_, k) => (
-                <path key={k} d={`M${k * 120},${top} h120 l-18,${H * 0.05} h-84 z`} fill={k % 2 ? s.warm : s.bgTop} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.4} />
+                <path key={k} d={`M${k * 120},${top} h120 l-18,${H * 0.05} h-84 z`} fill={k % 2 ? mix(s.bgTop, sky.warm, 0.55) : s.bgTop} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.4} />
               ))}
             </g>
           )}
@@ -74,6 +98,16 @@ export const Location: React.FC<{
               <Wall kind={spec.wall} style={s} W={locW} horizon={horizon + H} H={spec.conceptual ? 2 * H : horizon + H} top={-H} />
             )}
           </g>
+          {amb && !spec.outdoor && !spec.conceptual && (
+            <g style={{ mixBlendMode: "screen" }}>
+              <defs>
+                <radialGradient id={`${cid}-luz`}><stop offset="0" stopColor={amb.luz} stopOpacity={0.55} /><stop offset="1" stopColor={amb.luz} stopOpacity={0} /></radialGradient>
+              </defs>
+              {Array.from({ length: Math.ceil(spec.width) }, (_, k) => (
+                <ellipse key={`luz${k}`} cx={(k + 0.5) * W} cy={horizon * 0.3} rx={W * 0.55} ry={horizon * 0.75} fill={`url(#${cid}-luz)`} />
+              ))}
+            </g>
+          )}
           <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
           {draw("fondo")}
         </g>

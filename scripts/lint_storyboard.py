@@ -8,6 +8,11 @@ Atrapa lo que vuelve plano un video y lo que rompe reglas del equipo, comparando
   ERROR  pieza o receta desconocida, sujeto de plano inexistente
   AVISO  plano repetido > 2 seguidos, < 4 tipos de plano, locación nueva sin plano general,
          misma receta que el video anterior sin cambiar pared/piso/piezas
+  Marca como firma y variedad (knowledge/marca-firma.md):
+  AVISO  poses frontales > 50 %, misma pose+orientación 3 escenas seguidas, sin picado/contrapicado,
+         mismo molde de placa > 50 %, sellos inclinados repetidos, textos sin jerarquía (role),
+         acento en > 70 % de placas o en todo el color script, exterior sin plano abierto,
+         palabra centrada (kinetic/hook/title-card) en escenas seguidas, mismo molde que el video anterior
 
 Uso:  python scripts/lint_storyboard.py projects/X [--src]   (--src revisa storyboard.src.json)
 Sale con código 1 si hay errores.
@@ -109,6 +114,87 @@ def revisar_planos(sc: list[dict], prev: dict | None, err: list, warn: list, ok:
                 warn.append(f"misma receta que el video anterior sin cambiar pared/piso/piezas ({f[0]})")
 
 
+EXTERIOR_KINDS = {"street", "storefront", "city"}
+ACENTO = {None, "", "signal", "accent"}
+
+
+def molde(p: dict) -> tuple:
+    """Forma visual de una placa: tipo, función, tamaño, inclinación y zona vertical."""
+    rot = p.get("rotate", -8 if p.get("kind") == "stamp" and not p.get("role") else 0)
+    return (p.get("kind", "chip"), p.get("role", "-"), round(float(p.get("size", 1)), 1), round(float(rot)), round(float(p.get("y", 0.5)) * 5) / 5)
+
+
+def moldes(sb: dict) -> Counter:
+    return Counter(molde(p) for s in sb.get("scenes", []) for p in s.get("popups") or [] if p.get("text"))
+
+
+def revisar_firma(sb: dict, prev: dict | None, warn: list, ok: list) -> None:
+    """Marca como firma (no cobertura total) + variedad de poses, ángulos, placas y espacios."""
+    sc = sb.get("scenes", [])
+    # poses y orientación
+    poses = [(ps.get("pose", "idle"), ps.get("facing", "front")) for s in sc for c in s.get("characters") or [] for ps in c.get("poses") or [{}]]
+    if poses:
+        fr = sum(1 for _, f in poses if f == "front") / len(poses)
+        (warn if fr > 0.5 else ok).append(f"poses de frente {fr:.0%} (tope 50 %: gira a 3/4 o perfil con facing left/right)")
+    primeras = []
+    for s in sc:
+        cs = s.get("characters") or []
+        primeras.append(((cs[0].get("poses") or [{}])[0].get("pose", "idle"), (cs[0].get("poses") or [{}])[0].get("facing", "front")) if cs else None)
+    for i in range(len(primeras) - 2):
+        a = primeras[i]
+        if a and a == primeras[i + 1] == primeras[i + 2]:
+            warn.append(f"{sc[i]['id']}–{sc[i + 2]['id']}: misma pose y orientación {a} 3 escenas seguidas")
+            break
+    # ángulos de cámara
+    ks = [k for s in sc for k in shots_de(s)]
+    if len(ks) >= 4 and not any(k.get("angle") in ("picado", "contrapicado") for k in ks):
+        warn.append("ningún plano en picado/contrapicado: toda la pieza a la altura de los ojos (usa angle en 1-2 momentos de poder o vulnerabilidad)")
+    # placas
+    ps = [p for s in sc for p in s.get("popups") or [] if p.get("text")]
+    m = moldes(sb)
+    if len(ps) >= 4:
+        top, cnt = m.most_common(1)[0]
+        (warn if cnt / len(ps) > 0.5 else ok).append(f"molde de placa más usado {cnt}/{len(ps)} {top} (tope 50 %)")
+        if not any(p.get("role") for p in ps):
+            warn.append(f"{len(ps)} placas de texto sin role: todas con la misma jerarquía (usa enfasis/dato/contexto/llamada/transicion)")
+        acento = sum(1 for p in ps if p.get("color") in ACENTO and p.get("role") in (None, "enfasis", "llamada") and p.get("kind") != "icon")
+        if acento / len(ps) > 0.7:
+            warn.append(f"acento de marca en {acento}/{len(ps)} placas: el acento pierde fuerza; resérvalo para énfasis y llamadas")
+    sellos = [p for p in ps if p.get("kind") == "stamp" and not p.get("role") and "rotate" not in p]
+    if len(sellos) > 2:
+        warn.append(f"{len(sellos)} sellos con la misma inclinación −8°: la etiqueta inclinada se vuelve muletilla (máx. 2 o varía rotate/role)")
+    # palabra centrada repetida
+    centr = ("kinetic", "hook", "title-card", "quote")
+    for x, y in zip(sc, sc[1:]):
+        if x["template"] in centr and y["template"] in centr:
+            warn.append(f"{x['id']}→{y['id']}: dos escenas seguidas de palabra centrada ({x['template']}, {y['template']})")
+            break
+    # color de marca en el entorno
+    grade = sb.get("grade") or []
+    if len(grade) >= 2 and all(str(g.get("color", "")) in ("signal", "accent") for g in grade):
+        warn.append("todo el color script es el acento de marca: monocromía; usa luces del contexto (warm, cold, muted) y deja el acento a la firma")
+    tintes = [s for s in sc if str((s.get("set") or {}).get("tint", "")) in ("signal", "accent")]
+    if sc and len(tintes) / len(sc) > 0.4:
+        warn.append(f"{len(tintes)}/{len(sc)} escenas con el set teñido del acento: la marca satura el entorno")
+    estilos = Counter(s.get("style") or sb.get("meta", {}).get("style", "marca") for s in sc)
+    if estilos.get("marca-neon", 0) / (len(sc) or 1) > 0.6:
+        warn.append("marca-neon en > 60 % de escenas: halo de acento permanente; alterna con escenas de luz de contexto")
+    # exteriores que se lean abiertos
+    for s in sc:
+        st = s.get("set") or {}
+        if st.get("kind") in EXTERIOR_KINDS or str(st.get("preset", "")).startswith("fachada"):
+            tipos = {k.get("type") for k in shots_de(s)}
+            if tipos and not tipos & {"general", "conjunto", "entero"}:
+                warn.append(f"{s['id']}: exterior solo en planos cerrados {sorted(tipos)}: abre a general/conjunto para que se lea calle y cielo")
+            if (st.get("dim") or 0) > 0.35:
+                warn.append(f"{s['id']}: exterior con dim {st['dim']}: se lee como interior cerrado (dale luz y aire)")
+    # frente al video anterior
+    if prev and m:
+        mp = moldes(prev)
+        if mp and m.most_common(1)[0][0] == mp.most_common(1)[0][0]:
+            warn.append(f"mismo molde de placa dominante que el video anterior {m.most_common(1)[0][0]}")
+
+
 def anterior(proj: Path) -> dict | None:
     prev = sorted(p for p in (ROOT / "projects").glob("2*/storyboard.json") if p.parent.name < proj.name)
     return json.loads(prev[-1].read_text(encoding="utf-8")) if prev else None
@@ -172,6 +258,7 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> lis
         warn.append("falta look.md del director de arte")
 
     revisar_planos(sc, prev, err, warn, ok)
+    revisar_firma(sb, prev, warn, ok)
 
     # frente al video anterior
     if prev:

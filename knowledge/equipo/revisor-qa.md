@@ -7,8 +7,12 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Juez visual aprobado** (promedio ≥ 4, ningún criterio < 3) además de cero defectos: un video sin errores pero igual al anterior no está listo.
 - **Nunca revisa quien animó.**
 - **Choques típicos que revisar** (confirmados en piloto 2, Laura y barbería): popups cortados en bordes o sobre subtítulos (mirar los cuadros en cada `at` de popup), chips de más de 16–18 caracteres, dos popups en la misma zona sin `until`, popups en y 0,2–0,3 sobre la barra del celular, celular vacío al entrar, LUFS medidos en el MP4.
+- **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? Además de defectos, reporta como falla (no como pulido) las recurrentes: poses frontales repetidas, exteriores que parecen interiores, placas idénticas, saturación cromática. Aprobado exige `equilibrio_marca` y `variedad_interna` ≥ 3 en el juez visual y cero avisos de firma del lint sin justificar.
 
 ## Lecciones
+
+### 2026-12-06 — Fallas recurrentes de marca y variedad bloquean la entrega
+- Diego: poses frontales repetidas, espacios mal resueltos, placas idénticas y saturación cromática se corrigen de raíz. El lint avisa los cuatro; el juez visual suma `equilibrio_marca` y `variedad_interna` (7 criterios, aprobado promedio ≥ 4 y ninguno < 3).
 
 ### 2026-12-05 — Piloto 2 v2
 - QA detectó: popups cortados en bordes, celular salido de cuadro, LUFS +3 por mono→estéreo. Todo corregido antes de entregar.

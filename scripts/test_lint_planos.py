@@ -74,6 +74,41 @@ def test_sujeto_quitado_con_remove():
     assert "ERROR" in niveles(revisar(sb(s)), "sujeto inexistente")
 
 
+def test_placas_identicas_y_acento():
+    pops = [{"at": 0.2 * k, "text": f"t{k}", "kind": "stamp", "y": 0.3} for k in range(5)]
+    s = [esc(0, 0, 3, popups=pops)]
+    r = revisar(sb(s))
+    assert "AVISO" in niveles(r, "molde de placa")
+    assert "AVISO" in niveles(r, "sin role")
+    assert "AVISO" in niveles(r, "acento de marca")
+    assert "AVISO" in niveles(r, "sellos con la misma inclinación")
+
+
+def test_placas_con_jerarquia():
+    roles = ["dato", "contexto", "enfasis", "transicion", "llamada"]
+    pops = [{"at": 0.2 * k, "text": f"t{k}", "role": r, "y": 0.2 + 0.15 * k} for k, r in enumerate(roles)]
+    r = revisar(sb([esc(0, 0, 3, popups=pops)]))
+    assert not niveles(r, "sin role") and not niveles(r, "acento de marca") and "ok" in niveles(r, "molde de placa")
+
+
+def test_poses_frontales_y_angulos():
+    s = [esc(i, 3 * i, 3 * i + 3, shots=[{"at": 0, "type": t}]) for i, t in enumerate(["general", "medio", "primer-plano", "detalle"])]
+    r = revisar(sb(s))
+    assert "AVISO" in niveles(r, "poses de frente")
+    assert "AVISO" in niveles(r, "misma pose y orientación")
+    assert "AVISO" in niveles(r, "picado/contrapicado")
+
+
+def test_color_script_monocromo_y_exterior():
+    s = [esc(0, 0, 3, set={"preset": "fachada-barberia", "dim": 0.5}, shots=[{"at": 0, "type": "medio", "subject": "ana"}])]
+    b = sb(s)
+    b["grade"] = [{"at": 0, "color": "signal"}, {"at": 1, "color": "signal"}]
+    r = revisar(b)
+    assert "AVISO" in niveles(r, "color script es el acento")
+    assert "AVISO" in niveles(r, "exterior solo en planos cerrados")
+    assert "AVISO" in niveles(r, "se lee como interior")
+
+
 if __name__ == "__main__":
     fallas = 0
     for nombre, fn in list(globals().items()):
