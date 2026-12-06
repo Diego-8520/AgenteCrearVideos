@@ -106,7 +106,7 @@ export const SceneSchema = z.object({
   start: z.number(),
   end: z.number(),
   /** Plantilla de escena; ver src/scenes/index.ts. */
-  template: z.enum(["hook", "kinetic", "character", "versus", "list", "stat", "icon", "diagram", "code", "quote", "chart", "cta", "title-card", "image", "phone"]),
+  template: z.enum(["hook", "kinetic", "character", "versus", "list", "stat", "icon", "diagram", "code", "quote", "chart", "cta", "title-card", "image", "phone", "objects"]),
   /** Props específicas de la plantilla (validadas por cada plantilla). */
   props: z.record(z.string(), z.any()).default({}),
   characters: z.array(CharacterSchema).optional(),

@@ -8,7 +8,8 @@ import { CodeBlock } from "../kit/primitives";
 import { Terminal, FollowCTA, EndScreenYouTube } from "../kit/viral";
 import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
-import { SetBackground, Sky, Glow, Vignette, resolveSet } from "../sets";
+import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
+import { ObjectsScene } from "./objects";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
@@ -269,7 +270,7 @@ const Diagram: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
   const { width, height } = useVideoConfig();
   const frame = useCurrentFrame();
   const f = useFormat();
-  const nodes: { id: string; label: string; icon?: string }[] = p.nodes ?? [];
+  const nodes: { id: string; label: string; icon?: string; item?: string }[] = p.nodes ?? [];
   const edges: [string, string, string?][] = p.edges ?? nodes.slice(1).map((n, i) => [nodes[i].id, n.id]);
   const vertical = (p.layout ?? (f.name === "landscape" ? "row" : "column")) === "column";
   const n = Math.max(1, nodes.length);
@@ -303,9 +304,15 @@ const Diagram: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
         const k = interpolate(frame - i * step * 0.6, [0, 12], [0, 1], clamp);
         return (
           <div key={nd.id} style={{ position: "absolute", left: P0.x - 170, top: P0.y - 95, width: 340, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, transform: `scale(${k})` }}>
+            {nd.item && getItem(nd.item) ? (
+              <svg width={200} height={150} style={{ overflow: "visible" }}>
+                <ItemNode name={nd.item} x={100} y={150} hPx={140} style={{ ...style, groundLine: style.ink }} frame={frame} />
+              </svg>
+            ) : (
             <Panel bg={style.bgTop} border={style.palette[i % style.palette.length]} style={{ width: 130, height: 130, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 30 }}>
               <Icon name={nd.icon ?? "Circle"} size={74} color={style.palette[i % style.palette.length]} />
             </Panel>
+            )}
             <div style={{ ...bodyCss(38, style.text), fontWeight: 800, textAlign: "center", textShadow: `0 2px 0 ${style.bgTop}` }}>{nd.label}</div>
           </div>
         );
@@ -519,4 +526,5 @@ export const TEMPLATES: Record<Scene["template"], React.FC<SceneProps>> = {
   "title-card": TitleCard,
   image: ImageScene,
   phone: PhoneScene,
+  objects: ObjectsScene,
 };

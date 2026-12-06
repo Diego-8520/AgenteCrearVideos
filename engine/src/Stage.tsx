@@ -19,6 +19,7 @@ export type StageState = {
   toFrame: (x: number, y: number) => { x: number; y: number; s: number };
 };
 
+const ITEM_MARGIN: Partial<Record<ShotType, number>> = { entero: 3, americano: 2.5, medio: 2, "primer-plano": 1.4, "sobre-hombro": 2, pov: 1.6 };
 const BLEND = 12; // frames de barrido/zoom entre planos (0,4 s)
 
 /** Planos de la escena: `shots` (cortes internos) o `shot` (uno solo). */
@@ -53,6 +54,12 @@ export const useStage = (scene: Scene, chars: Record<string, Box>, extraItems?: 
     if (k.type === "conjunto" && !k.subject) return frameShot(k, unionBox(Object.values(chars)), view);
     const subj = k.subject ? chars[k.subject] ?? items[k.subject] ?? null : null;
     if (k.subject && !subj && frame === 0) console.warn(`[stage] sujeto inexistente: ${k.subject} (escena ${scene.id})`);
+    // una pieza no tiene "cintura" ni "cara": los planos de persona sobre una pieza se encuadran con margen
+    if (subj && k.subject && !chars[k.subject] && ITEM_MARGIN[k.type]) {
+      const m = ITEM_MARGIN[k.type] ?? 2;
+      const box = { x: subj.x - (subj.w * (m - 1)) / 2, y: subj.y - (subj.h * (m - 1)) / 2, w: subj.w * m, h: subj.h * m };
+      return frameShot({ ...k, type: "conjunto" }, box, view);
+    }
     return frameShot(k, subj, view);
   };
   const t = frame / fps;
