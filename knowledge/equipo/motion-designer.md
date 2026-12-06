@@ -3,9 +3,13 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- (se suben aquí las lecciones confirmadas en 2+ videos)
+- **Nunca hex en el storyboard** (principio de marca independiente): popups y `grade` usan tokens (`signal`, `ink`, `muted`, `highlight`…) o semánticos (`danger`, `ok`, `warn`), que la marca puede redefinir en `brand.color`. El lint lo marca como ERROR (2026-12-06: barbería y panadería traían `#ff5a4f` y `#2b3a78`).
+- **Las plantillas siguen la variante visual** (`style`): usa `style.*` en vez de `color.*` de la marca, salvo en plantillas de marca (code, cta, title-card).
+- **Variedad:** ninguna plantilla > 40 % de las escenas y al menos 4 plantillas distintas por video; las explicaciones dentro de un narrativo pueden ir en `style: "marca-ui"`.
 
 ## Lecciones
+
+- 2026-12-06, rediseño: `resolveColor` en `styles.ts` (tokens + semánticos), popups y grade ya los usan. Brechas abiertas: #3 pill de cifra, #4 chips/tachado, #7 tarjetas A/B (F11), #8 mockups UI, #12 gráficas; #13 sets por oficio; #14 revisar `phone` chat en `marca-claro`.
 
 ## Actualizaciones
 

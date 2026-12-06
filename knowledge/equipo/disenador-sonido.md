@@ -3,7 +3,10 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- (se suben aquí las lecciones confirmadas en 2+ videos)
+- **Voz de la marca fija:** es-US-AlonsoNeural, +20 %, fx natural, sin recorte de comas. No cambiar la cadena de voz sin muestra A/B aprobada por Diego.
+- **Sonoridad:** medir LUFS del MP4 final (no solo de voz.mp3): −14 ±1 LUFS, pico < −1 dBTP. La música va a −20 LUFS con `duckTo` 0,2 (no volver a 0,06).
+- **Efectos:** todo sonido que la voz nombra se ancla a su palabra; los efectos de historia quedan 3–6 dB bajo la voz (`sfxGain` 2,0).
+- **Variedad (2026-12-06):** música, pausas y efectos siguen el tono del guion (tabla en `skills/voz`). Nunca el mismo `--mood` dos videos seguidos. Ánimos nuevos: `misterio`, `jugueton`.
 
 ## Lecciones
 - 2026-12-05, prueba-plantilla (feedback de Diego): voz es-CO-GonzaloNeural aprobada "por el momento". Mantener +10 % de velocidad; pendiente música y efectos para dar emoción.

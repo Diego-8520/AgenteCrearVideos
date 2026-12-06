@@ -3,7 +3,9 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
-- (se suben aquí las lecciones confirmadas en 2+ videos)
+- **Duración y densidad** (feedback 2026-12-05): shorts de 45–70 s, 12–20 tomas, algo cambia cada ≤ 3 s, escenas con capas.
+- **Lint antes de renderizar** (2026-12-06): `scripts/lint_storyboard.py` sin errores. En los videos ya hechos marcó `character` al 47-48 % (tope 40 %), tomas de hasta 6,5 s sin cambios, mismo set y variante que el anterior y colores hex.
+- **Anclar a palabras** (`storyboard.src.json` + `anclar.py`), nunca temporizar a mano.
 
 ## Lecciones
 - 2026-12-05, prueba-plantilla (feedback de Diego): "demasiado corto, demasiado sencillo". 17 s y 5 escenas planas. Regla nueva: shorts de 45–70 s, 12–20 tomas, algo cambia cada ≤3 s, escenas con capas (fondo, personaje, pop-ups, texto).

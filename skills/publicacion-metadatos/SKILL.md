@@ -14,6 +14,8 @@ Objetivo: que la persona copie y pegue sin pensar. Todo sale del guion, del `bri
 ## Títulos (3 variantes)
 Curiosidad (abre un hueco), dolor (problema del público), reto/promesa (resultado concreto). ≤ 60 caracteres en YouTube; en TikTok/IG el "título" es la primera línea del texto. Recomienda uno y di por qué.
 
+Los títulos y la portada también rotan: usa el patrón del gancho del video (registro creativo) y no repitas la estructura de título del video anterior ("X perdía N…" tres veces seguidas es plano). Mira `python scripts/registrar_metricas.py --resumen` para elegir qué patrón de título favorecer.
+
 ## Por plataforma (`out/metadatos.md`)
 - **TikTok:** 1–2 líneas + pregunta para comentarios + 3–5 hashtags (mezcla nicho + amplio). Sin enlaces (no son clicables): CTA "link en el perfil".
 - **Instagram Reels:** primera línea gancho, 2–4 líneas de valor, CTA, 3–5 hashtags al final. Texto alternativo breve.
@@ -21,6 +23,13 @@ Curiosidad (abre un hueco), dolor (problema del público), reto/promesa (resulta
 - **YouTube largo:** descripción con resumen (2 líneas iniciales con palabra clave), capítulos `00:00 Título` desde `title-card`/escenas (el primero en 00:00, mínimo 3, ≥ 10 s cada uno), enlace UTM, etiquetas ≤ 500 caracteres.
 - UTM: reemplaza `{red}` (tiktok/instagram/youtube) y `{campana}` (slug del proyecto) en `brand.business.utm`.
 - Declaración de IA: solo si el contenido parece real (personas/hechos realistas). Animación 2D evidente con voz sintética: revisa la política vigente de cada red; en caso de duda, activa la etiqueta (ver `knowledge/plataformas-y-monetizacion.md`).
+
+## Después de publicar (ciclo de aprendizaje)
+A los 2 y a los 7 días, pide a Diego los números de cada red (vistas, retención media %, completado %, likes, comentarios, compartidos, guardados, seguidores ganados) y regístralos:
+```
+python scripts/registrar_metricas.py projects/X --plataforma tiktok --vistas 12400 --retencion 41 --comentarios 45 --dias 7
+```
+Quedan en `projects/X/metricas.json` y en la columna Resultado del registro creativo. `--resumen` agrupa por formato: el investigador lo usa en el siguiente brief y el guionista sabe qué ganchos retienen.
 
 ## Checklist final
 Video final con QA `ok`, miniatura(s), `metadatos.md`, mejor horario sugerido según `brand.json`/`docs` si existe. La persona publica; no publiques tú.

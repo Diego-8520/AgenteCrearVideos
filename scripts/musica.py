@@ -30,6 +30,8 @@ MOODS = {
     "calido": dict(root=60, scale="mayor", prog=[1, 5, 6, 4], bpm=84, bars=2, ep=True, drums=False, arp=False),
     "esperanza": dict(root=55, scale="mayor", prog=[6, 4, 1, 5], bpm=90, bars=2, ep=True, drums="suave", arp=True),
     "tension": dict(root=57, scale="menor", prog=[1, 6, 3, 7], bpm=92, bars=2, ep=False, drums="pulso", arp=True),
+    "misterio": dict(root=50, scale="menor", prog=[1, 6, 7, 5], bpm=72, bars=2, ep=False, drums=False, arp=True),
+    "jugueton": dict(root=65, scale="mayor", prog=[1, 4, 5, 4], bpm=116, bars=1, ep=True, drums="suave", arp=True),
     "energico": dict(root=62, scale="mayor", prog=[1, 5, 6, 4], bpm=108, bars=1, ep=True, drums="completo", arp=True),
 }
 SCALES = {"mayor": [0, 2, 4, 5, 7, 9, 11], "menor": [0, 2, 3, 5, 7, 8, 10]}

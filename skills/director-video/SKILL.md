@@ -10,28 +10,29 @@ No haces todo tú: diriges un equipo de especialistas (`agents/`), cada uno con 
 ## El equipo
 | Rol (agente) | Encárgale |
 |---|---|
-| `investigador` | medir referencias, verificar datos del guion, tendencias y políticas |
-| `guionista` | guion con historia y conexión (`knowledge/narrativa.md`), 3 ganchos |
-| `director-arte` | look desde la marca (estilo `marca` por defecto), muestras fijas |
+| `investigador` | explorador creativo: brief creativo con 3 ángulos, registro creativo, bandeja de referencias, verificar datos |
+| `guionista` | guion del ángulo elegido con caja creativa, proceso divergente y crítico Gemini |
+| `director-arte` | look.md distinto al anterior dentro de la marca, muestras + juez visual |
 | `disenador-sonido` | voz (tts/transcribe), música y efectos, mezcla |
 | `editor-montaje` | storyboard.json alineado a la voz: tomas, ritmo, cámara |
 | `animador-personajes` | actuación de personajes, poses, emociones, mejoras del rig |
 | `motion-designer` | texto, diagramas, UI, pop-ups, transiciones, piezas de marca |
 | `revisor-qa` | QA independiente de cada render (nunca quien animó) |
-| `estratega-publicacion` | títulos, miniaturas, descripción, CTA/UTM, lectura de métricas |
+| `estratega-publicacion` | títulos, miniaturas, descripción, CTA/UTM, registro de métricas tras publicar |
 
-Encargo = mensaje autocontenido: ruta del proyecto, marca, qué entregar, criterios, feedback previo relevante. Lanza en paralelo lo independiente (p. ej. investigador + director-arte mientras el guionista escribe). Para tareas pequeñas puedes hacerlas tú siguiendo la skill del rol.
+Encargo = mensaje autocontenido: ruta del proyecto, marca, qué entregar, criterios, feedback previo relevante.
+
+**Costo primero:** cada agente lanzado arranca en frío y relee su contexto (decenas de miles de tokens). Por defecto **haz tú el trabajo de cada rol siguiendo su skill y su bitácora**; lanza un agente solo para trabajo pesado e independiente (investigación web amplia, `/actualizar-equipo`). Agrupa pasos en un solo comando (`qa_todo.py`, `muestras_estilo.py`) y no abras imágenes que Gemini ya revisó.
 
 ## Flujo
-1. **Brief (control):** marca, plataforma/formato, objetivo, tema, duración (shorts narrativos 45–70 s). Lee `brand.json` y `knowledge/equipo/*.md` (reglas vigentes). Escribe `projects/<AAAA-MM-DD>-<slug>/brief.md`.
-2. **Guion (control):** guionista (+ investigador verifica datos). Revisa contra los 6 ingredientes de `knowledge/narrativa.md` antes de mostrarlo.
-3. **Voz:** diseñador de sonido → `voz.mp3`, `captions.json`, `voz.json`.
-4. **Look (control si es nuevo):** director de arte; por defecto estilo `marca`.
-5. **Storyboard:** editor de montaje; animador y motion designer revisan sus escenas y piden lo que falte al motor.
-6. **Borrador:** `build_project.py --draft`; trabajo por grupos de escenas con `--still`.
-7. **QA:** revisor-qa → corregir → repetir. Preview a la persona (control).
-8. **Final + publicación:** render final, QA final, estratega → `metadatos.md` y miniatura.
-9. **Cierre y aprendizaje:** cada especialista que trabajó anota su lección en su bitácora. El feedback de la persona se registra textual en la bitácora del rol afectado (y en la regla vigente si es explícito).
+1. **Brief (control):** marca, plataforma/formato, objetivo, tema, duración (shorts narrativos 45–70 s). Lee `brand.json` y las reglas del equipo con `python scripts/reglas_equipo.py` (no las bitácoras enteras). Escribe `projects/<AAAA-MM-DD>-<slug>/brief.md`. Luego el **investigador** entrega `brief-creativo.md` (3 ángulos de formatos distintos según `knowledge/registro-creativo.md` y las reglas de variedad; plantilla en `references/brief-creativo.md`). Diego elige el ángulo en este mismo punto de control.
+2. **Guion + look (control):** guionista (+ investigador verifica datos). El guionista escribe el ángulo elegido. Si el formato es F01 (historia de protagonista), revisa contra los 6 ingredientes de `knowledge/narrativa.md`; para otros formatos, contra el molde de `knowledge/formatos.md`. El guionista sigue el proceso divergente de `skills/guion` y corre `scripts/critica_guion.py` (Gemini, a ciegas) antes de que se lo muestres a Diego, con la nota. El investigador anota la fila en `registro-creativo.md`. En paralelo, el director de arte escribe `look.md` (variante distinta a la del video anterior, metáfora, mundo, color script, protagonista con línea `Protagonista: color · accessory · outfit · hold`) y corre `python scripts/muestras_estilo.py projects/X --brand <slug>` (no necesita storyboard). Diego aprueba guion y look en el mismo punto de control.
+3. **Voz y música:** diseñador de sonido → `voz.mp3`, `captions.json`, `voz.json` y `musica.mp3` con el `--mood` del tono del guion (tabla en `skills/voz`; distinto al del video anterior).
+4. **Storyboard:** editor de montaje; animador y motion designer revisan sus escenas y piden lo que falte al motor. Antes de renderizar: `scripts/lint_storyboard.py projects/X` sin errores.
+5. **Borrador:** `build_project.py --draft`; trabajo por grupos de escenas con `--still`.
+6. **QA:** revisor-qa corre `scripts/qa_todo.py projects/X --brand <slug>` (lint + técnico + Gemini defectos + juez visual, un solo comando) → corregir → repetir. Preview a la persona (control).
+7. **Final + publicación:** render final, QA final, estratega → `metadatos.md` y miniatura. Tras publicar (Diego), el estratega registra métricas a los 2 y 7 días con `scripts/registrar_metricas.py`.
+8. **Cierre y aprendizaje:** cada especialista que trabajó anota su lección en su bitácora. El investigador cierra la fila del registro creativo con el resultado del experimento. El feedback de la persona se registra textual en la bitácora del rol afectado (y en la regla vigente si es explícito).
 
 ## Mejora continua
 - Tras cada video: retro breve (qué pidió la persona, qué cambió) → bitácoras.

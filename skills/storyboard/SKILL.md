@@ -25,7 +25,15 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
 7. Transiciones: `cut` es lo normal; `fade/slide/whip/zoom/wipe` solo en cambios de bloque.
 8. Subtítulos: activos por defecto; el motor los oculta en `hook`, `kinetic`, `cta`, `title-card`, `quote` (el texto ya está en pantalla). Fuerza con `props.captions: true/false`.
 
+## Variedad y look (2026-12-06)
+- Sigue el `look.md` del director de arte: `meta.style`, `grade` (color script por acto) y `style` por escena si cambia de variante.
+- Colores solo con tokens (`signal`, `muted`, `danger`, `ok`, `warn`…), nunca hex.
+- Ninguna plantilla > 40 % de las escenas; ≥ 4 plantillas; algo cambia cada ≤ 3 s (pose, popup, cámara o corte); alterna transiciones.
+- Personajes con `outfit` y `hold` del oficio (`knowledge/animacion-personajes.md`).
+
 ## Validar
+Antes de renderizar: `python scripts/lint_storyboard.py projects/X` (sin IA, gratis). Corrige los ERROR; los AVISO se corrigen o se justifican en una línea.
+
 `python scripts/build_project.py projects/X --brand <slug> --only-props` y luego `npx remotion still` de 2–3 escenas clave para revisar composición antes del render completo.
 
 ## Ejemplo de escena con personajes

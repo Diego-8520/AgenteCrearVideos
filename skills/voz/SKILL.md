@@ -30,3 +30,17 @@ Genera los mismos `captions.json`/`voz.json`, así el resto no cambia. `--script
 
 ## Futuro
 Clonar la voz del dueño de la marca (Voicebox local, ElevenLabs): solo con su consentimiento y su propia voz. Ver `knowledge/herramientas.md`.
+
+## Sonido según el tono (variedad sin tocar la voz)
+La voz de la marca es fija (Diego aprobó es-US-AlonsoNeural +20 %, fx natural: no cambiar sin A/B aprobado). La variedad entre videos sale de la música, los efectos y el ritmo de pausas, según el tono que el guionista anotó en `guion.md` (`knowledge/caja-creativa.md`).
+
+| Tono | Música (`musica.py --mood`) | Pausas (`--pause` / `[pausa]`) | Efectos (`knowledge/sonido-efectos.md`) |
+|---|---|---|---|
+| Humor / absurdo | `jugueton` | cortas (0,3 s), remate tras pausa | pops, burbujas, golpe cómico en el remate |
+| Ironía | `jugueton` o `calido` bajo | una pausa antes de la antítesis | pocos; silencio en el remate |
+| Tensión / misterio | `misterio` o `tension` | largas (0,6 s) antes del giro | tic-tac, vibración, subidas; cortar la música en el punto bajo |
+| Ternura | `calido` | medias | ambiente suave, una campanita/motivo |
+| Didáctico rápido | `esperanza` o `energico` | mínimas | pop por cada ítem o cifra |
+| Desafiante | `energico` | cortas | golpes en las preguntas |
+
+Regla: no repetir el mismo `--mood` dos videos seguidos (anótalo en tu bitácora en la lección del video).

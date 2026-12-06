@@ -19,7 +19,7 @@ Genera en `research/analisis/<grupo>/<slug>/`: `metrics.json`, `transcript.txt`,
 Métricas clave: `cuts_per_min`, `shot_len_mean_s`, `motion.camera_moving_pct` (% de cuadros con zoom/paneo global), `motion.move_run_mean_s`, `zoom_rate_median_pct_per_s`, `brightness`, `saturation`, `palette`, `words_per_s`.
 
 ## 3. Mirar
-Abre TODAS las imágenes y lee la transcripción. Formato de ficha en `references/ficha.md`. Escribe `knowledge/referencias/<grupo>-<slug>.md`.
+No abras todas las imágenes (cada una cuesta tokens en cada llamada): para gancho, formato y estructura usa `python scripts/ficha_creativa.py <carpeta_de_análisis>` (Gemini mira las hojas y devuelve texto); abre tú solo `shots.jpg` si necesitas juzgar el estilo visual. Lee `metrics.json` y la transcripción. Formato de ficha en `references/ficha.md`. Escribe `knowledge/referencias/<grupo>-<slug>.md`.
 
 ## 4. Convertir en reglas
 - Traduce a parámetros del motor: toma media → duración de escenas; cámara % y velocidad → `camera.amount`; paleta → estilo en `styles.ts`; posición de subtítulos → `brand.captions` o `storyboard.captions.position`.

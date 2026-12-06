@@ -6,32 +6,38 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 ## Principios (vienen de la investigación en `knowledge/`)
 1. **Audio primero.** Guion → voz con tiempos por palabra → storyboard alineado a esos tiempos → render. Nunca al revés: si cambias el guion, regenera la voz y re-temporiza.
 2. **Medir, no opinar.** Antes de imitar un estilo nuevo, mide la referencia (`scripts/analyze_video.py`). Corrige con números ("cámara se mueve 62 % vs 93 % en la referencia"), no con impresiones.
-3. **No le creas al render: míralo.** Todo render pasa por `scripts/qa_frames.py` y revisión de las hojas de contacto antes de decir "listo".
+3. **No le creas al render: míralo.** Todo render pasa por `scripts/qa_todo.py` (técnico + Gemini mira las hojas + juez visual) antes de decir "listo"; Claude abre imágenes solo para verificar hallazgos.
 4. **Marca independiente.** Nada de colores, fuentes, handles ni CTAs en el código: todo viene de `brands/<slug>/brand.json`. Marca por defecto: `_plantilla`.
 5. **Cada video, una historia propia** (políticas de contenido no auténtico de YouTube): sin guiones de plantilla en masa; dato verificado, ángulo propio y sello del creador.
-6. **Puntos de control con la persona:** brief, guion, estilo (muestras), preview de 30 s y versión final.
+6. **Puntos de control con la persona (4):** brief + ángulo creativo, guion + look (muestras), preview y versión final.
 7. **El agente es un director que orquesta un equipo** que aprende: todo feedback de la persona se registra en la bitácora del rol afectado.
-8. **Estilo de la marca por defecto** (`meta.style: "marca"`) e **historia con conexión** (`knowledge/narrativa.md`).
+8. **Cada video distinto al anterior, siempre dentro de la marca:** formato (`knowledge/formatos.md`), tono, punto de vista y variante visual (`marca-*`) cambian según `knowledge/registro-creativo.md`; críticos Gemini independientes juzgan guion y look.
 
 ## Mapa
 - `skills/` flujo: director-video (orquesta) → guion → voz → storyboard → animacion-2d → qa-video → publicacion-metadatos; analizar-referencia aparte.
 - `agents/` equipo de especialistas: investigador, guionista, director-arte, disenador-sonido, editor-montaje, animador-personajes, motion-designer, revisor-qa, estratega-publicacion. Cada uno con bitácora viva en `knowledge/equipo/<rol>.md` (la lee antes y la actualiza después de cada trabajo).
 - `commands/` `/video-nuevo`, `/analizar-referencia`, `/actualizar-equipo`.
-- `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Estilos: `engine/src/styles.ts`. Personaje: `engine/src/characters/Stick.tsx`.
-- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py.
+- `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Estilos: `engine/src/styles.ts` (variantes de marca: marca, marca-ui, marca-neon, marca-cabezon, marca-claro; `grade` = color script; `style` por escena). Personaje: `engine/src/characters/Stick.tsx`.
+- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, juez_visual.py, lint_storyboard.py, qa_todo.py, registrar_metricas.py, muestras_estilo.py, reglas_equipo.py, gemini.py (llamada común a agy).
 - `brands/` brand packs (`brand.schema.json`).
-- `knowledge/` reglas medidas y fórmulas; `knowledge/referencias/` fichas de videos.
+- `knowledge/` reglas medidas y fórmulas; `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `caja-creativa.md` + `rubrica-guion.md` (guionista); `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
 
 ## Comandos clave (desde la raíz)
 ```
 python scripts/tts.py projects/X/guion.txt projects/X --brand <slug>
 python scripts/costo_video.py inicio projects/X --plan <% límite 5 h>  # medir costo del video
-python scripts/musica.py projects/X --mood <calido|tension|esperanza|energico>  # música procedural → musica.mp3
+python scripts/musica.py projects/X --mood <calido|tension|esperanza|energico|misterio|jugueton>  # música procedural → musica.mp3
 python scripts/anclar.py projects/X                                  # storyboard.src.json (anclado a palabras) → storyboard.json
 python scripts/build_project.py projects/X --brand <slug> --draft     # borrador 540p
-python scripts/qa_frames.py projects/X/out/borrador.mp4 --storyboard projects/X/storyboard.json
-python scripts/qa_gemini.py projects/X       # Gemini (agy) mira las hojas y devuelve texto; Claude abre imágenes solo si hay hallazgos
+python scripts/lint_storyboard.py projects/X                       # antes de renderizar: variedad, ritmo, colores, sin IA
+python scripts/qa_todo.py projects/X --brand <slug>               # QA en un comando: lint + qa_frames + qa_gemini + juez_visual (paralelo) → out/qa/informe.md
+python scripts/ficha_creativa.py --bandeja      # investigador: ficha creativa (gancho/formato) de los links en research/bandeja con Gemini
+python scripts/critica_guion.py projects/X       # guionista: crítico Gemini a ciegas con knowledge/rubrica-guion.md → critica.json
+python scripts/juez_visual.py projects/X [--imagen out/muestras-estilos.jpg]  # director de arte: marca + distinción vs videos anteriores (Gemini)
+python scripts/registrar_metricas.py projects/X --plataforma tiktok --vistas N --retencion %   # tras publicar; --resumen por formato
+python scripts/muestras_estilo.py projects/X --brand <slug>       # director de arte: 3 variantes en stills (aunque no haya storyboard) + juez visual
+python scripts/reglas_equipo.py                                  # director: solo las reglas vigentes de las 9 bitácoras (no leerlas enteras)
 python scripts/build_project.py projects/X --brand <slug>             # final 1080p (usa projects/X/musica.mp3 si existe)
 python scripts/build_project.py projects/X --brand <slug> --still 1.2 # miniatura
 python scripts/costo_video.py fin projects/X --plan <antes>:<después> # tokens + US$ equivalente API → costo.json

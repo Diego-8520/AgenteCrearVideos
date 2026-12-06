@@ -21,6 +21,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from gemini import MODELO, preguntar  # noqa: E402
 
 SCHEMA = {
     "type": "object",
@@ -82,7 +84,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("project")
     ap.add_argument("--video", default="out/video.mp4")
-    ap.add_argument("--model", default="gemini-4-hydrogen-medium")
+    ap.add_argument("--model", default=MODELO)
     a = ap.parse_args()
     proj = Path(a.project).resolve()
     qa = proj / "out" / "qa"
@@ -97,20 +99,9 @@ def main() -> None:
     if tiempos:
         imgs.append(qa / "popups.jpg")
     prompt = PROMPT.format(imagenes="\n".join(f"- {p.relative_to(ROOT).as_posix()}" for p in imgs), tiempos=", ".join(tiempos) or "-")
-    r = subprocess.run(
-        ["agy", "--mode", "plan", "--model", a.model, "--output-format", "json", "--print-timeout", "300s",
-         "--json-schema", json.dumps(SCHEMA), "-p", prompt],
-        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
-    raw = r.stdout[r.stdout.find("{"):] if "{" in r.stdout else ""
-    try:
-        res = json.loads(raw)
-        resp = res.get("response")
-        rep = json.loads(resp[resp.find("{"): resp.rfind("}") + 1]) if isinstance(resp, str) else resp
-    except Exception:
-        sys.exit(f"Respuesta inesperada de agy:\n{r.stdout[-1500:]}\n{r.stderr[-800:]}")
+    rep, uso = preguntar(prompt, SCHEMA, a.model)
     rep["modelo"] = a.model
-    rep["uso_gemini"] = res.get("usage")
+    rep["uso_gemini"] = uso
     (qa / "qa_gemini.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Gemini ({a.model}): {'OK' if rep.get('ok') else 'con problemas'} · {len(rep.get('issues', []))} hallazgos")
     for i in rep.get("issues", []):
