@@ -21,3 +21,7 @@ test("wifi avanza", () => {
 });
 test("cable es curva", () => assert.match(linkPath(A, B, "cable"), / C/));
 test("rayo zigzag", () => assert.ok(linkPath(A, B, "rayo").split("L").length > 3));
+test("rayo con puntos coincidentes no da NaN", () => {
+  for (const k of ["rayo", "cable", "orbita", "flecha"] as const) assert.ok(!linkPath(A, A, k).includes("NaN"), k);
+  assert.ok(!JSON.stringify(wifiArcs(A, A, 0.5)).includes("null"));
+});

@@ -15,6 +15,8 @@ export type StageState = {
   shot: ShotKey | null;
   /** Pieza del inserto de detalle (plano `detalle` cuyo sujeto es una pieza). */
   insert: { item: string; color?: string; fx?: string } | null;
+  /** Opacidad del inserto (0..1): entra mezclado en barrido/zoom. */
+  insertK: number;
   /** Lleva un punto de la locación a coordenadas de cuadro. */
   toFrame: (x: number, y: number) => { x: number; y: number; s: number };
 };
@@ -77,8 +79,11 @@ export const useStage = (scene: Scene, chars: Record<string, Box>, extraItems?: 
   }
   const it = shot?.type === "detalle" && shot.subject && !chars[shot.subject] ? items[shot.subject] : undefined;
   const insert = it ? { item: (it as { item: string }).item, color: (it as { color?: string }).color, fx: (it as { fx?: string }).fx } : null;
+  const dIns = shot ? frame - shot.at * fps : 0;
+  const insertK = insert && shot && idx > 0 && (shot.change === "barrido" || shot.change === "zoom") ? Math.min(1, Math.max(0, dIns / BLEND)) : 1;
+  if (insert && insertK < 1 && idx > 0) framing = frameOf(shots[idx - 1]); // debajo, el plano anterior mientras entra el inserto
   const toFrame = (x: number, y: number) => ({ x: x * framing.scale + framing.x, y: y * framing.scale + framing.y, s: framing.scale });
-  return { rs, locW, framing, shot, insert, toFrame };
+  return { rs, locW, framing, shot, insert, insertK, toFrame };
 };
 
 /**
@@ -89,12 +94,13 @@ export const useStage = (scene: Scene, chars: Record<string, Box>, extraItems?: 
 export const Stage: React.FC<{
   scene: Scene; style: VisualStyle; flat: boolean; st: StageState;
   mid: React.ReactNode; foreground?: React.ReactNode;
-}> = ({ scene, style, flat, st, mid, foreground }) => {
+  /** Piezas propias de la escena en capa frente (desenfoque + parallax como las de la locación). */
+  front?: React.ReactNode;
+}> = ({ scene, style, flat, st, mid, foreground, front }) => {
   const { width: W, height: H, fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const { rs, locW, framing: fr, insert } = st;
-  if (insert) {
-    return (
+  const insertEl = insert ? (
       <AbsoluteFill>
         <Sky style={style} flat={flat} />
         <Glow style={style} r={0.5} />
@@ -110,8 +116,8 @@ export const Stage: React.FC<{
         </svg>
         <Vignette strength={style.vignette} />
       </AbsoluteFill>
-    );
-  }
+    ) : null;
+  if (insertEl && st.insertK >= 1) return insertEl;
   // parallax relativo al encuadre de referencia (centro de la locación a escala 1)
   const dx = (fr.x + (locW - W) / 2) / Math.max(0.0001, fr.scale);
   const offset = (l: "fondo" | "medio" | "frente") => ({ x: l === "fondo" ? -dx * 0.15 : l === "frente" ? dx * 0.2 : 0, y: l === "fondo" ? -fr.horizonShift * 0.3 : 0 });
@@ -136,11 +142,18 @@ export const Stage: React.FC<{
             <Location spec={rs} style={style} frame={frame} fps={fps} W={W} H={H} layers={["frente"]} offset={offset} />
           </svg>
         )}
+        {front && (
+          <svg width={locW} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+            <defs><filter id={`fr-${scene.id}`}><feGaussianBlur stdDeviation={6} /></filter></defs>
+            <g transform={`translate(${offset("frente").x} 0)`} filter={`url(#fr-${scene.id})`}>{front}</g>
+          </svg>
+        )}
       </div>
       {foreground && <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>{foreground}</svg>}
       {rs && scene.set?.tint && <AbsoluteFill style={{ background: scene.set.tint, mixBlendMode: "multiply", opacity: 0.6 }} />}
       {rs && scene.set?.dim ? <AbsoluteFill style={{ background: "#000", opacity: scene.set.dim }} /> : null}
       {rs && <Vignette strength={style.vignette} />}
+      {insertEl && <AbsoluteFill style={{ opacity: st.insertK }}>{insertEl}</AbsoluteFill>}
     </AbsoluteFill>
   );
 };

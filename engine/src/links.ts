@@ -22,7 +22,7 @@ export function linkPath(a: Box, b: Box, kind: LinkKind): string {
   const [p, q] = edgePoints(a, b);
   if (kind === "orbita") {
     const B = c(b), A = c(a);
-    const r = Math.hypot(A.x - B.x, A.y - B.y);
+    const r = Math.max(1, Math.hypot(A.x - B.x, A.y - B.y));
     return `M${B.x - r},${B.y} A${r},${r * 0.35} 0 1 0 ${B.x + r},${B.y} A${r},${r * 0.35} 0 1 0 ${B.x - r},${B.y}`;
   }
   if (kind === "cable" || kind === "fibra") {
@@ -33,7 +33,7 @@ export function linkPath(a: Box, b: Box, kind: LinkKind): string {
     return `M${p.x},${p.y} C${c1} ${c2} ${q.x},${q.y}`;
   }
   if (kind === "rayo") {
-    const n = 6, len = Math.hypot(q.x - p.x, q.y - p.y);
+    const n = 6, len = Math.max(1, Math.hypot(q.x - p.x, q.y - p.y));
     const nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len;
     const pts = Array.from({ length: n - 1 }, (_, i) => {
       const t = (i + 1) / n, o = (i % 2 ? -1 : 1) * Math.min(40, len * 0.06);

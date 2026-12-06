@@ -35,7 +35,7 @@ def recetas() -> dict[str, str | None]:
         if hero:
             out[nombre] = hero.group(1)
             continue
-        piezas = re.findall(r'i\("([a-z0-9-]+)",\s*[\d.]+(\s*,\s*\{[^}]*\})?\)', resto)
+        piezas = re.findall(r'i\("([a-z0-9-]+)",\s*-?[\d.]+(\s*,\s*\{[^}]*\})?\)', resto)
         sin_y = [p for p, extra in piezas if "y:" not in extra and "frente" not in extra]
         out[nombre] = (sin_y or [p for p, _ in piezas] or [None])[0]
     return out

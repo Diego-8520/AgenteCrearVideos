@@ -7,7 +7,7 @@ import { Location } from "./Location";
 import { resolveSet, type SetSpec } from "./presets";
 
 export { Location, itemBox, mix, type Box } from "./Location";
-export { resolveSet, PRESETS, type SetSpec, type ResolvedSet, type PlacedItem } from "./presets";
+export { resolveSet, resolveSetOr, PRESETS, type SetSpec, type ResolvedSet, type PlacedItem } from "./presets";
 export { ITEMS, ItemNode, getItem, ITEM_NAMES, type ItemFx, type Layer } from "./items";
 
 /**

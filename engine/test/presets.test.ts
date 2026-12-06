@@ -24,3 +24,17 @@ test("alias legado conserva x relativa al cuadro", () => {
   assert.equal(resolveSet({ kind: "shop" })!.frameOffset, 0.5);
   assert.equal(resolveSet({ preset: "barberia" })!.frameOffset, 0);
 });
+import { readFileSync } from "node:fs";
+import { resolveSetOr } from "../src/sets/presets.ts";
+
+test("receta desconocida cae a la de respaldo", () => assert.equal(resolveSetOr({ preset: "xyz" }, "vacio").preset, "vacio"));
+test("el lint lee las mismas recetas y piezas que el motor", () => {
+  const txt = readFileSync(new URL("../src/sets/presets.ts", import.meta.url), "utf8");
+  // mismas expresiones que scripts/lint_storyboard.py (_presets / _preset_items)
+  const lineas = [...txt.matchAll(/^\s*"([a-z0-9-]+)":\s*((?:\{|fachada\().*)$/gm)];
+  assert.deepEqual(lineas.map((m) => m[1]).sort(), Object.keys(PRESETS).sort());
+  for (const m of lineas) {
+    const piezas = new Set([...m[2].matchAll(/i\("([a-z0-9-]+)"/g)].map((x) => x[1]));
+    for (const it of PRESETS[m[1]].items) assert.ok(piezas.has(it.item) || m[2].startsWith("fachada("), `${m[1]}: ${it.item}`);
+  }
+});

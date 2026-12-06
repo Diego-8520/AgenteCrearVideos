@@ -75,3 +75,8 @@ export function resolveSet(set: SetSpec): ResolvedSet | null {
     frameOffset: set.preset ? 0 : (width - 1) / 2,
   };
 }
+
+/** Como resolveSet, pero con una receta de respaldo si la pedida no existe (p. ej. escenas `objects`). */
+export function resolveSetOr(set: SetSpec, fallback: string): ResolvedSet {
+  return resolveSet(set) ?? resolveSet({ ...set, preset: fallback, kind: undefined })!;
+}

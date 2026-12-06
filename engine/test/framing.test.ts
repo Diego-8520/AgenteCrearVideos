@@ -42,3 +42,7 @@ test("general horizontal llega al borde inferior", () => {
   const g = frameShot({ type: "general" }, null, v);
   assert.ok(g.y + v.H * 2 * g.scale >= v.H); // el piso se dibuja hasta 2H
 });
+test("caja de tamaño cero no da NaN", () => {
+  const t = frameShot({ type: "medio" }, { x: 500, y: 900, w: 0, h: 0 }, view);
+  for (const v of [t.scale, t.x, t.y]) assert.ok(Number.isFinite(v), String(v));
+});

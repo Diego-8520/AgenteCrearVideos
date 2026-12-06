@@ -26,6 +26,8 @@ export const unionBox = (boxes: Box[]): Box | null => {
 export function frameShot(shot: Shot, subject: Box | null, v: View): Framing {
   const { W, H, locW } = v;
   const minScale = W / locW;
+  // caja degenerada (escala 0): mínimo 1 px para no dividir por cero
+  if (subject) subject = { ...subject, w: Math.max(1, subject.w), h: Math.max(1, subject.h) };
   const type = !subject && shot.type !== "general" ? "general" : shot.type;
   let scale: number;
   let cx: number; // punto de la locación que va al centro horizontal objetivo

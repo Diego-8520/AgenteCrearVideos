@@ -110,7 +110,7 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
     return c.rig === "stick" ? <Stick key={c.id} spec={spec} style={style} sceneFrames={frames} size={size} /> : <Toon key={c.id} spec={spec} style={style} sceneFrames={frames} size={size * 1.15} />;
   };
   // sobre-hombro / pov: el primer personaje que no es sujeto va en primer término, grande y cortado por el borde
-  const sh = st.shot && (st.shot.type === "sobre-hombro" || st.shot.type === "pov") ? st.shot : null;
+  const sh = st.shot && (st.shot.type === "sobre-hombro" || st.shot.type === "pov") && st.shot.subject && boxes[st.shot.subject] ? st.shot : null;
   const observer = sh ? chars.find((c) => c.id !== sh.subject) : undefined;
   const subjectSide = sh?.side ?? "der";
   const fg = observer && sh ? draw(observer, {

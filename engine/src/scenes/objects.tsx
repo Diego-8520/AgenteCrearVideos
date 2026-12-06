@@ -4,7 +4,7 @@ import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
 import { useCurrentFrame, useFormat } from "../kit/primitives";
 import type { Scene } from "../storyboard";
 import { resolveColor, type VisualStyle } from "../styles";
-import { ItemNode, itemBox, resolveSet, type PlacedItem, type ResolvedSet } from "../sets";
+import { ItemNode, itemBox, resolveSetOr, type PlacedItem, type ResolvedSet } from "../sets";
 import { Stage, useStage } from "../Stage";
 import { arcPath, linkPath, wifiArcs, type LinkKind } from "../links";
 import type { Box } from "../framing";
@@ -26,8 +26,8 @@ export const ObjectsScene: React.FC<{ scene: Scene; style: VisualStyle; frames: 
   const f = useFormat();
   const p = scene.props as { items?: PlacedItem[]; links?: Link[]; callouts?: Callout[] };
   const set = scene.set ?? { kind: "ground" as const, preset: "vacio" };
-  const sceneWithSet = { ...scene, set: set.preset || set.kind === "shop" ? set : { ...set, preset: "vacio" } } as Scene;
-  const rs: ResolvedSet = resolveSet(sceneWithSet.set!)!;
+  const rs: ResolvedSet = resolveSetOr(set.preset || set.kind === "shop" ? set : { ...set, preset: "vacio" }, "vacio");
+  const sceneWithSet = { ...scene, set: { ...set, preset: rs.preset } } as Scene;
   const items = (p.items ?? []).map((it, k) => ({ ...it, id: it.id ?? `i${k}`, layer: it.layer ?? ("medio" as const) }));
   const boxes: Record<string, Box & { item: string; color?: string; fx?: string }> = {};
   for (const it of items) {
@@ -95,14 +95,16 @@ export const ObjectsScene: React.FC<{ scene: Scene; style: VisualStyle; frames: 
     );
   });
 
-  const mid = (
-    <g>
-      {links}
-      {items.map((it) => {
+  const drawItems = (front: boolean) =>
+    items.filter((it) => (it.layer === "frente") === front).map((it) => {
         const b = itemBox({ ...it, y: it.y ?? 0.6 }, rs, W, H);
         if (!b) return null;
         return <ItemNode key={it.id} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={itemStyle} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} />;
-      })}
+      });
+  const mid = (
+    <g>
+      {links}
+      {drawItems(false)}
     </g>
   );
 
@@ -126,6 +128,7 @@ export const ObjectsScene: React.FC<{ scene: Scene; style: VisualStyle; frames: 
         flat={flat}
         st={st}
         mid={mid}
+        front={drawItems(true)}
         foreground={lines.map(({ k, tip, lx, ly, k01 }) => (
           <g key={k} opacity={k01}>
             <path d={`M${tip.x},${tip.y} L${lx},${ly}`} stroke={style.text} strokeWidth={3} strokeDasharray="6 6" />
