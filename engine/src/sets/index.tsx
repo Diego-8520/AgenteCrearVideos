@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
-import { useCurrentFrame } from "./kit/primitives";
-import type { VisualStyle } from "./styles";
+import { useCurrentFrame } from "../kit/primitives";
+import type { VisualStyle } from "../styles";
 
 /**
  * Escenarios de fondo en SVG, todos con el mismo lenguaje: formas planas,

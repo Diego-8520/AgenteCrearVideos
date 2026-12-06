@@ -9,7 +9,8 @@
     "list": "remotion compositions",
     "render": "remotion render",
     "still": "remotion still",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
     "@remotion/captions": "4.0.548",

@@ -1,0 +1,327 @@
+import React from "react";
+import { accent, pen, type ItemDef, type ItemProps } from "./types";
+import type { OFICIO_NAMES } from "./names";
+
+/* Piezas de oficio: formas planas con el trazo del estilo, base apoyada en y = h. */
+type D = React.FC<ItemProps>;
+const def = (draw: D, aspect: number, height: number, layer: ItemDef["layer"] = "medio"): ItemDef => ({ draw, aspect, height, layer, tags: ["oficio"] });
+
+const Espejo: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={w * 0.05} y={0} width={w * 0.9} height={h * 0.62} rx={w * 0.45} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.14} y={h * 0.05} width={w * 0.72} height={h * 0.52} rx={w * 0.36} fill={s.cold} opacity={0.35} />
+    <path d={`M${w * 0.3},${h * 0.15} l${w * 0.18},${-h * 0.05} M${w * 0.28},${h * 0.24} l${w * 0.28},${-h * 0.08}`} stroke={s.text} strokeOpacity={0.5} strokeWidth={s.lineWidth * 0.5} />
+    <rect x={0} y={h * 0.66} width={w} height={h * 0.08} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.1},${h * 0.74} V${h} M${w * 0.9},${h * 0.74} V${h}`} {...pen(s)} />
+  </g>
+);
+
+const SillonBarbero: D = ({ style: s, w, h, color }) => (
+  <g>
+    <rect x={w * 0.2} y={0} width={w * 0.5} height={h * 0.5} rx={w * 0.12} fill={accent(s, color)} {...pen(s)} />
+    <rect x={w * 0.1} y={h * 0.45} width={w * 0.8} height={h * 0.16} rx={w * 0.06} fill={accent(s, color)} {...pen(s)} />
+    <rect x={w * 0.02} y={h * 0.36} width={w * 0.2} height={h * 0.08} rx={w * 0.04} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.78} y={h * 0.36} width={w * 0.2} height={h * 0.08} rx={w * 0.04} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.44} y={h * 0.61} width={w * 0.12} height={h * 0.3} fill={s.groundLine} />
+    <ellipse cx={w * 0.5} cy={h * 0.95} rx={w * 0.38} ry={h * 0.05} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.7},${h * 0.66} l${w * 0.12},${h * 0.12} h${w * 0.1}`} {...pen(s)} fill="none" />
+  </g>
+);
+
+const PosteBarbero: D = ({ style: s, w, h, frame }) => {
+  const off = (frame * 2) % (h * 0.2);
+  const id = `poste-${React.useId().replace(/:/g, "")}`;
+  return (
+    <g>
+      <defs>
+        <clipPath id={id}><rect x={w * 0.2} y={h * 0.12} width={w * 0.6} height={h * 0.7} rx={w * 0.3} /></clipPath>
+      </defs>
+      <rect x={w * 0.2} y={h * 0.12} width={w * 0.6} height={h * 0.7} rx={w * 0.3} fill={s.bgTop} />
+      <g clipPath={`url(#${id})`}>
+        {Array.from({ length: 8 }).map((_, i) => (
+          <path key={i} d={`M${w * 0.1},${h * 0.12 + i * h * 0.2 - off} l${w * 0.8},${-h * 0.18} v${h * 0.07} l${-w * 0.8},${h * 0.18} z`} fill={i % 2 ? s.palette[0] : s.warm} opacity={0.9} />
+        ))}
+      </g>
+      <rect x={w * 0.2} y={h * 0.12} width={w * 0.6} height={h * 0.7} rx={w * 0.3} fill="none" {...pen(s)} />
+      <rect x={w * 0.1} y={0} width={w * 0.8} height={h * 0.12} rx={w * 0.1} fill={s.ground} {...pen(s)} />
+      <rect x={w * 0.1} y={h * 0.82} width={w * 0.8} height={h * 0.12} rx={w * 0.1} fill={s.ground} {...pen(s)} />
+    </g>
+  );
+};
+
+const Mostrador: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h * 0.14} rx={6} fill={s.bgTop} {...pen(s)} />
+    <rect x={w * 0.03} y={h * 0.14} width={w * 0.94} height={h * 0.86} fill={s.ground} {...pen(s)} />
+    {[0.2, 0.5, 0.8].map((x) => <rect key={x} x={w * (x - 0.12)} y={h * 0.3} width={w * 0.24} height={h * 0.55} rx={6} fill="none" {...pen(s, 0.6)} />)}
+  </g>
+);
+
+const CajaRegistradora: D = ({ style: s, w, h }) => (
+  <g>
+    <path d={`M${w * 0.1},${h} L${w * 0.18},${h * 0.45} H${w * 0.82} L${w * 0.9},${h} Z`} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.3} y={0} width={w * 0.5} height={h * 0.38} rx={8} fill={s.bgTop} {...pen(s)} />
+    <rect x={w * 0.36} y={h * 0.07} width={w * 0.38} height={h * 0.18} fill={s.cold} opacity={0.6} />
+    {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={w * (0.26 + (i % 3) * 0.17)} y={h * (0.55 + Math.floor(i / 3) * 0.18)} width={w * 0.12} height={h * 0.1} rx={3} fill={s.warm} />)}
+  </g>
+);
+
+const Vitrina: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={h * 0.05} width={w} height={h * 0.55} rx={8} fill={s.cold} fillOpacity={0.18} {...pen(s)} />
+    <path d={`M0,${h * 0.33} H${w}`} {...pen(s, 0.6)} />
+    {Array.from({ length: 4 }).map((_, k) => (
+      <g key={k}>
+        <ellipse cx={w * (0.15 + k * 0.23)} cy={h * 0.28} rx={w * 0.08} ry={h * 0.04} fill={s.warm} {...pen(s, 0.5)} />
+        <ellipse cx={w * (0.15 + k * 0.23)} cy={h * 0.55} rx={w * 0.08} ry={h * 0.04} fill={s.palette[1] ?? s.warm} {...pen(s, 0.5)} />
+      </g>
+    ))}
+    <rect x={w * 0.02} y={h * 0.6} width={w * 0.96} height={h * 0.4} fill={s.ground} {...pen(s)} />
+  </g>
+);
+
+const Estante: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} fill={s.ground} {...pen(s)} />
+    {[0.25, 0.5, 0.75].map((y) => <path key={y} d={`M0,${h * y} H${w}`} {...pen(s)} />)}
+    {[0, 1, 2, 3].map((r) =>
+      Array.from({ length: 4 }).map((_, k) => (
+        <rect key={`${r}-${k}`} x={w * (0.08 + k * 0.22)} y={h * (r * 0.25 + 0.08)} width={w * 0.14} height={h * 0.16} rx={3} fill={(r + k) % 3 === 0 ? s.warm : (r + k) % 3 === 1 ? s.palette[0] : s.bgTop} opacity={0.85} />
+      )),
+    )}
+  </g>
+);
+
+const Horno: D = ({ style: s, w, h, frame }) => (
+  <g>
+    <path d={`M0,${h} V${h * 0.45} A${w * 0.5},${h * 0.45} 0 0 1 ${w},${h * 0.45} V${h} Z`} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.22},${h} V${h * 0.62} A${w * 0.28},${h * 0.25} 0 0 1 ${w * 0.78},${h * 0.62} V${h} Z`} fill={s.warm} opacity={0.4 + 0.12 * Math.sin(frame / 9)} />
+    <path d={`M${w * 0.22},${h} V${h * 0.62} A${w * 0.28},${h * 0.25} 0 0 1 ${w * 0.78},${h * 0.62} V${h}`} fill="none" {...pen(s)} />
+  </g>
+);
+
+const MaquinaEspresso: D = ({ style: s, w, h, frame }) => (
+  <g>
+    <rect x={w * 0.05} y={h * 0.1} width={w * 0.9} height={h * 0.5} rx={10} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.05} y={0} width={w * 0.9} height={h * 0.12} rx={6} fill={s.bgTop} {...pen(s)} />
+    <circle cx={w * 0.25} cy={h * 0.3} r={w * 0.07} fill={s.bgTop} {...pen(s, 0.6)} />
+    <circle cx={w * 0.75} cy={h * 0.3} r={w * 0.07} fill={s.bgTop} {...pen(s, 0.6)} />
+    <rect x={w * 0.4} y={h * 0.6} width={w * 0.2} height={h * 0.1} fill={s.groundLine} />
+    <path d={`M${w * 0.4},${h * 0.78} h${w * 0.2} l${-w * 0.03},${h * 0.16} h${-w * 0.14} z`} fill={s.bgTop} {...pen(s, 0.6)} />
+    {[0, 1].map((i) => <path key={i} d={`M${w * (0.46 + i * 0.08)},${h * 0.74} q${w * 0.04},${-h * 0.06} 0,${-h * 0.1}`} stroke={s.text} strokeOpacity={0.35 + 0.25 * Math.sin(frame / 7 + i)} strokeWidth={s.lineWidth * 0.5} fill="none" />)}
+    <rect x={0} y={h * 0.94} width={w} height={h * 0.06} fill={s.ground} {...pen(s)} />
+  </g>
+);
+
+const PizarraMenu: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} rx={8} fill={s.bgBottom} {...pen(s, 1.2)} />
+    {Array.from({ length: 5 }).map((_, i) => (
+      <g key={i}>
+        <path d={`M${w * 0.12},${h * (0.2 + i * 0.15)} h${w * (0.4 + (i % 2) * 0.12)}`} stroke={s.text} strokeOpacity={0.7} strokeWidth={s.lineWidth * 0.5} />
+        <circle cx={w * 0.84} cy={h * (0.2 + i * 0.15)} r={w * 0.025} fill={s.palette[0]} />
+      </g>
+    ))}
+  </g>
+);
+
+const EstanteTazas: D = ({ style: s, w, h }) => (
+  <g>
+    {[0.35, 0.85].map((y) => (
+      <g key={y}>
+        <rect x={0} y={h * y} width={w} height={h * 0.08} fill={s.ground} {...pen(s)} />
+        {Array.from({ length: 4 }).map((_, k) => (
+          <g key={k}>
+            <path d={`M${w * (0.08 + k * 0.23)},${h * (y - 0.24)} h${w * 0.14} v${h * 0.18} a${w * 0.07},${h * 0.06} 0 0 1 ${-w * 0.14},0 z`} fill={k % 2 ? s.bgTop : s.warm} {...pen(s, 0.6)} />
+            <path d={`M${w * (0.22 + k * 0.23)},${h * (y - 0.18)} a${w * 0.03},${h * 0.04} 0 0 1 0,${h * 0.08}`} fill="none" {...pen(s, 0.6)} />
+          </g>
+        ))}
+      </g>
+    ))}
+  </g>
+);
+
+const MesaCafe: D = ({ style: s, w, h }) => (
+  <g>
+    <ellipse cx={w / 2} cy={h * 0.1} rx={w * 0.5} ry={h * 0.1} fill={s.bgTop} {...pen(s)} />
+    <path d={`M${w / 2},${h * 0.2} V${h * 0.95}`} {...pen(s, 1.4)} />
+    <path d={`M${w * 0.25},${h} L${w / 2},${h * 0.9} L${w * 0.75},${h}`} fill="none" {...pen(s)} />
+    <path d={`M${w * 0.42},${h * 0.02} h${w * 0.12} v${-h * 0.0} l${-w * 0.02},${h * 0.07} h${-w * 0.08} z`} fill={s.warm} />
+  </g>
+);
+
+const Camilla: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={h * 0.25} width={w} height={h * 0.22} rx={10} fill={s.bgTop} {...pen(s)} />
+    <rect x={w * 0.02} y={h * 0.08} width={w * 0.24} height={h * 0.2} rx={10} fill={s.bgTop} {...pen(s)} transform={`rotate(-12 ${w * 0.14} ${h * 0.25})`} />
+    <path d={`M${w * 0.1},${h * 0.47} V${h} M${w * 0.9},${h * 0.47} V${h} M${w * 0.1},${h * 0.8} H${w * 0.9}`} {...pen(s)} />
+    <rect x={w * 0.3} y={h * 0.25} width={w * 0.6} height={h * 0.06} fill={s.cold} opacity={0.4} />
+  </g>
+);
+
+const Escritorio: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h * 0.12} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.62} y={h * 0.12} width={w * 0.34} height={h * 0.88} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.62},${h * 0.45} h${w * 0.34} M${w * 0.62},${h * 0.75} h${w * 0.34} M${w * 0.06},${h * 0.12} V${h}`} {...pen(s)} />
+    <circle cx={w * 0.79} cy={h * 0.3} r={4} fill={s.warm} />
+    <circle cx={w * 0.79} cy={h * 0.6} r={4} fill={s.warm} />
+  </g>
+);
+
+const Archivador: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} rx={4} fill={s.ground} {...pen(s)} />
+    {[0, 1, 2].map((i) => (
+      <g key={i}>
+        <rect x={w * 0.08} y={h * (0.04 + i * 0.32)} width={w * 0.84} height={h * 0.28} rx={3} fill="none" {...pen(s, 0.6)} />
+        <rect x={w * 0.35} y={h * (0.12 + i * 0.32)} width={w * 0.3} height={h * 0.05} rx={3} fill={s.warm} />
+      </g>
+    ))}
+  </g>
+);
+
+const BancoHerramientas: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h * 0.45} fill={s.bgBottom} {...pen(s)} />
+    {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={w * (0.08 + (i % 5) * 0.2)} cy={h * (0.1 + Math.floor(i / 5) * 0.12)} r={3} fill={s.groundLine} />)}
+    <path d={`M${w * 0.15},${h * 0.08} v${h * 0.25} M${w * 0.35},${h * 0.08} l${w * 0.05},${h * 0.25} M${w * 0.6},${h * 0.1} h${w * 0.15} v${h * 0.08}`} {...pen(s, 1.1)} stroke={s.palette[0]} />
+    <rect x={0} y={h * 0.5} width={w} height={h * 0.1} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.05} y={h * 0.6} width={w * 0.9} height={h * 0.4} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.05},${h * 0.8} h${w * 0.9} M${w / 2},${h * 0.6} V${h}`} {...pen(s, 0.6)} />
+  </g>
+);
+
+const Llanta: D = ({ style: s, w, h, frame, fx }) => (
+  <g transform={fx === "spin" ? `rotate(${frame * 6} ${w / 2} ${h / 2})` : undefined}>
+    <circle cx={w / 2} cy={h / 2} r={w * 0.48} fill={s.bgBottom} {...pen(s, 1.3)} />
+    <circle cx={w / 2} cy={h / 2} r={w * 0.26} fill={s.ground} {...pen(s)} />
+    {Array.from({ length: 5 }).map((_, i) => {
+      const a = (i / 5) * Math.PI * 2;
+      return <path key={i} d={`M${w / 2},${h / 2} L${w / 2 + Math.cos(a) * w * 0.24},${h / 2 + Math.sin(a) * w * 0.24}`} {...pen(s, 0.8)} />;
+    })}
+    <circle cx={w / 2} cy={h / 2} r={w * 0.06} fill={s.warm} />
+  </g>
+);
+
+const GatoHidraulico: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={w * 0.1} y={h * 0.7} width={w * 0.8} height={h * 0.3} rx={6} fill={s.palette[0]} {...pen(s)} />
+    <rect x={w * 0.4} y={h * 0.2} width={w * 0.2} height={h * 0.5} fill={s.ground} {...pen(s)} />
+    <rect x={w * 0.28} y={h * 0.08} width={w * 0.44} height={h * 0.12} rx={4} fill={s.ground} {...pen(s)} />
+    <path d={`M${w * 0.85},${h * 0.8} l${w * 0.15},${-h * 0.5}`} {...pen(s, 1.2)} />
+  </g>
+);
+
+const Perchero: D = ({ style: s, w, h }) => (
+  <g>
+    <path d={`M${w * 0.05},${h * 0.05} H${w * 0.95} M${w * 0.1},${h * 0.05} V${h} M${w * 0.9},${h * 0.05} V${h}`} {...pen(s, 1.1)} />
+    {Array.from({ length: 4 }).map((_, k) => (
+      <path key={k} d={`M${w * (0.22 + k * 0.19)},${h * 0.05} v${h * 0.06} l${-w * 0.08},${h * 0.08} v${h * 0.45} h${w * 0.16} v${-h * 0.45} z`} fill={[s.palette[0], s.warm, s.cold, s.bgTop][k]} {...pen(s, 0.6)} />
+    ))}
+  </g>
+);
+
+const Maniqui: D = ({ style: s, w, h, color }) => (
+  <g>
+    <circle cx={w / 2} cy={h * 0.07} r={w * 0.13} fill={s.bgTop} {...pen(s)} />
+    <path d={`M${w * 0.15},${h * 0.2} H${w * 0.85} L${w * 0.72},${h * 0.62} H${w * 0.28} Z`} fill={accent(s, color)} {...pen(s)} />
+    <path d={`M${w / 2},${h * 0.62} V${h * 0.95} M${w * 0.28},${h} L${w / 2},${h * 0.93} L${w * 0.72},${h}`} fill="none" {...pen(s)} />
+  </g>
+);
+
+const Planta: D = ({ style: s, w, h, frame }) => {
+  const sway = Math.sin(frame / 25) * 2;
+  return (
+    <g>
+      <g transform={`rotate(${sway} ${w / 2} ${h * 0.65})`}>
+        {[-0.32, -0.12, 0.1, 0.3].map((dx, i) => (
+          <ellipse key={i} cx={w * (0.5 + dx)} cy={h * (0.35 + (i % 2) * 0.1)} rx={w * 0.14} ry={h * 0.24} fill={s.palette[2] ?? s.cold} transform={`rotate(${dx * 70} ${w * (0.5 + dx)} ${h * 0.5})`} {...pen(s, 0.6)} />
+        ))}
+      </g>
+      <path d={`M${w * 0.25},${h * 0.65} H${w * 0.75} L${w * 0.68},${h} H${w * 0.32} Z`} fill={s.warm} {...pen(s)} />
+    </g>
+  );
+};
+
+const Reloj: D = ({ style: s, w, h, frame }) => {
+  const a = (frame / 30) * 6;
+  return (
+    <g>
+      <circle cx={w / 2} cy={h / 2} r={w * 0.46} fill={s.bgTop} {...pen(s, 1.1)} />
+      <path d={`M${w / 2},${h / 2} V${h * 0.22}`} {...pen(s)} transform={`rotate(${a / 12} ${w / 2} ${h / 2})`} />
+      <path d={`M${w / 2},${h / 2} V${h * 0.12}`} stroke={s.palette[0]} strokeWidth={s.lineWidth * 0.4} transform={`rotate(${a} ${w / 2} ${h / 2})`} />
+    </g>
+  );
+};
+
+const Cuadro: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} fill={s.ground} {...pen(s, 1.1)} />
+    <rect x={w * 0.1} y={h * 0.1} width={w * 0.8} height={h * 0.8} fill={s.cold} opacity={0.3} />
+    <path d={`M${w * 0.1},${h * 0.85} L${w * 0.4},${h * 0.45} L${w * 0.6},${h * 0.65} L${w * 0.75},${h * 0.5} L${w * 0.9},${h * 0.85} Z`} fill={s.palette[0]} opacity={0.7} />
+    <circle cx={w * 0.72} cy={h * 0.28} r={w * 0.08} fill={s.warm} />
+  </g>
+);
+
+const Lampara: D = ({ style: s, w, h, frame }) => (
+  <g>
+    <path d={`M${w / 2},0 V${h * 0.55}`} {...pen(s, 0.6)} />
+    <path d={`M${w * 0.15},${h * 0.85} L${w * 0.32},${h * 0.55} H${w * 0.68} L${w * 0.85},${h * 0.85} Z`} fill={s.ground} {...pen(s)} />
+    <ellipse cx={w / 2} cy={h * 0.88} rx={w * 0.2} ry={h * 0.05} fill={s.warm} opacity={0.75 + 0.1 * Math.sin(frame / 15)} />
+  </g>
+);
+
+const Ventana: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} fill={s.bgTop} {...pen(s, 1.1)} />
+    <rect x={w * 0.05} y={h * 0.05} width={w * 0.9} height={h * 0.9} fill={s.cold} opacity={0.25} />
+    <path d={`M${w / 2},0 V${h} M0,${h / 2} H${w}`} {...pen(s, 0.7)} />
+  </g>
+);
+
+const Puerta: D = ({ style: s, w, h }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} fill={s.ground} {...pen(s, 1.1)} />
+    <rect x={w * 0.15} y={h * 0.08} width={w * 0.7} height={h * 0.38} fill={s.cold} opacity={0.3} {...pen(s, 0.6)} />
+    <circle cx={w * 0.8} cy={h * 0.58} r={w * 0.05} fill={s.warm} />
+  </g>
+);
+
+const Letrero: D = ({ style: s, w, h, color }) => (
+  <g>
+    <rect x={0} y={0} width={w} height={h} rx={h * 0.2} fill={s.bgBottom} {...pen(s, 1.1)} />
+    <rect x={w * 0.06} y={h * 0.2} width={w * 0.88} height={h * 0.6} rx={h * 0.15} fill="none" stroke={accent(s, color)} strokeWidth={s.lineWidth * 0.6} />
+    {Array.from({ length: 5 }).map((_, i) => <rect key={i} x={w * (0.15 + i * 0.15)} y={h * 0.38} width={w * 0.1} height={h * 0.24} rx={3} fill={accent(s, color)} />)}
+  </g>
+);
+
+export const OFICIO = {
+  espejo: def(Espejo, 0.75, 0.3, "fondo"),
+  "sillon-barbero": def(SillonBarbero, 0.85, 0.24),
+  "poste-barbero": def(PosteBarbero, 0.3, 0.22, "fondo"),
+  mostrador: def(Mostrador, 2.2, 0.17),
+  "caja-registradora": def(CajaRegistradora, 1.1, 0.08),
+  vitrina: def(Vitrina, 1.8, 0.17),
+  estante: def(Estante, 0.9, 0.36, "fondo"),
+  horno: def(Horno, 1.1, 0.24, "fondo"),
+  "maquina-espresso": def(MaquinaEspresso, 1.1, 0.12),
+  "pizarra-menu": def(PizarraMenu, 1.2, 0.16, "fondo"),
+  "estante-tazas": def(EstanteTazas, 1.4, 0.14, "fondo"),
+  "mesa-cafe": def(MesaCafe, 0.8, 0.14),
+  camilla: def(Camilla, 2.2, 0.15),
+  escritorio: def(Escritorio, 2, 0.14),
+  archivador: def(Archivador, 0.55, 0.22, "fondo"),
+  "banco-herramientas": def(BancoHerramientas, 1.6, 0.3, "fondo"),
+  llanta: def(Llanta, 1, 0.12),
+  "gato-hidraulico": def(GatoHidraulico, 0.8, 0.09),
+  perchero: def(Perchero, 1.3, 0.27, "fondo"),
+  maniqui: def(Maniqui, 0.45, 0.3),
+  planta: def(Planta, 0.6, 0.2, "frente"),
+  reloj: def(Reloj, 1, 0.06, "fondo"),
+  cuadro: def(Cuadro, 1.3, 0.09, "fondo"),
+  lampara: def(Lampara, 0.6, 0.18, "fondo"),
+  ventana: def(Ventana, 1.2, 0.2, "fondo"),
+  puerta: def(Puerta, 0.5, 0.36, "fondo"),
+  letrero: def(Letrero, 3, 0.06, "fondo"),
+} satisfies Record<(typeof OFICIO_NAMES)[number], ItemDef>;
