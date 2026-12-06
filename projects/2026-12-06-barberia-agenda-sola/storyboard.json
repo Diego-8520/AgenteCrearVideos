@@ -35,6 +35,10 @@
       "text": "Llamada perdida · 4:40 p.m.",
       "at": 1.71
      }
+    ],
+    "shakes": [
+     0.03,
+     1.71
     ]
    },
    "popups": [
@@ -90,17 +94,26 @@
    "characters": [
     {
      "id": "andres",
-     "x": 0.38,
+     "x": 0.04,
      "accessory": "beard",
      "poses": [
       {
        "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 0.38
+      },
+      {
        "pose": "wave",
-       "face": "happy"
+       "face": "happy",
+       "facing": "front",
+       "at": 0.93
       },
       {
        "pose": "think",
        "face": "happy",
+       "facing": "front",
        "at": 4.07
       }
      ],
@@ -153,6 +166,15 @@
      "x": 0.5,
      "y": 0.3,
      "at": 4.96
+    },
+    {
+     "until": 3.4,
+     "icon": "scissors",
+     "x": 0.2,
+     "y": 0.46,
+     "kind": "icon",
+     "shake": true,
+     "at": 2.2
     }
    ],
    "sfx": [
@@ -194,23 +216,8 @@
    },
    "characters": [
     {
-     "id": "cliente1",
-     "x": 0.36,
-     "accessory": "glasses",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "andres",
-     "x": 0.6,
+     "x": 0.38,
      "accessory": "beard",
      "outfit": "apron",
      "hold": "clipper",
@@ -219,13 +226,29 @@
        "at": 0,
        "pose": "cut",
        "face": "neutral",
-       "facing": "left"
+       "facing": "right"
       },
       {
        "pose": "cut",
        "face": "worried",
-       "facing": "left",
+       "facing": "right",
        "at": 3.64
+      }
+     ]
+    },
+    {
+     "id": "cliente1",
+     "x": 0.54,
+     "scale": 0.86,
+     "accessory": "glasses",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }
@@ -241,8 +264,9 @@
     {
      "icon": "smartphone",
      "x": 0.86,
-     "y": 0.6,
+     "y": 0.62,
      "kind": "icon",
+     "shake": true,
      "at": 1.65
     },
     {
@@ -300,12 +324,19 @@
      "poses": [
       {
        "at": 0,
-       "pose": "phone",
+       "pose": "idle",
        "face": "neutral"
+      },
+      {
+       "pose": "phone",
+       "face": "neutral",
+       "hold": "phone",
+       "at": 1.59
       },
       {
        "pose": "shrug",
        "face": "angry",
+       "hold": "none",
        "at": 2.85
       },
       {
@@ -461,7 +492,7 @@
     "value": 11,
     "label": "llamadas *perdidas* el sábado",
     "icon": "phone-missed",
-    "duration": 25
+    "duration": 75
    },
    "popups": [
     {
@@ -469,7 +500,25 @@
      "icon": "calendar",
      "x": 0.5,
      "y": 0.2,
+     "until": 3.6,
      "at": 0.33
+    },
+    {
+     "icon": "smartphone",
+     "x": 0.82,
+     "y": 0.62,
+     "kind": "icon",
+     "shake": true,
+     "at": 2.14
+    },
+    {
+     "text": "Sin contestar",
+     "icon": "phone-missed",
+     "x": 0.5,
+     "y": 0.2,
+     "kind": "stamp",
+     "color": "#ff5a4f",
+     "at": 3.73
     }
    ],
    "sfx": [
@@ -479,14 +528,49 @@
      "volume": 0.6
     },
     {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.07,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.16,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.22,
+     "volume": 0.6
+    },
+    {
      "src": "audio/sfx/pop.wav",
      "at": 0.33,
      "volume": 0.44
     },
     {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.47,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.61,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.86,
+     "volume": 0.6
+    },
+    {
      "volume": 1.0,
      "at": 2.14,
      "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 2.5,
+     "volume": 0.6
     },
     {
      "volume": 0.6,
@@ -720,6 +804,56 @@
      "src": "audio/sfx/tic.wav"
     },
     {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.58,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.7,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.83,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.95,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.08,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.21,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.33,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.46,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.58,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.84,
+     "volume": 0.5
+    },
+    {
      "src": "audio/sfx/golpe.wav",
      "at": 2.06,
      "volume": 0.9
@@ -769,14 +903,40 @@
      "icon": "bell",
      "x": 0.5,
      "y": 0.3,
+     "shake": true,
      "at": 4.78
     }
    ],
    "sfx": [
     {
      "src": "audio/sfx/pop.wav",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.53,
+     "volume": 0.5
+    },
+    {
+     "src": "audio/sfx/pop.wav",
      "at": 0.64,
      "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.05,
+     "volume": 0.5
+    },
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 1.58,
+     "volume": 0.24
+    },
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 2.1,
+     "volume": 0.24
     },
     {
      "volume": 0.8,
@@ -796,23 +956,8 @@
    },
    "characters": [
     {
-     "id": "cliente2",
-     "x": 0.36,
-     "accessory": "cap",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "andres",
-     "x": 0.6,
+     "x": 0.38,
      "accessory": "beard",
      "outfit": "apron",
      "hold": "scissors",
@@ -821,7 +966,7 @@
        "at": 0,
        "pose": "cut",
        "face": "happy",
-       "facing": "left"
+       "facing": "right"
       },
       {
        "pose": "proud",
@@ -829,6 +974,22 @@
        "facing": "front",
        "hold": "none",
        "at": 2.67
+      }
+     ]
+    },
+    {
+     "id": "cliente2",
+     "x": 0.54,
+     "scale": 0.86,
+     "accessory": "cap",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }
@@ -844,8 +1005,9 @@
     {
      "icon": "smartphone",
      "x": 0.86,
-     "y": 0.6,
+     "y": 0.62,
      "kind": "icon",
+     "shake": true,
      "at": 1.09
     },
     {
@@ -918,23 +1080,8 @@
      ]
     },
     {
-     "id": "cliente3",
-     "x": 0.5,
-     "accessory": "mustache",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "mateo",
-     "x": 0.75,
+     "x": 0.55,
      "scale": 0.9,
      "accessory": "cap",
      "outfit": "apron",
@@ -944,13 +1091,23 @@
        "at": 0,
        "pose": "cut",
        "face": "happy",
-       "facing": "left"
-      },
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "cliente3",
+     "x": 0.71,
+     "scale": 0.86,
+     "accessory": "mustache",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
       {
-       "pose": "cut",
-       "face": "happy",
-       "facing": "left",
-       "at": 1.66
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }

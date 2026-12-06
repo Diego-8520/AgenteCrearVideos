@@ -27,6 +27,13 @@ export const bodyCss = (size: number, c: string): React.CSSProperties => ({ font
 export const monoCss = (size: number, c: string): React.CSSProperties => ({ fontFamily: font.mono, fontWeight: 500, fontSize: size, letterSpacing: "0.06em", textTransform: "uppercase", color: c });
 
 /** Ícono Lucide por nombre ("Smartphone", "smartphone", "shopping-cart"). */
+/** Vibración de celular sincronizada con audio/sfx/vibracion.wav: 2 pulsos de 0,38 s cada 0,55 s (1,05 s).
+ * `since` = segundos desde que empieza; devuelve desplazamiento [x px, rotación °] (0 fuera del zumbido). */
+export const buzz = (since: number, frame: number, amp = 1): [number, number] => {
+  if (since < 0 || since > 1.05 || since % 0.55 > 0.38) return [0, 0];
+  return [Math.sin(frame * 2.9) * 7 * amp, Math.sin(frame * 2.3 + 1) * 3 * amp];
+};
+
 export const Icon: React.FC<{ name?: string; size: number; color: string; stroke?: number }> = ({ name, size, color, stroke = 2 }) => {
   if (!name) return null;
   const pascal = name

@@ -33,6 +33,8 @@ export const PopupSchema = z.object({
   color: z.string().optional(),
   size: z.number().default(1),
   kind: z.enum(["chip", "icon", "stamp"]).default("chip"),
+  /** Vibra al aparecer (2 pulsos, como el sonido "vibracion"): celulares, campanas, avisos. */
+  shake: z.boolean().optional(),
 });
 
 export const SfxSchema = z.object({ src: z.string(), at: z.number(), volume: z.number().default(0.6) });
@@ -68,6 +70,8 @@ export const CharacterSchema = z.object({
   chair: z.union([z.boolean(), z.enum(["silla", "barberia"])]).optional(),
   /** Solo dibuja la silla, sin persona (una silla vacía que cuenta algo). Requiere una pose sit. */
   empty: z.boolean().optional(),
+  /** Capa de barbería sobre el cuerpo (cliente sentado en la silla de barbería). */
+  cape: z.boolean().optional(),
 });
 
 export const SceneSchema = z.object({

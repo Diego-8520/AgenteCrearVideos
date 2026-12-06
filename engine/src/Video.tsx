@@ -11,7 +11,7 @@ import { getStyle, type VisualStyle } from "./styles";
 import { Camera } from "./camera";
 import { Captions, captionBand } from "./captions/Captions";
 import { TEMPLATES } from "./scenes";
-import { displayCss, Icon, monoCss } from "./scenes/common";
+import { buzz, displayCss, Icon, monoCss } from "./scenes/common";
 import { VoiceContext, type VoiceWord } from "./voice-context";
 import { KEY_MARK } from "./captions/Captions";
 
@@ -80,7 +80,8 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   const out = interpolate(frame, [t1 - 6, t1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const accent = p.color ?? style.palette[0];
   const base = (f.name === "landscape" ? 46 : 54) * p.size;
-  const rot = p.kind === "stamp" ? -8 : 0;
+  const [bx, br] = p.shake ? buzz((frame - t0) / fps, frame) : [0, 0]; // vibra junto con el sonido
+  const rot = (p.kind === "stamp" ? -8 : 0) + br;
   // esquiva la franja de subtítulos: si se solapa, baja (o sube) el popup fuera de ella
   const textW = (p.text?.length ?? 0) * base * 0.62 + (p.icon ? base * 1.4 : 0);
   const half = ((p.kind === "icon" || (!p.text && p.icon) ? base * 1.15 : base * 0.85) + (p.kind === "stamp" ? textW * 0.5 * Math.sin((8 * Math.PI) / 180) : 0)) / height;
@@ -91,7 +92,7 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
     y = below <= 0.9 ? below : above;
   }
   return (
-    <div style={{ position: "absolute", left: p.x * width, top: y * height, transform: `translate(-50%, -50%) scale(${s * out}) rotate(${rot}deg)`, display: "flex", alignItems: "center", gap: 14 }}>
+    <div style={{ position: "absolute", left: p.x * width, top: y * height, transform: `translate(calc(-50% + ${bx}px), -50%) scale(${s * out}) rotate(${rot}deg)`, display: "flex", alignItems: "center", gap: 14 }}>
       {p.kind === "icon" || (!p.text && p.icon) ? (
         <div style={{ background: style.bgTop, border: `4px solid ${accent}`, borderRadius: 999, padding: base * 0.35, display: "flex" }}>
           <Icon name={p.icon} size={base * 1.6} color={accent} />

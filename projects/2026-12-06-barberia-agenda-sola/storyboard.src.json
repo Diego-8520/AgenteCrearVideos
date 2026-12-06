@@ -32,6 +32,14 @@
       "text": "Llamada perdida · 4:40 p.m.",
       "word": "semana"
      }
+    ],
+    "shakes": [
+     {
+      "word": "Andrés"
+     },
+     {
+      "word": "semana"
+     }
     ]
    },
    "popups": [
@@ -75,18 +83,27 @@
    "characters": [
     {
      "id": "andres",
-     "x": 0.38,
+     "x": 0.04,
      "accessory": "beard",
      "poses": [
       {
        "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 0.38
+      },
+      {
+       "word": "barbería",
        "pose": "wave",
-       "face": "happy"
+       "face": "happy",
+       "facing": "front"
       },
       {
        "word": "sueño",
        "pose": "think",
-       "face": "happy"
+       "face": "happy",
+       "facing": "front"
       }
      ],
      "outfit": "apron"
@@ -138,6 +155,15 @@
      "icon": "heart",
      "x": 0.5,
      "y": 0.3
+    },
+    {
+     "word": "Dos",
+     "until": 3.4,
+     "icon": "scissors",
+     "x": 0.2,
+     "y": 0.46,
+     "kind": "icon",
+     "shake": true
     }
    ],
    "sfx": [
@@ -162,23 +188,8 @@
    },
    "characters": [
     {
-     "id": "cliente1",
-     "x": 0.36,
-     "accessory": "glasses",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "andres",
-     "x": 0.6,
+     "x": 0.38,
      "accessory": "beard",
      "outfit": "apron",
      "hold": "clipper",
@@ -187,13 +198,29 @@
        "at": 0,
        "pose": "cut",
        "face": "neutral",
-       "facing": "left"
+       "facing": "right"
       },
       {
        "word": "soltar",
        "pose": "cut",
        "face": "worried",
-       "facing": "left"
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "cliente1",
+     "x": 0.54,
+     "scale": 0.86,
+     "accessory": "glasses",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }
@@ -212,8 +239,9 @@
      "word": "vibra",
      "icon": "smartphone",
      "x": 0.86,
-     "y": 0.6,
-     "kind": "icon"
+     "y": 0.62,
+     "kind": "icon",
+     "shake": true
     },
     {
      "word": "mostrador",
@@ -258,13 +286,20 @@
      "poses": [
       {
        "at": 0,
-       "pose": "phone",
+       "pose": "idle",
        "face": "neutral"
+      },
+      {
+       "word": "llamó",
+       "pose": "phone",
+       "face": "neutral",
+       "hold": "phone"
       },
       {
        "word": "Nadie",
        "pose": "shrug",
-       "face": "angry"
+       "face": "angry",
+       "hold": "none"
       },
       {
        "word": "fue",
@@ -369,7 +404,7 @@
     "value": 11,
     "label": "llamadas *perdidas* el sábado",
     "icon": "phone-missed",
-    "duration": 25
+    "duration": 75
    },
    "popups": [
     {
@@ -377,7 +412,25 @@
      "text": "Sábado · su día más lleno",
      "icon": "calendar",
      "x": 0.5,
-     "y": 0.2
+     "y": 0.2,
+     "until": 3.6
+    },
+    {
+     "word": "miró",
+     "icon": "smartphone",
+     "x": 0.82,
+     "y": 0.62,
+     "kind": "icon",
+     "shake": true
+    },
+    {
+     "word": "perdidas",
+     "text": "Sin contestar",
+     "icon": "phone-missed",
+     "x": 0.5,
+     "y": 0.2,
+     "kind": "stamp",
+     "color": "#ff5a4f"
     }
    ],
    "sfx": [
@@ -623,7 +676,8 @@
      "text": "Recordatorio · 1 día antes",
      "icon": "bell",
      "x": 0.5,
-     "y": 0.3
+     "y": 0.3,
+     "shake": true
     }
    ],
    "sfx": [
@@ -643,23 +697,8 @@
    },
    "characters": [
     {
-     "id": "cliente2",
-     "x": 0.36,
-     "accessory": "cap",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "andres",
-     "x": 0.6,
+     "x": 0.38,
      "accessory": "beard",
      "outfit": "apron",
      "hold": "scissors",
@@ -668,7 +707,7 @@
        "at": 0,
        "pose": "cut",
        "face": "happy",
-       "facing": "left"
+       "facing": "right"
       },
       {
        "word": "cada",
@@ -676,6 +715,22 @@
        "face": "happy",
        "facing": "front",
        "hold": "none"
+      }
+     ]
+    },
+    {
+     "id": "cliente2",
+     "x": 0.54,
+     "scale": 0.86,
+     "accessory": "cap",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }
@@ -694,8 +749,9 @@
      "word": "vibrando",
      "icon": "smartphone",
      "x": 0.86,
-     "y": 0.6,
-     "kind": "icon"
+     "y": 0.62,
+     "kind": "icon",
+     "shake": true
     },
     {
      "word": "confirmada",
@@ -757,23 +813,8 @@
      ]
     },
     {
-     "id": "cliente3",
-     "x": 0.5,
-     "accessory": "mustache",
-     "chair": "barberia",
-     "poses": [
-      {
-       "at": 0,
-       "pose": "sit",
-       "face": "neutral",
-       "facing": "front"
-      }
-     ],
-     "scale": 0.92
-    },
-    {
      "id": "mateo",
-     "x": 0.75,
+     "x": 0.55,
      "scale": 0.9,
      "accessory": "cap",
      "outfit": "apron",
@@ -783,13 +824,23 @@
        "at": 0,
        "pose": "cut",
        "face": "happy",
-       "facing": "left"
-      },
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "cliente3",
+     "x": 0.71,
+     "scale": 0.86,
+     "accessory": "mustache",
+     "chair": "barberia",
+     "cape": true,
+     "poses": [
       {
-       "word": "Mateo",
-       "pose": "cut",
-       "face": "happy",
-       "facing": "left"
+       "at": 0,
+       "pose": "sit",
+       "face": "neutral",
+       "facing": "right"
       }
      ]
     }

@@ -49,11 +49,13 @@ def main() -> None:
     starts = [0.0 if i == 0 and k == 0 else round(max(0, words[i]["startMs"] / 1000 - 0.08), 2) for k, i in enumerate(idx)]
     dur = round(voz["durationSeconds"] + 0.6, 2)
     auto_sfx = src.pop("autoSfx", True)
+    fps = src.get("meta", {}).get("fps", 30)
     sfx_gain = src.pop("sfxGain", 2.0)  # ×2 ≈ +6 dB sobre los volúmenes escritos (tope 1,0)
 
     for k, sc in enumerate(scenes):
         s0 = starts[k]
         cur = idx[k]
+        sc_dur = (starts[k + 1] if k + 1 < len(scenes) else dur) - s0
 
         def at(obj: dict, key: str = "at") -> None:
             nonlocal cur
@@ -69,6 +71,8 @@ def main() -> None:
         for p in sc.get("popups", []):
             at(p)
         pr = sc.get("props", {})
+        if pr.get("shakes"):  # el celular vibra: [{"word": "vibra"}] → [s]
+            pr["shakes"] = [(lambda o: (at(o), o["at"])[1])(dict(x)) if isinstance(x, dict) else x for x in pr["shakes"]]
         for key in ("typeAt", "resultsAt"):
             if isinstance(pr.get(key), dict):
                 o = pr[key]
@@ -88,8 +92,10 @@ def main() -> None:
             sfx.append(s)
         if auto_sfx:  # whoosh en transiciones, pop/golpe en carteles, burbuja en mensajes de chat
             taken = [s.get("at", 0) for s in sfx]
-            def add(name: str, t: float, vol: float) -> None:
-                if all(abs(t - x) > 0.15 for x in taken):
+            def add(name: str, t: float, vol: float, tol: float = 0.15) -> None:
+                if t < 0 or t > sc_dur:
+                    return
+                if all(abs(t - x) > tol for x in taken):
                     sfx.append({"src": f"audio/sfx/{name}.wav", "at": round(t, 2), "volume": vol})
                     taken.append(t)
             if k > 0 and sc.get("transitionIn") in ("whip", "slide", "zoom"):
@@ -100,6 +106,32 @@ def main() -> None:
             if pr.get("mode") == "chat":
                 for m in pr.get("messages", []):
                     add("mensaje", m.get("at", 0), 0.3)
+            # cada animación que aparece suena (Diego: "que la mayoría de animaciones coincida con los sonidos")
+            tpl = sc.get("template")
+            if tpl == "phone" and pr.get("mode") in ("search", "map"):
+                q = pr.get("query", "")
+                t_type = pr.get("typeAt", 0.3)
+                for c in range(0, len(q), 2):  # tecleo: el motor escribe 16 caracteres/s
+                    add("tic", t_type + c / 16, 0.3, 0.05)
+                t_res = pr.get("resultsAt", t_type + len(q) / 16 + 0.3)
+                for i, _ in enumerate(pr.get("results", []) or pr.get("pins", [])):
+                    add("pop", t_res + i * 0.18, 0.25, 0.08)
+            if tpl == "diagram":  # mismos tiempos que Diagram en scenes/index.tsx
+                nodes = pr.get("nodes", [])
+                edges = pr.get("edges") or nodes[1:]
+                step = sc_dur * 0.7 / max(1, len(nodes) + len(edges)) * 0.6
+                for i in range(len(nodes)):
+                    add("pop", i * step, 0.25, 0.08)
+                for e in range(len(edges)):
+                    add("whoosh", (len(nodes) + e) * step, 0.12, 0.08)
+            if tpl == "stat" and 0 < float(pr.get("value", 0)) <= 40:  # contador: un tic por número (easing outExpo)
+                v0, v1 = float(pr.get("from", 0)), float(pr.get("value", 0))
+                dur_c = pr.get("duration", 30) / fps
+                import math
+                for n in range(int(v0) + 1, int(v1) + 1):
+                    frac = (n - v0) / (v1 - v0)
+                    x = 1.0 if frac >= 0.999 else -math.log2(1 - frac) / 10
+                    add("tic", min(1.0, x) * dur_c, 0.3, 0.05)
         for s in sfx:  # ganancia global de efectos (Diego: "súbele el volumen a los efectos")
             s["volume"] = min(1.0, round(s.get("volume", 0.6) * sfx_gain, 2))
         if sfx:

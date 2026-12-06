@@ -31,3 +31,10 @@ En `storyboard.src.json`, por escena: `"sfx": [{"name": "vibracion", "word": "vi
 
 ## Ganancia global
 Diego (2026-12-06, v2 → v3): "súbele el volumen a los efectos". `anclar.py` multiplica todos los volúmenes por `sfxGain` (por defecto 2,0 ≈ +6 dB, tope 1,0). Los volúmenes de la tabla son los escritos *antes* de la ganancia. El limitador de `build_project.py` evita la saturación (v3: −14,0 LUFS, pico −1,3 dBFS).
+
+## Sincronía sonido ↔ animación (Diego, 2026-12-06: "escucho vibrar el teléfono pero no veo que lo haga"; "y lo contrario"; "evita eliminar sonidos y animaciones")
+- Todo sonido tiene algo que se mueve en ese instante, y toda animación que aparece suena. Se arregla añadiendo lo que falta, nunca quitando.
+- Vibración visible con el mismo ritmo del sonido (2 pulsos de 0,38 s cada 0,55 s): `"shake": true` en un popup, o `"shakes": [{"word": …}]` en una escena `phone`. Helper `buzz()` en `engine/src/scenes/common.tsx`.
+- Una puerta que suena sin verse: que alguien entre caminando (`walk` + `toX`) en ese instante. Una llamada: el personaje saca el celular (`pose phone`) en la palabra, no desde el inicio.
+- `anclar.py` añade solos: tecleo (`tic` cada 2 caracteres del `query`), `pop` por fila de resultados y por nodo del diagrama, `whoosh` suave por flecha del diagrama, un `tic` por número del contador `stat` (mismo easing outExpo del motor).
+- Verificación numérica: diferencia entre fotogramas en el zumbido 9,3 vs 1,1 en la pausa (el celular sí vibra con el sonido).

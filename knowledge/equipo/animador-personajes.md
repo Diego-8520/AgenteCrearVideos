@@ -37,3 +37,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - La silla tiene que ser la del oficio y el protagonista hace su trabajo, no se sienta porque sí. Antes de usar `sit`/`type`, preguntar: ¿quién se sienta en esta escena en la vida real?
 - Motor: `"chair": "barberia"` (pedestal cromado, cojín, cabecero, apoyabrazos, reposapiés); `"empty": true` dibuja solo la silla (la "silla de Mateo vacía" se ve, no solo se dice); pose `cut` (de pie, brazo a la altura del pelo, tijereteo).
 - Composición barbero + cliente: cliente sentado con `scale` 0,92, barbero de pie a Δx ≈ 0,24 mirando hacia él; más cerca, la herramienta le tapa la cara. Personajes en x ≥ 0,22 cuando la cámara hace push (si no, se cortan en el borde).
+
+## 2026-12-06 — Feedback Diego (con foto de referencia): "silla de lado, cliente sentado y Andrés en la parte de atrás"
+- Composición de barbería que funciona (como la foto): cliente de perfil (`facing: right`, `scale` 0,86) con `"cape": true`, silla `barberia` de perfil (respaldo bajo, sin cabecero para no tapar al barbero), barbero DETRÁS de la silla (en el arreglo va antes que el cliente → se dibuja detrás), a Δx ≈ 0,16, pose `cut` con las manos sobre el pelo.
+- Pedir/usar foto de referencia cuando la persona describe una composición: la foto resolvió en un intento lo que la descripción no.

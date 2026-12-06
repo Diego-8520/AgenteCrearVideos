@@ -43,7 +43,7 @@ export const TOON_POSES: Record<string, J> = {
   phone: P({ head: 8, fU: 30, fL: 176, bU: -10, bL: -4 }),
   worried: P({ head: 4, fU: 16, fL: 72, bU: 24, bL: 76, crouch: 0.02 }),
   /** De pie cortando pelo: brazo delantero a la altura de la cabeza del cliente sentado, el otro sujeta (peine). */
-  cut: P({ lean: 12, head: 6, fU: 128, fL: 150, bU: 95, bL: 120 }),
+  cut: P({ lean: 10, head: 8, fU: 145, fL: 160, bU: 120, bL: 150 }),
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -204,11 +204,18 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
           <path d={`M-22,${top + 26} h44 v${torsoH - 10} q-22,12 -44,0 Z M-22,${top + 26} L-14,${top + 6} M22,${top + 26} L14,${top + 6}`} fill={skin} stroke={line} strokeWidth={lw * 0.7} />
         )}
         {spec.accessory === "tie" && <path d={`M0,${top + 4} l-8,10 l8,40 l8,-40 z`} fill={style.palette[3] ?? line} stroke={line} strokeWidth={lw * 0.6} />}
+        {spec.cape && (
+          // capa de barbería: del cuello hasta las rodillas, cubre brazos y regazo (como en una barbería real)
+          <path d={front
+            ? `M-26,${top + 6} Q0,${top + 16} 26,${top + 6} L86,${hipY + 40} Q0,${hipY + 58} -86,${hipY + 40} Z`
+            : `M-22,${top + 6} Q4,${top + 14} 26,${top + 4} C70,${top + 40} 110,${hipY - 6} 118,${hipY + 44} L-62,${hipY + 40} C-56,${hipY - 20} -44,${top + 30} -22,${top + 6} Z`}
+            fill={style.text} opacity={0.94} stroke={line} strokeWidth={lw} strokeLinejoin="round" />
+        )}
         <g transform={`rotate(${j.head} ${neck[0]} ${neck[1]})`}>
           <Head cx={0} cy={top - headR + 18} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
         </g>
-        <Limb d={armF.d} w={17} color={cloth} />
-        <Hand p={armF.end} />
+        {!spec.cape && <Limb d={armF.d} w={17} color={cloth} />}
+        {!spec.cape && <Hand p={armF.end} />}
       </g>
     </g>
     </g>
@@ -241,8 +248,8 @@ const BarberChair: React.FC<{ line: string; lw: number; leather: string; chrome:
   ) : (
     <g>
       {base}
-      <rect x={-78} y={seatY - 132} width={30} height={142} rx={12} fill={leather} {...st} transform={`rotate(-8 -63 ${seatY})`} />
-      <rect x={-90} y={seatY - 172} width={34} height={36} rx={12} fill={leather} {...st} transform={`rotate(-8 -63 ${seatY})`} />
+      {/* respaldo bajo (hasta los hombros) y sin cabecero de perfil: deja ver al barbero que trabaja detrás */}
+      <rect x={-78} y={seatY - 96} width={30} height={106} rx={12} fill={leather} {...st} transform={`rotate(-8 -63 ${seatY})`} />
       <rect x={-70} y={seatY - 6} width={128} height={26} rx={12} fill={leather} {...st} />
       <rect x={-50} y={seatY - 42} width={86} height={14} rx={7} fill={chrome} {...st} />
       <path d={`M48,${seatY + 18} L64,-28 h22`} fill="none" {...st} strokeWidth={lw * 1.6} strokeLinecap="round" />

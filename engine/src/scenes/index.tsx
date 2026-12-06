@@ -11,7 +11,7 @@ import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette } from "../sets";
 import { Stick } from "../characters/Stick";
 import { Toon } from "../characters/Toon";
-import { clamp, displayCss, bodyCss, monoCss, Icon, Panel, Emph, useP, stagePad } from "./common";
+import { clamp, displayCss, bodyCss, monoCss, Icon, Panel, Emph, useP, stagePad, buzz } from "./common";
 
 export type SceneProps = { scene: Scene; style: VisualStyle; frames: number; flat: boolean };
 
@@ -396,7 +396,7 @@ const ImageScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
 };
 
 /* ---------- PHONE: pantalla de celular (búsqueda, resultados, mapa, chat) ----------
- * props: mode "search" | "map" | "chat"; query; typeAt (s); results [{title, sub, icon, highlight, missing}];
+ * props: mode "search" | "map" | "chat"; shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
  *        resultsAt (s); pins [{x, y, label, highlight}]; messages [{text, me, at}]; caption; tilt */
 const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
@@ -415,7 +415,9 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const typed = query.slice(0, Math.max(0, Math.floor((t - typeAt) * 16)));
   const caret = Math.floor(frame / 15) % 2 === 0;
   const resultsAt = p.resultsAt ?? typeAt + query.length / 16 + 0.3;
-  const tilt = (p.tilt ?? -3) * (1 - k) + Math.sin(frame / 40) * 0.6;
+  // shakes: [s] → el celular vibra en esos instantes (mismo ritmo que el sonido "vibracion")
+  const shake = ((p.shakes ?? []) as number[]).map((s) => buzz(t - s, frame, 1.4)).find((v) => v[0] !== 0) ?? [0, 0];
+  const tilt = (p.tilt ?? -3) * (1 - k) + Math.sin(frame / 40) * 0.6 + shake[1];
   const row = (r: any, i: number) => {
     const ki = interpolate(t - resultsAt - i * 0.18, [0, 0.25], [0, 1], clamp);
     const hl = r.highlight && t > resultsAt + 0.5;
@@ -432,7 +434,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   return (
     <AbsoluteFill>
       <Backdrop style={style} flat={flat} />
-      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translateY(${(1 - k) * 120}px) rotate(${tilt}deg)`, borderRadius: pw * 0.12, background: style.ink === style.text ? "#111" : style.ink, padding: pw * 0.035, boxShadow: `0 30px 80px #0008, 0 0 0 4px ${style.ink}33` }}>
+      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translate(${shake[0]}px, ${(1 - k) * 120}px) rotate(${tilt}deg)`, borderRadius: pw * 0.12, background: style.ink === style.text ? "#111" : style.ink, padding: pw * 0.035, boxShadow: `0 30px 80px #0008, 0 0 0 4px ${style.ink}33` }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: screenBg, display: "flex", flexDirection: "column", gap: 20, padding: "70px 26px 26px" }}>
           <div style={{ position: "absolute", top: 18, left: "50%", width: pw * 0.28, height: 30, marginLeft: -pw * 0.14, borderRadius: 20, background: "#000" }} />
           {p.mode !== "chat" && (
