@@ -1,0 +1,33 @@
+import { test } from "node:test";
+import assert from "node:assert";
+import { frameShot } from "../src/framing.ts";
+
+const view = { W: 1080, H: 1920, locW: 2160, safeBottom: 1500, safeTop: 250 };
+const andres = { x: 1200, y: 1000, w: 300, h: 540 };
+
+test("primer plano agranda más que medio", () => assert.ok(frameShot({ type: "primer-plano" }, andres, view).scale > frameShot({ type: "medio" }, andres, view).scale));
+test("medio agranda más que entero", () => assert.ok(frameShot({ type: "medio" }, andres, view).scale > frameShot({ type: "entero" }, andres, view).scale));
+test("general encaja la locación", () => assert.equal(frameShot({ type: "general" }, null, view).scale, view.W / view.locW));
+test("sujeto nulo → general", () => assert.deepEqual(frameShot({ type: "medio" }, null, view), frameShot({ type: "general" }, null, view)));
+test("no tapa subtítulos", () => {
+  const t = frameShot({ type: "primer-plano" }, andres, view);
+  assert.ok((andres.y + andres.h * 0.35) * t.scale + t.y <= view.safeBottom);
+});
+test("sin bordes vacíos", () => {
+  for (const x of [0, 2000]) {
+    const t = frameShot({ type: "medio" }, { ...andres, x }, view);
+    assert.ok(t.x <= 0 && t.x + view.locW * t.scale >= view.W, `x=${x}`);
+  }
+});
+test("sujeto centrado en medio", () => {
+  const t = frameShot({ type: "medio" }, andres, view);
+  assert.ok(Math.abs((andres.x + andres.w / 2) * t.scale + t.x - view.W / 2) < 1);
+});
+test("picado reduce y sube horizonte", () => {
+  const n = frameShot({ type: "entero" }, andres, view), p = frameShot({ type: "entero", angle: "picado" }, andres, view);
+  assert.ok(p.scale < n.scale && p.horizonShift < 0);
+});
+test("lado izquierdo desplaza el sujeto", () => {
+  const t = frameShot({ type: "medio", side: "izq" }, andres, view);
+  assert.ok((andres.x + andres.w / 2) * t.scale + t.x < view.W / 2);
+});
