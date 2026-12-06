@@ -1,0 +1,70 @@
+import React from "react";
+import type { VisualStyle } from "../styles";
+import { getItem, ItemNode, type Layer } from "./items";
+import type { PlacedItem, ResolvedSet } from "./presets";
+import { Floor, Wall } from "./walls";
+
+export type Box = { x: number; y: number; w: number; h: number };
+
+/** Caja (px de locación) de una pieza colocada; `null` si la pieza no existe. */
+export const itemBox = (it: PlacedItem, rs: ResolvedSet, W: number, H: number): (Box & { layer: Layer; cx: number; baseY: number; hPx: number }) | null => {
+  const d = getItem(it.item);
+  if (!d) return null;
+  const hPx = d.height * H * (it.scale ?? 1);
+  const w = hPx * d.aspect;
+  const layer = it.layer ?? d.layer;
+  const baseY = (it.y ?? (layer === "fondo" ? rs.horizon : layer === "medio" ? 0.8 : 1.02)) * H;
+  const cx = it.x * W;
+  return { x: cx - w / 2, y: baseY - hPx, w, h: hPx, layer, cx, baseY, hPx };
+};
+
+/**
+ * Locación componible: pared + piso + piezas, en coordenadas de locación (ancho = width·W).
+ * `layers` elige qué capas dibujar (los personajes van entre "medio" y "frente").
+ * `offset(layer)` desplaza cada capa (parallax); el desenfoque de "frente" es un filtro SVG estático.
+ */
+export const Location: React.FC<{
+  spec: ResolvedSet; style: VisualStyle; frame: number; fps: number; W: number; H: number;
+  layers?: Layer[]; offset?: (layer: Layer) => { x: number; y: number };
+}> = ({ spec, style: s, frame, fps, W, H, layers = ["fondo", "medio", "frente"], offset }) => {
+  const locW = spec.width * W;
+  const horizon = spec.horizon * H;
+  const fid = `blur-${React.useId().replace(/:/g, "")}`;
+  const cid = `wall-${React.useId().replace(/:/g, "")}`;
+  const o = (l: Layer) => offset?.(l) ?? { x: 0, y: 0 };
+  const draw = (l: Layer) =>
+    spec.items.map((it, k) => {
+      const b = itemBox(it, spec, W, H);
+      if (!b || b.layer !== l) return null;
+      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} />;
+    });
+  const top = H * 0.18;
+  return (
+    <g>
+      <defs>
+        <filter id={fid}><feGaussianBlur stdDeviation={6} /></filter>
+        <clipPath id={cid}><rect x={0} y={spec.outdoor ? top : 0} width={locW} height={spec.outdoor ? horizon - top : horizon} /></clipPath>
+      </defs>
+      {layers.includes("fondo") && (
+        <g transform={`translate(${o("fondo").x} ${o("fondo").y})`}>
+          {spec.outdoor && spec.wall !== "ninguna" && (
+            <g>
+              <rect x={0} y={top} width={locW} height={horizon - top} fill={s.ground} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.7} />
+              {Array.from({ length: Math.ceil(locW / 120) }, (_, k) => (
+                <path key={k} d={`M${k * 120},${top} h120 l-18,${H * 0.05} h-84 z`} fill={k % 2 ? s.warm : s.bgTop} stroke={s.groundLine} strokeWidth={s.lineWidth * 0.4} />
+              ))}
+            </g>
+          )}
+          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={0} width={locW} height={horizon} fill={s.bgBottom} opacity={0.55} />}
+          <g clipPath={spec.conceptual ? undefined : `url(#${cid})`}>
+            <Wall kind={spec.wall} style={s} W={locW} horizon={horizon} H={spec.conceptual ? H : horizon} />
+          </g>
+          <Floor kind={spec.floor} style={s} W={locW} H={H} horizon={horizon} />
+          {draw("fondo")}
+        </g>
+      )}
+      {layers.includes("medio") && <g transform={`translate(${o("medio").x} ${o("medio").y})`}>{draw("medio")}</g>}
+      {layers.includes("frente") && <g transform={`translate(${o("frente").x} ${o("frente").y})`} filter={`url(#${fid})`}>{draw("frente")}</g>}
+    </g>
+  );
+};

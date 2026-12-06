@@ -80,6 +80,20 @@ export const CharacterSchema = z.object({
   cape: z.boolean().optional(),
 });
 
+/** Pieza colocada en una locación o escena `objects` (x en anchos de cuadro; y = base, fracción del alto). */
+export const PlacedItemSchema = z.object({
+  id: z.string().optional(),
+  item: z.string(),
+  x: z.number(),
+  y: z.number().optional(),
+  scale: z.number().optional(),
+  flip: z.boolean().optional(),
+  layer: z.enum(["fondo", "medio", "frente"]).optional(),
+  at: z.number().optional(),
+  fx: z.enum(["pulse", "blink", "spin", "emit", "shake", "glow", "off"]).optional(),
+  color: z.string().optional(),
+});
+
 export const SceneSchema = z.object({
   id: z.string(),
   start: z.number(),
@@ -90,7 +104,22 @@ export const SceneSchema = z.object({
   props: z.record(z.string(), z.any()).default({}),
   characters: z.array(CharacterSchema).optional(),
   /** Escenario de fondo para escenas con personajes. */
-  set: z.object({ kind: z.enum(["none", "ground", "room", "street", "office", "night", "space", "desk", "city", "shop", "storefront"]).default("ground"), tint: z.string().optional(), dim: z.number().optional() }).optional(),
+  set: z
+    .object({
+      kind: z.enum(["none", "ground", "room", "street", "office", "night", "space", "desk", "city", "shop", "storefront"]).default("ground"),
+      /** Receta de locación (engine/src/sets/presets.ts): barberia, cafeteria, hogar, plano-tecnico… */
+      preset: z.string().optional(),
+      wall: z.enum(["liso", "azulejo", "madera", "ladrillo", "franja", "ninguna", "reticula", "mapa", "circuito"]).optional(),
+      floor: z.enum(["liso", "damero", "tablas", "ninguno"]).optional(),
+      /** Ancho de la locación en cuadros (1–3): permite encuadrar distintas partes del mismo lugar. */
+      width: z.number().min(1).max(3).optional(),
+      items: z.array(PlacedItemSchema).optional(),
+      /** Quita piezas de la receta por nombre de pieza o id. */
+      remove: z.array(z.string()).optional(),
+      tint: z.string().optional(),
+      dim: z.number().optional(),
+    })
+    .optional(),
   camera: CameraSchema.optional(),
   transitionIn: z.enum(["cut", "fade", "crossfade", "slide", "wipe", "curtain", "zoom", "whip"]).default("cut"),
   popups: z.array(PopupSchema).optional(),

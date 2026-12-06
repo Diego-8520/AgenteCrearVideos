@@ -95,7 +95,7 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
   const t = frame / fps;
   return (
     <AbsoluteFill>
-      <SetBackground kind={scene.set?.kind ?? "ground"} style={style} flat={flat} tint={scene.set?.tint} dim={scene.set?.dim} />
+      <SetBackground kind={scene.set?.kind ?? "ground"} style={style} flat={flat} tint={scene.set?.tint} dim={scene.set?.dim} spec={scene.set} />
       <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
         {chars.map((c) => (
           c.rig === "stick" ? <Stick key={c.id} spec={c} style={style} sceneFrames={frames} size={size} /> : <Toon key={c.id} spec={c} style={style} sceneFrames={frames} size={size * 1.15} />

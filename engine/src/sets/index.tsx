@@ -3,6 +3,12 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { useCurrentFrame } from "../kit/primitives";
 import type { VisualStyle } from "../styles";
+import { Location } from "./Location";
+import { resolveSet, type SetSpec } from "./presets";
+
+export { Location, itemBox, type Box } from "./Location";
+export { resolveSet, PRESETS, type SetSpec, type ResolvedSet, type PlacedItem } from "./presets";
+export { ITEMS, ItemNode, getItem, ITEM_NAMES, type ItemFx, type Layer } from "./items";
 
 /**
  * Escenarios de fondo en SVG, todos con el mismo lenguaje: formas planas,
@@ -43,9 +49,27 @@ export const Vignette: React.FC<{ strength: number }> = ({ strength }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,${strength}) 100%)` }} />
 );
 
-export const SetBackground: React.FC<{ kind: SetKind; style: VisualStyle; flat?: boolean; tint?: string; dim?: number }> = ({ kind, style, flat, tint, dim }) => {
-  const { width: W, height: H } = useVideoConfig();
+export const SetBackground: React.FC<{ kind: SetKind; style: VisualStyle; flat?: boolean; tint?: string; dim?: number; spec?: SetSpec }> = ({ kind, style, flat, tint, dim, spec }) => {
+  const { width: W, height: H, fps } = useVideoConfig();
   const frame = useCurrentFrame();
+  const rs = resolveSet(spec ?? { kind });
+  if (rs) {
+    // Locación componible; sin plano explícito se ve el centro de la locación a escala 1.
+    return (
+      <AbsoluteFill>
+        <Sky style={style} flat={flat} />
+        <Glow style={style} />
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+          <g transform={`translate(${-(rs.width * W - W) / 2} 0)`}>
+            <Location spec={rs} style={style} frame={frame} fps={fps} W={W} H={H} />
+          </g>
+        </svg>
+        {tint && <AbsoluteFill style={{ background: tint, mixBlendMode: "multiply", opacity: 0.6 }} />}
+        {dim ? <AbsoluteFill style={{ background: "#000", opacity: dim }} /> : null}
+        <Vignette strength={style.vignette} />
+      </AbsoluteFill>
+    );
+  }
   const groundY = H * 0.8;
   const lw = style.lineWidth * 0.7;
   const drift = (frame / 30) * 6; // parallax lento de capas lejanas

@@ -1,0 +1,73 @@
+/**
+ * Recetas de locación (datos puros: sin imports en runtime, los leen pruebas y lint).
+ * Coordenadas: x en anchos de cuadro (0..width), y = base de la pieza en fracción del alto.
+ * Sin `y`, la pieza se apoya según su capa: fondo → contra la pared (horizonte), medio → piso, frente → borde inferior.
+ */
+import type { ItemFx, Layer } from "./items/types";
+import type { FloorKind, WallKind } from "./walls";
+
+export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; fx?: ItemFx; color?: string };
+export type Preset = { wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor?: boolean; horizon?: number };
+export type SetSpec = {
+  kind?: string; preset?: string; wall?: WallKind; floor?: FloorKind; width?: number;
+  items?: PlacedItem[]; remove?: string[]; tint?: string; dim?: number;
+};
+export type ResolvedSet = { preset: string; wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor: boolean; horizon: number; conceptual: boolean };
+
+const i = (item: string, x: number, extra: Omit<PlacedItem, "item" | "x"> = {}): PlacedItem => ({ item, x, ...extra });
+
+const fachada = (extra: PlacedItem[], color = "signal"): Preset => ({
+  wall: "ladrillo", floor: "liso", width: 2, outdoor: true, horizon: 0.8,
+  items: [i("letrero", 1, { y: 0.32, color }), i("ventana", 0.6, { y: 0.72, scale: 1.7 }), i("puerta", 1.45, { y: 0.8 }), ...extra],
+});
+
+export const PRESETS: Record<string, Preset> = {
+  "panaderia": { wall: "ladrillo", floor: "tablas", width: 2, items: [i("estante", 0.35), i("horno", 1.45), i("vitrina", 0.95), i("caja-registradora", 1.25, { y: 0.63 }), i("letrero", 1, { y: 0.36, scale: 0.8 }), i("planta", 1.9, { layer: "frente" })] },
+  "barberia": { wall: "azulejo", floor: "damero", width: 2, items: [i("poste-barbero", 0.12, { y: 0.62 }), i("espejo", 0.6, { y: 0.52 }), i("espejo", 1.3, { y: 0.52 }), i("sillon-barbero", 0.6), i("sillon-barbero", 1.3), i("reloj", 0.95, { y: 0.24 }), i("cuadro", 1.75, { y: 0.4 }), i("planta", 1.88, { layer: "frente" })] },
+  "cafeteria": { wall: "madera", floor: "tablas", width: 2, items: [i("pizarra-menu", 0.5, { y: 0.42 }), i("estante-tazas", 1.3, { y: 0.44 }), i("mostrador", 1.05), i("maquina-espresso", 1.2, { y: 0.63 }), i("mesa-cafe", 1.78), i("lampara", 0.45, { y: 0.18 }), i("lampara", 1.6, { y: 0.18 }), i("planta", 0.08, { layer: "frente" })] },
+  "consultorio": { wall: "liso", floor: "liso", width: 2, items: [i("archivador", 0.25), i("escritorio", 0.62), i("monitor", 0.5, { y: 0.66 }), i("camilla", 1.3), i("cuadro", 1.25, { y: 0.4 }), i("ventana", 1.8, { y: 0.46 }), i("reloj", 0.65, { y: 0.26 }), i("planta", 1.92, { layer: "frente" })] },
+  "taller": { wall: "ladrillo", floor: "liso", width: 2, items: [i("banco-herramientas", 0.5), i("estante", 1.85), i("llanta", 1.15), i("llanta", 1.3, { scale: 0.95 }), i("gato-hidraulico", 1.62), i("cable-rollo", 0.95), i("lampara", 1, { y: 0.18 }), i("llanta", 0.05, { layer: "frente", scale: 1.6 })] },
+  "restaurante": { wall: "franja", floor: "damero", width: 2, items: [i("mesa-cafe", 0.4), i("mesa-cafe", 1), i("mesa-cafe", 1.6), i("cuadro", 0.7, { y: 0.38 }), i("cuadro", 1.3, { y: 0.38 }), i("lampara", 0.4, { y: 0.18 }), i("lampara", 1, { y: 0.18 }), i("lampara", 1.6, { y: 0.18 }), i("pizarra-menu", 1.9, { y: 0.44 }), i("planta", 0.04, { layer: "frente" })] },
+  "salon-belleza": { wall: "franja", floor: "tablas", width: 2, items: [i("espejo", 0.5, { y: 0.52 }), i("espejo", 1.2, { y: 0.52 }), i("sillon-barbero", 0.5, { color: "warm" }), i("sillon-barbero", 1.2, { color: "warm" }), i("estante", 1.8), i("lampara", 0.85, { y: 0.18 }), i("planta", 1.95, { layer: "frente" })] },
+  "tienda-ropa": { wall: "madera", floor: "tablas", width: 2, items: [i("espejo", 0.15, { y: 0.52 }), i("perchero", 0.5), i("maniqui", 1), i("maniqui", 1.28, { color: "warm" }), i("mostrador", 1.75), i("caja-registradora", 1.8, { y: 0.63 }), i("planta", 1.96, { layer: "frente" })] },
+
+  "fachada-panaderia": fachada([i("horno", 0.6, { y: 0.66, scale: 0.6 })], "warm"),
+  "fachada-barberia": fachada([i("poste-barbero", 1.78, { y: 0.8 })]),
+  "fachada-cafeteria": fachada([i("mesa-cafe", 1.8, { y: 0.84 }), i("maquina-espresso", 0.6, { y: 0.66, scale: 0.8 })], "warm"),
+  "fachada-consultorio": fachada([i("planta", 1.8, { y: 0.84 })], "cold"),
+  "fachada-taller": fachada([i("llanta", 1.8, { y: 0.84 }), i("llanta", 1.72, { y: 0.84, scale: 0.9 })]),
+  "fachada-restaurante": fachada([i("mesa-cafe", 1.8, { y: 0.84 }), i("lampara", 0.6, { y: 0.5 })], "warm"),
+  "fachada-salon-belleza": fachada([i("espejo", 0.6, { y: 0.68, scale: 0.7 }), i("planta", 1.8, { y: 0.84 })], "warm"),
+  "fachada-tienda-ropa": fachada([i("maniqui", 0.6, { y: 0.72, scale: 0.8 })]),
+
+  "vacio": { wall: "ninguna", floor: "ninguno", width: 1, items: [] },
+  "plano-tecnico": { wall: "reticula", floor: "ninguno", width: 2, items: [] },
+  "mapa": { wall: "mapa", floor: "ninguno", width: 2, items: [i("casa", 0.4, { y: 0.45, scale: 0.6 }), i("edificio", 1.5, { y: 0.4, scale: 0.4 }), i("torre-antena", 1, { y: 0.62, scale: 0.5 })] },
+  "interior-chip": { wall: "circuito", floor: "ninguno", width: 2, items: [i("chip", 1, { y: 0.6, scale: 1.8 })] },
+  "sala-servidores": { wall: "liso", floor: "damero", width: 2, items: [i("servidor", 0.25), i("servidor", 0.55), i("servidor", 1.45), i("servidor", 1.75), i("lampara", 1, { y: 0.18 }), i("cable-rollo", 1, { layer: "frente" })] },
+  "hogar": { wall: "liso", floor: "tablas", width: 2, items: [i("ventana", 0.4, { y: 0.46 }), i("cuadro", 1.4, { y: 0.4 }), i("escritorio", 0.6), i("router", 0.45, { y: 0.66 }), i("laptop", 0.72, { y: 0.66 }), i("lampara", 1.2, { y: 0.18 }), i("planta", 1.9, { layer: "frente" })] },
+  "ciudad-red": { wall: "ninguna", floor: "liso", width: 2, outdoor: true, horizon: 0.8, items: [i("edificio", 0.2, { y: 0.8 }), i("edificio", 0.5, { y: 0.8, scale: 0.75 }), i("torre-antena", 1, { y: 0.8 }), i("edificio", 1.5, { y: 0.8, scale: 0.85 }), i("edificio", 1.8, { y: 0.8, scale: 1.1 }), i("satelite", 1.4, { y: 0.15, scale: 0.8 })] },
+};
+
+const CONCEPTUAL = new Set(["vacio", "plano-tecnico", "mapa", "interior-chip", "sala-servidores", "hogar", "ciudad-red"]);
+const ALIAS: Record<string, string> = { shop: "panaderia" };
+
+/** Receta + overrides del storyboard. `null` = escenario legado (ruta antigua de SetBackground) o receta desconocida. */
+export function resolveSet(set: SetSpec): ResolvedSet | null {
+  const name = set.preset ?? (set.kind ? ALIAS[set.kind] : undefined);
+  if (!name) return null;
+  const p = PRESETS[name];
+  if (!p) return null;
+  const quitar = new Set(set.remove ?? []);
+  const items = [...p.items.filter((it) => !quitar.has(it.item) && !(it.id && quitar.has(it.id))), ...(set.items ?? [])];
+  return {
+    preset: name,
+    wall: set.wall ?? p.wall,
+    floor: set.floor ?? p.floor,
+    width: Math.min(3, Math.max(1, set.width ?? p.width)),
+    items,
+    outdoor: !!p.outdoor,
+    horizon: p.horizon ?? 0.62,
+    conceptual: CONCEPTUAL.has(name),
+  };
+}
