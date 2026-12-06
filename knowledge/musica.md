@@ -6,7 +6,7 @@ Automática, sin IA, sin descargas y sin problemas de licencia (la genera el pro
 python scripts/musica.py projects/X --mood calido|tension|esperanza|energico [--bpm N] [--seed N]
 ```
 Lee `voz.json` y escribe `projects/X/musica.mp3` (voz + 1,5 s, fade de salida, ≈ −20 LUFS, pasa-bajos a 4,5 kHz).
-`build_project.py` la toma sola; el motor la deja bajo la voz (`duckTo` 0,06), con entrada de 0,5 s y salida de 1,5 s.
+`build_project.py` la toma sola; el motor la deja bajo la voz (`duckTo` 0,2 ≈ −14 dB; antes 0,06 y Diego dijo que casi no se escuchaba), con entrada de 0,5 s y salida de 1,5 s.
 
 | Ánimo | Tonalidad / progresión | BPM | Capas | Cuándo |
 |---|---|---|---|---|

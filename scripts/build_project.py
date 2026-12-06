@@ -139,7 +139,21 @@ def main() -> None:
     if a.frames:
         args.append(f"--frames={a.frames}")
     npx(args)
+    limit_peaks(out / name)
     print(f"video -> {out / name}")
+
+
+def limit_peaks(video: Path) -> None:
+    """Limitador de picos (−1,5 dBFS) sobre la mezcla final: voz + música + efectos sumados
+    pueden pasar de −1 dBFS aunque cada pista esté bien. Solo recodifica el audio."""
+    tmp = video.with_name(video.stem + ".lim" + video.suffix)
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-c:v", "copy",
+                        "-af", "alimiter=limit=0.84:attack=2:release=60:level=disabled",
+                        "-c:a", "aac", "-b:a", "192k", str(tmp)])
+    if r.returncode == 0:
+        tmp.replace(video)
+    else:
+        print("aviso: no se pudo limitar los picos; se deja el audio sin limitar", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -251,7 +251,7 @@ const Head: React.FC<{
       );
   } else {
     const d: Record<string, string> = {
-      happy: `M${fx - 16},${my - 4} Q${fx},${my + 16} ${fx + 16},${my - 4} Z`,
+      happy: `M${fx - 12},${my - 2} Q${fx},${my + 11} ${fx + 12},${my - 2} Z`,
       sad: `M${fx - 13},${my + 8} Q${fx},${my - 6} ${fx + 13},${my + 8}`,
       angry: `M${fx - 13},${my + 4} L${fx + 13},${my + 1}`,
       worried: `M${fx - 13},${my + 4} Q${fx - 5},${my - 3} ${fx},${my + 4} T${fx + 13},${my + 4}`,
@@ -264,7 +264,10 @@ const Head: React.FC<{
       face === "surprised" ? (
         <ellipse cx={fx} cy={my + 4} rx={9} ry={12} fill={line} />
       ) : face === "happy" ? (
-        <path d={d.happy} fill={line} stroke={line} strokeWidth={lw * 0.6} strokeLinejoin="round" />
+        <g>
+          <path d={d.happy} fill={line} stroke={line} strokeWidth={lw * 0.5} strokeLinejoin="round" />
+          <ellipse cx={fx} cy={my + 5} rx={6} ry={3} fill="#e8707a" />
+        </g>
       ) : (
         <path d={d[face] ?? d.neutral} stroke={line} strokeWidth={lw * 0.8} fill="none" strokeLinecap="round" />
       );
@@ -304,9 +307,10 @@ const Head: React.FC<{
         ))
       )}
       {face !== "dead" && face !== "sleep" && [brow(-1), brow(1)].map((b, i) => <React.Fragment key={i}>{b}</React.Fragment>)}
+      {/* barba café (no del color de línea: se fundía con la boca y parecía una boca gigante) */}
+      {acc === "beard" && <path d={`M${cx - r + 2},${cy + 12} Q${cx - r + 6},${cy + r + 14} ${cx},${cy + r + 16} Q${cx + r - 6},${cy + r + 14} ${cx + r - 2},${cy + 12} Q${cx + 24},${cy + 26} ${cx},${cy + 22} Q${cx - 24},${cy + 26} ${cx - r + 2},${cy + 12} Z`} fill="#6b4a33" stroke={line} strokeWidth={lw * 0.6} strokeLinejoin="round" />}
       {mouthEl}
       {acc === "mustache" && <path d={`M${fx - 18},${my - 8} Q${fx - 8},${my - 16} ${fx},${my - 9} Q${fx + 8},${my - 16} ${fx + 18},${my - 8} Q${fx},${my - 2} ${fx - 18},${my - 8} Z`} fill={line} />}
-      {acc === "beard" && <path d={`M${cx - r + 8},${cy + 10} Q${cx},${cy + r + 30} ${cx + r - 8},${cy + 10} Q${cx},${cy + 40} ${cx - r + 8},${cy + 10} Z`} fill={line} />}
       {acc === "glasses" && (
         <g stroke={line} strokeWidth={lw * 0.6} fill="none">
           <circle cx={fx - ex} cy={eyeY} r={18} />

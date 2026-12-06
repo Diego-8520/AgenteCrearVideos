@@ -3,7 +3,7 @@
 Genera una cama musical suave para ir debajo de la narración: progresión de acordes con
 pads (síntesis aditiva con envolventes lentas), piano eléctrico tipo Rhodes, bajo
 senoidal y, en los ánimos con pulso, un kick/hat discreto. Todo se pasa por un pasa-bajos
-y se normaliza a ≈ −20 LUFS. El motor la baja a `duckTo` (0,06) bajo la voz.
+y se normaliza a ≈ −20 LUFS. El motor la baja a `duckTo` (0,2) bajo la voz.
 
 Uso:
   python scripts/musica.py projects/X --mood calido|tension|esperanza|energico [--bpm N] [--seed N]

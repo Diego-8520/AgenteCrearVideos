@@ -98,7 +98,7 @@ export const StoryboardSchema = z.object({
   }),
   audio: z.object({
     voice: z.string().optional(),
-    music: z.object({ src: z.string(), volume: z.number().default(0.12), duckTo: z.number().default(0.06) }).optional(),
+    music: z.object({ src: z.string(), volume: z.number().default(0.3), duckTo: z.number().default(0.2) }).optional(),
   }),
   captions: z.object({
     src: z.string().optional(),

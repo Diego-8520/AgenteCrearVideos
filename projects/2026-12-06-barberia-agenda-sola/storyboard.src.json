@@ -1,76 +1,762 @@
 {
- "meta": {"title": "Andrés y la barbería que agenda sola", "slug": "2026-12-06-barberia-agenda-sola", "format": "vertical", "fps": 30, "style": "marca", "platform": "multi"},
+ "meta": {
+  "title": "Andrés y la barbería que agenda sola",
+  "slug": "2026-12-06-barberia-agenda-sola",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "platform": "multi"
+ },
  "audio": {},
- "captions": {"style": "keyword"},
+ "captions": {
+  "style": "keyword"
+ },
  "progressBar": true,
  "watermark": true,
  "scenes": [
-  {"from": "^", "template": "phone", "props": {"mode": "chat", "messages": [
-    {"text": "Llamada perdida · cliente nuevo", "word": "Andrés"},
-    {"text": "Llamada perdida · 3:15 p.m.", "word": "siete"},
-    {"text": "Llamada perdida · 4:40 p.m.", "word": "semana"}]},
-   "popups": [{"word": "siete", "text": "−7 clientes por semana", "icon": "trending-down", "x": 0.5, "y": 0.62, "kind": "stamp", "color": "#ff5a4f"},
-              {"word": "manos", "icon": "scissors", "x": 0.78, "y": 0.24, "kind": "icon"}]},
-  {"from": "Andrés tiene una barbería", "template": "character", "transitionIn": "whip", "set": {"kind": "shop"},
+  {
+   "from": "^",
+   "template": "phone",
+   "props": {
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "Llamada perdida · cliente nuevo",
+      "word": "Andrés"
+     },
+     {
+      "text": "Llamada perdida · 3:15 p.m.",
+      "word": "siete"
+     },
+     {
+      "text": "Llamada perdida · 4:40 p.m.",
+      "word": "semana"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "siete",
+     "text": "−7 clientes por semana",
+     "icon": "trending-down",
+     "x": 0.5,
+     "y": 0.62,
+     "kind": "stamp",
+     "color": "#ff5a4f"
+    },
+    {
+     "word": "manos",
+     "icon": "scissors",
+     "x": 0.78,
+     "y": 0.24,
+     "kind": "icon"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "Andrés",
+     "volume": 0.6
+    },
+    {
+     "name": "vibracion",
+     "word": "semana",
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "from": "Andrés tiene una barbería",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "kind": "shop"
+   },
    "characters": [
-    {"id": "andres", "x": 0.38, "accessory": "beard", "poses": [{"at": 0, "pose": "wave", "face": "happy"}, {"word": "sueño", "pose": "think", "face": "happy"}]},
-    {"id": "mateo", "x": 0.74, "scale": 0.85, "accessory": "cap", "poses": [{"at": 0, "pose": "idle", "face": "neutral"}, {"word": "Mateo", "pose": "wave", "face": "happy"}]}],
-   "camera": {"move": "push", "rate": 0.04},
-   "popups": [{"word": "barbería", "until": 2.0, "text": "Barbería · Medellín", "icon": "scissors", "x": 0.5, "y": 0.3},
-              {"word": "sillas", "until": 3.6, "text": "2 sillas", "icon": "armchair", "x": 0.5, "y": 0.3},
-              {"word": "hijo", "text": "Sueño: Mateo", "icon": "heart", "x": 0.5, "y": 0.3}]},
-  {"from": "Mientras corta", "template": "character", "transitionIn": "crossfade", "set": {"kind": "shop"},
-   "characters": [{"id": "andres", "x": 0.4, "accessory": "beard", "poses": [{"at": 0, "pose": "type", "face": "neutral", "facing": "left"}, {"word": "soltar", "pose": "worried", "face": "worried", "facing": "right"}]}],
-   "camera": {"move": "push", "rate": 0.05, "punches": [{"word": "vibra"}]},
-   "popups": [{"word": "vibra", "icon": "smartphone", "x": 0.76, "y": 0.5, "kind": "icon"},
-              {"word": "mostrador", "text": "Llamada entrante…", "icon": "phone-call", "x": 0.5, "y": 0.3},
-              {"word": "máquina", "text": "Manos ocupadas", "icon": "scissors", "x": 0.5, "y": 0.36}]},
-  {"from": "El lunes", "template": "character", "transitionIn": "slide", "set": {"kind": "storefront"},
-   "characters": [{"id": "cliente", "x": 0.45, "accessory": "glasses", "poses": [{"at": 0, "pose": "phone", "face": "neutral"}, {"word": "Nadie", "pose": "shrug", "face": "angry"}, {"word": "fue", "pose": "walk", "face": "neutral", "facing": "right", "toX": 1.15}]}],
-   "popups": [{"word": "lunes", "text": "Lunes", "icon": "calendar", "x": 0.5, "y": 0.3},
-              {"word": "tres", "until": 3.0, "text": "3 llamadas sin respuesta", "icon": "phone-missed", "x": 0.5, "y": 0.38, "kind": "stamp", "color": "#ff5a4f"},
-              {"word": "enfrente", "text": "Se fue enfrente", "icon": "arrow-right", "x": 0.5, "y": 0.38}]},
-  {"from": "El miércoles", "template": "phone", "transitionIn": "whip", "props": {"mode": "chat", "messages": [
-    {"text": "Hola, ¿tienes turno a las 6?", "word": "miércoles", "offset": 0.3},
-    {"text": "¡Claro! Te espero mañana", "me": true, "word": "nueve"},
-    {"text": "Ya me motilé en otro lado, gracias", "word": "motilado"}]},
-   "popups": [{"word": "miércoles", "text": "Miércoles", "icon": "calendar", "x": 0.5, "y": 0.2},
-              {"word": "nueve", "text": "Respondió a las 9:00 p.m.", "icon": "clock", "x": 0.5, "y": 0.8, "color": "#ff5a4f"}]},
-  {"from": "Y el sábado", "template": "stat", "transitionIn": "zoom", "props": {"value": 11, "label": "llamadas *perdidas* el sábado", "icon": "phone-missed", "duration": 25},
-   "popups": [{"word": "sábado", "text": "Sábado · su día más lleno", "icon": "calendar", "x": 0.5, "y": 0.2}]},
-  {"from": "La silla de Mateo", "template": "character", "transitionIn": "fade", "set": {"kind": "shop", "dim": 0.45},
-   "characters": [{"id": "andres", "x": 0.35, "accessory": "beard", "poses": [{"at": 0, "pose": "sad", "face": "sad"}, {"word": "Tenía", "pose": "facepalm", "face": "sad"}]}],
-   "camera": {"move": "push", "rate": 0.08},
-   "popups": [{"word": "vacía", "text": "Silla 2: vacía", "icon": "armchair", "x": 0.72, "y": 0.5, "kind": "stamp", "color": "#ff5a4f"},
-              {"word": "pocos", "text": "Clientes: sí", "icon": "users", "x": 0.5, "y": 0.3},
-              {"word": "ocupadas", "text": "Manos: no", "icon": "hand", "x": 0.5, "y": 0.36}]},
-  {"from": "Pero aquí está el detalle", "template": "hook", "transitionIn": "zoom", "props": {"text": "Pero aquí está *el detalle*", "icon": "zap"}},
-  {"from": "Andrés decidió", "template": "character", "transitionIn": "crossfade", "set": {"kind": "shop"},
-   "characters": [{"id": "andres", "x": 0.5, "accessory": "beard", "poses": [{"at": 0, "pose": "decide", "face": "smirk"}, {"word": "sola", "pose": "point", "face": "happy"}]}],
-   "popups": [{"word": "contestara", "text": "Contestar sola", "icon": "bot", "x": 0.5, "y": 0.3}]},
-  {"from": "Ahora tiene una página", "template": "phone", "transitionIn": "slide", "props": {"mode": "search", "query": "barberiaandres.co/agendar", "typeAt": {"word": "Ahora"}, "resultsAt": {"word": "botón"}, "results": [
-    {"title": "Barbero: Andrés", "sub": "o Mateo", "icon": "user"},
-    {"title": "Sáb · 5:00 p.m.", "sub": "ocupado", "icon": "calendar-x", "missing": true},
-    {"title": "Sáb · 6:00 p.m.", "sub": "disponible", "icon": "calendar-check", "highlight": true}]},
-   "popups": [{"word": "agendar", "until": 2.9, "text": "Agendar", "icon": "calendar-plus", "x": 0.5, "y": 0.84, "kind": "stamp"},
-              {"word": "llamar", "text": "Sin llamar", "icon": "phone-off", "x": 0.5, "y": 0.84}]},
-  {"from": "El sistema aparta", "template": "diagram", "transitionIn": "crossfade", "props": {"nodes": [
-    {"id": "c", "label": "Cliente", "icon": "user"}, {"id": "a", "label": "Agenda", "icon": "calendar-check"}, {"id": "w", "label": "WhatsApp", "icon": "message-circle"}]},
-   "popups": [{"word": "aparta", "text": "Turno apartado", "icon": "lock", "x": 0.5, "y": 0.3},
-              {"word": "recordatorio", "text": "Recordatorio · 1 día antes", "icon": "bell", "x": 0.5, "y": 0.3}]},
-  {"from": "Hoy el celular", "template": "character", "transitionIn": "crossfade", "set": {"kind": "shop"},
-   "characters": [{"id": "andres", "x": 0.4, "accessory": "beard", "poses": [{"at": 0, "pose": "type", "face": "happy", "facing": "left"}, {"word": "cada", "pose": "proud", "face": "happy"}]}],
-   "camera": {"move": "push", "rate": 0.04, "punches": [{"word": "vibrando"}]},
-   "popups": [{"word": "vibrando", "icon": "smartphone", "x": 0.76, "y": 0.5, "kind": "icon"},
-              {"word": "confirmada", "text": "Cita · 10:00", "icon": "calendar-check", "x": 0.5, "y": 0.26},
-              {"word": "confirmada", "offset": 0.25, "text": "Cita · 11:30", "icon": "calendar-check", "x": 0.5, "y": 0.32},
-              {"word": "confirmada", "offset": 0.5, "text": "Cita · 2:00", "icon": "calendar-check", "x": 0.5, "y": 0.38}]},
-  {"from": "Y en la segunda silla", "template": "character", "transitionIn": "fade", "set": {"kind": "shop"},
+    {
+     "id": "andres",
+     "x": 0.38,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "wave",
+       "face": "happy"
+      },
+      {
+       "word": "sueño",
+       "pose": "think",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "mateo",
+     "x": 0.74,
+     "scale": 0.85,
+     "accessory": "cap",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral"
+      },
+      {
+       "word": "Mateo",
+       "pose": "wave",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04
+   },
+   "popups": [
+    {
+     "word": "barbería",
+     "until": 2.0,
+     "text": "Barbería · Medellín",
+     "icon": "scissors",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "sillas",
+     "until": 3.6,
+     "text": "2 sillas",
+     "icon": "armchair",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "hijo",
+     "text": "Sueño: Mateo",
+     "icon": "heart",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "puerta",
+     "word": "Andrés",
+     "volume": 0.4
+    },
+    {
+     "name": "tijeras",
+     "word": "Dos",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Mientras corta",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "kind": "shop"
+   },
    "characters": [
-    {"id": "andres", "x": 0.32, "accessory": "beard", "poses": [{"at": 0, "pose": "proud", "face": "happy", "facing": "right"}]},
-    {"id": "mateo", "x": 0.7, "scale": 0.85, "accessory": "cap", "poses": [{"at": 0, "pose": "type", "face": "happy", "facing": "left"}, {"word": "Mateo", "pose": "celebrate", "face": "happy"}]}],
-   "popups": [{"word": "Mateo", "text": "Silla 2: Mateo", "icon": "armchair", "x": 0.5, "y": 0.3, "kind": "stamp"}]},
-  {"from": "Cuántas llamadas", "template": "hook", "transitionIn": "zoom", "props": {"text": "¿Cuántas llamadas se te van *mientras trabajas*?", "icon": "phone-missed"}},
-  {"from": "Si quieres que tu negocio", "template": "cta", "transitionIn": "crossfade", "props": {"text": "Tu negocio, *agendando solo*", "button": "Escríbeme"}}
+    {
+     "id": "andres",
+     "x": 0.4,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "type",
+       "face": "neutral",
+       "facing": "left"
+      },
+      {
+       "word": "soltar",
+       "pose": "worried",
+       "face": "worried",
+       "facing": "right"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     {
+      "word": "vibra"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "vibra",
+     "icon": "smartphone",
+     "x": 0.76,
+     "y": 0.5,
+     "kind": "icon"
+    },
+    {
+     "word": "mostrador",
+     "text": "Llamada entrante…",
+     "icon": "phone-call",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "máquina",
+     "text": "Manos ocupadas",
+     "icon": "scissors",
+     "x": 0.5,
+     "y": 0.36
+    }
+   ],
+   "sfx": [
+    {
+     "name": "maquina",
+     "word": "Mientras",
+     "volume": 0.3
+    },
+    {
+     "name": "vibracion",
+     "word": "vibra",
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "from": "El lunes",
+   "template": "character",
+   "transitionIn": "slide",
+   "set": {
+    "kind": "storefront"
+   },
+   "characters": [
+    {
+     "id": "cliente",
+     "x": 0.45,
+     "accessory": "glasses",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "neutral"
+      },
+      {
+       "word": "Nadie",
+       "pose": "shrug",
+       "face": "angry"
+      },
+      {
+       "word": "fue",
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 1.15
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "lunes",
+     "text": "Lunes",
+     "icon": "calendar",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "tres",
+     "until": 3.0,
+     "text": "3 llamadas sin respuesta",
+     "icon": "phone-missed",
+     "x": 0.5,
+     "y": 0.38,
+     "kind": "stamp",
+     "color": "#ff5a4f"
+    },
+    {
+     "word": "enfrente",
+     "text": "Se fue enfrente",
+     "icon": "arrow-right",
+     "x": 0.5,
+     "y": 0.38
+    }
+   ],
+   "sfx": [
+    {
+     "name": "llamada",
+     "word": "llamó",
+     "volume": 0.35
+    },
+    {
+     "name": "error",
+     "word": "Nadie",
+     "volume": 0.3
+    },
+    {
+     "name": "campanita",
+     "word": "fue",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "El miércoles",
+   "template": "phone",
+   "transitionIn": "whip",
+   "props": {
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "Hola, ¿tienes turno a las 6?",
+      "word": "miércoles",
+      "offset": 0.3
+     },
+     {
+      "text": "¡Claro! Te espero mañana",
+      "me": true,
+      "word": "nueve"
+     },
+     {
+      "text": "Ya me motilé en otro lado, gracias",
+      "word": "motilado"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "miércoles",
+     "text": "Miércoles",
+     "icon": "calendar",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "word": "nueve",
+     "text": "Respondió a las 9:00 p.m.",
+     "icon": "clock",
+     "x": 0.5,
+     "y": 0.8,
+     "color": "#ff5a4f"
+    }
+   ]
+  },
+  {
+   "from": "Y el sábado",
+   "template": "stat",
+   "transitionIn": "zoom",
+   "props": {
+    "value": 11,
+    "label": "llamadas *perdidas* el sábado",
+    "icon": "phone-missed",
+    "duration": 25
+   },
+   "popups": [
+    {
+     "word": "sábado",
+     "text": "Sábado · su día más lleno",
+     "icon": "calendar",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "miró",
+     "volume": 0.6
+    },
+    {
+     "name": "error",
+     "word": "perdidas",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "La silla de Mateo",
+   "template": "character",
+   "transitionIn": "fade",
+   "set": {
+    "kind": "shop",
+    "dim": 0.45
+   },
+   "characters": [
+    {
+     "id": "andres",
+     "x": 0.35,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sad",
+       "face": "sad"
+      },
+      {
+       "word": "Tenía",
+       "pose": "facepalm",
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.08
+   },
+   "popups": [
+    {
+     "word": "vacía",
+     "text": "Silla 2: vacía",
+     "icon": "armchair",
+     "x": 0.72,
+     "y": 0.5,
+     "kind": "stamp",
+     "color": "#ff5a4f"
+    },
+    {
+     "word": "pocos",
+     "text": "Clientes: sí",
+     "icon": "users",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "ocupadas",
+     "text": "Manos: no",
+     "icon": "hand",
+     "x": 0.5,
+     "y": 0.36
+    }
+   ]
+  },
+  {
+   "from": "Pero aquí está el detalle",
+   "template": "hook",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "Pero aquí está *el detalle*",
+    "icon": "zap"
+   }
+  },
+  {
+   "from": "Andrés decidió",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "kind": "shop"
+   },
+   "characters": [
+    {
+     "id": "andres",
+     "x": 0.5,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "decide",
+       "face": "smirk"
+      },
+      {
+       "word": "sola",
+       "pose": "point",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "contestara",
+     "text": "Contestar sola",
+     "icon": "bot",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Ahora tiene una página",
+   "template": "phone",
+   "transitionIn": "slide",
+   "props": {
+    "mode": "search",
+    "query": "barberiaandres.co/agendar",
+    "typeAt": {
+     "word": "Ahora"
+    },
+    "resultsAt": {
+     "word": "botón"
+    },
+    "results": [
+     {
+      "title": "Barbero: Andrés",
+      "sub": "o Mateo",
+      "icon": "user"
+     },
+     {
+      "title": "Sáb · 5:00 p.m.",
+      "sub": "ocupado",
+      "icon": "calendar-x",
+      "missing": true
+     },
+     {
+      "title": "Sáb · 6:00 p.m.",
+      "sub": "disponible",
+      "icon": "calendar-check",
+      "highlight": true
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "agendar",
+     "until": 2.9,
+     "text": "Agendar",
+     "icon": "calendar-plus",
+     "x": 0.5,
+     "y": 0.84,
+     "kind": "stamp"
+    },
+    {
+     "word": "llamar",
+     "text": "Sin llamar",
+     "icon": "phone-off",
+     "x": 0.5,
+     "y": 0.84
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "Ahora",
+     "volume": 0.35
+    },
+    {
+     "name": "tic",
+     "word": "Ahora",
+     "volume": 0.35,
+     "offset": 0.13
+    },
+    {
+     "name": "tic",
+     "word": "Ahora",
+     "volume": 0.35,
+     "offset": 0.26
+    },
+    {
+     "name": "tic",
+     "word": "tiene",
+     "volume": 0.35,
+     "offset": 0.1
+    }
+   ]
+  },
+  {
+   "from": "El sistema aparta",
+   "template": "diagram",
+   "transitionIn": "crossfade",
+   "props": {
+    "nodes": [
+     {
+      "id": "c",
+      "label": "Cliente",
+      "icon": "user"
+     },
+     {
+      "id": "a",
+      "label": "Agenda",
+      "icon": "calendar-check"
+     },
+     {
+      "id": "w",
+      "label": "WhatsApp",
+      "icon": "message-circle"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "aparta",
+     "text": "Turno apartado",
+     "icon": "lock",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "word": "recordatorio",
+     "text": "Recordatorio · 1 día antes",
+     "icon": "bell",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "notificacion",
+     "word": "recordatorio",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Hoy el celular",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "kind": "shop"
+   },
+   "characters": [
+    {
+     "id": "andres",
+     "x": 0.4,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "type",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "word": "cada",
+       "pose": "proud",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     {
+      "word": "vibrando"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "vibrando",
+     "icon": "smartphone",
+     "x": 0.76,
+     "y": 0.5,
+     "kind": "icon"
+    },
+    {
+     "word": "confirmada",
+     "text": "Cita · 10:00",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.26
+    },
+    {
+     "word": "confirmada",
+     "offset": 0.25,
+     "text": "Cita · 11:30",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "word": "confirmada",
+     "offset": 0.5,
+     "text": "Cita · 2:00",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.38
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "vibrando",
+     "volume": 0.6
+    },
+    {
+     "name": "exito",
+     "word": "confirmada",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Y en la segunda silla",
+   "template": "character",
+   "transitionIn": "fade",
+   "set": {
+    "kind": "shop"
+   },
+   "characters": [
+    {
+     "id": "andres",
+     "x": 0.32,
+     "accessory": "beard",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "proud",
+       "face": "happy",
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "mateo",
+     "x": 0.7,
+     "scale": 0.85,
+     "accessory": "cap",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "type",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "word": "Mateo",
+       "pose": "celebrate",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "Mateo",
+     "text": "Silla 2: Mateo",
+     "icon": "armchair",
+     "x": 0.5,
+     "y": 0.3,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tijeras",
+     "word": "trabaja",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Cuántas llamadas",
+   "template": "hook",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "¿Cuántas llamadas se te van *mientras trabajas*?",
+    "icon": "phone-missed"
+   }
+  },
+  {
+   "from": "Si quieres que tu negocio",
+   "template": "cta",
+   "transitionIn": "crossfade",
+   "props": {
+    "text": "Tu negocio, *agendando solo*",
+    "button": "Escríbeme"
+   }
+  }
  ]
 }

@@ -33,3 +33,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - Diego: si la música depende de que él la genere a mano (Flow Music no tiene API), no sirve. Ahora la música sale sola: numpy + ffmpeg, sin IA ni descargas ni licencias de terceros. Ánimos: calido, esperanza, tension, energico (ver `knowledge/musica.md`).
 - Como no se puede escuchar, se verifica con números: ebur128 ≈ −20 LUFS (medido −19,6), pico ≈ −6 dBFS, energía casi toda en 250 Hz–2 kHz (2–5 kHz a −28/−38 dB del total, >5 kHz a −41/−53 dB) y croma del primer acorde = notas esperadas. Mezcla final del video con voz: −14,4 LUFS, pico −1,7 dBTP.
 - Pendiente: que Diego la escuche y diga si el ánimo "calido" le gusta; si no, ajustar progresión/timbre antes de cambiar la voz.
+
+## 2026-12-06 — Feedback Diego sobre la barbería: "la música casi ni se escucha" y "no hay sonidos que acompañen las escenas"
+- `duckTo` por defecto 0,06 → 0,2 (la cama pasó de ≈ −45 dB a ≈ −35 dB en las pausas). No volver a 0,06.
+- Nueva biblioteca procedural `scripts/sfx.py` (14 efectos) y reglas en `knowledge/sonido-efectos.md`. Todo sonido que la voz nombra (vibra, llama, escribe, puerta) se ancla a su palabra; whoosh/pop/golpe/burbuja los pone `anclar.py` solo.

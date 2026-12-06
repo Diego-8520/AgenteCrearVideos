@@ -6,6 +6,8 @@ Uso:
 En storyboard.src.json cada escena lleva "from": "primeras palabras de su frase" (sin tiempos).
 Dentro de la escena, popups, poses, items de lista, mensajes de chat, punches de cámara y
 typeAt/resultsAt aceptan "word": "palabra" (+ "offset" opcional en s) en lugar de "at".
+Efectos: "sfx": [{"name": "vibracion", "word": "vibra"}] → audio/sfx/vibracion.wav (scripts/sfx.py);
+además añade solos whoosh en transiciones, pop/golpe en carteles y burbuja en chats ("autoSfx": false los apaga).
 Si cambias guion o voz, vuelve a correr tts.py y este script: todo se re-temporiza solo.
 """
 from __future__ import annotations
@@ -46,6 +48,7 @@ def main() -> None:
         cursor = i + 1
     starts = [0.0 if i == 0 and k == 0 else round(max(0, words[i]["startMs"] / 1000 - 0.08), 2) for k, i in enumerate(idx)]
     dur = round(voz["durationSeconds"] + 0.6, 2)
+    auto_sfx = src.pop("autoSfx", True)
 
     for k, sc in enumerate(scenes):
         s0 = starts[k]
@@ -75,6 +78,29 @@ def main() -> None:
                 at(it)
         for m in pr.get("messages", []):
             at(m)
+        # efectos de sonido: {"name": "vibracion", "word": "vibra"} → {"src": "audio/sfx/vibracion.wav", "at": …}
+        sfx = []
+        for s in sc.get("sfx", []):
+            at(s)
+            if "name" in s:
+                s["src"] = f"audio/sfx/{s.pop('name')}.wav"
+            sfx.append(s)
+        if auto_sfx:  # whoosh en transiciones, pop/golpe en carteles, burbuja en mensajes de chat
+            taken = [s.get("at", 0) for s in sfx]
+            def add(name: str, t: float, vol: float) -> None:
+                if all(abs(t - x) > 0.15 for x in taken):
+                    sfx.append({"src": f"audio/sfx/{name}.wav", "at": round(t, 2), "volume": vol})
+                    taken.append(t)
+            if k > 0 and sc.get("transitionIn") in ("whip", "slide", "zoom"):
+                add("whoosh", 0, 0.3)
+            for p in sc.get("popups", []):
+                kind = p.get("kind", "chip")
+                add("golpe" if kind == "stamp" else "pop", p.get("at", 0), 0.45 if kind == "stamp" else 0.22)
+            if pr.get("mode") == "chat":
+                for m in pr.get("messages", []):
+                    add("mensaje", m.get("at", 0), 0.3)
+        if sfx:
+            sc["sfx"] = sorted(sfx, key=lambda s: s.get("at", 0))
         cam = sc.get("camera", {})
         if cam.get("punches"):
             cam["punches"] = [(lambda o: (at(o), o["at"])[1])(dict(p)) if isinstance(p, dict) else p for p in cam["punches"]]

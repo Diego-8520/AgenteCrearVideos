@@ -54,6 +54,28 @@
      "kind": "icon",
      "at": 3.43
     }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 0.03,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 0.81,
+     "volume": 0.45
+    },
+    {
+     "volume": 0.6,
+     "at": 1.71,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 3.43,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -130,6 +152,33 @@
      "y": 0.3,
      "at": 4.96
     }
+   ],
+   "sfx": [
+    {
+     "volume": 0.4,
+     "at": 0.08,
+     "src": "audio/sfx/puerta.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.93,
+     "volume": 0.22
+    },
+    {
+     "volume": 0.4,
+     "at": 2.2,
+     "src": "audio/sfx/tijeras.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.41,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.96,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -190,6 +239,28 @@
      "x": 0.5,
      "y": 0.36,
      "at": 4.12
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.3,
+     "at": 0.08,
+     "src": "audio/sfx/maquina.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 1.65,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.14,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.12,
+     "volume": 0.22
     }
    ]
   },
@@ -253,6 +324,43 @@
      "y": 0.38,
      "at": 5.05
     }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.25,
+     "volume": 0.22
+    },
+    {
+     "volume": 0.35,
+     "at": 1.59,
+     "src": "audio/sfx/llamada.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.87,
+     "volume": 0.45
+    },
+    {
+     "volume": 0.3,
+     "at": 2.85,
+     "src": "audio/sfx/error.wav"
+    },
+    {
+     "volume": 0.3,
+     "at": 4.22,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 5.05,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -295,6 +403,33 @@
      "color": "#ff5a4f",
      "at": 4.66
     }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.26,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0.56,
+     "volume": 0.3
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.66,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 6.27,
+     "volume": 0.3
+    }
    ]
   },
   {
@@ -316,6 +451,28 @@
      "x": 0.5,
      "y": 0.2,
      "at": 0.33
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.33,
+     "volume": 0.22
+    },
+    {
+     "volume": 0.6,
+     "at": 2.14,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "volume": 0.3,
+     "at": 3.73,
+     "src": "audio/sfx/error.wav"
     }
    ]
   },
@@ -376,6 +533,23 @@
      "y": 0.36,
      "at": 5.21
     }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.31,
+     "volume": 0.45
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 3.26,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 5.21,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -387,7 +561,14 @@
    "props": {
     "text": "Pero aquí está *el detalle*",
     "icon": "zap"
-   }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.3
+    }
+   ]
   },
   {
    "id": "s9",
@@ -424,6 +605,13 @@
      "x": 0.5,
      "y": 0.3,
      "at": 1.53
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.53,
+     "volume": 0.22
     }
    ]
   },
@@ -475,6 +663,38 @@
      "y": 0.84,
      "at": 5.37
     }
+   ],
+   "sfx": [
+    {
+     "volume": 0.35,
+     "at": 0.08,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.35,
+     "at": 0.21,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.35,
+     "at": 0.34,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.35,
+     "at": 0.49,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 2.06,
+     "volume": 0.45
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 5.37,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -516,6 +736,18 @@
      "x": 0.5,
      "y": 0.3,
      "at": 4.78
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.64,
+     "volume": 0.22
+    },
+    {
+     "volume": 0.4,
+     "at": 4.78,
+     "src": "audio/sfx/notificacion.wav"
     }
    ]
   },
@@ -584,6 +816,28 @@
      "y": 0.38,
      "at": 4.43
     }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 1.09,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "volume": 0.4,
+     "at": 3.93,
+     "src": "audio/sfx/exito.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.18,
+     "volume": 0.22
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.43,
+     "volume": 0.22
+    }
    ]
   },
   {
@@ -638,6 +892,18 @@
      "kind": "stamp",
      "at": 1.66
     }
+   ],
+   "sfx": [
+    {
+     "volume": 0.4,
+     "at": 1.28,
+     "src": "audio/sfx/tijeras.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.66,
+     "volume": 0.45
+    }
    ]
   },
   {
@@ -649,7 +915,14 @@
    "props": {
     "text": "¿Cuántas llamadas se te van *mientras trabajas*?",
     "icon": "phone-missed"
-   }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.3
+    }
+   ]
   },
   {
    "id": "s15",
