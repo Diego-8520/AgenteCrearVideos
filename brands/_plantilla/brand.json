@@ -1,0 +1,43 @@
+{
+  "$schema": "../brand.schema.json",
+  "slug": "_plantilla",
+  "name": "Marca Demo",
+  "shortName": "DEMO",
+  "handle": "@marcademo",
+  "role": "Estudio creativo",
+  "url": "marcademo.com",
+  "location": "Ciudad, País",
+  "color": {
+    "paper": "#14161F", "surface": "#1C1F2B", "elevated": "#252937", "highlight": "#2F3445",
+    "ink": "#F4F1EA", "muted": "#B5B2AA", "subtle": "#8C8A84", "line": "#333847", "lineFocus": "#4A5063",
+    "signal": "#FF6B4A", "signalInk": "#14161F"
+  },
+  "font": {
+    "display": { "family": "Archivo", "file": "fonts/archivo.ttf", "weight": 800, "weightRange": "100 900", "width": 100, "uppercase": false, "lineHeight": 0.95, "tracking": "-0.03em" },
+    "body": { "family": "Archivo", "file": "fonts/archivo.ttf", "weight": 400 },
+    "serif": { "family": "Instrument Serif", "file": "fonts/iserif.ttf", "weight": 400, "italic": true },
+    "mono": { "family": "JetBrains Mono", "file": "fonts/jbmono.ttf", "weight": 500, "weightRange": "100 800", "tracking": "0.05em" }
+  },
+  "motion": { "easeOut": [0.22, 1, 0.36, 1], "easeInOut": [0.65, 0, 0.35, 1], "forbidden": [] },
+  "shape": { "radius": 18, "grain": 0.03, "gradients": true, "shadows": true },
+  "logo": { "symbol": "logo/simbolo.svg", "symbolOnDark": "logo/simbolo.svg", "horizontal": "logo/simbolo.svg" },
+  "captions": { "style": "karaoke", "uppercase": false, "font": "display", "activeColor": "signal", "textColor": "ink", "outline": 8, "background": true, "position": "upper-middle", "maxWordsPerPage": 4 },
+  "voice": {
+    "language": "es-MX", "address": "tuteo",
+    "tts": { "engine": "edge", "voice": "es-MX-JorgeNeural", "rate": "+5%", "pitch": "+0Hz" },
+    "tone": "cercano, curioso, claro", "never": ["inventar datos"]
+  },
+  "business": {
+    "offer": "Ejemplo de marca para probar que el agente no depende de ninguna marca real.",
+    "services": [{ "slug": "servicio-demo", "name": "Servicio de ejemplo", "url": "/" }],
+    "audience": { "instagram": "público general", "tiktok": "público general", "youtube": "público general" },
+    "ctas": ["Síguenos para más", "Escríbenos"],
+    "promise": "",
+    "pillars": [{ "name": "Curiosidades", "weight": 100, "link": "/" }],
+    "utm": "https://marcademo.com/?utm_source={red}&utm_medium=social&utm_campaign={campana}",
+    "contact": {}
+  },
+  "socials": { "instagram": "marcademo", "tiktok": "marcademo", "youtube": "marcademo" },
+  "hashtags": ["#Curiosidades", "#SabíasQue"],
+  "rules": []
+}

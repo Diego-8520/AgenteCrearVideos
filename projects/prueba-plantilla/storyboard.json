@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "title": "Prueba plantilla",
+  "slug": "prueba-plantilla",
+  "format": "vertical",
+  "fps": 30,
+  "style": "dusk",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 2.55,
+   "template": "hook",
+   "props": {
+    "text": "Tu negocio *pierde* clientes",
+    "icon": "moon"
+   }
+  },
+  {
+   "id": "s2",
+   "start": 2.55,
+   "end": 7.2,
+   "template": "character",
+   "set": {
+    "kind": "night"
+   },
+   "transitionIn": "fade",
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "type",
+       "face": "worried",
+       "facing": "right"
+      },
+      {
+       "at": 2.2,
+       "pose": "shrug",
+       "face": "sad"
+      }
+     ],
+     "say": {
+      "text": "¿No hay nada?",
+      "at": 1.9,
+      "until": 3.6
+     }
+    },
+    {
+     "id": "b",
+     "x": 0.75,
+     "accessory": "tie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "left"
+      },
+      {
+       "at": 3.4,
+       "pose": "celebrate",
+       "face": "happy",
+       "facing": "left"
+      }
+     ],
+     "label": "la competencia"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     3.4
+    ]
+   },
+   "popups": [
+    {
+     "at": 1.0,
+     "icon": "moon",
+     "x": 0.52,
+     "y": 0.47,
+     "kind": "icon"
+    },
+    {
+     "at": 3.5,
+     "text": "+1 venta",
+     "x": 0.72,
+     "y": 0.47,
+     "kind": "chip"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 7.2,
+   "end": 10.45,
+   "template": "icon",
+   "props": {
+    "icon": "globe",
+    "label": "Trabaja *24/7*"
+   },
+   "transitionIn": "crossfade"
+  },
+  {
+   "id": "s4",
+   "start": 10.45,
+   "end": 15.05,
+   "template": "diagram",
+   "props": {
+    "nodes": [
+     {
+      "id": "g",
+      "label": "Google",
+      "icon": "search"
+     },
+     {
+      "id": "w",
+      "label": "Tu web",
+      "icon": "globe"
+     },
+     {
+      "id": "f",
+      "label": "Formulario",
+      "icon": "mail"
+     },
+     {
+      "id": "c",
+      "label": "Cliente",
+      "icon": "user-check"
+     }
+    ]
+   },
+   "transitionIn": "slide",
+   "popups": [
+    {
+     "at": 2.6,
+     "text": "24/7",
+     "icon": "zap",
+     "x": 0.5,
+     "y": 0.42,
+     "kind": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start": 15.05,
+   "end": 17.9,
+   "template": "cta",
+   "props": {
+    "text": "¿Quieres *la tuya*?"
+   },
+   "transitionIn": "fade"
+  }
+ ]
+}

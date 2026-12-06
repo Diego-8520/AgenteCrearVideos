@@ -1,0 +1,134 @@
+{
+  "$comment": "Identidad de marca en formato neutro para cualquier herramienta (Remotion, After Effects, CapCut, Premiere, DaVinci, Canva, ffmpeg). Fuente: diegoalejandromunoz/src/app/globals.css. Define cómo se ve y se mueve la marca, no qué contar ni en qué formato.",
+  "name": "Diego Alejandro Muñoz",
+  "system": "Ingeniería en tinta",
+  "url": "diegoalejandromunoz.com",
+  "color": {
+    "paper": "#0B0B0A",
+    "surface": "#121210",
+    "surfaceElevated": "#1A1A17",
+    "surfaceHighlight": "#24231F",
+    "ink": "#EDEBE6",
+    "inkMuted": "#A3A09A",
+    "inkSubtle": "#86837C",
+    "line": "#2A2926",
+    "lineFocus": "#45433E",
+    "signal": "#D4FF3A",
+    "signalInk": "#0B0B0A",
+    "retired": [
+      "#FF5B1F"
+    ]
+  },
+  "colorRatio": {
+    "paper": "85-90%",
+    "ink": "8-12%",
+    "signal": "2-5%"
+  },
+  "type": {
+    "display": {
+      "family": "Archivo",
+      "file": "public/fonts/archivo.ttf",
+      "weight": 800,
+      "width": 125,
+      "case": "uppercase",
+      "lineHeight": 0.86,
+      "tracking": "-0.045em"
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "file": "public/fonts/iserif.ttf",
+      "style": "italic",
+      "weight": 400,
+      "use": "una palabra de contraste por titular, citas"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "public/fonts/jbmono.ttf",
+      "weight": 500,
+      "case": "uppercase",
+      "tracking": "0.08em",
+      "use": "etiquetas, datos, código"
+    },
+    "body": {
+      "family": "Archivo",
+      "weight": 400,
+      "width": 100
+    }
+  },
+  "motion": {
+    "easeOutExpo": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easeInOutQuart": "cubic-bezier(0.76, 0, 0.24, 1)",
+    "durationsMs": [
+      500,
+      1100
+    ],
+    "titleLineStaggerMs": 85,
+    "forbidden": [
+      "rebotes",
+      "giros rápidos",
+      "glitch",
+      "zoom brusco"
+    ],
+    "gestures": [
+      "texto sube línea a línea desde una máscara",
+      "cortina de abajo arriba entre escenas",
+      "barrido lima de izquierda a derecha (1 por video)",
+      "cursor lima parpadea 4 veces y queda fijo"
+    ]
+  },
+  "shape": {
+    "radius": 0,
+    "rule": "1-2px",
+    "shadows": false,
+    "gradients": false,
+    "grain": "ruido fractal 5%"
+  },
+  "fps": 30,
+  "export": {
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "crf": 20,
+    "colorSpace": "bt709"
+  },
+  "logo": {
+    "symbol": "public/logo/dam-simbolo-oscuro.svg",
+    "horizontal": "public/logo/dam-horizontal-oscuro.svg",
+    "note": "D hueso + cuadrado lima (el cursor). El cuadrado es el punto final: no añadir otro punto junto a él."
+  },
+  "safeZones": {
+    "vertical": {
+      "size": "1080x1920",
+      "safe": {
+        "top": 250,
+        "right": 120,
+        "bottom": 340,
+        "left": 80
+      }
+    },
+    "feed": {
+      "size": "1080x1350",
+      "safe": 80
+    },
+    "square": {
+      "size": "1080x1080",
+      "safe": 80
+    },
+    "landscape": {
+      "size": "1920x1080",
+      "safe": {
+        "x": 120,
+        "y": 96
+      }
+    },
+    "$comment": "Zonas que tapa la interfaz de cada red (dato técnico, no recomendación de formato)."
+  },
+  "voice": {
+    "language": "es-CO, tuteo",
+    "tone": "directo, técnico, evidencia antes que adjetivos",
+    "never": [
+      "inventar cifras, clientes o testimonios",
+      "lenguaje de agencia",
+      "emojis en piezas formales"
+    ]
+  }
+}

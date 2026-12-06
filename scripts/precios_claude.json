@@ -1,0 +1,12 @@
+{
+  "_nota": "USD por millón de tokens, tarifas de la API de Anthropic (referencia 2026-11). Con plan Pro no se cobran: sirven para comparar costo entre videos. Actualizar si cambian.",
+  "por_defecto": "claude-opus-5-5",
+  "mult_cache_write_5m": 1.25,
+  "mult_cache_write_1h": 2.0,
+  "modelos": {
+    "claude-opus-5-5": { "input": 4.0, "output": 20.0, "cache_read": 0.20 },
+    "claude-sonnet-5-5": { "input": 2.0, "output": 10.0, "cache_read": 0.10 },
+    "claude-haiku-5-5": { "input": 0.10, "output": 0.50, "cache_read": 0.01 },
+    "claude-fable-5-2": { "input": 8.0, "output": 40.0, "cache_read": 0.20 }
+  }
+}

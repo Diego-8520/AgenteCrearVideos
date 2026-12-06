@@ -1,0 +1,1612 @@
+[
+ {
+  "text": "Este",
+  "startMs": 30,
+  "endMs": 304,
+  "timestampMs": 30,
+  "confidence": null
+ },
+ {
+  "text": " panadero",
+  "startMs": 304,
+  "endMs": 776,
+  "timestampMs": 304,
+  "confidence": null
+ },
+ {
+  "text": " hace",
+  "startMs": 776,
+  "endMs": 973,
+  "timestampMs": 776,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 973,
+  "endMs": 1050,
+  "timestampMs": 973,
+  "confidence": null
+ },
+ {
+  "text": " mejor⁣",
+  "startMs": 1050,
+  "endMs": 1357,
+  "timestampMs": 1050,
+  "confidence": null
+ },
+ {
+  "text": " pan⁣",
+  "startMs": 1357,
+  "endMs": 1565,
+  "timestampMs": 1357,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 1565,
+  "endMs": 1653,
+  "timestampMs": 1565,
+  "confidence": null
+ },
+ {
+  "text": " Cali",
+  "startMs": 1653,
+  "endMs": 1982,
+  "timestampMs": 1653,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 2242,
+  "endMs": 2373,
+  "timestampMs": 2242,
+  "confidence": null
+ },
+ {
+  "text": " casi",
+  "startMs": 2373,
+  "endMs": 2658,
+  "timestampMs": 2373,
+  "confidence": null
+ },
+ {
+  "text": " pierde",
+  "startMs": 2658,
+  "endMs": 2987,
+  "timestampMs": 2658,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 2987,
+  "endMs": 3075,
+  "timestampMs": 2987,
+  "confidence": null
+ },
+ {
+  "text": " panadería",
+  "startMs": 3075,
+  "endMs": 3547,
+  "timestampMs": 3075,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 3547,
+  "endMs": 3656,
+  "timestampMs": 3547,
+  "confidence": null
+ },
+ {
+  "text": " su",
+  "startMs": 3656,
+  "endMs": 3766,
+  "timestampMs": 3656,
+  "confidence": null
+ },
+ {
+  "text": " abuela",
+  "startMs": 3766,
+  "endMs": 4051,
+  "timestampMs": 3766,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 4051,
+  "endMs": 4215,
+  "timestampMs": 4051,
+  "confidence": null
+ },
+ {
+  "text": " algo",
+  "startMs": 4215,
+  "endMs": 4468,
+  "timestampMs": 4215,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 4468,
+  "endMs": 4599,
+  "timestampMs": 4468,
+  "confidence": null
+ },
+ {
+  "text": " no⁣",
+  "startMs": 4599,
+  "endMs": 4764,
+  "timestampMs": 4599,
+  "confidence": null
+ },
+ {
+  "text": " tiene⁣",
+  "startMs": 4764,
+  "endMs": 5016,
+  "timestampMs": 4764,
+  "confidence": null
+ },
+ {
+  "text": " nada⁣",
+  "startMs": 5016,
+  "endMs": 5301,
+  "timestampMs": 5016,
+  "confidence": null
+ },
+ {
+  "text": " que⁣",
+  "startMs": 5301,
+  "endMs": 5433,
+  "timestampMs": 5301,
+  "confidence": null
+ },
+ {
+  "text": " ver⁣",
+  "startMs": 5433,
+  "endMs": 5608,
+  "timestampMs": 5433,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 5608,
+  "endMs": 5750,
+  "timestampMs": 5608,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 5750,
+  "endMs": 5871,
+  "timestampMs": 5750,
+  "confidence": null
+ },
+ {
+  "text": " pan",
+  "startMs": 5871,
+  "endMs": 6167,
+  "timestampMs": 5871,
+  "confidence": null
+ },
+ {
+  "text": " Se",
+  "startMs": 6427,
+  "endMs": 6624,
+  "timestampMs": 6427,
+  "confidence": null
+ },
+ {
+  "text": " llama",
+  "startMs": 6624,
+  "endMs": 6910,
+  "timestampMs": 6624,
+  "confidence": null
+ },
+ {
+  "text": " Carlos",
+  "startMs": 6910,
+  "endMs": 7326,
+  "timestampMs": 6910,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 7557,
+  "endMs": 7655,
+  "timestampMs": 7557,
+  "confidence": null
+ },
+ {
+  "text": " todos",
+  "startMs": 7655,
+  "endMs": 7995,
+  "timestampMs": 7655,
+  "confidence": null
+ },
+ {
+  "text": " los",
+  "startMs": 7995,
+  "endMs": 8138,
+  "timestampMs": 7995,
+  "confidence": null
+ },
+ {
+  "text": " días",
+  "startMs": 8138,
+  "endMs": 8357,
+  "timestampMs": 8138,
+  "confidence": null
+ },
+ {
+  "text": " se",
+  "startMs": 8357,
+  "endMs": 8467,
+  "timestampMs": 8357,
+  "confidence": null
+ },
+ {
+  "text": " levanta",
+  "startMs": 8467,
+  "endMs": 8872,
+  "timestampMs": 8467,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 8872,
+  "endMs": 8905,
+  "timestampMs": 8872,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 8905,
+  "endMs": 9092,
+  "timestampMs": 8905,
+  "confidence": null
+ },
+ {
+  "text": " cuatro",
+  "startMs": 9092,
+  "endMs": 9388,
+  "timestampMs": 9092,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 9388,
+  "endMs": 9486,
+  "timestampMs": 9388,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 9486,
+  "endMs": 9574,
+  "timestampMs": 9486,
+  "confidence": null
+ },
+ {
+  "text": " mañana",
+  "startMs": 9574,
+  "endMs": 10024,
+  "timestampMs": 9574,
+  "confidence": null
+ },
+ {
+  "text": " Prende",
+  "startMs": 10284,
+  "endMs": 10569,
+  "timestampMs": 10284,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 10569,
+  "endMs": 10678,
+  "timestampMs": 10569,
+  "confidence": null
+ },
+ {
+  "text": " horno",
+  "startMs": 10678,
+  "endMs": 10931,
+  "timestampMs": 10678,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 10931,
+  "endMs": 11073,
+  "timestampMs": 10931,
+  "confidence": null
+ },
+ {
+  "text": " era",
+  "startMs": 11073,
+  "endMs": 11205,
+  "timestampMs": 11073,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 11205,
+  "endMs": 11314,
+  "timestampMs": 11205,
+  "confidence": null
+ },
+ {
+  "text": " su",
+  "startMs": 11314,
+  "endMs": 11424,
+  "timestampMs": 11314,
+  "confidence": null
+ },
+ {
+  "text": " abuela",
+  "startMs": 11424,
+  "endMs": 11950,
+  "timestampMs": 11424,
+  "confidence": null
+ },
+ {
+  "text": " amasa",
+  "startMs": 11950,
+  "endMs": 12400,
+  "timestampMs": 11950,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 12652,
+  "endMs": 12751,
+  "timestampMs": 12652,
+  "confidence": null
+ },
+ {
+  "text": " espera",
+  "startMs": 12751,
+  "endMs": 13102,
+  "timestampMs": 12751,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 13102,
+  "endMs": 13211,
+  "timestampMs": 13102,
+  "confidence": null
+ },
+ {
+  "text": " campanita⁣",
+  "startMs": 13211,
+  "endMs": 13727,
+  "timestampMs": 13211,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 13727,
+  "endMs": 13836,
+  "timestampMs": 13727,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 13836,
+  "endMs": 13935,
+  "timestampMs": 13836,
+  "confidence": null
+ },
+ {
+  "text": " puerta",
+  "startMs": 13935,
+  "endMs": 14363,
+  "timestampMs": 13935,
+  "confidence": null
+ },
+ {
+  "text": " Su",
+  "startMs": 14623,
+  "endMs": 14831,
+  "timestampMs": 14623,
+  "confidence": null
+ },
+ {
+  "text": " sueño",
+  "startMs": 14831,
+  "endMs": 15116,
+  "timestampMs": 14831,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 15116,
+  "endMs": 15204,
+  "timestampMs": 15116,
+  "confidence": null
+ },
+ {
+  "text": " sencillo",
+  "startMs": 15204,
+  "endMs": 15664,
+  "timestampMs": 15204,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 15916,
+  "endMs": 16026,
+  "timestampMs": 15916,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 16026,
+  "endMs": 16136,
+  "timestampMs": 16026,
+  "confidence": null
+ },
+ {
+  "text": " panadería",
+  "startMs": 16136,
+  "endMs": 16651,
+  "timestampMs": 16136,
+  "confidence": null
+ },
+ {
+  "text": " llegue",
+  "startMs": 16651,
+  "endMs": 16925,
+  "timestampMs": 16651,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 16925,
+  "endMs": 16969,
+  "timestampMs": 16925,
+  "confidence": null
+ },
+ {
+  "text": " los",
+  "startMs": 16969,
+  "endMs": 17101,
+  "timestampMs": 16969,
+  "confidence": null
+ },
+ {
+  "text": " cincuenta⁣",
+  "startMs": 17101,
+  "endMs": 17572,
+  "timestampMs": 17101,
+  "confidence": null
+ },
+ {
+  "text": " años⁣",
+  "startMs": 17572,
+  "endMs": 17978,
+  "timestampMs": 17572,
+  "confidence": null
+ },
+ {
+  "text": " Pero",
+  "startMs": 18238,
+  "endMs": 18424,
+  "timestampMs": 18238,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 18424,
+  "endMs": 18512,
+  "timestampMs": 18424,
+  "confidence": null
+ },
+ {
+  "text": " campanita",
+  "startMs": 18512,
+  "endMs": 18994,
+  "timestampMs": 18512,
+  "confidence": null
+ },
+ {
+  "text": " empezó",
+  "startMs": 18994,
+  "endMs": 19345,
+  "timestampMs": 18994,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 19345,
+  "endMs": 19389,
+  "timestampMs": 19345,
+  "confidence": null
+ },
+ {
+  "text": " sonar",
+  "startMs": 19389,
+  "endMs": 19718,
+  "timestampMs": 19389,
+  "confidence": null
+ },
+ {
+  "text": " menos",
+  "startMs": 19718,
+  "endMs": 20168,
+  "timestampMs": 19718,
+  "confidence": null
+ },
+ {
+  "text": " La",
+  "startMs": 20428,
+  "endMs": 20570,
+  "timestampMs": 20428,
+  "confidence": null
+ },
+ {
+  "text": " vecina",
+  "startMs": 20570,
+  "endMs": 20921,
+  "timestampMs": 20570,
+  "confidence": null
+ },
+ {
+  "text": " nueva",
+  "startMs": 20921,
+  "endMs": 21162,
+  "timestampMs": 20921,
+  "confidence": null
+ },
+ {
+  "text": " buscó",
+  "startMs": 21162,
+  "endMs": 21480,
+  "timestampMs": 21162,
+  "confidence": null
+ },
+ {
+  "text": " panadería",
+  "startMs": 21480,
+  "endMs": 21985,
+  "timestampMs": 21480,
+  "confidence": null
+ },
+ {
+  "text": " cerca",
+  "startMs": 21985,
+  "endMs": 22303,
+  "timestampMs": 21985,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 22303,
+  "endMs": 22368,
+  "timestampMs": 22303,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 22368,
+  "endMs": 22467,
+  "timestampMs": 22368,
+  "confidence": null
+ },
+ {
+  "text": " celular",
+  "startMs": 22467,
+  "endMs": 22851,
+  "timestampMs": 22467,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 23136,
+  "endMs": 23202,
+  "timestampMs": 23136,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 23202,
+  "endMs": 23311,
+  "timestampMs": 23202,
+  "confidence": null
+ },
+ {
+  "text": " mapa",
+  "startMs": 23311,
+  "endMs": 23585,
+  "timestampMs": 23311,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 23585,
+  "endMs": 23695,
+  "timestampMs": 23585,
+  "confidence": null
+ },
+ {
+  "text": " mandó",
+  "startMs": 23695,
+  "endMs": 23991,
+  "timestampMs": 23695,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 23991,
+  "endMs": 24024,
+  "timestampMs": 23991,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 24024,
+  "endMs": 24134,
+  "timestampMs": 24024,
+  "confidence": null
+ },
+ {
+  "text": " cadena⁣",
+  "startMs": 24134,
+  "endMs": 24474,
+  "timestampMs": 24134,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 24474,
+  "endMs": 24594,
+  "timestampMs": 24474,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 24594,
+  "endMs": 24671,
+  "timestampMs": 24594,
+  "confidence": null
+ },
+ {
+  "text": " esquina",
+  "startMs": 24671,
+  "endMs": 25121,
+  "timestampMs": 24671,
+  "confidence": null
+ },
+ {
+  "text": " Un",
+  "startMs": 25381,
+  "endMs": 25523,
+  "timestampMs": 25381,
+  "confidence": null
+ },
+ {
+  "text": " señor",
+  "startMs": 25523,
+  "endMs": 25863,
+  "timestampMs": 25523,
+  "confidence": null
+ },
+ {
+  "text": " quería",
+  "startMs": 25863,
+  "endMs": 26192,
+  "timestampMs": 25863,
+  "confidence": null
+ },
+ {
+  "text": " cien⁣",
+  "startMs": 26192,
+  "endMs": 26455,
+  "timestampMs": 26192,
+  "confidence": null
+ },
+ {
+  "text": " panes⁣",
+  "startMs": 26455,
+  "endMs": 26795,
+  "timestampMs": 26455,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 26795,
+  "endMs": 26992,
+  "timestampMs": 26795,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 26992,
+  "endMs": 27124,
+  "timestampMs": 26992,
+  "confidence": null
+ },
+ {
+  "text": " matrimonio",
+  "startMs": 27124,
+  "endMs": 27716,
+  "timestampMs": 27124,
+  "confidence": null
+ },
+ {
+  "text": " Buscó",
+  "startMs": 27976,
+  "endMs": 28316,
+  "timestampMs": 27976,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 28316,
+  "endMs": 28415,
+  "timestampMs": 28316,
+  "confidence": null
+ },
+ {
+  "text": " número",
+  "startMs": 28415,
+  "endMs": 28711,
+  "timestampMs": 28415,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 28711,
+  "endMs": 28809,
+  "timestampMs": 28711,
+  "confidence": null
+ },
+ {
+  "text": " Carlos",
+  "startMs": 28809,
+  "endMs": 29325,
+  "timestampMs": 28809,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 29585,
+  "endMs": 29716,
+  "timestampMs": 29585,
+  "confidence": null
+ },
+ {
+  "text": " no",
+  "startMs": 29716,
+  "endMs": 29903,
+  "timestampMs": 29716,
+  "confidence": null
+ },
+ {
+  "text": " lo",
+  "startMs": 29903,
+  "endMs": 29968,
+  "timestampMs": 29903,
+  "confidence": null
+ },
+ {
+  "text": " encontró",
+  "startMs": 29968,
+  "endMs": 30484,
+  "timestampMs": 29968,
+  "confidence": null
+ },
+ {
+  "text": " Un",
+  "startMs": 30744,
+  "endMs": 30897,
+  "timestampMs": 30744,
+  "confidence": null
+ },
+ {
+  "text": " viernes",
+  "startMs": 30897,
+  "endMs": 31380,
+  "timestampMs": 30897,
+  "confidence": null
+ },
+ {
+  "text": " Carlos",
+  "startMs": 31610,
+  "endMs": 31961,
+  "timestampMs": 31610,
+  "confidence": null
+ },
+ {
+  "text": " contó",
+  "startMs": 31961,
+  "endMs": 32279,
+  "timestampMs": 31961,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 32279,
+  "endMs": 32454,
+  "timestampMs": 32279,
+  "confidence": null
+ },
+ {
+  "text": " monedas",
+  "startMs": 32454,
+  "endMs": 32838,
+  "timestampMs": 32454,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 32838,
+  "endMs": 32915,
+  "timestampMs": 32838,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 32915,
+  "endMs": 33014,
+  "timestampMs": 32915,
+  "confidence": null
+ },
+ {
+  "text": " caja",
+  "startMs": 33014,
+  "endMs": 33375,
+  "timestampMs": 33014,
+  "confidence": null
+ },
+ {
+  "text": " Dos",
+  "startMs": 33635,
+  "endMs": 33909,
+  "timestampMs": 33635,
+  "confidence": null
+ },
+ {
+  "text": " veces",
+  "startMs": 33909,
+  "endMs": 34392,
+  "timestampMs": 33909,
+  "confidence": null
+ },
+ {
+  "text": " No",
+  "startMs": 34982,
+  "endMs": 35179,
+  "timestampMs": 34982,
+  "confidence": null
+ },
+ {
+  "text": " alcanzaba",
+  "startMs": 35179,
+  "endMs": 35717,
+  "timestampMs": 35179,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 35717,
+  "endMs": 35903,
+  "timestampMs": 35717,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 35903,
+  "endMs": 35991,
+  "timestampMs": 35903,
+  "confidence": null
+ },
+ {
+  "text": " arriendo⁣",
+  "startMs": 35991,
+  "endMs": 36451,
+  "timestampMs": 35991,
+  "confidence": null
+ },
+ {
+  "text": " Pero",
+  "startMs": 36711,
+  "endMs": 36898,
+  "timestampMs": 36711,
+  "confidence": null
+ },
+ {
+  "text": " aquí",
+  "startMs": 36898,
+  "endMs": 37117,
+  "timestampMs": 36898,
+  "confidence": null
+ },
+ {
+  "text": " está",
+  "startMs": 37117,
+  "endMs": 37336,
+  "timestampMs": 37117,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 37336,
+  "endMs": 37413,
+  "timestampMs": 37336,
+  "confidence": null
+ },
+ {
+  "text": " detalle",
+  "startMs": 37413,
+  "endMs": 37841,
+  "timestampMs": 37413,
+  "confidence": null
+ },
+ {
+  "text": " El",
+  "startMs": 38101,
+  "endMs": 38287,
+  "timestampMs": 38101,
+  "confidence": null
+ },
+ {
+  "text": " problema",
+  "startMs": 38287,
+  "endMs": 38671,
+  "timestampMs": 38287,
+  "confidence": null
+ },
+ {
+  "text": " nunca",
+  "startMs": 38671,
+  "endMs": 39044,
+  "timestampMs": 38671,
+  "confidence": null
+ },
+ {
+  "text": " fue",
+  "startMs": 39044,
+  "endMs": 39219,
+  "timestampMs": 39044,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 39219,
+  "endMs": 39318,
+  "timestampMs": 39219,
+  "confidence": null
+ },
+ {
+  "text": " pan",
+  "startMs": 39318,
+  "endMs": 39614,
+  "timestampMs": 39318,
+  "confidence": null
+ },
+ {
+  "text": " Era",
+  "startMs": 39874,
+  "endMs": 40093,
+  "timestampMs": 39874,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 40093,
+  "endMs": 40214,
+  "timestampMs": 40093,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 40214,
+  "endMs": 40334,
+  "timestampMs": 40214,
+  "confidence": null
+ },
+ {
+  "text": " pan",
+  "startMs": 40334,
+  "endMs": 40543,
+  "timestampMs": 40334,
+  "confidence": null
+ },
+ {
+  "text": " no⁣",
+  "startMs": 40543,
+  "endMs": 40630,
+  "timestampMs": 40543,
+  "confidence": null
+ },
+ {
+  "text": " existía⁣",
+  "startMs": 40630,
+  "endMs": 41113,
+  "timestampMs": 40630,
+  "confidence": null
+ },
+ {
+  "text": " donde",
+  "startMs": 41113,
+  "endMs": 41365,
+  "timestampMs": 41113,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 41365,
+  "endMs": 41453,
+  "timestampMs": 41365,
+  "confidence": null
+ },
+ {
+  "text": " gente",
+  "startMs": 41453,
+  "endMs": 41749,
+  "timestampMs": 41453,
+  "confidence": null
+ },
+ {
+  "text": " busca",
+  "startMs": 41749,
+  "endMs": 42122,
+  "timestampMs": 41749,
+  "confidence": null
+ },
+ {
+  "text": " Así",
+  "startMs": 42382,
+  "endMs": 42656,
+  "timestampMs": 42382,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 42656,
+  "endMs": 42787,
+  "timestampMs": 42656,
+  "confidence": null
+ },
+ {
+  "text": " Carlos",
+  "startMs": 42787,
+  "endMs": 43171,
+  "timestampMs": 42787,
+  "confidence": null
+ },
+ {
+  "text": " hizo",
+  "startMs": 43171,
+  "endMs": 43423,
+  "timestampMs": 43171,
+  "confidence": null
+ },
+ {
+  "text": " algo",
+  "startMs": 43423,
+  "endMs": 43675,
+  "timestampMs": 43423,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 43675,
+  "endMs": 43785,
+  "timestampMs": 43675,
+  "confidence": null
+ },
+ {
+  "text": " nunca",
+  "startMs": 43785,
+  "endMs": 44136,
+  "timestampMs": 43785,
+  "confidence": null
+ },
+ {
+  "text": " había",
+  "startMs": 44136,
+  "endMs": 44443,
+  "timestampMs": 44136,
+  "confidence": null
+ },
+ {
+  "text": " hecho",
+  "startMs": 44443,
+  "endMs": 44717,
+  "timestampMs": 44443,
+  "confidence": null
+ },
+ {
+  "text": " pidió",
+  "startMs": 44958,
+  "endMs": 45254,
+  "timestampMs": 44958,
+  "confidence": null
+ },
+ {
+  "text": " ayuda",
+  "startMs": 45254,
+  "endMs": 45649,
+  "timestampMs": 45254,
+  "confidence": null
+ },
+ {
+  "text": " Una",
+  "startMs": 45909,
+  "endMs": 46117,
+  "timestampMs": 45909,
+  "confidence": null
+ },
+ {
+  "text": " página",
+  "startMs": 46117,
+  "endMs": 46512,
+  "timestampMs": 46117,
+  "confidence": null
+ },
+ {
+  "text": " sencilla",
+  "startMs": 46512,
+  "endMs": 47049,
+  "timestampMs": 46512,
+  "confidence": null
+ },
+ {
+  "text": " Su",
+  "startMs": 47309,
+  "endMs": 47529,
+  "timestampMs": 47309,
+  "confidence": null
+ },
+ {
+  "text": " dirección",
+  "startMs": 47529,
+  "endMs": 48044,
+  "timestampMs": 47529,
+  "confidence": null
+ },
+ {
+  "text": " sus",
+  "startMs": 48274,
+  "endMs": 48483,
+  "timestampMs": 48274,
+  "confidence": null
+ },
+ {
+  "text": " horarios",
+  "startMs": 48483,
+  "endMs": 48921,
+  "timestampMs": 48483,
+  "confidence": null
+ },
+ {
+  "text": " una",
+  "startMs": 49217,
+  "endMs": 49371,
+  "timestampMs": 49217,
+  "confidence": null
+ },
+ {
+  "text": " foto",
+  "startMs": 49371,
+  "endMs": 49656,
+  "timestampMs": 49371,
+  "confidence": null
+ },
+ {
+  "text": " del",
+  "startMs": 49656,
+  "endMs": 49820,
+  "timestampMs": 49656,
+  "confidence": null
+ },
+ {
+  "text": " pan",
+  "startMs": 49820,
+  "endMs": 50029,
+  "timestampMs": 49820,
+  "confidence": null
+ },
+ {
+  "text": " recién",
+  "startMs": 50029,
+  "endMs": 50358,
+  "timestampMs": 50029,
+  "confidence": null
+ },
+ {
+  "text": " salido",
+  "startMs": 50358,
+  "endMs": 50785,
+  "timestampMs": 50358,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 51005,
+  "endMs": 51114,
+  "timestampMs": 51005,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 51114,
+  "endMs": 51246,
+  "timestampMs": 51114,
+  "confidence": null
+ },
+ {
+  "text": " botón",
+  "startMs": 51246,
+  "endMs": 51575,
+  "timestampMs": 51246,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 51575,
+  "endMs": 51673,
+  "timestampMs": 51575,
+  "confidence": null
+ },
+ {
+  "text": " WhatsApp⁣",
+  "startMs": 51673,
+  "endMs": 52123,
+  "timestampMs": 51673,
+  "confidence": null
+ },
+ {
+  "text": " A",
+  "startMs": 52383,
+  "endMs": 52504,
+  "timestampMs": 52383,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 52504,
+  "endMs": 52602,
+  "timestampMs": 52504,
+  "confidence": null
+ },
+ {
+  "text": " semana",
+  "startMs": 52602,
+  "endMs": 52997,
+  "timestampMs": 52602,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 53282,
+  "endMs": 53359,
+  "timestampMs": 53282,
+  "confidence": null
+ },
+ {
+  "text": " vecina",
+  "startMs": 53359,
+  "endMs": 53754,
+  "timestampMs": 53359,
+  "confidence": null
+ },
+ {
+  "text": " lo",
+  "startMs": 53754,
+  "endMs": 53841,
+  "timestampMs": 53754,
+  "confidence": null
+ },
+ {
+  "text": " encontró",
+  "startMs": 53841,
+  "endMs": 54346,
+  "timestampMs": 53841,
+  "confidence": null
+ },
+ {
+  "text": " El",
+  "startMs": 54606,
+  "endMs": 54781,
+  "timestampMs": 54606,
+  "confidence": null
+ },
+ {
+  "text": " del",
+  "startMs": 54781,
+  "endMs": 54924,
+  "timestampMs": 54781,
+  "confidence": null
+ },
+ {
+  "text": " matrimonio",
+  "startMs": 54924,
+  "endMs": 55439,
+  "timestampMs": 54924,
+  "confidence": null
+ },
+ {
+  "text": " escribió",
+  "startMs": 55439,
+  "endMs": 55943,
+  "timestampMs": 55439,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 56203,
+  "endMs": 56324,
+  "timestampMs": 56203,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 56324,
+  "endMs": 56445,
+  "timestampMs": 56324,
+  "confidence": null
+ },
+ {
+  "text": " campanita",
+  "startMs": 56445,
+  "endMs": 56960,
+  "timestampMs": 56445,
+  "confidence": null
+ },
+ {
+  "text": " volvió",
+  "startMs": 56960,
+  "endMs": 57300,
+  "timestampMs": 56960,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 57300,
+  "endMs": 57344,
+  "timestampMs": 57300,
+  "confidence": null
+ },
+ {
+  "text": " sonar",
+  "startMs": 57344,
+  "endMs": 57760,
+  "timestampMs": 57344,
+  "confidence": null
+ },
+ {
+  "text": " Carlos",
+  "startMs": 58020,
+  "endMs": 58360,
+  "timestampMs": 58020,
+  "confidence": null
+ },
+ {
+  "text": " se",
+  "startMs": 58360,
+  "endMs": 58459,
+  "timestampMs": 58360,
+  "confidence": null
+ },
+ {
+  "text": " sigue",
+  "startMs": 58459,
+  "endMs": 58744,
+  "timestampMs": 58459,
+  "confidence": null
+ },
+ {
+  "text": " levantando",
+  "startMs": 58744,
+  "endMs": 59259,
+  "timestampMs": 58744,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 59259,
+  "endMs": 59281,
+  "timestampMs": 59259,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 59281,
+  "endMs": 59446,
+  "timestampMs": 59281,
+  "confidence": null
+ },
+ {
+  "text": " cuatro",
+  "startMs": 59446,
+  "endMs": 59830,
+  "timestampMs": 59446,
+  "confidence": null
+ },
+ {
+  "text": " Pero",
+  "startMs": 60090,
+  "endMs": 60309,
+  "timestampMs": 60090,
+  "confidence": null
+ },
+ {
+  "text": " ahora",
+  "startMs": 60309,
+  "endMs": 60638,
+  "timestampMs": 60309,
+  "confidence": null
+ },
+ {
+  "text": " cuando",
+  "startMs": 60879,
+  "endMs": 61131,
+  "timestampMs": 60879,
+  "confidence": null
+ },
+ {
+  "text": " prende",
+  "startMs": 61131,
+  "endMs": 61394,
+  "timestampMs": 61131,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 61394,
+  "endMs": 61504,
+  "timestampMs": 61394,
+  "confidence": null
+ },
+ {
+  "text": " horno",
+  "startMs": 61504,
+  "endMs": 61778,
+  "timestampMs": 61504,
+  "confidence": null
+ },
+ {
+  "text": " ya",
+  "startMs": 62030,
+  "endMs": 62173,
+  "timestampMs": 62030,
+  "confidence": null
+ },
+ {
+  "text": " hay",
+  "startMs": 62173,
+  "endMs": 62283,
+  "timestampMs": 62173,
+  "confidence": null
+ },
+ {
+  "text": " pedidos⁣",
+  "startMs": 62283,
+  "endMs": 62710,
+  "timestampMs": 62283,
+  "confidence": null
+ },
+ {
+  "text": " esperando",
+  "startMs": 62710,
+  "endMs": 63258,
+  "timestampMs": 62710,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 63518,
+  "endMs": 63650,
+  "timestampMs": 63518,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 63650,
+  "endMs": 63760,
+  "timestampMs": 63650,
+  "confidence": null
+ },
+ {
+  "text": " negocio",
+  "startMs": 63760,
+  "endMs": 64220,
+  "timestampMs": 63760,
+  "confidence": null
+ },
+ {
+  "text": " dónde",
+  "startMs": 64483,
+  "endMs": 64670,
+  "timestampMs": 64483,
+  "confidence": null
+ },
+ {
+  "text": " aparece",
+  "startMs": 64670,
+  "endMs": 65053,
+  "timestampMs": 64670,
+  "confidence": null
+ },
+ {
+  "text": " cuando",
+  "startMs": 65053,
+  "endMs": 65339,
+  "timestampMs": 65053,
+  "confidence": null
+ },
+ {
+  "text": " alguien",
+  "startMs": 65339,
+  "endMs": 65635,
+  "timestampMs": 65339,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 65635,
+  "endMs": 65722,
+  "timestampMs": 65635,
+  "confidence": null
+ },
+ {
+  "text": " busca",
+  "startMs": 65722,
+  "endMs": 66106,
+  "timestampMs": 65722,
+  "confidence": null
+ },
+ {
+  "text": " Si",
+  "startMs": 66366,
+  "endMs": 66585,
+  "timestampMs": 66366,
+  "confidence": null
+ },
+ {
+  "text": " quieres",
+  "startMs": 66585,
+  "endMs": 66892,
+  "timestampMs": 66585,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 66892,
+  "endMs": 67002,
+  "timestampMs": 66892,
+  "confidence": null
+ },
+ {
+  "text": " construyamos",
+  "startMs": 67002,
+  "endMs": 67605,
+  "timestampMs": 67002,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 67605,
+  "endMs": 67704,
+  "timestampMs": 67605,
+  "confidence": null
+ },
+ {
+  "text": " página",
+  "startMs": 67704,
+  "endMs": 68318,
+  "timestampMs": 67704,
+  "confidence": null
+ },
+ {
+  "text": " escríbeme",
+  "startMs": 68318,
+  "endMs": 68932,
+  "timestampMs": 68318,
+  "confidence": null
+ }
+]

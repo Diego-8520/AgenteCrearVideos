@@ -1,0 +1,326 @@
+import React, { useContext } from "react";
+import { interpolate, random, spring, useVideoConfig } from "remotion";
+import { useCurrentFrame } from "../kit/primitives";
+import type { CharacterSpec } from "../storyboard";
+import type { VisualStyle } from "../styles";
+import { VoiceContext, wordAt } from "../voice-context";
+
+/**
+ * Personaje "Toon" (cabezón con volumen). Reglas en knowledge/animacion-personajes.md.
+ * Origen en los pies; unidades: alto ≈ 300; ángulos en grados (0 = abajo, + = hacia delante).
+ * Principios aplicados: anticipación (3 cuadros), pose a pose con resorte y overshoot,
+ * squash & stretch al llegar, solapamiento (cabeza y brazos llegan después que el torso),
+ * respiración, balanceo, parpadeo aleatorio con semilla, mirada y sincronía labial.
+ */
+
+type J = {
+  lean: number; head: number; crouch: number;
+  fU: number; fL: number; bU: number; bL: number; // brazo delantero / trasero (superior, inferior)
+  flU: number; flL: number; blU: number; blL: number; // piernas
+};
+
+const P = (o: Partial<J>): J => ({ lean: 0, head: 0, crouch: 0, fU: 10, fL: 5, bU: -10, bL: -5, flU: 5, flL: 0, blU: -5, blL: 0, ...o });
+
+export const TOON_POSES: Record<string, J> = {
+  idle: P({}),
+  talk: P({ fU: 32, fL: 95, head: 3 }),
+  point: P({ lean: 4, fU: 92, fL: 92, bU: -12, bL: -4 }),
+  wave: P({ fU: 110, fL: 162, head: 4 }),
+  think: P({ head: -7, fU: 28, fL: 165, bU: 22, bL: 85 }),
+  shrug: P({ fU: 55, fL: 105, bU: -55, bL: -105, head: 6, crouch: 0.02 }),
+  celebrate: P({ fU: 160, fL: 178, bU: -160, bL: -178, crouch: 0.04, flU: 12, blU: -12 }),
+  walk: P({ lean: 4 }),
+  run: P({ lean: 14, fU: 50, fL: 120, bU: -50, bL: 10 }),
+  sit: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, fU: 40, fL: 85, bU: 30, bL: 80 }),
+  fall: P({ lean: 70, head: 20, fU: 140, fL: 160, bU: -120, bL: -100, flU: 40, flL: 70, blU: -10, blL: 20, crouch: 0.3 }),
+  surprised: P({ lean: -8, head: -6, fU: 140, fL: 168, bU: -140, bL: -168 }),
+  type: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, lean: 8, head: 8, fU: 70, fL: 100, bU: 62, bL: 96 }),
+  facepalm: P({ lean: 6, head: 14, fU: 38, fL: 172 }),
+  "arms-crossed": P({ lean: -3, fU: 22, fL: -78, bU: -22, bL: 78 }),
+  sad: P({ lean: 9, head: 20, fU: 3, fL: 0, bU: -3, bL: 0, crouch: 0.04 }),
+  proud: P({ lean: -6, head: -9, fU: 42, fL: -28, bU: -42, bL: 28 }),
+  decide: P({ lean: 6, head: 2, fU: 62, fL: 150, bU: -14, bL: -4, flU: 14, blU: -10, crouch: 0.03 }),
+  phone: P({ head: 8, fU: 30, fL: 176, bU: -10, bL: -4 }),
+  worried: P({ head: 4, fU: 16, fL: 72, bU: 24, bL: 76, crouch: 0.02 }),
+};
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const seg = (x: number, y: number, deg: number, len: number) => [x + Math.sin(rad(deg)) * len, y + Math.cos(rad(deg)) * len] as const;
+const lerpJ = (a: J, b: J, t: number): J => Object.fromEntries(Object.keys(a).map((k) => [k, a[k as keyof J] + (b[k as keyof J] - a[k as keyof J]) * t])) as J;
+const hashId = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/** Progreso con anticipación (retrocede un poco) y resorte con overshoot. */
+const poseK = (since: number, fps: number, delay = 0) => {
+  const s = since - delay;
+  if (s < 0) return 0;
+  if (s < 3) return -0.1 * Math.sin((Math.PI * s) / 3);
+  return spring({ frame: s - 3, fps, config: { damping: 11, stiffness: 150, mass: 0.7 } });
+};
+
+export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFrames: number; size: number }> = ({ spec, style, size }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const voice = useContext(VoiceContext);
+  const t = frame / fps;
+  const seed = hashId(spec.id);
+
+  // ---- pose actual / anterior ----
+  const poses = [...spec.poses].sort((a, b) => a.at - b.at);
+  let idx = 0;
+  poses.forEach((p, i) => { if (t >= p.at) idx = i; });
+  const cur = poses[idx];
+  const prev = poses[Math.max(0, idx - 1)];
+  const since = idx === 0 ? 999 : frame - cur.at * fps;
+  const A = TOON_POSES[prev.pose] ?? TOON_POSES.idle;
+  const B = TOON_POSES[cur.pose] ?? TOON_POSES.idle;
+  const kBody = idx === 0 ? 1 : poseK(since, fps);
+  const kArms = idx === 0 ? 1 : poseK(since, fps, 2); // solapamiento
+  const kHead = idx === 0 ? 1 : poseK(since, fps, 3);
+  const body = lerpJ(A, B, kBody);
+  const arms = lerpJ(A, B, kArms);
+  const headJ = lerpJ(A, B, kHead);
+  let j: J = { ...body, fU: arms.fU, fL: arms.fL, bU: arms.bU, bL: arms.bL, head: headJ.head };
+
+  // ---- ciclos y acción secundaria ----
+  const moving = cur.pose === "walk" || cur.pose === "run";
+  const cyc = cur.pose === "run" ? 2.6 : 1.7;
+  const ph = t * Math.PI * 2 * cyc + seed;
+  let bob = 0;
+  if (moving) {
+    const a = cur.pose === "run" ? 42 : 26;
+    const s = Math.sin(ph);
+    j = {
+      ...j,
+      flU: s * a, flL: s * a - Math.max(0, Math.cos(ph)) * a * 0.9,
+      blU: -s * a, blL: -s * a - Math.max(0, -Math.cos(ph)) * a * 0.9,
+      fU: -s * a * 0.8, fL: -s * a * 0.8 + (cur.pose === "run" ? 80 : 18),
+      bU: s * a * 0.8, bL: s * a * 0.8 + (cur.pose === "run" ? 80 : 18),
+    };
+    bob = -Math.abs(Math.cos(ph)) * (cur.pose === "run" ? 12 : 7);
+  }
+  const breath = Math.sin(t * Math.PI * 2 * 0.3 + seed) ;
+  j.lean += Math.sin(t * 0.9 + seed) * 1.4;
+  j.head += Math.sin(t * 1.3 + seed * 0.5) * 2;
+  if (cur.pose === "talk") {
+    j.fL += Math.sin(t * 7.5 + seed) * 14;
+    j.fU += Math.sin(t * 3.7 + seed) * 6;
+  }
+
+  // squash & stretch al llegar a la pose
+  const sq = idx === 0 || since > 16 ? 0 : 0.07 * Math.sin((Math.PI * Math.max(0, since - 3)) / 13) * (1 - since / 16);
+  const sy = 1 - sq + breath * 0.012;
+  const sx = 1 + sq * 0.9;
+
+  // ---- posición ----
+  let x = spec.x;
+  if (cur.toX !== undefined) {
+    const next = poses[idx + 1];
+    const endT = next ? next.at : cur.at + 2;
+    x = interpolate(t, [cur.at, endT], [prevX(poses, idx, spec.x), cur.toX], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  } else x = prevX(poses, idx + 1, spec.x);
+  const facing = cur.facing === "left" ? -1 : 1;
+  const front = cur.facing === "front";
+
+  // ---- geometría ----
+  const lw = Math.max(5, style.lineWidth * 0.75);
+  const line = style.charLine;
+  const skin = style.skin;
+  const cloth = spec.color ?? style.palette[0];
+  const hipY = -98 + j.crouch * 46 + bob;
+  const torsoH = 80;
+  const top = hipY - torsoH;
+  const headR = 62;
+  const neck = [0, top + 4] as const;
+  const shF = [front ? 27 : 12, top + 14] as const;
+  const shB = [front ? -27 : -12, top + 14] as const;
+  const hipF = [front ? 15 : 7, hipY] as const;
+  const hipB = [front ? -15 : -7, hipY] as const;
+
+  const limb = (o: readonly [number, number], u: number, l: number, lu: number, ll: number) => {
+    const e = seg(o[0], o[1], u, lu);
+    const h = seg(e[0], e[1], l, ll);
+    // curva que pasa por el codo/rodilla: brazos "manguera" sin articulaciones rígidas
+    const c = [2 * e[0] - (o[0] + h[0]) / 2, 2 * e[1] - (o[1] + h[1]) / 2];
+    return { d: `M${o[0]},${o[1]} Q${c[0]},${c[1]} ${h[0]},${h[1]}`, end: h, angle: l };
+  };
+  const armB = limb(shB, j.bU, j.bL, 44, 42);
+  const armF = limb(shF, j.fU, j.fL, 44, 42);
+  const legB = limb(hipB, j.blU, j.blL, 50, 48);
+  const legF = limb(hipF, j.flU, j.flL, 50, 48);
+
+  const Limb: React.FC<{ d: string; w: number; color: string }> = ({ d, w, color }) => (
+    <>
+      <path d={d} stroke={line} strokeWidth={w + lw * 2} fill="none" strokeLinecap="round" />
+      <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" />
+    </>
+  );
+  const Hand: React.FC<{ p: readonly [number, number] }> = ({ p }) => <circle cx={p[0]} cy={p[1]} r={12} fill={skin} stroke={line} strokeWidth={lw} />;
+  const Shoe: React.FC<{ p: readonly [number, number] }> = ({ p }) => (
+    <ellipse cx={p[0] + (front ? 0 : 9)} cy={p[1] + 2} rx={front ? 15 : 20} ry={10} fill={style.palette[3] ?? line} stroke={line} strokeWidth={lw} />
+  );
+  const pants = style.palette[2] ?? line;
+  const torso = `M${-38},${hipY + 6} C${-50},${hipY - 34} ${-36},${top + 8} ${-24},${top} Q0,${top - 10} 24,${top} C${36},${top + 8} ${50},${hipY - 34} ${38},${hipY + 6} Q0,${hipY + 20} ${-38},${hipY + 6} Z`;
+
+  const px = x * width;
+  const py = spec.y * height;
+  const scale = (size / 300) * spec.scale;
+
+  return (
+    <g transform={`translate(${px} ${py}) scale(${scale * facing} ${scale})`}>
+      <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#000" opacity={0.25} />
+      {/* brazo y pierna traseros */}
+      <Limb d={legB.d} w={20} color={pants} />
+      <Shoe p={legB.end} />
+      <Limb d={legF.d} w={20} color={pants} />
+      <Shoe p={legF.end} />
+      <g transform={`rotate(${j.lean} 0 ${hipY}) translate(0 ${hipY}) scale(${sx} ${sy}) translate(0 ${-hipY})`}>
+        <Limb d={armB.d} w={17} color={cloth} />
+        <Hand p={armB.end} />
+        <path d={torso} fill={cloth} stroke={line} strokeWidth={lw} strokeLinejoin="round" />
+        {spec.accessory === "apron" && (
+          <path d={`M-22,${top + 26} h44 v${torsoH - 10} q-22,12 -44,0 Z M-22,${top + 26} L-14,${top + 6} M22,${top + 26} L14,${top + 6}`} fill={skin} stroke={line} strokeWidth={lw * 0.7} />
+        )}
+        {spec.accessory === "tie" && <path d={`M0,${top + 4} l-8,10 l8,40 l8,-40 z`} fill={style.palette[3] ?? line} stroke={line} strokeWidth={lw * 0.6} />}
+        <g transform={`rotate(${j.head} ${neck[0]} ${neck[1]})`}>
+          <Head cx={0} cy={top - headR + 18} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
+        </g>
+        <Limb d={armF.d} w={17} color={cloth} />
+        <Hand p={armF.end} />
+      </g>
+    </g>
+  );
+};
+
+function prevX(poses: CharacterSpec["poses"], upto: number, x0: number) {
+  let x = x0;
+  for (let i = 0; i < upto && i < poses.length; i++) if (poses[i].toX !== undefined) x = poses[i].toX!;
+  return x;
+}
+
+const VOWELS = /[aeiouáéíóú]+/gi;
+
+const Head: React.FC<{
+  cx: number; cy: number; r: number; spec: CharacterSpec; pose: CharacterSpec["poses"][number]; style: VisualStyle; lw: number;
+  frame: number; t: number; seed: number; front: boolean; voiceMs: number; words: { text: string; startMs: number; endMs: number }[];
+}> = ({ cx, cy, r, spec, pose, style, lw, frame, t, seed, front, voiceMs, words }) => {
+  const line = style.charLine;
+  const face = pose.face;
+  const fx = cx + (front ? 0 : 12);
+  const eyeY = cy - 4;
+  const ex = 21;
+
+  // parpadeo: intervalos de 2,4–4 s con semilla por personaje
+  const period = Math.round(72 + random(`blink-${seed}`) * 50);
+  const ph = (frame + Math.round(random(`off-${seed}`) * period)) % period;
+  const blink = face === "sleep" ? 0.08 : ph < 2 ? 0.15 : ph < 4 ? 0.45 : 1;
+  const eyeR = face === "surprised" ? 1.25 : face === "happy" ? 0.95 : 1;
+  const look = front ? 0 : 4;
+  const pupil = face === "sad" ? 4 : face === "worried" ? -2 : 0;
+
+  // boca: sincronía con la voz si está hablando
+  const speaking = pose.pose === "talk";
+  let mouthEl: React.ReactNode = null;
+  const my = cy + 28;
+  if (speaking && face !== "dead") {
+    let open = 0;
+    let rx = 12;
+    const w = words.length ? wordAt(words, voiceMs) : null;
+    if (w) {
+      const txt = w.text.replace(/[^\p{L}]/gu, "");
+      const groups = txt.match(VOWELS) ?? ["a"];
+      const p = (voiceMs - w.startMs) / Math.max(1, w.endMs - w.startMs);
+      const n = groups.length;
+      const i = Math.min(n - 1, Math.floor(p * n));
+      open = Math.pow(Math.sin(Math.PI * ((p * n) % 1)), 0.6);
+      const v = groups[i].toLowerCase()[0];
+      const shape: Record<string, [number, number]> = { a: [14, 15], á: [14, 15], e: [16, 9], é: [16, 9], i: [15, 6], í: [15, 6], o: [10, 13], ó: [10, 13], u: [7, 9], ú: [7, 9] };
+      const [sx, sy] = shape[v] ?? [12, 10];
+      rx = sx;
+      open *= sy;
+    } else if (!words.length) {
+      open = Math.abs(Math.sin(t * 13)) * 12;
+    }
+    mouthEl =
+      open > 1.5 ? (
+        <g>
+          <ellipse cx={fx} cy={my} rx={rx} ry={open} fill={line} />
+          <ellipse cx={fx} cy={my + open * 0.45} rx={rx * 0.55} ry={open * 0.4} fill={style.palette[0]} opacity={0.8} />
+        </g>
+      ) : (
+        <path d={`M${fx - 11},${my} Q${fx},${my + 4} ${fx + 11},${my}`} stroke={line} strokeWidth={lw * 0.8} fill="none" strokeLinecap="round" />
+      );
+  } else {
+    const d: Record<string, string> = {
+      happy: `M${fx - 16},${my - 4} Q${fx},${my + 16} ${fx + 16},${my - 4} Z`,
+      sad: `M${fx - 13},${my + 8} Q${fx},${my - 6} ${fx + 13},${my + 8}`,
+      angry: `M${fx - 13},${my + 4} L${fx + 13},${my + 1}`,
+      worried: `M${fx - 13},${my + 4} Q${fx - 5},${my - 3} ${fx},${my + 4} T${fx + 13},${my + 4}`,
+      smirk: `M${fx - 11},${my + 3} Q${fx + 6},${my + 8} ${fx + 15},${my - 5}`,
+      dead: `M${fx - 11},${my + 2} L${fx + 11},${my + 2}`,
+      sleep: `M${fx - 8},${my + 2} Q${fx},${my + 6} ${fx + 8},${my + 2}`,
+      neutral: `M${fx - 11},${my + 2} Q${fx},${my + 6} ${fx + 11},${my + 2}`,
+    };
+    mouthEl =
+      face === "surprised" ? (
+        <ellipse cx={fx} cy={my + 4} rx={9} ry={12} fill={line} />
+      ) : face === "happy" ? (
+        <path d={d.happy} fill={line} stroke={line} strokeWidth={lw * 0.6} strokeLinejoin="round" />
+      ) : (
+        <path d={d[face] ?? d.neutral} stroke={line} strokeWidth={lw * 0.8} fill="none" strokeLinecap="round" />
+      );
+  }
+
+  const brow = (side: -1 | 1) => {
+    const bx = fx + side * ex;
+    const by = eyeY - 24 - (face === "surprised" ? 8 : 0);
+    const tilt = { angry: 9, worried: -8, sad: -8, smirk: side === 1 ? -6 : 0, surprised: 0 }[face as string] ?? 0;
+    return <path d={`M${bx - 11},${by + side * tilt * -0.5 * -1} L${bx + 11},${by - side * tilt * 0.5 * -1}`} stroke={line} strokeWidth={lw * 0.9} strokeLinecap="round" />;
+  };
+
+  const acc = spec.accessory;
+  const accent = style.palette[0];
+  return (
+    <g>
+      {acc === "hair-long" && <path d={`M${cx - r - 4},${cy + 40} Q${cx - r - 10},${cy - r} ${cx},${cy - r - 8} Q${cx + r + 10},${cy - r} ${cx + r + 4},${cy + 40} Z`} fill={style.palette[1]} stroke={line} strokeWidth={5} />}
+      <circle cx={cx} cy={cy} r={r} fill={style.skin} stroke={line} strokeWidth={lw} />
+      {(acc === "hair-long" || acc === "hair-bun") && (
+        <path d={`M${cx - r + 2},${cy - 6} Q${cx - r + 4},${cy - r - 4} ${cx},${cy - r - 4} Q${cx + r - 4},${cy - r - 4} ${cx + r - 2},${cy - 6} Q${cx + 18},${cy - 44} ${cx - 10},${cy - 40} Q${cx - 36},${cy - 36} ${cx - r + 2},${cy - 6} Z`} fill={style.palette[1]} stroke={line} strokeWidth={lw * 0.8} strokeLinejoin="round" />
+      )}
+      {/* rubor */}
+      <ellipse cx={fx - ex - 6} cy={cy + 16} rx={9} ry={5} fill={accent} opacity={face === "happy" ? 0.35 : 0.15} />
+      <ellipse cx={fx + ex + 6} cy={cy + 16} rx={9} ry={5} fill={accent} opacity={face === "happy" ? 0.35 : 0.15} />
+      {face === "dead" ? (
+        <g stroke={line} strokeWidth={lw * 0.8} strokeLinecap="round">
+          <path d={`M${fx - ex - 7},${eyeY - 7} l14,14 m0,-14 l-14,14`} />
+          <path d={`M${fx + ex - 7},${eyeY - 7} l14,14 m0,-14 l-14,14`} />
+        </g>
+      ) : (
+        [-1, 1].map((s) => (
+          <g key={s} transform={`translate(${fx + s * ex} ${eyeY}) scale(1 ${blink * eyeR}) translate(${-(fx + s * ex)} ${-eyeY})`}>
+            <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="#fff" stroke={line} strokeWidth={lw * 0.7} />
+            <circle cx={fx + s * ex + look} cy={eyeY + 2 + pupil} r={6.5} fill={line} />
+            <circle cx={fx + s * ex + look + 2} cy={eyeY - 1 + pupil} r={2} fill="#fff" />
+          </g>
+        ))
+      )}
+      {face !== "dead" && face !== "sleep" && [brow(-1), brow(1)].map((b, i) => <React.Fragment key={i}>{b}</React.Fragment>)}
+      {mouthEl}
+      {acc === "mustache" && <path d={`M${fx - 18},${my - 8} Q${fx - 8},${my - 16} ${fx},${my - 9} Q${fx + 8},${my - 16} ${fx + 18},${my - 8} Q${fx},${my - 2} ${fx - 18},${my - 8} Z`} fill={line} />}
+      {acc === "beard" && <path d={`M${cx - r + 8},${cy + 10} Q${cx},${cy + r + 30} ${cx + r - 8},${cy + 10} Q${cx},${cy + 40} ${cx - r + 8},${cy + 10} Z`} fill={line} />}
+      {acc === "glasses" && (
+        <g stroke={line} strokeWidth={lw * 0.6} fill="none">
+          <circle cx={fx - ex} cy={eyeY} r={18} />
+          <circle cx={fx + ex} cy={eyeY} r={18} />
+          <path d={`M${fx - 3},${eyeY} h6`} />
+        </g>
+      )}
+      {acc === "cap" && <path d={`M${cx - r},${cy - 14} Q${cx},${cy - r - 34} ${cx + r},${cy - 14} Z M${cx + r - 10},${cy - 16} h40`} fill={accent} stroke={line} strokeWidth={lw} strokeLinejoin="round" />}
+      {acc === "chef" && (
+        <path d={`M${cx - 40},${cy - r + 14} v-26 q-26,-10 -14,-36 q10,-22 34,-12 q12,-24 40,-10 q26,-10 32,16 q20,14 -2,42 v26 Z`} fill="#fff" stroke={line} strokeWidth={lw} strokeLinejoin="round" />
+      )}
+      {acc === "helmet" && <path d={`M${cx - r - 6},${cy - 6} A${r + 6},${r + 6} 0 0 1 ${cx + r + 6},${cy - 6} Z`} fill={accent} stroke={line} strokeWidth={lw} />}
+      {acc === "hair-bun" && <circle cx={cx} cy={cy - r - 14} r={20} fill={line} />}
+      {acc === "bow" && <path d={`M${cx + 18},${cy - r + 2} l-22,-14 v28 z m0,0 l22,-14 v28 z`} fill={accent} stroke={line} strokeWidth={lw * 0.6} />}
+    </g>
+  );
+};

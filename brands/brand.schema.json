@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand pack del agente de videos",
+  "description": "brands/<slug>/brand.json. Rutas (fonts, logo) relativas a la carpeta de la marca. Para crear una marca nueva copia brands/_plantilla/.",
+  "type": "object",
+  "required": ["slug", "name", "color", "font", "logo"],
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "font": {
+      "type": "object",
+      "required": ["family", "file", "weight"],
+      "properties": {
+        "family": { "type": "string" },
+        "file": { "type": "string", "description": "TTF/OTF/WOFF2 dentro de fonts/" },
+        "weight": { "type": "number" },
+        "weightRange": { "type": "string", "description": "Fuentes variables, ej. \"100 900\"" },
+        "width": { "type": "number", "description": "Eje wdth (100 = normal)" },
+        "uppercase": { "type": "boolean" },
+        "lineHeight": { "type": "number" },
+        "tracking": { "type": "string" },
+        "italic": { "type": "boolean" }
+      }
+    },
+    "bezier": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+  },
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9_-]+$", "description": "Igual al nombre de la carpeta" },
+    "name": { "type": "string" },
+    "shortName": { "type": "string" },
+    "handle": { "type": "string", "description": "@usuario para marca de agua y CTA" },
+    "role": { "type": "string" },
+    "url": { "type": "string" },
+    "location": { "type": "string" },
+    "color": {
+      "type": "object",
+      "required": ["paper", "surface", "elevated", "highlight", "ink", "muted", "subtle", "line", "lineFocus", "signal", "signalInk"],
+      "description": "paper = fondo, ink = texto, signal = acento (palabra activa, botones)",
+      "additionalProperties": { "$ref": "#/$defs/hex" }
+    },
+    "font": {
+      "type": "object",
+      "required": ["display", "body", "mono"],
+      "properties": {
+        "display": { "$ref": "#/$defs/font" },
+        "body": { "$ref": "#/$defs/font" },
+        "serif": { "oneOf": [{ "$ref": "#/$defs/font" }, { "type": "null" }] },
+        "mono": { "$ref": "#/$defs/font" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": { "easeOut": { "$ref": "#/$defs/bezier" }, "easeInOut": { "$ref": "#/$defs/bezier" }, "forbidden": { "type": "array", "items": { "type": "string" } } }
+    },
+    "shape": {
+      "type": "object",
+      "properties": { "radius": { "type": "number" }, "grain": { "type": "number" }, "gradients": { "type": "boolean" }, "shadows": { "type": "boolean" } }
+    },
+    "logo": {
+      "type": "object",
+      "required": ["symbol"],
+      "properties": {
+        "symbol": { "type": "string", "description": "SVG del símbolo" },
+        "symbolOnDark": { "type": "string" },
+        "horizontal": { "type": "string" },
+        "symbolPath": { "type": "string", "description": "Opcional: path SVG del símbolo para animarlo trazo a trazo" },
+        "symbolViewBox": { "type": "string" },
+        "cursor": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "style": { "enum": ["karaoke", "block", "none"] },
+        "uppercase": { "type": "boolean" },
+        "font": { "enum": ["display", "body", "mono"] },
+        "activeColor": { "type": "string", "description": "Clave de color (signal) o hex" },
+        "textColor": { "type": "string" },
+        "outline": { "type": "number" },
+        "background": { "type": "boolean" },
+        "position": { "enum": ["top", "upper-middle", "middle", "lower"] },
+        "maxWordsPerPage": { "type": "integer", "minimum": 1, "maximum": 8 }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "language": { "type": "string" },
+        "address": { "enum": ["tuteo", "usted", "voseo"] },
+        "tts": {
+          "type": "object",
+          "properties": { "engine": { "enum": ["edge", "elevenlabs", "file"] }, "voice": { "type": "string" }, "rate": { "type": "string" }, "pitch": { "type": "string" } }
+        },
+        "tone": { "type": "string" },
+        "never": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "business": { "type": "object", "description": "Oferta, servicios, audiencia, CTAs, pilares, plantilla UTM con {red} y {campana}" },
+    "socials": { "type": "object", "additionalProperties": { "type": "string" } },
+    "hashtags": { "type": "array", "items": { "type": "string" } },
+    "rules": { "type": "array", "items": { "type": "string" }, "description": "Reglas de marca que el agente debe respetar" }
+  }
+}

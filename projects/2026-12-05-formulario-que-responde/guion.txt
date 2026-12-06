@@ -1,0 +1,23 @@
+# Piloto 1 v2 — Laura y el formulario (narrativa.md + hooks.md "objeto inocente + consecuencia", cifra en el gancho)
+# gancho
+Un mensaje sin responder le costó a Laura un contrato de *doce millones*.
+# mundo
+Laura tiene un consultorio de fisioterapia en Cali. Atiende de siete a siete, y entre paciente y paciente revisa el celular.
+# conflicto
+Un martes, a las nueve de la noche, una empresa llenó el formulario de su página: querían terapias para *cuarenta empleados*.
+Laura lo vio al otro día, a las diez. Respondió feliz.
+Pero ya era tarde. La empresa le había escrito a *tres* consultorios más, y el primero que contestó se quedó con el contrato.
+[pausa]
+Laura no perdió por ser peor. Perdió por llegar *de cuarta*.
+# giro (muletilla de marca)
+Pero aquí está el detalle. Ese formulario podía trabajar solo.
+Cuando alguien presiona enviar, los datos viajan a un *servidor*.
+El servidor los guarda en un panel, ordenados, sin perder ninguno.
+Al mismo tiempo, a Laura le llega un *WhatsApp* con el nombre y lo que necesitan.
+Y el cliente recibe una respuesta en *segundos*, con horarios y un enlace para agendar.
+# callback
+Hoy Laura sigue revisando el celular entre paciente y paciente. Pero ahora, cuando lo mira, las citas ya están *agendadas*.
+Ella no estaba despierta. Su negocio sí.
+# pregunta y CTA
+¿Cuántos mensajes de las nueve de la noche estás perdiendo?
+Si quieres que tu formulario responda solo, escríbeme.

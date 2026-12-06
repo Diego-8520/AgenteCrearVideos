@@ -1,0 +1,489 @@
+{
+ "meta": {
+  "title": "Laura y el formulario",
+  "slug": "2026-12-05-formulario-que-responde",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "scenes": [
+  {
+   "from": "^",
+   "template": "phone",
+   "props": {
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "Hola, queremos terapias para 40 empleados. ¿Tienen disponibilidad?",
+      "word": "mensaje"
+     },
+     {
+      "text": "Visto ✓✓ · sin respuesta",
+      "word": "responder",
+      "offset": 0.2
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "doce",
+     "text": "−12 millones",
+     "icon": "trending-down",
+     "x": 0.5,
+     "y": 0.62,
+     "kind": "stamp",
+     "color": "#ff5a4f"
+    }
+   ]
+  },
+  {
+   "from": "Laura tiene un consultorio",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "kind": "office"
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.5,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "wave",
+       "face": "happy",
+       "facing": "front"
+      },
+      {
+       "word": "Atiende",
+       "pose": "talk",
+       "face": "happy",
+       "facing": "front"
+      },
+      {
+       "word": "revisa",
+       "pose": "phone",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04
+   },
+   "popups": [
+    {
+     "word": "fisioterapia",
+     "until": 3.2,
+     "text": "Fisioterapia · Cali",
+     "icon": "activity",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "word": "Atiende",
+     "text": "7 a.m. – 7 p.m.",
+     "icon": "clock",
+     "x": 0.5,
+     "y": 0.38
+    }
+   ]
+  },
+  {
+   "from": "Un martes",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "kind": "room",
+    "tint": "#2b3a78"
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.3,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "sleep",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     {
+      "word": "cuarenta"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "nueve",
+     "text": "Martes · 9:00 p.m.",
+     "icon": "moon",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "word": "formulario",
+     "icon": "mail",
+     "x": 0.72,
+     "y": 0.45,
+     "kind": "icon"
+    },
+    {
+     "word": "cuarenta",
+     "text": "40 empleados",
+     "icon": "users",
+     "x": 0.62,
+     "y": 0.56,
+     "kind": "stamp"
+    }
+   ]
+  },
+  {
+   "from": "Laura lo vio",
+   "template": "character",
+   "transitionIn": "fade",
+   "set": {
+    "kind": "office"
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.5,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "surprised",
+       "facing": "front"
+      },
+      {
+       "word": "Respondió",
+       "pose": "proud",
+       "face": "happy",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "diez",
+     "text": "Miércoles · 10:00 a.m.",
+     "icon": "sun",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "word": "Respondió",
+     "icon": "send",
+     "x": 0.7,
+     "y": 0.45,
+     "kind": "icon"
+    }
+   ]
+  },
+  {
+   "from": "Pero ya era tarde",
+   "template": "list",
+   "transitionIn": "slide",
+   "props": {
+    "title": "Quien responde *primero*, gana",
+    "items": [
+     {
+      "text": "Consultorio A · 9:04 p.m.",
+      "icon": "trophy",
+      "word": "tres"
+     },
+     {
+      "text": "Consultorio B · 11:30 p.m.",
+      "icon": "clock",
+      "word": "consultorios"
+     },
+     {
+      "text": "Consultorio C · 7:15 a.m.",
+      "icon": "clock",
+      "word": "primero"
+     },
+     {
+      "text": "Laura · 10:00 a.m.",
+      "icon": "circle-x",
+      "word": "contrato"
+     }
+    ]
+   }
+  },
+  {
+   "from": "Laura no perdió",
+   "template": "character",
+   "set": {
+    "kind": "office",
+    "dim": 0.4
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.5,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sad",
+       "face": "sad",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.08
+   },
+   "popups": [
+    {
+     "word": "cuarta",
+     "text": "4.º lugar",
+     "icon": "medal",
+     "x": 0.5,
+     "y": 0.34,
+     "kind": "stamp",
+     "color": "#ff5a4f"
+    }
+   ]
+  },
+  {
+   "from": "Pero aquí está el detalle",
+   "template": "hook",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "Ese formulario podía trabajar *solo*",
+    "icon": "zap"
+   }
+  },
+  {
+   "from": "Cuando alguien presiona",
+   "template": "diagram",
+   "transitionIn": "crossfade",
+   "props": {
+    "nodes": [
+     {
+      "id": "f",
+      "label": "Formulario",
+      "icon": "file-text"
+     },
+     {
+      "id": "s",
+      "label": "Servidor",
+      "icon": "server"
+     },
+     {
+      "id": "p",
+      "label": "Panel",
+      "icon": "layout-dashboard"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "enviar",
+     "text": "Enviar",
+     "icon": "send",
+     "x": 0.5,
+     "y": 0.36
+    },
+    {
+     "word": "ninguno",
+     "text": "0 perdidos",
+     "icon": "check",
+     "x": 0.5,
+     "y": 0.36
+    }
+   ]
+  },
+  {
+   "from": "Al mismo tiempo",
+   "template": "phone",
+   "transitionIn": "whip",
+   "props": {
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "Nuevo cliente: Empresa Andina",
+      "word": "WhatsApp"
+     },
+     {
+      "text": "40 empleados · terapias · tel. 300 000 0000",
+      "word": "nombre"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "WhatsApp",
+     "icon": "message-circle",
+     "x": 0.5,
+     "y": 0.72,
+     "kind": "icon"
+    }
+   ]
+  },
+  {
+   "from": "Y el cliente recibe",
+   "template": "phone",
+   "transitionIn": "crossfade",
+   "props": {
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "Hola, queremos terapias para 40 empleados.",
+      "me": true,
+      "at": 0.05
+     },
+     {
+      "text": "¡Gracias por escribir! Atendemos de 7 a 7. Agenda aquí: laura.co/agenda",
+      "word": "segundos"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "segundos",
+     "text": "en 3 segundos",
+     "icon": "zap",
+     "x": 0.5,
+     "y": 0.72
+    }
+   ]
+  },
+  {
+   "from": "Hoy Laura sigue",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "kind": "office"
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.5,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "word": "revisando",
+       "pose": "phone",
+       "face": "happy",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "agendadas",
+     "text": "Cita agendada · 8:00",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "word": "agendadas",
+     "offset": 0.25,
+     "text": "Cita agendada · 9:30",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.38
+    },
+    {
+     "word": "agendadas",
+     "offset": 0.5,
+     "text": "Cita agendada · 11:00",
+     "icon": "calendar-check",
+     "x": 0.5,
+     "y": 0.44
+    }
+   ]
+  },
+  {
+   "from": "Ella no estaba",
+   "template": "character",
+   "transitionIn": "fade",
+   "set": {
+    "kind": "room",
+    "tint": "#2b3a78"
+   },
+   "characters": [
+    {
+     "id": "laura",
+     "x": 0.3,
+     "accessory": "hair-bun",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "sleep",
+       "facing": "front"
+      }
+     ]
+    }
+   ],
+   "popups": [
+    {
+     "word": "Ella",
+     "icon": "moon",
+     "x": 0.72,
+     "y": 0.45,
+     "kind": "icon"
+    },
+    {
+     "word": "negocio",
+     "text": "Tu negocio: activo 24/7",
+     "icon": "zap",
+     "x": 0.5,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "from": "Cuántos mensajes",
+   "template": "hook",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "¿Cuántos mensajes de las *9 p.m.* pierdes?",
+    "icon": "mail"
+   }
+  },
+  {
+   "from": "Si quieres que tu formulario",
+   "template": "cta",
+   "transitionIn": "crossfade",
+   "props": {
+    "text": "Tu formulario, *respondiendo solo*",
+    "button": "Escríbeme"
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+import React from "react";
+import { interpolate } from "remotion";
+import { icons } from "lucide-react";
+import { useCurrentFrame } from "../kit/primitives";
+import { displayType, ease, font, shape } from "../kit/tokens";
+
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+/** Progreso 0→1 con la curva de la marca. */
+export const useP = (delay: number, duration: number) => {
+  const frame = useCurrentFrame();
+  return interpolate(frame - delay, [0, duration], [0, 1], { ...clamp, easing: ease.outExpo });
+};
+
+export const displayCss = (size: number, c: string): React.CSSProperties => ({
+  fontFamily: font.display,
+  fontWeight: displayType.weight,
+  fontVariationSettings: `"wdth" ${displayType.width}`,
+  fontSize: size,
+  lineHeight: Math.max(0.9, displayType.lineHeight),
+  letterSpacing: displayType.tracking,
+  textTransform: displayType.uppercase ? "uppercase" : "none",
+  color: c,
+});
+
+export const bodyCss = (size: number, c: string): React.CSSProperties => ({ fontFamily: font.body, fontWeight: 500, fontSize: size, lineHeight: 1.2, color: c });
+export const monoCss = (size: number, c: string): React.CSSProperties => ({ fontFamily: font.mono, fontWeight: 500, fontSize: size, letterSpacing: "0.06em", textTransform: "uppercase", color: c });
+
+/** Ícono Lucide por nombre ("Smartphone", "smartphone", "shopping-cart"). */
+export const Icon: React.FC<{ name?: string; size: number; color: string; stroke?: number }> = ({ name, size, color, stroke = 2 }) => {
+  if (!name) return null;
+  const pascal = name
+    .split(/[-_\s]/)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join("");
+  const all = icons as Record<string, React.FC<{ size?: number; color?: string; strokeWidth?: number }>>;
+  // lucide 1.x renombró "XCircle" → "CircleX", "HelpCircle" → "CircleQuestionMark", etc.
+  const m = pascal.match(/^(.*)(Circle|Square)$/);
+  const alt = m ? `${m[2]}${m[1]}` : pascal;
+  const Cmp = all[pascal] ?? all[alt] ?? all[alt.replace("Help", "QuestionMark")] ?? icons.CircleQuestionMark;
+  return <Cmp size={size} color={color} strokeWidth={stroke} />;
+};
+
+/** Caja con la forma de la marca (radio/sombra según brand.shape). */
+export const Panel: React.FC<{ children: React.ReactNode; bg: string; border: string; style?: React.CSSProperties }> = ({ children, bg, border, style }) => (
+  <div
+    style={{
+      background: bg,
+      border: `3px solid ${border}`,
+      borderRadius: shape.radius,
+      boxShadow: shape.shadows ? "0 18px 40px rgba(0,0,0,0.35)" : undefined,
+      ...style,
+    }}
+  >
+    {children}
+  </div>
+);
+
+/** Texto con *énfasis* en color de acento. */
+export const Emph: React.FC<{ text: string; accent: string }> = ({ text, accent }) => {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.startsWith("*") && p.endsWith("*") ? (
+          <span key={i} style={{ color: accent }}>
+            {p.slice(1, -1)}
+          </span>
+        ) : (
+          <React.Fragment key={i}>{p}</React.Fragment>
+        ),
+      )}
+    </>
+  );
+};
+
+/**
+ * Zona de escenario: en vertical los subtítulos ocupan la banda 0.27–0.38 H
+ * (medido en referencias), así que el contenido de las plantillas empieza en 0.40 H.
+ * En horizontal los subtítulos van abajo y el contenido respeta la zona segura.
+ */
+export const stagePad = (f: { name: string; height: number; safe: { top: number; right: number; bottom: number; left: number } }) => {
+  const top = f.name === "landscape" ? f.safe.top : Math.round(f.height * 0.4);
+  const bottom = f.name === "landscape" ? f.safe.bottom + 170 : f.safe.bottom;
+  return `${top}px ${f.safe.right}px ${bottom}px ${f.safe.left}px`;
+};

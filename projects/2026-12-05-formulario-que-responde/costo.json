@@ -1,0 +1,28 @@
+{
+ "inicio": "2026-12-06T14:19:14.641779+00:00",
+ "plan_antes": "8",
+ "reporte": {
+  "desde": "2026-12-06T14:19:14.641779+00:00",
+  "hasta": "2026-12-06T14:31:45.305063+00:00",
+  "minutos": 12.5,
+  "modelos": {
+   "claude-opus-5-5": {
+    "mensajes": 10,
+    "input": 20,
+    "output": 11919,
+    "cache_read": 2861290,
+    "cache_write_5m": 0,
+    "cache_write_1h": 18429,
+    "usd": 0.96,
+    "tokens": 2891658
+   }
+  },
+  "total_usd": 0.96,
+  "tokens_total": 2891658,
+  "plan_5h_pct": {
+   "antes": 8.0,
+   "despues": 10.0,
+   "consumido": 2.0
+  }
+ }
+}

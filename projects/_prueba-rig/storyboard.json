@@ -1,0 +1,431 @@
+{
+ "meta": {
+  "title": "rig",
+  "slug": "_prueba-rig",
+  "format": "vertical",
+  "durationSeconds": 10
+ },
+ "audio": {},
+ "captions": {
+  "style": "none"
+ },
+ "watermark": false,
+ "scenes": [
+  {
+   "id": "g0",
+   "start": 0.0,
+   "end": 2.5,
+   "template": "character",
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "c00",
+     "x": 0.14,
+     "y": 0.62,
+     "accessory": "chef",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ],
+     "label": "idle"
+    },
+    {
+     "id": "c01",
+     "x": 0.38,
+     "y": 0.62,
+     "accessory": "apron",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "talk",
+       "face": "happy",
+       "facing": "right"
+      }
+     ],
+     "label": "talk"
+    },
+    {
+     "id": "c02",
+     "x": 0.62,
+     "y": 0.62,
+     "accessory": "cap",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "point",
+       "face": "smirk",
+       "facing": "front"
+      }
+     ],
+     "label": "point"
+    },
+    {
+     "id": "c03",
+     "x": 0.86,
+     "y": 0.62,
+     "accessory": "glasses",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "wave",
+       "face": "happy",
+       "facing": "right"
+      }
+     ],
+     "label": "wave"
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "amount": 0
+   },
+   "props": {
+    "charScale": 0.7
+   }
+  },
+  {
+   "id": "g1",
+   "start": 2.5,
+   "end": 5.0,
+   "template": "character",
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "c10",
+     "x": 0.14,
+     "y": 0.62,
+     "accessory": "tie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "think",
+       "face": "neutral",
+       "facing": "front"
+      }
+     ],
+     "label": "think"
+    },
+    {
+     "id": "c11",
+     "x": 0.38,
+     "y": 0.62,
+     "accessory": "mustache",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "shrug",
+       "face": "worried",
+       "facing": "right"
+      }
+     ],
+     "label": "shrug"
+    },
+    {
+     "id": "c12",
+     "x": 0.62,
+     "y": 0.62,
+     "accessory": "hair-long",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "celebrate",
+       "face": "happy",
+       "facing": "front"
+      }
+     ],
+     "label": "celebrate"
+    },
+    {
+     "id": "c13",
+     "x": 0.86,
+     "y": 0.62,
+     "accessory": "hair-bun",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "sad",
+       "face": "sad",
+       "facing": "right"
+      }
+     ],
+     "label": "sad"
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "amount": 0
+   },
+   "props": {
+    "charScale": 0.7
+   }
+  },
+  {
+   "id": "g2",
+   "start": 5.0,
+   "end": 7.5,
+   "template": "character",
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "c20",
+     "x": 0.14,
+     "y": 0.62,
+     "accessory": "chef",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "proud",
+       "face": "happy",
+       "facing": "front"
+      }
+     ],
+     "label": "proud"
+    },
+    {
+     "id": "c21",
+     "x": 0.38,
+     "y": 0.62,
+     "accessory": "apron",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "decide",
+       "face": "angry",
+       "facing": "right"
+      }
+     ],
+     "label": "decide"
+    },
+    {
+     "id": "c22",
+     "x": 0.62,
+     "y": 0.62,
+     "accessory": "cap",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "phone",
+       "face": "worried",
+       "facing": "front"
+      }
+     ],
+     "label": "phone"
+    },
+    {
+     "id": "c23",
+     "x": 0.86,
+     "y": 0.62,
+     "accessory": "glasses",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "worried",
+       "face": "worried",
+       "facing": "right"
+      }
+     ],
+     "label": "worried"
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "amount": 0
+   },
+   "props": {
+    "charScale": 0.7
+   }
+  },
+  {
+   "id": "g3",
+   "start": 7.5,
+   "end": 10.0,
+   "template": "character",
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "c30",
+     "x": 0.14,
+     "y": 0.62,
+     "accessory": "tie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "surprised",
+       "face": "surprised",
+       "facing": "front"
+      }
+     ],
+     "label": "surprised"
+    },
+    {
+     "id": "c31",
+     "x": 0.38,
+     "y": 0.62,
+     "accessory": "mustache",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "facepalm",
+       "face": "sad",
+       "facing": "right"
+      }
+     ],
+     "label": "facepalm"
+    },
+    {
+     "id": "c32",
+     "x": 0.62,
+     "y": 0.62,
+     "accessory": "hair-long",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "front"
+      },
+      {
+       "at": 0.5,
+       "pose": "arms-crossed",
+       "face": "smirk",
+       "facing": "front"
+      }
+     ],
+     "label": "arms-crossed"
+    },
+    {
+     "id": "c33",
+     "x": 0.86,
+     "y": 0.62,
+     "accessory": "hair-bun",
+     "color": "#9A978F",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "at": 0.5,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right"
+      }
+     ],
+     "label": "walk"
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "amount": 0
+   },
+   "props": {
+    "charScale": 0.7
+   }
+  }
+ ]
+}

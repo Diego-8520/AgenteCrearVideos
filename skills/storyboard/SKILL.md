@@ -1,0 +1,40 @@
+---
+name: storyboard
+description: "Convierte un guion con voz ya generada en storyboard.json (escenas, plantillas, personajes, cámara, transiciones, efectos) alineado a los tiempos reales de cada palabra, listo para el motor Remotion. Úsala cuando haya que planear tomas, dividir un guion en escenas, retemporizar tras cambiar la voz o decidir qué se ve en cada momento del video."
+---
+
+# Storyboard
+
+`storyboard.json` es el contrato entre lo creativo y el motor (`engine/src/storyboard.ts`, validado con zod). Cada escena = una idea visual sincronizada con lo que dice la voz en ese momento.
+
+## Entradas
+`guion.txt`, `voz.json` (palabras con `startMs`), `brief.md`, estilo elegido. Catálogo de plantillas y props: `references/plantillas.md`. Reglas medidas: `knowledge/referencias/_resumen-*.md`.
+
+## Cómo cortar
+1. Divide por frases/ideas usando los tiempos de `voz.json`: `start` = inicio de la primera palabra de la idea (en s, redondeado a 0,05), `end` = inicio de la siguiente escena. La primera escena empieza en 0; la última termina en `durationSeconds`.
+2. Duración de toma: en shorts 1,5–4 s (las referencias cambian algo visual cada ~3 s aunque no haya corte). Si una frase dura > 4 s, divídela o añade cambio interno (pose nueva, `punches`, lista que aparece).
+3. Elige plantilla por intención:
+   - gancho → `hook` (texto grande) o `character` con situación absurda
+   - situación/historia → `character` (personajes con poses y bocadillo)
+   - "cómo funciona" → `diagram`
+   - comparar → `versus`; pasos/consejos → `list`; cifra → `stat`; concepto → `icon`; tendencia → `chart`
+   - capítulo (largo) → `title-card`; cierre → `cta`
+4. Varía: no más de 2 escenas seguidas con la misma plantilla. Abre y cierra con personaje cuando el estilo los tenga — los personajes crean continuidad y hacen el video reconocible (y "auténtico" para YouTube).
+5. Sincroniza dentro de la escena: tiempos de poses, `say` y `punches` son relativos al inicio de la escena; colócalos sobre la palabra clave (de `voz.json`).
+6. Cámara: por defecto `push` suave (0,04–0,08). Las referencias tienen la cámara moviéndose la mayor parte del tiempo con movimientos largos y suaves; usa `punches` solo en palabras de impacto (1 cada 2–3 escenas como máximo).
+7. Transiciones: `cut` es lo normal; `fade/slide/whip/zoom/wipe` solo en cambios de bloque.
+8. Subtítulos: activos por defecto; el motor los oculta en `hook`, `kinetic`, `cta`, `title-card`, `quote` (el texto ya está en pantalla). Fuerza con `props.captions: true/false`.
+
+## Validar
+`python scripts/build_project.py projects/X --brand <slug> --only-props` y luego `npx remotion still` de 2–3 escenas clave para revisar composición antes del render completo.
+
+## Ejemplo de escena con personajes
+```json
+{ "id": "s2", "start": 2.55, "end": 7.2, "template": "character", "set": { "kind": "night" }, "transitionIn": "fade",
+  "characters": [
+    { "id": "cliente", "x": 0.3, "poses": [{ "at": 0, "pose": "type", "face": "worried", "facing": "right" }, { "at": 2.2, "pose": "shrug", "face": "sad" }],
+      "say": { "text": "¿No hay nada?", "at": 1.9, "until": 3.6 } },
+    { "id": "rival", "x": 0.75, "accessory": "tie", "poses": [{ "at": 0, "pose": "idle", "facing": "left" }, { "at": 3.4, "pose": "celebrate", "face": "happy", "facing": "left" }], "label": "la competencia" }
+  ],
+  "camera": { "move": "push", "amount": 0.08, "punches": [3.4] } }
+```

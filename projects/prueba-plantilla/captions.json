@@ -1,0 +1,345 @@
+[
+ {
+  "text": "Tu",
+  "startMs": 40,
+  "endMs": 147,
+  "timestampMs": 40,
+  "confidence": null
+ },
+ {
+  "text": " negocio",
+  "startMs": 147,
+  "endMs": 576,
+  "timestampMs": 147,
+  "confidence": null
+ },
+ {
+  "text": " pierde",
+  "startMs": 576,
+  "endMs": 909,
+  "timestampMs": 576,
+  "confidence": null
+ },
+ {
+  "text": " clientes",
+  "startMs": 909,
+  "endMs": 1421,
+  "timestampMs": 909,
+  "confidence": null
+ },
+ {
+  "text": " mientras",
+  "startMs": 1421,
+  "endMs": 1790,
+  "timestampMs": 1421,
+  "confidence": null
+ },
+ {
+  "text": " duermes",
+  "startMs": 1790,
+  "endMs": 2326,
+  "timestampMs": 1790,
+  "confidence": null
+ },
+ {
+  "text": " Alguien",
+  "startMs": 2626,
+  "endMs": 2995,
+  "timestampMs": 2626,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 2995,
+  "endMs": 3090,
+  "timestampMs": 2995,
+  "confidence": null
+ },
+ {
+  "text": " busca",
+  "startMs": 3090,
+  "endMs": 3435,
+  "timestampMs": 3090,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 3435,
+  "endMs": 3471,
+  "timestampMs": 3435,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 3471,
+  "endMs": 3673,
+  "timestampMs": 3471,
+  "confidence": null
+ },
+ {
+  "text": " once",
+  "startMs": 3673,
+  "endMs": 3923,
+  "timestampMs": 3673,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 3923,
+  "endMs": 4030,
+  "timestampMs": 3923,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 4030,
+  "endMs": 4114,
+  "timestampMs": 4030,
+  "confidence": null
+ },
+ {
+  "text": " noche",
+  "startMs": 4114,
+  "endMs": 4459,
+  "timestampMs": 4114,
+  "confidence": null
+ },
+ {
+  "text": " no",
+  "startMs": 4733,
+  "endMs": 4852,
+  "timestampMs": 4733,
+  "confidence": null
+ },
+ {
+  "text": " encuentra",
+  "startMs": 4852,
+  "endMs": 5292,
+  "timestampMs": 4852,
+  "confidence": null
+ },
+ {
+  "text": " nada⁣",
+  "startMs": 5292,
+  "endMs": 5626,
+  "timestampMs": 5292,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 5864,
+  "endMs": 5971,
+  "timestampMs": 5864,
+  "confidence": null
+ },
+ {
+  "text": " le",
+  "startMs": 5971,
+  "endMs": 6102,
+  "timestampMs": 5971,
+  "confidence": null
+ },
+ {
+  "text": " compra",
+  "startMs": 6102,
+  "endMs": 6483,
+  "timestampMs": 6102,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 6483,
+  "endMs": 6602,
+  "timestampMs": 6483,
+  "confidence": null
+ },
+ {
+  "text": " otro⁣",
+  "startMs": 6602,
+  "endMs": 6959,
+  "timestampMs": 6602,
+  "confidence": null
+ },
+ {
+  "text": " Una",
+  "startMs": 7259,
+  "endMs": 7485,
+  "timestampMs": 7259,
+  "confidence": null
+ },
+ {
+  "text": " página",
+  "startMs": 7485,
+  "endMs": 7902,
+  "timestampMs": 7485,
+  "confidence": null
+ },
+ {
+  "text": " web",
+  "startMs": 7902,
+  "endMs": 8152,
+  "timestampMs": 7902,
+  "confidence": null
+ },
+ {
+  "text": " trabaja",
+  "startMs": 8152,
+  "endMs": 8592,
+  "timestampMs": 8152,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 8592,
+  "endMs": 8818,
+  "timestampMs": 8592,
+  "confidence": null
+ },
+ {
+  "text": " ti",
+  "startMs": 8818,
+  "endMs": 8961,
+  "timestampMs": 8818,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 8961,
+  "endMs": 9152,
+  "timestampMs": 8961,
+  "confidence": null
+ },
+ {
+  "text": " veinticuatro⁣",
+  "startMs": 9152,
+  "endMs": 9747,
+  "timestampMs": 9152,
+  "confidence": null
+ },
+ {
+  "text": " horas⁣",
+  "startMs": 9747,
+  "endMs": 10199,
+  "timestampMs": 9747,
+  "confidence": null
+ },
+ {
+  "text": " Google",
+  "startMs": 10499,
+  "endMs": 10880,
+  "timestampMs": 10499,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 10880,
+  "endMs": 10976,
+  "timestampMs": 10880,
+  "confidence": null
+ },
+ {
+  "text": " muestra",
+  "startMs": 10976,
+  "endMs": 11392,
+  "timestampMs": 10976,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 11690,
+  "endMs": 11797,
+  "timestampMs": 11690,
+  "confidence": null
+ },
+ {
+  "text": " página",
+  "startMs": 11797,
+  "endMs": 12214,
+  "timestampMs": 11797,
+  "confidence": null
+ },
+ {
+  "text": " convence",
+  "startMs": 12214,
+  "endMs": 12761,
+  "timestampMs": 12214,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 13011,
+  "endMs": 13107,
+  "timestampMs": 13011,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 13107,
+  "endMs": 13202,
+  "timestampMs": 13107,
+  "confidence": null
+ },
+ {
+  "text": " formulario",
+  "startMs": 13202,
+  "endMs": 13797,
+  "timestampMs": 13202,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 13797,
+  "endMs": 13940,
+  "timestampMs": 13797,
+  "confidence": null
+ },
+ {
+  "text": " trae",
+  "startMs": 13940,
+  "endMs": 14238,
+  "timestampMs": 13940,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 14238,
+  "endMs": 14345,
+  "timestampMs": 14238,
+  "confidence": null
+ },
+ {
+  "text": " cliente⁣",
+  "startMs": 14345,
+  "endMs": 14845,
+  "timestampMs": 14345,
+  "confidence": null
+ },
+ {
+  "text": " Quieres",
+  "startMs": 15145,
+  "endMs": 15538,
+  "timestampMs": 15145,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 15538,
+  "endMs": 15633,
+  "timestampMs": 15538,
+  "confidence": null
+ },
+ {
+  "text": " tuya",
+  "startMs": 15633,
+  "endMs": 16026,
+  "timestampMs": 15633,
+  "confidence": null
+ },
+ {
+  "text": " Escríbenos",
+  "startMs": 16326,
+  "endMs": 17147,
+  "timestampMs": 16326,
+  "confidence": null
+ }
+]

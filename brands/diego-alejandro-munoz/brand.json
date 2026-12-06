@@ -1,0 +1,204 @@
+{
+  "$schema": "../brand.schema.json",
+  "slug": "diego-alejandro-munoz",
+  "name": "Diego Alejandro Muñoz",
+  "shortName": "DAM",
+  "handle": "@dalejandromunoz",
+  "role": "Desarrollador de software",
+  "url": "diegoalejandromunoz.com",
+  "location": "Cali, CO",
+  "system": "Ingeniería en tinta",
+  "color": {
+    "paper": "#0B0B0A",
+    "surface": "#121210",
+    "elevated": "#1A1A17",
+    "highlight": "#24231F",
+    "ink": "#EDEBE6",
+    "muted": "#A3A09A",
+    "subtle": "#86837C",
+    "line": "#2A2926",
+    "lineFocus": "#45433E",
+    "signal": "#D4FF3A",
+    "signalInk": "#0B0B0A"
+  },
+  "font": {
+    "display": {
+      "family": "Archivo",
+      "file": "fonts/archivo.ttf",
+      "weight": 800,
+      "weightRange": "100 900",
+      "width": 125,
+      "uppercase": true,
+      "lineHeight": 0.86,
+      "tracking": "-0.045em"
+    },
+    "body": {
+      "family": "Archivo",
+      "file": "fonts/archivo.ttf",
+      "weight": 400
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "file": "fonts/iserif.ttf",
+      "weight": 400,
+      "italic": true
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "fonts/jbmono.ttf",
+      "weight": 500,
+      "weightRange": "100 800",
+      "tracking": "0.08em"
+    }
+  },
+  "motion": {
+    "easeOut": [
+      0.16,
+      1,
+      0.3,
+      1
+    ],
+    "easeInOut": [
+      0.76,
+      0,
+      0.24,
+      1
+    ],
+    "forbidden": [
+      "rebotes",
+      "giros rápidos",
+      "glitch",
+      "zoom brusco"
+    ]
+  },
+  "shape": {
+    "radius": 0,
+    "grain": 0.05,
+    "gradients": false,
+    "shadows": false
+  },
+  "logo": {
+    "symbol": "logo/dam-simbolo-transparente.svg",
+    "symbolOnDark": "logo/dam-simbolo-oscuro.svg",
+    "horizontal": "logo/dam-horizontal-transparente.svg",
+    "note": "D hueso + cuadrado lima (cursor). El cuadrado es el punto final: no añadir otro punto.",
+    "symbolPath": "M24 24H144L192 72V184L144 232H24Z M64 64V192H128L152 168V88L128 64Z",
+    "symbolViewBox": "24 24 208 208",
+    "cursor": true
+  },
+  "captions": {
+    "style": "karaoke",
+    "uppercase": true,
+    "font": "display",
+    "activeColor": "signal",
+    "textColor": "ink",
+    "outline": 10,
+    "background": false,
+    "position": "upper-middle",
+    "maxWordsPerPage": 3
+  },
+  "voice": {
+    "language": "es-CO",
+    "address": "tuteo",
+    "tts": {
+      "engine": "edge",
+      "voice": "es-US-AlonsoNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "tight": 0,
+      "fx": "natural"
+    },
+    "tone": "directo, técnico, cercano; evidencia antes que adjetivos",
+    "never": [
+      "inventar cifras, clientes o testimonios",
+      "lenguaje de agencia (soluciones innovadoras de vanguardia)",
+      "superlativos sin prueba",
+      "prometer plazos o resultados no medidos"
+    ]
+  },
+  "business": {
+    "offer": "Construyo aplicaciones web, paneles administrativos, landing pages e integraciones/automatizaciones para negocios.",
+    "services": [
+      {
+        "slug": "aplicaciones-web",
+        "name": "Desarrollo Web y Paneles Administrativos",
+        "url": "/servicios"
+      },
+      {
+        "slug": "landing-pages-conversion",
+        "name": "Landing Pages y Sitios Comerciales",
+        "url": "/servicios"
+      },
+      {
+        "slug": "automatizacion-integraciones",
+        "name": "Integración de APIs y Automatización de Procesos",
+        "url": "/servicios"
+      }
+    ],
+    "audience": {
+      "instagram": "negocios locales y comunidad",
+      "tiktok": "público amplio; alcance con demos",
+      "youtube": "dueños de negocio y emprendedores que quieren digitalizarse",
+      "linkedin": "reclutadores y empresas B2B"
+    },
+    "ctas": [
+      "¿Construimos algo?",
+      "¿Tienes un proyecto o una vacante?",
+      "Hablemos",
+      "Caso completo en diegoalejandromunoz.com"
+    ],
+    "promise": "Respuesta en menos de 24 h laborables",
+    "pillars": [
+      {
+        "name": "Casos de estudio",
+        "weight": 35,
+        "link": "/proyectos"
+      },
+      {
+        "name": "Código y decisiones",
+        "weight": 25,
+        "link": "/arquitectura"
+      },
+      {
+        "name": "Servicios para negocios",
+        "weight": 20,
+        "link": "/servicios"
+      },
+      {
+        "name": "Trayectoria y aprendizaje",
+        "weight": 10,
+        "link": "/experiencia"
+      },
+      {
+        "name": "Proceso / detrás de la marca",
+        "weight": 10,
+        "link": "/sobre-mi"
+      }
+    ],
+    "utm": "https://www.diegoalejandromunoz.com/?utm_source={red}&utm_medium=social&utm_campaign={campana}",
+    "contact": {
+      "whatsapp": "+57 321 515 0904",
+      "email": "diego_8520@outlook.com"
+    }
+  },
+  "socials": {
+    "instagram": "dalejandromunoz",
+    "tiktok": "dalejandromunoz",
+    "youtube": "dalejandromunoz",
+    "linkedin": "in/dalejandromunoz",
+    "github": "Diego-8520"
+  },
+  "hashtags": [
+    "#NextJS",
+    "#TypeScript",
+    "#Supabase",
+    "#DesarrolloWeb",
+    "#Cali"
+  ],
+  "rules": [
+    "Un solo punto de acento (signal) por escena.",
+    "Proporción de color: 85-90 % paper, 8-12 % ink, 2-5 % signal.",
+    "Las piezas de marca (títulos, subtítulos, CTA, cierre) no llevan degradados, sombras ni esquinas redondeadas; las ilustraciones del estilo de animación sí pueden.",
+    "Datos y resultados deben ser comprobables en el sitio o GitHub."
+  ]
+}

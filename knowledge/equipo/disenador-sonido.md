@@ -1,0 +1,30 @@
+# Bitácora — Diseñador de sonido
+
+Memoria viva del rol. La lee antes de trabajar y la actualiza después.
+
+## Reglas vigentes
+- (se suben aquí las lecciones confirmadas en 2+ videos)
+
+## Lecciones
+- 2026-12-05, prueba-plantilla (feedback de Diego): voz es-CO-GonzaloNeural aprobada "por el momento". Mantener +10 % de velocidad; pendiente música y efectos para dar emoción.
+
+## Actualizaciones
+
+## Fuentes que sigue
+- EBU R128 / normas de sonoridad de plataformas
+- bibliotecas libres: Pixabay Music, YouTube Audio Library
+
+## 2026-12-05 — Sonoridad mono→estéreo
+- Voz normalizada en mono a −14 LUFS salía a −11,9 LUFS en el MP4 (Remotion duplica a estéreo: +3 LU). Corregido: tts.py normaliza ya en estéreo (aformat stereo antes del compresor). Verificar siempre LUFS del MP4, no solo de voz.mp3.
+
+## 2026-12-06 — Diego elige voz Alonso
+- Diego: "Usa la voz de alonso" → brand voice = es-US-AlonsoNeural. Alonso es más lento que Gonzalo (2,97 pal/s a +10 %); se fijó +20 % (3,2 pal/s). Mismo guion: 58,7 s → 65,7 s.
+- Re-temporizado: mapear inicio de escena a la misma palabra en la voz nueva y escalar tiempos internos; anclar ítems de lista a su palabra exacta.
+
+## 2026-12-06 — Feedback: "que se parezca más a la voz de los videos virales"
+- tts.py ahora tiene `--fx viral` (pasa altos 85 Hz, −2,5 dB a 260 Hz, +3,5 dB a 3,2 kHz, brillo +2,5 dB desde 9 kHz, compresión 4:1) y `--tight` (silencios de comas ≤ 0,10 s). Fijados en brand.json (fx: viral, tight: 0.1). Ritmo: 3,21 → 3,44 pal/s (referencias TikTok 3,2–3,5).
+- Pendiente para acercarse más: música de fondo + efectos de sonido (whoosh en cortes, "ding" de campanita), que también forman parte del sonido viral.
+
+## 2026-12-06 — Diego prefiere la voz Alonso SIN procesado viral
+- Diego: "La voz del segundo video me encantó… La voz de Alonso me encantó, deja esa." El preset fx viral + tight 0.1 NO le gustó tanto. Voz fija de la marca: es-US-AlonsoNeural, +20 %, fx natural, sin recorte de comas (3,33 pal/s).
+- No volver a cambiar la cadena de voz sin muestra A/B aprobada por Diego. Para "sonar más viral", probar primero música + efectos, no EQ/compresión de la voz.

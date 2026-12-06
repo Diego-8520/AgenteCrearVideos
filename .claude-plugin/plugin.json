@@ -1,0 +1,7 @@
+{
+  "name": "agente-videos-2d",
+  "version": "0.1.0",
+  "description": "Produce videos animados 2D (Shorts/Reels/TikTok 9:16 y YouTube 16:9) 100 % en código con Remotion: guion, voz, storyboard, animación, QA, miniatura y metadatos. Independiente de la marca (brand packs).",
+  "author": { "name": "Diego Alejandro Muñoz" },
+  "keywords": ["video", "remotion", "animacion-2d", "shorts", "reels", "tiktok", "youtube"]
+}

@@ -1,0 +1,189 @@
+import React, { useMemo } from "react";
+import { AbsoluteFill, interpolate, Sequence, useVideoConfig } from "remotion";
+import type { Caption } from "@remotion/captions";
+import { useCurrentFrame, useFormat } from "../kit/primitives";
+import { brand, color, displayType, font, shape } from "../kit/tokens";
+
+/**
+ * Subtítulos estilo shorts. Presets medidos en 52 referencias (knowledge/subtitulos.md):
+ *  - karaoke : 2–4 palabras, activa en color de acento (por defecto anterior).
+ *  - keyword : A. karaoke arriba (~0,18 H); dichas/pendientes en gris, activa en blanco;
+ *              palabras clave (*x* en el guion) en caja del color de acento.
+ *  - word    : B. una palabra por página, MAYÚS cursiva con contorno grueso (~0,62 H).
+ *  - phrase  : C. frase acumulada pequeña (diálogos 0,30 H / neón 0,65 H).
+ *  - block   : frase completa en bloque.
+ * Las palabras clave llegan marcadas desde tts.py con el separador invisible U+2063.
+ */
+export type CaptionStyle = "karaoke" | "keyword" | "word" | "phrase" | "block" | "none";
+export type CaptionPos = "top" | "upper-middle" | "middle" | "lower" | "body";
+export const KEY_MARK = "⁣";
+
+const pick = (k: string | undefined, fallback: string) => (k && k in color ? (color as Record<string, string>)[k] : k) ?? fallback;
+
+type Tok = { text: string; fromMs: number; toMs: number };
+
+type PageT = { startMs: number; durationMs: number; tokens: Tok[] };
+
+/**
+ * Agrupa palabras en páginas: máx. maxWords y maxMs por página, y corta siempre
+ * en pausas entre frases (hueco > 220 ms), para no mezclar el final de una frase
+ * con el inicio de la siguiente.
+ */
+export const paginate = (captions: Caption[], maxWords: number, maxMs: number): PageT[] => {
+  const pages: PageT[] = [];
+  let cur: Tok[] = [];
+  const flush = () => {
+    if (!cur.length) return;
+    pages.push({ startMs: cur[0].fromMs, durationMs: cur[cur.length - 1].toMs - cur[0].fromMs, tokens: cur });
+    cur = [];
+  };
+  captions.forEach((c, i) => {
+    const prev = captions[i - 1];
+    const gap = prev ? c.startMs - prev.endMs : 0;
+    if (cur.length && (cur.length >= maxWords || c.endMs - cur[0].fromMs > maxMs || gap > 220)) flush();
+    cur.push({ text: cur.length ? c.text : c.text.replace(/^\s+/, ""), fromMs: c.startMs, toMs: c.endMs });
+  });
+  flush();
+  return pages;
+};
+
+const DEFAULT_POS: Record<Exclude<CaptionStyle, "none">, CaptionPos> = {
+  karaoke: "upper-middle",
+  keyword: "top",
+  word: "body",
+  phrase: "body",
+  block: "upper-middle",
+};
+
+const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none"> }> = ({ tokens, startMs, position, mode }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const f = useFormat();
+  const cfg = brand.captions ?? {};
+  const nowMs = startMs + (frame / fps) * 1000;
+  const pop = interpolate(frame, [0, mode === "word" ? 3 : 4], [mode === "word" ? 0.7 : 0.86, 1], { extrapolateRight: "clamp" });
+  const land = f.name === "landscape";
+  const size = { karaoke: land ? 62 : 76, keyword: land ? 54 : 62, word: land ? 96 : 118, phrase: land ? 44 : 50, block: land ? 56 : 66 }[mode];
+  const top = {
+    top: land ? f.height * 0.08 : f.height * 0.18,
+    "upper-middle": f.height * 0.3,
+    middle: f.height * 0.45,
+    body: land ? f.height * 0.72 : f.height * 0.62,
+    lower: f.height - f.safe.bottom - size * 2.6,
+  }[position];
+  const accent = pick(cfg.activeColor, color.signal);
+  const base = pick(cfg.textColor, color.ink);
+  const isKey = (t: string) => t.includes(KEY_MARK);
+  const clean = (t: string) => t.split(KEY_MARK).join("");
+
+  // familia tipográfica por modo
+  const fam = mode === "word" || mode === "karaoke" ? (cfg.font === "mono" ? font.mono : cfg.font === "body" ? font.body : font.display) : font.body;
+  const upper = mode === "word" ? true : mode === "karaoke" ? cfg.uppercase ?? displayType.uppercase : false;
+  const outline = mode === "word" ? Math.max(cfg.outline ?? 10, 12) : mode === "karaoke" ? cfg.outline ?? 10 : 0;
+  const boxedPage = mode === "karaoke" && !!cfg.background;
+
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", top, left: f.safe.left, right: f.safe.right, display: "flex", justifyContent: "center", transform: `scale(${pop})` }}>
+        <div
+          style={{
+            fontFamily: fam,
+            fontWeight: mode === "word" || mode === "karaoke" ? (cfg.font === "body" ? 800 : displayType.weight) : 700,
+            fontStyle: mode === "word" ? "italic" : "normal",
+            fontVariationSettings: `"wdth" ${Math.min(displayType.width, 112)}`,
+            fontSize: size,
+            lineHeight: mode === "keyword" || mode === "phrase" ? 1.25 : 1.02,
+            letterSpacing: mode === "word" ? "-0.01em" : "-0.015em",
+            textTransform: upper ? "uppercase" : "none",
+            textAlign: "center",
+            whiteSpace: "pre-wrap",
+            WebkitTextStroke: outline ? `${outline}px ${color.paper}` : undefined,
+            paintOrder: "stroke fill",
+            textShadow: outline ? undefined : "0 3px 12px rgba(0,0,0,0.55)",
+            background: boxedPage ? color.paper : undefined,
+            padding: boxedPage ? "10px 22px" : undefined,
+            borderRadius: boxedPage ? shape.radius : undefined,
+          }}
+        >
+          {tokens.map((t, i) => {
+            const on = nowMs >= t.fromMs && nowMs < t.toMs;
+            const said = nowMs >= t.toMs;
+            const txt = clean(t.text);
+            if (mode === "word") return <span key={i} style={{ color: isKey(t.text) ? accent : base }}>{txt.trim()}</span>;
+            if (mode === "keyword" || mode === "phrase") {
+              const key = isKey(t.text);
+              const lead = txt.startsWith(" ") ? " " : "";
+              const c = key ? color.signalInk : on ? base : said ? `${base}` : `${base}66`;
+              return (
+                <React.Fragment key={i}>
+                  {lead}
+                  <span
+                    style={{
+                      color: key ? c : on ? base : said && mode === "phrase" ? base : `${base}80`,
+                      background: key ? accent : undefined,
+                      padding: key ? "0 0.18em" : undefined,
+                      borderRadius: key ? Math.min(shape.radius, 8) : undefined,
+                      fontWeight: on || key ? 800 : 600,
+                    }}
+                  >
+                    {txt.trimStart()}
+                  </span>
+                </React.Fragment>
+              );
+            }
+            return (
+              <span key={i} style={{ color: on || isKey(t.text) ? accent : base }}>
+                {txt}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Franja vertical (fracciones 0–1 de la altura) que ocupan los subtítulos con 2 líneas,
+ * para que popups y otros elementos la esquiven. null si no hay subtítulos.
+ */
+export const captionBand = (style: CaptionStyle | undefined, position: CaptionPos | undefined, land: boolean, height: number, safeBottom: number): [number, number] | null => {
+  const cfg = brand.captions ?? {};
+  const mode = (style ?? (cfg.style as CaptionStyle | undefined) ?? "karaoke") as CaptionStyle;
+  if (mode === "none") return null;
+  const brandPos = mode === "karaoke" || mode === "block" ? (cfg.position as CaptionPos | undefined) : undefined;
+  const pos = (position ?? brandPos ?? DEFAULT_POS[mode]) as CaptionPos;
+  const size = { karaoke: land ? 62 : 76, keyword: land ? 54 : 62, word: land ? 96 : 118, phrase: land ? 44 : 50, block: land ? 56 : 66 }[mode];
+  const lh = mode === "keyword" || mode === "phrase" ? 1.25 : 1.02;
+  const top = { top: land ? height * 0.08 : height * 0.18, "upper-middle": height * 0.3, middle: height * 0.45, body: land ? height * 0.72 : height * 0.62, lower: height - safeBottom - size * 2.6 }[pos];
+  const lines = mode === "word" ? 1 : mode === "phrase" ? 3 : 2;
+  return [(top - 20) / height, (top + size * lh * lines + 30) / height];
+};
+
+export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; style?: CaptionStyle }> = ({ captions, position, style }) => {
+  const { fps } = useVideoConfig();
+  const cfg = brand.captions ?? {};
+  const mode = (style ?? (cfg.style as CaptionStyle | undefined) ?? "karaoke") as CaptionStyle;
+  const maxWords = cfg.maxWordsPerPage ?? 3;
+  const [words, ms] = ({ karaoke: [maxWords, 1400], keyword: [6, 2400], word: [1, 1000], phrase: [9, 3600], block: [8, 3000], none: [1, 1] } as const)[mode];
+  const pages = useMemo(() => paginate(captions, words, ms), [captions, words, ms]);
+  if (mode === "none" || !captions.length) return null;
+  // la posición del brand pack aplica a los modos clásicos; los presets A/B/C traen la medida en referencias
+  const brandPos = mode === "karaoke" || mode === "block" ? (cfg.position as CaptionPos | undefined) : undefined;
+  const pos = (position ?? brandPos ?? DEFAULT_POS[mode]) as CaptionPos;
+  return (
+    <AbsoluteFill>
+      {pages.map((page, i) => {
+        const next = pages[i + 1];
+        const from = Math.round((page.startMs / 1000) * fps);
+        const endMs = next ? Math.min(next.startMs, page.startMs + page.durationMs + 400) : page.startMs + page.durationMs + 400;
+        const dur = Math.max(1, Math.round(((endMs - page.startMs) / 1000) * fps));
+        return (
+          <Sequence key={i} from={from} durationInFrames={dur} layout="none">
+            <Page tokens={page.tokens} startMs={page.startMs} position={pos} mode={mode} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

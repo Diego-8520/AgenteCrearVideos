@@ -1,0 +1,117 @@
+import { z } from "zod";
+
+/**
+ * Contrato entre las skills (guion → storyboard) y el motor.
+ * Tiempos en SEGUNDOS, alineados al audio de voz (los da scripts/tts.py).
+ * Todas las rutas son relativas a public/ (build_project.py sincroniza el proyecto en public/projects/<slug>/).
+ */
+
+const Vec = z.object({ x: z.number().default(0), y: z.number().default(0), scale: z.number().default(1), rotate: z.number().default(0) });
+
+export const CameraSchema = z.object({
+  /** "push" acerca lento (por defecto), "pull" aleja, "pan" desplaza, "static" quieta, "keys" usa from/to. */
+  move: z.enum(["push", "pull", "pan-left", "pan-right", "pan-up", "pan-down", "static", "keys", "shake"]).default("push"),
+  /** Intensidad: fracción de escala o desplazamiento total en la escena (0.06 = 6 %). */
+  amount: z.number().default(0.06),
+  from: Vec.optional(),
+  to: Vec.optional(),
+  /** Golpes de zoom instantáneos (segundos relativos a la escena). */
+  punches: z.array(z.number()).optional(),
+  /** Velocidad continua (fracción por segundo, ej. 0.04 = 4 %/s) para push/pull/pan; sustituye a amount. Referencias: 2,7–10 %/s. */
+  rate: z.number().optional(),
+});
+
+/** Elemento que salta sincronizado con una palabra (ícono, chip o cartel). Tiempos relativos a la escena. */
+export const PopupSchema = z.object({
+  at: z.number(),
+  until: z.number().optional(),
+  icon: z.string().optional(),
+  text: z.string().optional(),
+  /** Posición del centro (0–1). */
+  x: z.number().default(0.5),
+  y: z.number().default(0.5),
+  color: z.string().optional(),
+  size: z.number().default(1),
+  kind: z.enum(["chip", "icon", "stamp"]).default("chip"),
+});
+
+export const SfxSchema = z.object({ src: z.string(), at: z.number(), volume: z.number().default(0.6) });
+
+/** Personaje stickman/figura plana. */
+export const CharacterSchema = z.object({
+  id: z.string(),
+  /** Posición en el plano: x 0..1 (izq→der), y 0..1 (pie del personaje, 1 = suelo inferior). */
+  x: z.number().default(0.5),
+  y: z.number().default(0.78),
+  scale: z.number().default(1),
+  color: z.string().optional(),
+  /** "toon" (cabezón con volumen, por defecto) o "stick" (palitos). */
+  rig: z.enum(["toon", "stick"]).default("toon"),
+  accessory: z.enum(["none", "cap", "glasses", "tie", "laptop", "helmet", "bow", "beard", "hair-long", "hair-bun", "chef", "apron", "mustache"]).default("none"),
+  /** Secuencia de poses: cada una empieza en `at` (segundos relativos a la escena). */
+  poses: z
+    .array(
+      z.object({
+        at: z.number().default(0),
+        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried"]).default("idle"),
+        face: z.enum(["neutral", "happy", "sad", "angry", "surprised", "worried", "smirk", "dead", "sleep"]).default("neutral"),
+        facing: z.enum(["left", "right", "front"]).default("front"),
+        /** Desplazamiento hasta x destino durante la pose (para walk/run). */
+        toX: z.number().optional(),
+      }),
+    )
+    .default([{ at: 0, pose: "idle", face: "neutral", facing: "front" }]),
+  /** Bocadillo opcional. */
+  say: z.object({ text: z.string(), at: z.number().default(0), until: z.number().optional() }).optional(),
+  label: z.string().optional(),
+});
+
+export const SceneSchema = z.object({
+  id: z.string(),
+  start: z.number(),
+  end: z.number(),
+  /** Plantilla de escena; ver src/scenes/index.ts. */
+  template: z.enum(["hook", "kinetic", "character", "versus", "list", "stat", "icon", "diagram", "code", "quote", "chart", "cta", "title-card", "image", "phone"]),
+  /** Props específicas de la plantilla (validadas por cada plantilla). */
+  props: z.record(z.string(), z.any()).default({}),
+  characters: z.array(CharacterSchema).optional(),
+  /** Escenario de fondo para escenas con personajes. */
+  set: z.object({ kind: z.enum(["none", "ground", "room", "street", "office", "night", "space", "desk", "city", "shop", "storefront"]).default("ground"), tint: z.string().optional(), dim: z.number().optional() }).optional(),
+  camera: CameraSchema.optional(),
+  transitionIn: z.enum(["cut", "fade", "crossfade", "slide", "wipe", "curtain", "zoom", "whip"]).default("cut"),
+  popups: z.array(PopupSchema).optional(),
+  sfx: z.array(SfxSchema).optional(),
+  /** Texto en pantalla extra (además de subtítulos). */
+  overlay: z.object({ text: z.string(), position: z.enum(["top", "center", "bottom"]).default("top") }).optional(),
+});
+
+export const StoryboardSchema = z.object({
+  meta: z.object({
+    title: z.string(),
+    slug: z.string(),
+    format: z.enum(["vertical", "landscape", "square", "feed"]).default("vertical"),
+    fps: z.number().default(30),
+    /** Estilo visual de knowledge/estilos/<style>.md; el motor lo usa como paleta/tema de escenas. */
+    style: z.string().default("marca"),
+    durationSeconds: z.number(),
+    platform: z.enum(["tiktok", "instagram", "youtube-shorts", "youtube", "multi"]).default("multi"),
+  }),
+  audio: z.object({
+    voice: z.string().optional(),
+    music: z.object({ src: z.string(), volume: z.number().default(0.12), duckTo: z.number().default(0.06) }).optional(),
+  }),
+  captions: z.object({
+    src: z.string().optional(),
+    /** karaoke | keyword (A, arriba con palabra clave en caja) | word (B, una palabra) | phrase (C, frase) | block | none. Sin valor: el del brand pack. */
+    style: z.enum(["karaoke", "keyword", "word", "phrase", "block", "none"]).optional(),
+    position: z.enum(["top", "upper-middle", "middle", "lower", "body"]).optional(),
+  }),
+  progressBar: z.boolean().default(false),
+  watermark: z.boolean().default(true),
+  scenes: z.array(SceneSchema).min(1),
+});
+
+export type Storyboard = z.infer<typeof StoryboardSchema>;
+export type Scene = z.infer<typeof SceneSchema>;
+export type CharacterSpec = z.infer<typeof CharacterSchema>;
+export type CameraSpec = z.infer<typeof CameraSchema>;

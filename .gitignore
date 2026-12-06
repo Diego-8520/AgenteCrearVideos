@@ -1,0 +1,34 @@
+# Videos de referencia y medios pesados (no se versionan)
+guia/
+instagram/
+tiktok/
+*.mp4
+*.mov
+*.webm
+
+# Análisis generados (regenerables con scripts/batch_analyze.py)
+research/analisis/
+research/log_*.txt
+
+# Motor
+engine/node_modules/
+engine/out/
+engine/public/brands/
+engine/public/projects/
+engine/.remotion/
+
+# Proyectos: se versiona guion/storyboard, no los renders ni el audio
+projects/*/out/
+projects/*/voz.mp3
+
+# Python / SO
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# Secretos (nunca)
+.env
+*.env
+tokens.txt
