@@ -6,6 +6,14 @@ import { Floor, Wall } from "./walls";
 
 export type Box = { x: number; y: number; w: number; h: number };
 
+/** Mezcla dos colores hex (t = 0 → a, 1 → b); si no son hex devuelve a. */
+const mix = (a: string, b: string, t: number): string => {
+  const p = (h: string) => (/^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : null);
+  const A = p(a), B = p(b);
+  if (!A || !B) return a;
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+};
+
 /** Caja (px de locación) de una pieza colocada; `null` si la pieza no existe. */
 export const itemBox = (it: PlacedItem, rs: ResolvedSet, W: number, H: number): (Box & { layer: Layer; cx: number; baseY: number; hPx: number }) | null => {
   const d = getItem(it.item);
@@ -26,7 +34,9 @@ export const itemBox = (it: PlacedItem, rs: ResolvedSet, W: number, H: number): 
 export const Location: React.FC<{
   spec: ResolvedSet; style: VisualStyle; frame: number; fps: number; W: number; H: number;
   layers?: Layer[]; offset?: (layer: Layer) => { x: number; y: number };
-}> = ({ spec, style: s, frame, fps, W, H, layers = ["fondo", "medio", "frente"], offset }) => {
+}> = ({ spec, style: base, frame, fps, W, H, layers = ["fondo", "medio", "frente"], offset }) => {
+  // contorno de piezas más visible que la línea de escenario (legibilidad en celular)
+  const s = { ...base, groundLine: mix(base.groundLine, base.ink, 0.3) };
   const locW = spec.width * W;
   const horizon = spec.horizon * H;
   const fid = `blur-${React.useId().replace(/:/g, "")}`;
@@ -43,7 +53,7 @@ export const Location: React.FC<{
     <g>
       <defs>
         <filter id={fid}><feGaussianBlur stdDeviation={6} /></filter>
-        <clipPath id={cid}><rect x={0} y={spec.outdoor ? top : 0} width={locW} height={spec.outdoor ? horizon - top : horizon} /></clipPath>
+        <clipPath id={cid}><rect x={0} y={spec.outdoor ? top : -H} width={locW} height={spec.outdoor ? horizon - top : horizon + H} /></clipPath>
       </defs>
       {layers.includes("fondo") && (
         <g transform={`translate(${o("fondo").x} ${o("fondo").y})`}>
@@ -55,9 +65,14 @@ export const Location: React.FC<{
               ))}
             </g>
           )}
-          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={0} width={locW} height={horizon} fill={s.bgBottom} opacity={0.55} />}
+          {/* la pared sigue hacia arriba fuera de cuadro: en planos abiertos no queda un vacío negro arriba */}
+          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={-H} width={locW} height={horizon + H} fill={s.bgBottom} opacity={0.55} />}
           <g clipPath={spec.conceptual ? undefined : `url(#${cid})`}>
-            <Wall kind={spec.wall} style={s} W={locW} horizon={horizon} H={spec.conceptual ? H : horizon} />
+            {spec.outdoor ? (
+              <Wall kind={spec.wall} style={s} W={locW} horizon={horizon} H={horizon} />
+            ) : (
+              <Wall kind={spec.wall} style={s} W={locW} horizon={horizon + H} H={spec.conceptual ? 2 * H : horizon + H} top={-H} />
+            )}
           </g>
           <Floor kind={spec.floor} style={s} W={locW} H={H} horizon={horizon} />
           {draw("fondo")}

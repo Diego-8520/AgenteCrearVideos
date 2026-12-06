@@ -2,8 +2,8 @@
 
 Si el proyecto ya tiene storyboard.json, toma 2 cuadros de él (una escena con personaje y otra sin).
 Si aún no (lo normal: el look se decide antes del storyboard), arma un mini storyboard de muestra con
-el gancho de guion.txt y el protagonista descrito en look.md (línea "Protagonista: color · accessory ·
-outfit · hold"), así las muestras existen desde el guion.
+el gancho de guion.txt, el protagonista descrito en look.md (línea "Protagonista: color · accessory ·
+outfit · hold") y la locación (línea "Locación: receta · pared · piso"), así las muestras existen desde el guion.
 
 Uso:
   python scripts/muestras_estilo.py projects/X --brand <slug> [--estilos marca-cabezon,marca-ui,marca-neon] [--sin-juez]
@@ -46,19 +46,39 @@ def protagonista(proj: Path) -> dict:
     return ch
 
 
+def locacion(proj: Path) -> dict:
+    """Línea "Locación: receta · pared · piso · piezas" de look.md → campo set (sin línea: room)."""
+    look = proj / "look.md"
+    m = re.search(r"Locaci[oó]n:\s*(.+)", look.read_text(encoding="utf-8")) if look.exists() else None
+    if not m:
+        return {"kind": "room"}
+    partes = [x.strip() for x in m.group(1).split("·")]
+    st: dict = {"preset": partes[0]}
+    if len(partes) > 1 and partes[1] not in ("", "-"):
+        st["wall"] = partes[1]
+    if len(partes) > 2 and partes[2] not in ("", "-"):
+        st["floor"] = partes[2]
+    return st
+
+
 def mini_storyboard(proj: Path, dest: Path) -> list[float]:
     guion = proj / "guion.txt"
     gancho = "Gancho del video"
     if guion.exists():
         lineas = [ln.strip() for ln in guion.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
         gancho = lineas[0] if lineas else gancho
+    st = locacion(proj)
+    ch = protagonista(proj)
+    if st.get("preset"):
+        ch["x"] = 1.0  # centro de una locación de 2 anchos
     sb = {
         "meta": {"title": "muestras", "slug": f"{proj.name}-muestras", "durationSeconds": 6, "style": "marca"},
         "audio": {},
         "captions": {"style": "none"},
         "scenes": [
             {"id": "m1", "start": 0, "end": 3, "template": "hook", "props": {"text": gancho}},
-            {"id": "m2", "start": 3, "end": 6, "template": "character", "props": {}, "set": {"kind": "room"}, "characters": [protagonista(proj)]},
+            {"id": "m2", "start": 3, "end": 6, "template": "character", "props": {}, "set": st, "characters": [ch],
+             "shots": [{"at": 0, "type": "americano", "subject": "p"}]},
         ],
     }
     dest.mkdir(parents=True, exist_ok=True)

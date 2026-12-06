@@ -38,7 +38,7 @@ const sceneHasCaptions = (sc: Scene) => {
 };
 const BRAND_TEMPLATES = new Set<Scene["template"]>(["code", "cta", "title-card"]);
 
-const TransitionIn: React.FC<{ kind: Scene["transitionIn"]; children: React.ReactNode }> = ({ kind, children }) => {
+const TransitionIn: React.FC<{ kind: Scene["transitionIn"]; focus?: Scene["focus"]; children: React.ReactNode }> = ({ kind, focus, children }) => {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
   const k = interpolate(frame, [0, kind === "crossfade" ? XF : TRANS], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -52,6 +52,10 @@ const TransitionIn: React.FC<{ kind: Scene["transitionIn"]; children: React.Reac
     case "zoom": style.transform = `scale(${1.25 - 0.25 * k})`; style.opacity = k; break;
     case "wipe": style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`; break;
     case "curtain": style.clipPath = `inset(${(1 - k) * 50}% 0 ${(1 - k) * 50}% 0)`; break;
+    // iris: círculo que se abre desde el punto de interés (focus)
+    case "iris": style.clipPath = `circle(${k * 120}% at ${(focus?.x ?? 0.5) * 100}% ${(focus?.y ?? 0.45) * 100}%)`; break;
+    // match: entra desde un acercamiento al mismo punto donde estaba el sujeto anterior (sin fundido)
+    case "match": style.transform = `scale(${1.6 - 0.6 * k})`; style.transformOrigin = `${(focus?.x ?? 0.5) * 100}% ${(focus?.y ?? 0.45) * 100}%`; break;
   }
   return <AbsoluteFill style={style}>{children}</AbsoluteFill>;
 };
@@ -134,7 +138,7 @@ const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; wo
   const flat = BRAND_TEMPLATES.has(scene.template);
   return (
     <VoiceContext.Provider value={{ words, sceneStart: scene.start }}>
-    <TransitionIn kind={scene.transitionIn}>
+    <TransitionIn kind={scene.transitionIn} focus={scene.focus}>
       <Camera spec={scene.camera ?? (flat ? { move: "static", amount: 0 } : undefined)} durationInFrames={frames}>
         <Tpl scene={scene} style={style} frames={frames} flat={flat} />
       </Camera>

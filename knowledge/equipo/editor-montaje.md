@@ -7,6 +7,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Lint antes de renderizar** (2026-12-06): `scripts/lint_storyboard.py` sin errores. En los videos ya hechos marcó `character` al 47-48 % (tope 40 %), tomas de hasta 6,5 s sin cambios, mismo set y variante que el anterior y colores hex.
 - **Gancho visual en 3 planos** (feedback "mejora el gancho"): 0–6 s con 3 cortes y un cambio visual cada ~2 s.
 - **Anclar a palabras** (`storyboard.src.json` + `anclar.py`), nunca temporizar a mano.
+- **Gramática de planos** (2026-12-06, motor con `shot`/`shots`): al entrar a una locación nueva, plano `general` de ubicación; alternar escala (general → medio → primer plano → detalle), nunca el mismo plano más de 2 veces seguidas; mínimo 4 tipos de plano por video; corte interno (`shots`) cada 1,5–3 s en vez de escenas nuevas en la misma locación; `sobre-hombro` para conversaciones; `iris`/`match` (+ `focus`) para cambios de escena con intención. El lint lo vigila.
 
 ## Lecciones
 - 2026-12-05, prueba-plantilla (feedback de Diego): "demasiado corto, demasiado sencillo". 17 s y 5 escenas planas. Regla nueva: shorts de 45–70 s, 12–20 tomas, algo cambia cada ≤3 s, escenas con capas (fondo, personaje, pop-ups, texto).

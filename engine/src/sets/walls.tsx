@@ -13,7 +13,7 @@ export const Wall: React.FC<{ kind: WallKind; style: VisualStyle; W: number; hor
   if (kind === "reticula" || kind === "mapa" || kind === "circuito") {
     const step = kind === "reticula" ? 60 : kind === "mapa" ? 180 : 90;
     return (
-      <g>
+      <g transform={top ? `translate(0 ${top})` : undefined}>
         {kind === "reticula" && Array.from({ length: Math.ceil(W / step) }, (_, i) => <path key={`v${i}`} d={`M${i * step},0 V${H}`} stroke={s.groundLine} strokeWidth={i % 5 ? lw * 0.6 : lw * 1.4} opacity={0.5} />)}
         {kind === "reticula" && Array.from({ length: Math.ceil(H / step) }, (_, i) => <path key={`h${i}`} d={`M0,${i * step} H${W}`} stroke={s.groundLine} strokeWidth={i % 5 ? lw * 0.6 : lw * 1.4} opacity={0.5} />)}
         {kind === "mapa" && (

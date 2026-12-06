@@ -17,8 +17,8 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 - `skills/` flujo: director-video (orquesta) → guion → voz → storyboard → animacion-2d → qa-video → publicacion-metadatos; analizar-referencia aparte.
 - `agents/` equipo de especialistas: investigador, guionista, director-arte, disenador-sonido, editor-montaje, animador-personajes, motion-designer, revisor-qa, estratega-publicacion. Cada uno con bitácora viva en `knowledge/equipo/<rol>.md` (la lee antes y la actualiza después de cada trabajo).
 - `commands/` `/video-nuevo`, `/analizar-referencia`, `/actualizar-equipo`.
-- `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Estilos: `engine/src/styles.ts` (variantes de marca: marca, marca-ui, marca-neon, marca-cabezon, marca-claro; `grade` = color script; `style` por escena). Personaje: `engine/src/characters/Stick.tsx`.
-- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, juez_visual.py, lint_storyboard.py, qa_todo.py, registrar_metricas.py, muestras_estilo.py, reglas_equipo.py, gemini.py (llamada común a agy).
+- `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Locaciones: `engine/src/sets/` (piezas `items/`, recetas `presets.ts`). Planos: `engine/src/framing.ts` + `Stage.tsx` (`shot`/`shots`). Explicativos: plantilla `objects`. Estilos: `engine/src/styles.ts` (variantes de marca: marca, marca-ui, marca-neon, marca-cabezon, marca-claro; `grade` = color script; `style` por escena). Personaje: `engine/src/characters/Stick.tsx`.
+- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, juez_visual.py, lint_storyboard.py, qa_todo.py, registrar_metricas.py, muestras_estilo.py, catalogo_sets.py, reglas_equipo.py, gemini.py (llamada común a agy).
 - `brands/` brand packs (`brand.schema.json`).
 - `knowledge/` reglas medidas y fórmulas; `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `caja-creativa.md` + `rubrica-guion.md` (guionista); `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
@@ -30,7 +30,8 @@ python scripts/costo_video.py inicio projects/X --plan <% límite 5 h>  # medir 
 python scripts/musica.py projects/X --mood <calido|tension|esperanza|energico|misterio|jugueton>  # música procedural → musica.mp3
 python scripts/anclar.py projects/X                                  # storyboard.src.json (anclado a palabras) → storyboard.json
 python scripts/build_project.py projects/X --brand <slug> --draft     # borrador 540p
-python scripts/lint_storyboard.py projects/X                       # antes de renderizar: variedad, ritmo, colores, sin IA
+python scripts/lint_storyboard.py projects/X                       # antes de renderizar: variedad, ritmo, colores, planos, locaciones, sin IA
+python scripts/catalogo_sets.py --brand <slug> [--presets a,b]   # director de arte: hoja de locaciones + juez visual
 python scripts/qa_todo.py projects/X --brand <slug>               # QA en un comando: lint + qa_frames + qa_gemini + juez_visual (paralelo) → out/qa/informe.md
 python scripts/ficha_creativa.py --bandeja      # investigador: ficha creativa (gancho/formato) de los links en research/bandeja con Gemini
 python scripts/critica_guion.py projects/X       # guionista: crítico Gemini a ciegas con knowledge/rubrica-guion.md → critica.json
@@ -41,7 +42,7 @@ python scripts/reglas_equipo.py                                  # director: sol
 python scripts/build_project.py projects/X --brand <slug>             # final 1080p (usa projects/X/musica.mp3 si existe)
 python scripts/build_project.py projects/X --brand <slug> --still 1.2 # miniatura
 python scripts/costo_video.py fin projects/X --plan <antes>:<después> # tokens + US$ equivalente API → costo.json
-cd engine && npm run typecheck && npx remotion studio
+cd engine && npm test && npm run typecheck && npx remotion studio
 ```
 En Windows exporta `PYTHONIOENCODING=utf-8` antes de los scripts.
 Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemini CLI personal ya no sirve); música procedural por defecto con `scripts/musica.py` (sin IA ni licencias); Flow Music solo opcional y a mano (`knowledge/musica.md`). Graphify se probó (2026-12-06) y no ahorra en este repo pequeño: usa grep.

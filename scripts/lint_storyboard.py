@@ -4,6 +4,10 @@ Atrapa lo que vuelve plano un video y lo que rompe reglas del equipo, comparando
   ERROR  escenas con huecos/solapes, duración que no cuadra, colores hex sueltos (marca independiente)
   AVISO  plantilla dominante > 40 %, tomas largas sin cambios, misma variante/mundo/personaje que el
          video anterior, sin color script (grade), poca cámara, transiciones monótonas, ritmo de voz
+  Planos y locaciones (engine/src/framing.ts, sets/presets.ts):
+  ERROR  pieza o receta desconocida, sujeto de plano inexistente
+  AVISO  plano repetido > 2 seguidos, < 4 tipos de plano, locación nueva sin plano general,
+         misma receta que el video anterior sin cambiar pared/piso/piezas
 
 Uso:  python scripts/lint_storyboard.py projects/X [--src]   (--src revisa storyboard.src.json)
 Sale con código 1 si hay errores.
@@ -19,6 +23,78 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+SETS = ROOT / "engine" / "src" / "sets"
+
+
+def _items() -> set[str]:
+    txt = (SETS / "items" / "names.ts").read_text(encoding="utf-8").split("export const ITEM_NAMES")[0]
+    return set(re.findall(r'"([a-z0-9-]+)"', txt))
+
+
+def _presets() -> set[str]:
+    txt = (SETS / "presets.ts").read_text(encoding="utf-8")
+    return set(re.findall(r'^\s*"([a-z0-9-]+)":\s*(?:\{|fachada\()', txt, re.M))
+
+
+ITEMS, PRESETS = _items(), _presets()
+
+
+def shots_de(s: dict) -> list[dict]:
+    if s.get("shots"):
+        return sorted(s["shots"], key=lambda k: k.get("at", 0))
+    return [dict(s["shot"], at=0)] if s.get("shot") else []
+
+
+def receta(s: dict) -> str | None:
+    st = s.get("set") or {}
+    return st.get("preset") or ("panaderia" if st.get("kind") == "shop" else None)
+
+
+def revisar_planos(sc: list[dict], prev: dict | None, err: list, warn: list, ok: list) -> None:
+    secuencia: list[str] = []
+    loc_previa = None
+    for s in sc:
+        st = s.get("set") or {}
+        if st.get("preset") and st["preset"] not in PRESETS:
+            err.append(f"{s['id']}: preset desconocido '{st['preset']}' (ver engine/src/sets/presets.ts)")
+        piezas = list(st.get("items") or []) + list((s.get("props") or {}).get("items") or []) + [n for n in (s.get("props") or {}).get("nodes") or [] if n.get("item")]
+        for it in piezas:
+            if it.get("item") and it["item"] not in ITEMS:
+                err.append(f"{s['id']}: pieza desconocida '{it['item']}'")
+        validos = {c["id"] for c in s.get("characters") or []} | {it["id"] for it in piezas if it.get("id")} | ITEMS
+        ks = shots_de(s)
+        for k in ks:
+            if k.get("subject") and k["subject"] not in validos:
+                err.append(f"{s['id']}: sujeto inexistente '{k['subject']}' en plano {k.get('type')}")
+        secuencia += [k.get("type", "?") for k in ks]
+        loc = receta(s)
+        if loc and loc != loc_previa and s["template"] in ("character", "objects"):
+            if not ks or ks[0].get("type") != "general":
+                warn.append(f"{s['id']}: locación nueva ({loc}) sin plano general de ubicación al entrar")
+        if loc:
+            loc_previa = loc
+    racha = 1
+    for a, b in zip(secuencia, secuencia[1:]):
+        racha = racha + 1 if a == b else 1
+        if racha == 3:
+            warn.append(f"plano repetido: '{b}' más de 2 veces seguidas (alterna escala de plano)")
+    tipos = set(secuencia)
+    usa_escenario = any(s["template"] in ("character", "objects") for s in sc)
+    if usa_escenario:
+        if not secuencia:
+            warn.append("ninguna escena define shot/shots: todo queda en plano entero frontal")
+        elif len(tipos) < 4:
+            warn.append(f"solo {len(tipos)} tipos de plano {sorted(tipos)} (mínimo 4 por video)")
+        else:
+            ok.append(f"{len(tipos)} tipos de plano: {sorted(tipos)}")
+    if prev:
+        def firmas(sb: dict) -> set:
+            return {(receta(x), (x.get("set") or {}).get("wall"), (x.get("set") or {}).get("floor"), json.dumps((x.get("set") or {}).get("items") or [], sort_keys=True))
+                    for x in sb.get("scenes", []) if receta(x)}
+        prev_f = firmas(prev)
+        for f in firmas({"scenes": sc}):
+            if f in prev_f:
+                warn.append(f"misma receta que el video anterior sin cambiar pared/piso/piezas ({f[0]})")
 
 
 def anterior(proj: Path) -> dict | None:
@@ -34,14 +110,8 @@ def protagonista(sb: dict) -> tuple | None:
     return c.most_common(1)[0][0] if c else None
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("project")
-    ap.add_argument("--src", action="store_true")
-    a = ap.parse_args()
-    proj = Path(a.project).resolve()
-    path = proj / ("storyboard.src.json" if a.src else "storyboard.json")
-    sb = json.loads(path.read_text(encoding="utf-8"))
+def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> list[tuple[str, str]]:
+    """Devuelve [(nivel, mensaje)] con nivel ERROR | AVISO | ok."""
     sc = sb.get("scenes", [])
     meta = sb.get("meta", {})
     err, warn, ok = [], [], []
@@ -67,7 +137,7 @@ def main() -> None:
         warn.append(f"solo {len(tpl)} plantillas distintas: {dict(tpl)}")
 
     # ritmo: tomas largas sin popups ni cambios
-    durs = [(s["id"], s["end"] - s["start"], len(s.get("popups") or []) + sum(len(c.get("poses") or []) - 1 for c in s.get("characters") or []))
+    durs = [(s["id"], s["end"] - s["start"], len(s.get("popups") or []) + max(0, len(shots_de(s)) - 1) + sum(len(c.get("poses") or []) - 1 for c in s.get("characters") or []))
             for s in sc if isinstance(s.get("start"), (int, float)) and isinstance(s.get("end"), (int, float))]
     if durs:
         media = sum(d for _, d, _ in durs) / len(durs)
@@ -86,11 +156,12 @@ def main() -> None:
     # look
     if not sb.get("grade"):
         warn.append("sin color script (grade): el look.md debe definir el tinte por acto")
-    if not (proj / "look.md").exists():
+    if proj and not (proj / "look.md").exists():
         warn.append("falta look.md del director de arte")
 
+    revisar_planos(sc, prev, err, warn, ok)
+
     # frente al video anterior
-    prev = anterior(proj)
     if prev:
         pm = prev.get("meta", {})
         if pm.get("style", "marca") == meta.get("style", "marca"):
@@ -107,22 +178,30 @@ def main() -> None:
         warn.append("el protagonista no tiene outfit (y quizá tampoco hold): el oficio no se lee de un vistazo")
 
     # ritmo de voz
-    cap = proj / "captions.json"
-    if cap.exists():
+    cap = proj / "captions.json" if proj else None
+    if cap and cap.exists():
         words = json.loads(cap.read_text(encoding="utf-8"))
         if words:
             dur = (words[-1].get("endMs", 0) - words[0].get("startMs", 0)) / 1000
             wps = len(words) / dur if dur else 0
             (warn if not 2.8 <= wps <= 3.8 else ok).append(f"voz {wps:.2f} palabras/s (objetivo 3-3,4)")
 
-    for m in err:
-        print(f"ERROR  {m}")
-    for m in warn:
-        print(f"AVISO  {m}")
-    for m in ok:
-        print(f"ok     {m}")
-    print(f"→ {len(err)} errores, {len(warn)} avisos")
-    sys.exit(1 if err else 0)
+    return [("ERROR", m) for m in err] + [("AVISO", m) for m in warn] + [("ok", m) for m in ok]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("project")
+    ap.add_argument("--src", action="store_true")
+    a = ap.parse_args()
+    proj = Path(a.project).resolve()
+    path = proj / ("storyboard.src.json" if a.src else "storyboard.json")
+    res = revisar(json.loads(path.read_text(encoding="utf-8")), anterior(proj), proj)
+    for lvl, m in res:
+        print(f"{lvl:<6} {m}")
+    n_err = sum(1 for lvl, _ in res if lvl == "ERROR")
+    print(f"→ {n_err} errores, {sum(1 for lvl, _ in res if lvl == 'AVISO')} avisos")
+    sys.exit(1 if n_err else 0)
 
 
 if __name__ == "__main__":

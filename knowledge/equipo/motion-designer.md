@@ -7,6 +7,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Las plantillas siguen la variante visual** (`style`): usa `style.*` en vez de `color.*` de la marca, salvo en plantillas de marca (code, cta, title-card).
 - **Popups nunca sobre los subtítulos** (feedback de Diego: "algunas animaciones se sobreponen con los subtítulos"): el motor los aparta con `captionBand`; varios popups seguidos con y distinta (≥ 0,06 H); texto largo centrado (x = 0,5).
 - **Variedad:** ninguna plantilla > 40 % de las escenas y al menos 4 plantillas distintas por video; las explicaciones dentro de un narrativo pueden ir en `style: "marca-ui"`.
+- **Explicativos con objetos** (2026-12-06): para temas técnicos usa la plantilla `objects` (piezas reales: router, servidor, nube, chip…, conexiones `cable/fibra/wifi/flecha/rayo/orbita` con flujo de paquetes o pulsos) antes que `icon`; muestra fallas con `cut` en la conexión; rótulos (`callouts`) cortos. En `diagram`, `item` por nodo en vez de ícono plano. Un `detalle` de la pieza clave por explicación.
 
 ## Lecciones
 

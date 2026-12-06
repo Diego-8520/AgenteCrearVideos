@@ -17,7 +17,7 @@ Consolidado de las tres listas "lo que le falta al motor" (`referencias/_resumen
 | 11 | Tinte/luz global por acto, partículas (billetes, confeti), objetos que caen | ~8 | `sets.tsx` + efecto `particles` |
 | 12 | Grid/calendario que se rellena, curvas que se dibujan | ~5 | ampliar `chart` (`kind: line|grid`) |
 
-| 13 | **Sets por oficio** (barbería: espejo, sillón, poste; consultorio; taller…) para no reciclar `shop`. El juez visual lo marcó como la mayor causa de "se ve igual" | 2026-12-06 juez | `sets.tsx` nuevos `kind` |
+| 13 ✅ | **Sets por oficio** (hecho 2026-12-06: piezas + recetas + planos, `engine/src/sets/`, `framing.ts`, `Stage.tsx`, plantilla `objects`) (barbería: espejo, sillón, poste; consultorio; taller…) para no reciclar `shop`. El juez visual lo marcó como la mayor causa de "se ve igual" | 2026-12-06 juez | `sets.tsx` nuevos `kind` |
 | 14 | **`phone` modo chat sigue la variante visual** (hoy queda oscuro en `marca-claro`) | 2026-12-06 muestras | `scenes/index.tsx` PhoneScene |
 | 15 | **Vestuario y utilería por personaje** (delantal, tijeras, bata) | 2026-12-06 juez | `characters/` (animador de personajes) |
 

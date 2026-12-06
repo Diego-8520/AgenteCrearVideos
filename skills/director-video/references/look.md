@@ -24,7 +24,8 @@ Protagonista: <color token> · <accessory> · <outfit> · <hold>   ← línea ex
 Una imagen que resume el video y vuelve 2-3 veces (p. ej. "el negocio como reloj que se detiene").
 
 ## Mundo
-Escenario(s) (`set.kind`) y por qué no repite los anteriores. Qué hay en pantalla que nunca hemos mostrado.
+Locación: <receta> · <pared> · <piso> · <piezas propias>   ← línea exacta que lee muestras_estilo.py (recetas en engine/src/sets/presets.ts)
+Por qué no repite los anteriores y qué hay en pantalla que nunca hemos mostrado. Catálogo: `python scripts/catalogo_sets.py --brand <slug>`.
 
 ## Color script (campo `grade` del storyboard)
 | Acto | Desde (s) | Color (token: signal, muted, highlight, danger, ok, warn… nunca hex) | Fuerza | Emoción |

@@ -51,6 +51,15 @@ Límites conocidos: `marca-claro` necesita un acento que contraste sobre hueso (
 
 Regla: nunca la misma variante dos videos seguidos. Muestras + juicio en un comando: `scripts/muestras_estilo.py projects/X --brand <slug>`.
 
+## Locaciones por receta (2026-12-06)
+| Formato / tema | Receta sugerida | Notas |
+|---|---|---|
+| Historia de negocio | receta del oficio + `fachada-<oficio>` para la llegada | cambiar pared/piso si el oficio ya salió |
+| Explicativo tech | `plano-tecnico`, `interior-chip`, `sala-servidores`, `ciudad-red`, `hogar` | plantilla `objects` con piezas y conexiones |
+| Mapa / recorrido | `mapa` | plano general picado + detalles |
+| Abstracto / dato | `vacio` | patrón de la variante de marca |
+Catálogo visual: `python scripts/catalogo_sets.py --brand <slug>`. Límite actual: vista frontal 2D (sin perspectiva 3/4); la profundidad sale de capas, haces de luz y planos.
+
 ## Reglas transversales
 - Color = significado, constante en todo el video: rojo peligro/gasto, verde bien/ahorro, amarillo atención/titular, acento de marca = acción.
 - Un acento dominante por escena; tinte o luz global puede cambiar en el último acto (4/18 IG).

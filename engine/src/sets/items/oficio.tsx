@@ -266,6 +266,8 @@ const Cuadro: D = ({ style: s, w, h }) => (
 
 const Lampara: D = ({ style: s, w, h, frame }) => (
   <g>
+    {/* haz de luz hacia el piso: da atmósfera propia a cada locación */}
+    <path d={`M${w * 0.3},${h * 0.88} L${-w * 1.6},${h * 4} H${w * 2.6} L${w * 0.7},${h * 0.88} Z`} fill={s.warm} opacity={0.07 + 0.015 * Math.sin(frame / 15)} />
     <path d={`M${w / 2},0 V${h * 0.55}`} {...pen(s, 0.6)} />
     <path d={`M${w * 0.15},${h * 0.85} L${w * 0.32},${h * 0.55} H${w * 0.68} L${w * 0.85},${h * 0.85} Z`} fill={s.ground} {...pen(s)} />
     <ellipse cx={w / 2} cy={h * 0.88} rx={w * 0.2} ry={h * 0.05} fill={s.warm} opacity={0.75 + 0.1 * Math.sin(frame / 15)} />
@@ -293,6 +295,18 @@ const Letrero: D = ({ style: s, w, h, color }) => (
     <rect x={0} y={0} width={w} height={h} rx={h * 0.2} fill={s.bgBottom} {...pen(s, 1.1)} />
     <rect x={w * 0.06} y={h * 0.2} width={w * 0.88} height={h * 0.6} rx={h * 0.15} fill="none" stroke={accent(s, color)} strokeWidth={s.lineWidth * 0.6} />
     {Array.from({ length: 5 }).map((_, i) => <rect key={i} x={w * (0.15 + i * 0.15)} y={h * 0.38} width={w * 0.1} height={h * 0.24} rx={3} fill={accent(s, color)} />)}
+  </g>
+);
+
+const Secador: D = ({ style: s, w, h, color, frame }) => (
+  <g>
+    {/* secador de casco de salón: casco, brazo, asiento */}
+    <path d={`M${w * 0.18},${h * 0.32} A${w * 0.32},${h * 0.24} 0 0 1 ${w * 0.82},${h * 0.32} L${w * 0.78},${h * 0.4} H${w * 0.22} Z`} fill={accent(s, color)} {...pen(s)} />
+    {[0, 1, 2].map((k) => <path key={k} d={`M${w * (0.3 + k * 0.2)},${h * 0.43} q${w * 0.02},${h * 0.04} 0,${h * 0.08}`} fill="none" stroke={s.warm} strokeWidth={s.lineWidth * 0.5} opacity={0.4 + 0.4 * Math.abs(Math.sin(frame / 8 + k))} />)}
+    <path d={`M${w * 0.82},${h * 0.3} H${w * 0.95} V${h * 0.95}`} fill="none" {...pen(s, 1.1)} />
+    <rect x={w * 0.15} y={h * 0.62} width={w * 0.6} height={h * 0.1} rx={8} fill={s.bgTop} {...pen(s)} />
+    <rect x={w * 0.18} y={h * 0.45} width={w * 0.12} height={h * 0.2} rx={6} fill={s.bgTop} {...pen(s)} />
+    <path d={`M${w * 0.45},${h * 0.72} V${h * 0.95} M${w * 0.25},${h} H${w * 0.65}`} {...pen(s, 1.1)} />
   </g>
 );
 
@@ -324,4 +338,5 @@ export const OFICIO = {
   ventana: def(Ventana, 1.2, 0.2, "fondo"),
   puerta: def(Puerta, 0.5, 0.36, "fondo"),
   letrero: def(Letrero, 3, 0.06, "fondo"),
+  secador: def(Secador, 0.85, 0.28),
 } satisfies Record<(typeof OFICIO_NAMES)[number], ItemDef>;

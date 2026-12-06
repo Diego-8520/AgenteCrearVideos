@@ -132,7 +132,9 @@ export const SceneSchema = z.object({
   /** Cortes internos: varios planos en la misma locación (at en segundos relativos a la escena). */
   shots: z.array(ShotSchema.extend({ at: z.number(), change: z.enum(["corte", "barrido", "zoom"]).default("corte") })).optional(),
   camera: CameraSchema.optional(),
-  transitionIn: z.enum(["cut", "fade", "crossfade", "slide", "wipe", "curtain", "zoom", "whip"]).default("cut"),
+  transitionIn: z.enum(["cut", "fade", "crossfade", "slide", "wipe", "curtain", "zoom", "whip", "iris", "match"]).default("cut"),
+  /** Punto de interés (fracción del cuadro) para las transiciones iris y match: dónde está el sujeto. */
+  focus: z.object({ x: z.number(), y: z.number() }).optional(),
   popups: z.array(PopupSchema).optional(),
   sfx: z.array(SfxSchema).optional(),
   /** Texto en pantalla extra (además de subtítulos). */

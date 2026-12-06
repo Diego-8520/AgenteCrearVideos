@@ -3,7 +3,7 @@ export const OFICIO_NAMES = [
   "espejo", "sillon-barbero", "poste-barbero", "mostrador", "caja-registradora", "vitrina", "estante", "horno",
   "maquina-espresso", "pizarra-menu", "estante-tazas", "mesa-cafe", "camilla", "escritorio", "archivador",
   "banco-herramientas", "llanta", "gato-hidraulico", "perchero", "maniqui", "planta", "reloj", "cuadro",
-  "lampara", "ventana", "puerta", "letrero",
+  "lampara", "ventana", "puerta", "letrero", "secador",
 ] as const;
 export const TECNOLOGIA_NAMES = [
   "router", "ondas-wifi", "servidor", "nube", "laptop", "telefono", "monitor", "torre-antena", "satelite",
