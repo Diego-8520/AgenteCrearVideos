@@ -18,7 +18,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 - `agents/` equipo de especialistas: investigador, guionista, director-arte, disenador-sonido, editor-montaje, animador-personajes, motion-designer, revisor-qa, estratega-publicacion. Cada uno con bitácora viva en `knowledge/equipo/<rol>.md` (la lee antes y la actualiza después de cada trabajo).
 - `commands/` `/video-nuevo`, `/analizar-referencia`, `/actualizar-equipo`.
 - `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Estilos: `engine/src/styles.ts`. Personaje: `engine/src/characters/Stick.tsx`.
-- `scripts/` tts.py, transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py.
+- `scripts/` tts.py, musica.py, transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py.
 - `brands/` brand packs (`brand.schema.json`).
 - `knowledge/` reglas medidas y fórmulas; `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
@@ -38,7 +38,7 @@ python scripts/costo_video.py fin projects/X --plan <antes>:<después> # tokens 
 cd engine && npm run typecheck && npx remotion studio
 ```
 En Windows exporta `PYTHONIOENCODING=utf-8` antes de los scripts.
-Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemini CLI personal ya no sirve); música con Flow Music a mano (`knowledge/musica.md`). Graphify se probó (2026-12-06) y no ahorra en este repo pequeño: usa grep.
+Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemini CLI personal ya no sirve); música procedural por defecto con `scripts/musica.py` (sin IA ni licencias); Flow Music solo opcional y a mano (`knowledge/musica.md`). Graphify se probó (2026-12-06) y no ahorra en este repo pequeño: usa grep.
 Costo: cada llamada a herramienta relee todo el contexto (~130 k tokens incluso en sesión nueva): agrupa pasos en un solo comando y evita llamadas sueltas; sesión nueva por video y escribe el storyboard anclado a palabras para no re-temporizar a mano.
 
 ## Reglas del motor
