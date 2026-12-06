@@ -7,7 +7,7 @@ import { Floor, Wall } from "./walls";
 export type Box = { x: number; y: number; w: number; h: number };
 
 /** Mezcla dos colores hex (t = 0 → a, 1 → b); si no son hex devuelve a. */
-const mix = (a: string, b: string, t: number): string => {
+export const mix = (a: string, b: string, t: number): string => {
   const p = (h: string) => (/^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : null);
   const A = p(a), B = p(b);
   if (!A || !B) return a;

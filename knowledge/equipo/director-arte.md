@@ -10,6 +10,13 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Locación por receta** (2026-12-06, `engine/src/sets/presets.ts`): cada video elige receta (oficio, fachada o conceptual) y cambia pared/piso/piezas respecto al video anterior aunque el oficio se repita; al menos una pieza en capa `frente` por locación (profundidad). Revisa recetas nuevas con `python scripts/catalogo_sets.py --brand <slug> [--presets a,b]` (hoja + juez). Nunca reciclar una receta de otro oficio (la barbería no usa la panadería).
 
 ## Lecciones
+
+### 2026-12-06 · Locaciones + planos frente a la línea base del juez
+- Línea base (barbería con `shop`): promedio 2.6, distinción 1. Con recetas + planos (validación con 4 escenas de la barbería + 1 explicativa): distinción 2, promedio 2,6–2,8. Planos de prueba aislados: 3.0; explicativo wifi: 3.2 (marca 5).
+- Lo que el juez sigue marcando ya no es el escenario sino **los mismos personajes** (barbero con barba café, cliente con gorra lima) y el **fondo oscuro con halo**: la distinción ≥ 3 exige personajes nuevos (color, vestuario, accesorio) y variar la variante/luz, no solo la locación.
+- Piezas oscuras sobre fondo oscuro se hunden en celular: los insertos de detalle ya usan contorno más claro; en piezas nuevas, contorno visible siempre.
+- Tercio superior vacío en planos abiertos: las recetas llevan lámparas/letreros arriba; seguir llenándolo con intención (luz, rótulos).
+- En primer plano, que el personaje secundario quede cortado por el borde es aceptable (gramática de cine); si molesta, `side` en el plano.
 - 2026-12-06, rediseño del rol: los 4 videos usaron `marca` con personajes en tienda u oficina y `character` como plantilla dominante (7/15 en barbería). Mismo patrón que el guionista: un feedback ("usa la marca") convertido en un solo look. Se crearon 4 variantes de marca, color script (`grade`), estilo por escena, `look.md` y juez visual con Gemini.
 - 2026-12-05, prueba-plantilla (feedback de Diego): "intenta utilizar el estilo de la marca, los colores". Se usó el estilo dusk (naranja/morado) ajeno a la marca. Regla nueva: por defecto el estilo es `marca` (derivado del brand pack); otros estilos solo si la persona los pide.
 

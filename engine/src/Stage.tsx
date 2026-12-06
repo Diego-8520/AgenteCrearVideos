@@ -5,7 +5,7 @@ import type { Scene } from "./storyboard";
 import type { VisualStyle } from "./styles";
 import { Floor } from "./sets/walls";
 import { frameShot, unionBox, type Box, type Framing, type Shot, type ShotType } from "./framing";
-import { Glow, ItemNode, Location, SetBackground, Sky, Vignette, itemBox, resolveSet, type ResolvedSet, type SetKind } from "./sets";
+import { mix, Glow, ItemNode, Location, SetBackground, Sky, Vignette, itemBox, resolveSet, type ResolvedSet, type SetKind } from "./sets";
 
 export type ShotKey = { at: number; type: ShotType; subject?: string; angle?: Shot["angle"]; side?: Shot["side"]; change?: "corte" | "barrido" | "zoom" };
 export type StageState = {
@@ -106,7 +106,7 @@ export const Stage: React.FC<{
             </g>
           )}
           <ellipse cx={W / 2} cy={H * 0.745} rx={W * 0.3} ry={H * 0.02} fill="#000" opacity={0.3} />
-          <ItemNode name={insert.item} x={W / 2} y={H * 0.74} hPx={H * 0.4} style={style} frame={frame} fx={insert.fx as never} color={insert.color} />
+          <ItemNode name={insert.item} x={W / 2} y={H * 0.74} hPx={H * 0.4} style={{ ...style, groundLine: mix(style.groundLine, style.ink, 0.55) }} frame={frame} fx={insert.fx as never} color={insert.color} />
         </svg>
         <Vignette strength={style.vignette} />
       </AbsoluteFill>
