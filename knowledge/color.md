@@ -11,6 +11,8 @@ Regla de todo el equipo (Diego, 2026-12-06): los colores deben usarse con intenc
 | **Acento de marca** | `signal` (`palette[0]`): letreros, UI, placas `enfasis`/`llamada`, firma | Señalar lo que importa | ≤ 10 % |
 | **Color script** | `grade` por acto | Emoción del tramo (tinte suave encima de todo) | velo, fuerza ≤ 0,4 |
 
+Con ambiente, la decoración sin color pedido toma la **utilería** del lugar (la luz cálida o fría más lejana en tono a la pared: secadores cian en salón rosa); letreros, avisos y pines de mapa siempre llevan el acento (son anclas). Para pintar una pieza con el acento a propósito: `items[].color: "signal"`.
+
 Regla 60-30-10: si una capa invade a otra (acento en paredes, ambiente igual al personaje), el cuadro pierde lectura.
 
 ## 1. Elemento: que cada cosa se lea sola

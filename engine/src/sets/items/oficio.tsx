@@ -1,5 +1,5 @@
 import React from "react";
-import { accent, pen, type ItemDef, type ItemProps } from "./types";
+import { accent, pen, type ItemDef, type ItemProps, signal } from "./types";
 import { font } from "../../kit/tokens";
 import type { OFICIO_NAMES } from "./names";
 
@@ -294,8 +294,8 @@ const Puerta: D = ({ style: s, w, h }) => (
 const Letrero: D = ({ style: s, w, h, color }) => (
   <g>
     <rect x={0} y={0} width={w} height={h} rx={h * 0.2} fill={s.bgBottom} {...pen(s, 1.1)} />
-    <rect x={w * 0.06} y={h * 0.2} width={w * 0.88} height={h * 0.6} rx={h * 0.15} fill="none" stroke={accent(s, color)} strokeWidth={s.lineWidth * 0.6} />
-    {Array.from({ length: 5 }).map((_, i) => <rect key={i} x={w * (0.15 + i * 0.15)} y={h * 0.38} width={w * 0.1} height={h * 0.24} rx={3} fill={accent(s, color)} />)}
+    <rect x={w * 0.06} y={h * 0.2} width={w * 0.88} height={h * 0.6} rx={h * 0.15} fill="none" stroke={signal(s, color)} strokeWidth={s.lineWidth * 0.6} />
+    {Array.from({ length: 5 }).map((_, i) => <rect key={i} x={w * (0.15 + i * 0.15)} y={h * 0.38} width={w * 0.1} height={h * 0.24} rx={3} fill={signal(s, color)} />)}
   </g>
 );
 
@@ -351,7 +351,7 @@ const Parrilla: D = ({ style: s, w, h, frame, fx }) => (
 /** Aviso luminoso de local: caja de luz con bombillos que titilan alternados, halo y hamburguesa al centro. fx "off": apagado. */
 const AvisoLuminoso: D = ({ style: s, w, h, frame, fx, color, text }) => {
   const on = fx !== "off";
-  const c = accent(s, color);
+  const c = signal(s, color);
   const n = 14;
   const bulbs = Array.from({ length: n }).map((_, k) => {
     const per = 2 * (w + h * 0.78);
@@ -411,7 +411,7 @@ const MesaSillas: D = ({ style: s, w, h, color }) => {
 
 /** Pin de mapa que late (anillos en el suelo). */
 const PinMapa: D = ({ style: s, w, h, frame, color }) => {
-  const c = accent(s, color);
+  const c = signal(s, color);
   return (
     <g>
       {[0, 1].map((r) => {

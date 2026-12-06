@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Decoración no es ancla** (2026-12-06, video local-arrendado): la utilería toma color del ambiente (`prop`); el acento solo en letreros, avisos, placas de énfasis/llamada y firma.
 - **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
 - **Siempre desde la marca** (feedback de Diego 2026-12-05): colores del brand pack. Estilos ajenos (dusk, neon, storybook…) solo si Diego los pide. Desde la marca ≠ todo en el acento (2026-12-06): las escenas narrativas usan luz de contexto con tokens (`warm`, `cold`, `muted`) y el acento queda en las anclas.
 - **Escenas con color propio** (2026-12-06, "se ve muy muerto"): cada locación con ambiente (`set.ambiente`: calido, retro, rosa, fresco, taller, hogar, tecno, atardecer, dia). Nunca escena narrativa en ambiente `marca` (solo grises); alterna ambientes entre tramos.

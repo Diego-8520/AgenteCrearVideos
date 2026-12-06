@@ -211,7 +211,7 @@ def protagonista(sb: dict) -> tuple | None:
     return c.most_common(1)[0][0] if c else None
 
 
-def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> list[tuple[str, str]]:
+def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand: str | None = None) -> list[tuple[str, str]]:
     """Devuelve [(nivel, mensaje)] con nivel ERROR | AVISO | ok."""
     sc = sb.get("scenes", [])
     meta = sb.get("meta", {})
@@ -262,7 +262,7 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> lis
 
     revisar_planos(sc, prev, err, warn, ok)
     revisar_firma(sb, prev, warn, ok)
-    revisar_color(sb, marca_de(proj, None), err, warn, ok)
+    revisar_color(sb, marca_de(proj, brand), err, warn, ok)
 
     # frente al video anterior
     if prev:
@@ -296,10 +296,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("project")
     ap.add_argument("--src", action="store_true")
+    ap.add_argument("--brand", help="slug de la marca para el contraste (si no, la del último render o _plantilla)")
     a = ap.parse_args()
     proj = Path(a.project).resolve()
     path = proj / ("storyboard.src.json" if a.src else "storyboard.json")
-    res = revisar(json.loads(path.read_text(encoding="utf-8")), anterior(proj), proj)
+    res = revisar(json.loads(path.read_text(encoding="utf-8")), anterior(proj), proj, a.brand)
     for lvl, m in res:
         print(f"{lvl:<6} {m}")
     n_err = sum(1 for lvl, _ in res if lvl == "ERROR")

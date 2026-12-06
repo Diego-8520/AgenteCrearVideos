@@ -1,0 +1,499 @@
+{
+ "durationSeconds": 27.844,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Tengo",
+   "startMs": 30,
+   "endMs": 282,
+   "key": false
+  },
+  {
+   "text": "Instagram",
+   "startMs": 293,
+   "endMs": 765,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 1028,
+   "endMs": 1148,
+   "key": false
+  },
+  {
+   "text": "necesito",
+   "startMs": 1159,
+   "endMs": 1664,
+   "key": false
+  },
+  {
+   "text": "página",
+   "startMs": 1675,
+   "endMs": 2037,
+   "key": false
+  },
+  {
+   "text": "web",
+   "startMs": 2048,
+   "endMs": 2278,
+   "key": false
+  },
+  {
+   "text": "Error",
+   "startMs": 3039,
+   "endMs": 3522,
+   "key": false
+  },
+  {
+   "text": "Instagram",
+   "startMs": 3782,
+   "endMs": 4330,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 4341,
+   "endMs": 4451,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 4461,
+   "endMs": 4538,
+   "key": false
+  },
+  {
+   "text": "local",
+   "startMs": 4549,
+   "endMs": 4823,
+   "key": false
+  },
+  {
+   "text": "arrendado",
+   "startMs": 4834,
+   "endMs": 5295,
+   "key": false
+  },
+  {
+   "text": "bonito",
+   "startMs": 5514,
+   "endMs": 5898,
+   "key": false
+  },
+  {
+   "text": "lleno",
+   "startMs": 6117,
+   "endMs": 6358,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 6369,
+   "endMs": 6457,
+   "key": false
+  },
+  {
+   "text": "gente",
+   "startMs": 6468,
+   "endMs": 6863,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 7123,
+   "endMs": 7276,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 7287,
+   "endMs": 7386,
+   "key": false
+  },
+  {
+   "text": "dueño",
+   "startMs": 7397,
+   "endMs": 7693,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 7704,
+   "endMs": 7835,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 7846,
+   "endMs": 8175,
+   "key": false
+  },
+  {
+   "text": "Él",
+   "startMs": 8435,
+   "endMs": 8600,
+   "key": false
+  },
+  {
+   "text": "decide",
+   "startMs": 8611,
+   "endMs": 8962,
+   "key": false
+  },
+  {
+   "text": "quién",
+   "startMs": 8973,
+   "endMs": 9170,
+   "key": false
+  },
+  {
+   "text": "ve",
+   "startMs": 9181,
+   "endMs": 9313,
+   "key": false
+  },
+  {
+   "text": "tus",
+   "startMs": 9324,
+   "endMs": 9477,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 9488,
+   "endMs": 9960,
+   "key": false
+  },
+  {
+   "text": "Él",
+   "startMs": 10220,
+   "endMs": 10395,
+   "key": false
+  },
+  {
+   "text": "cambia",
+   "startMs": 10406,
+   "endMs": 10691,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 10702,
+   "endMs": 10866,
+   "key": false
+  },
+  {
+   "text": "reglas",
+   "startMs": 10877,
+   "endMs": 11195,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 11206,
+   "endMs": 11305,
+   "key": false
+  },
+  {
+   "text": "martes",
+   "startMs": 11316,
+   "endMs": 11678,
+   "key": false
+  },
+  {
+   "text": "cualquiera",
+   "startMs": 11689,
+   "endMs": 12171,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 12431,
+   "endMs": 12541,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 12552,
+   "endMs": 12694,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 12705,
+   "endMs": 12837,
+   "key": false
+  },
+  {
+   "text": "día",
+   "startMs": 12848,
+   "endMs": 13056,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 13067,
+   "endMs": 13177,
+   "key": false
+  },
+  {
+   "text": "cierran",
+   "startMs": 13188,
+   "endMs": 13517,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 13528,
+   "endMs": 13594,
+   "key": false
+  },
+  {
+   "text": "cuenta",
+   "startMs": 13605,
+   "endMs": 13977,
+   "key": false
+  },
+  {
+   "text": "tus",
+   "startMs": 14230,
+   "endMs": 14394,
+   "key": false
+  },
+  {
+   "text": "clientes",
+   "startMs": 14405,
+   "endMs": 14800,
+   "key": false
+  },
+  {
+   "text": "se",
+   "startMs": 14811,
+   "endMs": 14909,
+   "key": false
+  },
+  {
+   "text": "quedan",
+   "startMs": 14920,
+   "endMs": 15227,
+   "key": false
+  },
+  {
+   "text": "del",
+   "startMs": 15238,
+   "endMs": 15392,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 15403,
+   "endMs": 15611,
+   "key": false
+  },
+  {
+   "text": "lado",
+   "startMs": 15622,
+   "endMs": 15852,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 15863,
+   "endMs": 15951,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 15962,
+   "endMs": 16050,
+   "key": false
+  },
+  {
+   "text": "reja",
+   "startMs": 16061,
+   "endMs": 16433,
+   "key": false
+  },
+  {
+   "text": "Tu",
+   "startMs": 17023,
+   "endMs": 17133,
+   "key": false
+  },
+  {
+   "text": "web",
+   "startMs": 17144,
+   "endMs": 17352,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 17363,
+   "endMs": 17484,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 17495,
+   "endMs": 17572,
+   "key": false
+  },
+  {
+   "text": "local",
+   "startMs": 17583,
+   "endMs": 17868,
+   "key": false
+  },
+  {
+   "text": "propio",
+   "startMs": 17879,
+   "endMs": 18251,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 18493,
+   "endMs": 18591,
+   "key": false
+  },
+  {
+   "text": "dirección",
+   "startMs": 18602,
+   "endMs": 19107,
+   "key": false
+  },
+  {
+   "text": "tus",
+   "startMs": 19337,
+   "endMs": 19512,
+   "key": false
+  },
+  {
+   "text": "reglas",
+   "startMs": 19523,
+   "endMs": 19940,
+   "key": false
+  },
+  {
+   "text": "tus",
+   "startMs": 20148,
+   "endMs": 20313,
+   "key": false
+  },
+  {
+   "text": "clientes",
+   "startMs": 20324,
+   "endMs": 20916,
+   "key": false
+  },
+  {
+   "text": "Usa",
+   "startMs": 21176,
+   "endMs": 21615,
+   "key": false
+  },
+  {
+   "text": "Instagram",
+   "startMs": 21626,
+   "endMs": 22108,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 22119,
+   "endMs": 22294,
+   "key": false
+  },
+  {
+   "text": "atraer",
+   "startMs": 22305,
+   "endMs": 22788,
+   "key": false
+  },
+  {
+   "text": "Usa",
+   "startMs": 23048,
+   "endMs": 23443,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 23453,
+   "endMs": 23563,
+   "key": false
+  },
+  {
+   "text": "web",
+   "startMs": 23574,
+   "endMs": 23804,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 23815,
+   "endMs": 24002,
+   "key": false
+  },
+  {
+   "text": "quedarte",
+   "startMs": 24013,
+   "endMs": 24386,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 24396,
+   "endMs": 24550,
+   "key": false
+  },
+  {
+   "text": "ellos",
+   "startMs": 24561,
+   "endMs": 24967,
+   "key": false
+  },
+  {
+   "text": "Arrendado",
+   "startMs": 25227,
+   "endMs": 25808,
+   "key": false
+  },
+  {
+   "text": "o",
+   "startMs": 25819,
+   "endMs": 25895,
+   "key": false
+  },
+  {
+   "text": "propio",
+   "startMs": 25906,
+   "endMs": 26334,
+   "key": false
+  },
+  {
+   "text": "Te",
+   "startMs": 26594,
+   "endMs": 26693,
+   "key": false
+  },
+  {
+   "text": "leo",
+   "startMs": 26704,
+   "endMs": 26912,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 26923,
+   "endMs": 26989,
+   "key": false
+  },
+  {
+   "text": "comentarios",
+   "startMs": 27000,
+   "endMs": 27734,
+   "key": false
+  }
+ ]
+}

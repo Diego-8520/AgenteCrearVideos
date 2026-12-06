@@ -15,6 +15,8 @@ export type VisualStyle = {
   ground: string;
   /** Piso de locación (si falta, `ground`). Lo pone el ambiente. */
   floor?: string;
+  /** Utilería (decoración sin color pedido) cuando hay ambiente: contrasta con la pared, no es el acento. */
+  prop?: string;
   groundLine: string;
   /** Trazo de personajes y objetos. */
   ink: string;
@@ -348,6 +350,8 @@ export const conAmbiente = (s: VisualStyle, nombre?: string, fuerza = 0.68): Vis
     ground: m(s.ground, a.mueble, fuerza * 0.9),
     floor: m(s.ground, a.piso, fuerza * 0.85),
     palette: [s.palette[0], warm, a.frio, s.palette[3] ?? a.mueble],
+    // utilería: de la luz cálida y la fría, la más lejana en tono a la pared (contraste figura-fondo)
+    prop: distTono(warm, a.pared) >= distTono(a.frio, a.pared) ? warm : a.frio,
     glow: a.luz,
     warm,
     cold: a.frio,

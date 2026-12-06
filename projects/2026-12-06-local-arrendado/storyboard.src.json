@@ -1,0 +1,425 @@
+{
+ "meta": {
+  "title": "Local arrendado",
+  "slug": "2026-12-06-local-arrendado",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-cabezon",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "word"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "cold",
+   "strength": 0.18
+  },
+  {
+   "at": 3.2,
+   "color": "warm",
+   "strength": 0.18
+  },
+  {
+   "at": 8.6,
+   "color": "muted",
+   "strength": 0.2
+  },
+  {
+   "at": 13.4,
+   "color": "danger",
+   "strength": 0.22
+  },
+  {
+   "at": 17.6,
+   "color": "muted",
+   "strength": 0.16
+  },
+  {
+   "at": 19.2,
+   "color": "warm",
+   "strength": 0.2
+  },
+  {
+   "at": 22.6,
+   "color": "highlight",
+   "strength": 0.2
+  },
+  {
+   "at": 25.6,
+   "color": "signal",
+   "strength": 0.22
+  }
+ ],
+ "scenes": [
+  {
+   "from": "^",
+   "template": "kinetic",
+   "props": {
+    "lines": [
+     "“Tengo Instagram,",
+     "no necesito página web.”",
+     "*Error.*"
+    ],
+    "align": "center"
+   },
+   "sfx": [
+    {
+     "name": "golpe",
+     "word": "Error",
+     "volume": 0.4
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     {
+      "word": "Error"
+     }
+    ]
+   }
+  },
+  {
+   "from": "Instagram es un local",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "salon-belleza",
+    "ambiente": "rosa"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.75,
+     "color": "ok",
+     "accessory": "hair-long",
+     "outfit": "vest",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "proud",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "dueño",
+       "pose": "shrug",
+       "face": "worried",
+       "facing": "left"
+      }
+     ]
+    },
+    {
+     "id": "clienta",
+     "x": 1.25,
+     "color": "warn",
+     "accessory": "bow",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "happy",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "lleno",
+     "type": "conjunto",
+     "subject": "clienta",
+     "change": "barrido"
+    },
+    {
+     "word": "dueño",
+     "type": "entero",
+     "subject": "tu",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "arrendado",
+     "text": "local arrendado",
+     "role": "contexto",
+     "x": 0.3,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "from": "Él decide",
+   "template": "character",
+   "transitionIn": "wipe",
+   "set": {
+    "preset": "hogar",
+    "ambiente": "tecno"
+   },
+   "characters": [
+    {
+     "id": "dueno",
+     "x": 0.6,
+     "color": "warm",
+     "accessory": "tie",
+     "outfit": "coat",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "arms-crossed",
+       "face": "smirk",
+       "facing": "left"
+      },
+      {
+       "word": "cambia",
+       "pose": "point",
+       "face": "smirk",
+       "facing": "right"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "fotos",
+     "type": "entero",
+     "subject": "dueno",
+     "change": "zoom",
+     "angle": "contrapicado"
+    },
+    {
+     "word": "cambia",
+     "type": "medio",
+     "subject": "dueno",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "martes",
+     "text": "Reglas nuevas · martes",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "from": "Y si un día",
+   "template": "character",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "fachada-tienda-ropa",
+    "items": [
+     {
+      "id": "reja",
+      "item": "reja",
+      "x": 1.0,
+      "y": 0.82,
+      "scale": 1.3,
+      "fx": "close",
+      "word": "cierran"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.35,
+     "color": "cold",
+     "accessory": "hair-long",
+     "outfit": "vest",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "word": "cierran",
+       "pose": "surprised",
+       "face": "surprised",
+       "facing": "right"
+      },
+      {
+       "word": "reja",
+       "pose": "sad",
+       "face": "sad",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "clientes",
+     "type": "entero",
+     "subject": "tu",
+     "change": "zoom",
+     "angle": "picado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "cuenta",
+     "text": "Cuenta cerrada",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "reja",
+     "word": "cierran",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "from": "Tu web es el local propio",
+   "template": "kinetic",
+   "transitionIn": "fade",
+   "props": {
+    "lines": [
+     "Tu web es",
+     "el local *propio*."
+    ],
+    "align": "left"
+   }
+  },
+  {
+   "from": "tu dirección",
+   "template": "character",
+   "transitionIn": "iris",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "dia"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.75,
+     "color": "cold",
+     "accessory": "hair-long",
+     "outfit": "vest",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "wave",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "clientes",
+       "pose": "celebrate",
+       "face": "happy",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "clientes",
+     "type": "entero",
+     "subject": "tu",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "dirección",
+     "text": "tudominio.com",
+     "role": "contexto",
+     "x": 0.3,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "from": "Usa Instagram",
+   "template": "versus",
+   "transitionIn": "whip",
+   "props": {
+    "left": {
+     "title": "Instagram",
+     "icon": "megaphone",
+     "items": [
+      "atrae"
+     ]
+    },
+    "right": {
+     "title": "Tu web",
+     "icon": "store",
+     "items": [
+      "retiene"
+     ]
+    },
+    "captions": false
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     {
+      "word": "quedarte"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "quedarte",
+     "text": "y se quedan",
+     "role": "transicion",
+     "x": 0.5,
+     "y": 0.85
+    }
+   ]
+  },
+  {
+   "from": "Arrendado o propio",
+   "template": "cta",
+   "transitionIn": "iris",
+   "props": {
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "comentarios",
+     "text": "¿Arrendado o propio?",
+     "role": "llamada",
+     "x": 0.5,
+     "y": 0.8
+    }
+   ]
+  }
+ ],
+ "signature": {
+  "at": 26.5,
+  "kind": "firma"
+ }
+}

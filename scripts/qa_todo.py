@@ -41,7 +41,7 @@ def main() -> None:
     brand = ["--brand", a.brand] if a.brand else []
 
     partes = []
-    code, out = run(["scripts/lint_storyboard.py", rel])
+    code, out = run(["scripts/lint_storyboard.py", rel, *brand])
     partes.append(("Storyboard (lint)", out))
     code, out = run(["scripts/qa_frames.py", str(video), "--storyboard", str(proj / "storyboard.json")])
     partes.append(("Técnico (qa_frames)", out[-1500:]))

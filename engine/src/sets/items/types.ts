@@ -20,4 +20,7 @@ export type ItemDef = {
 /** Atajos de trazo y relleno comunes a todas las piezas (solo tokens del estilo). */
 export const pen = (s: VisualStyle, k = 1) => ({ stroke: s.groundLine, strokeWidth: s.lineWidth * 0.7 * k, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
 export const inkPen = (s: VisualStyle, k = 1) => ({ stroke: s.ink, strokeWidth: s.lineWidth * 0.7 * k, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
-export const accent = (s: VisualStyle, c?: string) => c ?? s.palette[0];
+/** Color de una pieza: el pedido, o el de utilería del ambiente; el acento de marca solo sin ambiente (knowledge/color.md §0). */
+export const accent = (s: VisualStyle, c?: string) => c ?? s.prop ?? s.palette[0];
+/** Señalización (letreros, avisos, pines): siempre el acento de marca, es un ancla. */
+export const signal = (s: VisualStyle, c?: string) => c ?? s.palette[0];
