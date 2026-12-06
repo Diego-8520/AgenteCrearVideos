@@ -18,7 +18,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 - `agents/` equipo de especialistas: investigador, guionista, director-arte, disenador-sonido, editor-montaje, animador-personajes, motion-designer, revisor-qa, estratega-publicacion. Cada uno con bitácora viva en `knowledge/equipo/<rol>.md` (la lee antes y la actualiza después de cada trabajo).
 - `commands/` `/video-nuevo`, `/analizar-referencia`, `/actualizar-equipo`.
 - `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Estilos: `engine/src/styles.ts`. Personaje: `engine/src/characters/Stick.tsx`.
-- `scripts/` tts.py, musica.py, transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py.
+- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py.
 - `brands/` brand packs (`brand.schema.json`).
 - `knowledge/` reglas medidas y fórmulas; `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
