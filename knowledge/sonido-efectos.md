@@ -28,3 +28,6 @@ En `storyboard.src.json`, por escena: `"sfx": [{"name": "vibracion", "word": "vi
 - Cada acción que la voz nombra y que suena en la vida real (vibra, llama, escribe, entra, corta) lleva su sonido, en la palabra exacta.
 - El momento más bajo va casi en silencio (solo el golpe del sello): el contraste hace que se sienta.
 - Si suena recargado, primero quitar `pop` (los automáticos), no los sonidos de la historia.
+
+## Ganancia global
+Diego (2026-12-06, v2 → v3): "súbele el volumen a los efectos". `anclar.py` multiplica todos los volúmenes por `sfxGain` (por defecto 2,0 ≈ +6 dB, tope 1,0). Los volúmenes de la tabla son los escritos *antes* de la ganancia. El limitador de `build_project.py` evita la saturación (v3: −14,0 LUFS, pico −1,3 dBFS).

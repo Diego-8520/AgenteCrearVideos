@@ -37,3 +37,4 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## 2026-12-06 — Feedback Diego sobre la barbería: "la música casi ni se escucha" y "no hay sonidos que acompañen las escenas"
 - `duckTo` por defecto 0,06 → 0,2 (la cama pasó de ≈ −45 dB a ≈ −35 dB en las pausas). No volver a 0,06.
 - Nueva biblioteca procedural `scripts/sfx.py` (14 efectos) y reglas en `knowledge/sonido-efectos.md`. Todo sonido que la voz nombra (vibra, llama, escribe, puerta) se ancla a su palabra; whoosh/pop/golpe/burbuja los pone `anclar.py` solo.
+- v3: Diego pidió los efectos más fuertes → `sfxGain` 2,0 por defecto en `anclar.py` (+6 dB). Con voz a −14 LUFS, los efectos de historia (vibración, llamada, puerta) deben quedar solo 3–6 dB por debajo de la voz, no 10+.

@@ -49,6 +49,7 @@ def main() -> None:
     starts = [0.0 if i == 0 and k == 0 else round(max(0, words[i]["startMs"] / 1000 - 0.08), 2) for k, i in enumerate(idx)]
     dur = round(voz["durationSeconds"] + 0.6, 2)
     auto_sfx = src.pop("autoSfx", True)
+    sfx_gain = src.pop("sfxGain", 2.0)  # ×2 ≈ +6 dB sobre los volúmenes escritos (tope 1,0)
 
     for k, sc in enumerate(scenes):
         s0 = starts[k]
@@ -99,6 +100,8 @@ def main() -> None:
             if pr.get("mode") == "chat":
                 for m in pr.get("messages", []):
                     add("mensaje", m.get("at", 0), 0.3)
+        for s in sfx:  # ganancia global de efectos (Diego: "súbele el volumen a los efectos")
+            s["volume"] = min(1.0, round(s.get("volume", 0.6) * sfx_gain, 2))
         if sfx:
             sc["sfx"] = sorted(sfx, key=lambda s: s.get("at", 0))
         cam = sc.get("camera", {})
