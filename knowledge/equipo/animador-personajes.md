@@ -23,3 +23,8 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - Causa: la barba (`accessory: beard`) se pintaba del color de línea (negro) en forma de media luna, debajo de una boca "happy" grande y rellena de negro → se leían juntas como una sonrisa gigante.
 - Arreglo en `Toon.tsx`: barba café (#6b4a33) completa con borde superior recto, dibujada DEBAJO de la boca; boca "happy" más pequeña (±12 px) con lengua rosada. Cambia a todos los personajes con cara "happy".
 - Regla: nada del color de línea que rodee la boca; revisar de cerca (recorte 360 px) cualquier cara nueva antes del render final.
+
+## 2026-12-06 — Feedback Diego: "no hay ninguna silla, pero los protagonistas se sientan"
+- Las poses `sit` y `type` doblan las piernas en el aire. Ahora `Toon.tsx` dibuja sola una silla (asiento a la altura de la cadera, respaldo detrás) si cualquier pose de la escena es sentada; está toda la escena en la x/orientación de la primera pose sentada. `"chair": false` en el personaje la quita (si el escenario ya trae asiento).
+- La silla usa `palette[1]` con línea oscura: sobre el piso oscuro de la marca, el color `ground` no se leía.
+- Regla: todo lo que el cuerpo "toca" (silla, mesa, mostrador) tiene que verse; revisar fotogramas de poses sentadas antes del render final.

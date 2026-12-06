@@ -165,9 +165,20 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const py = spec.y * height;
   const scale = (size / 300) * spec.scale;
 
+  // silla: si el personaje se sienta en algún momento de la escena (sit/type), la silla está
+  // ahí toda la escena, en la x y orientación de la primera pose sentada (no aparece por arte de magia)
+  const seatIdx = spec.chair === false ? -1 : poses.findIndex((p) => SEATED.has(p.pose));
+  const chair = seatIdx >= 0 && (
+    <g transform={`translate(${prevX(poses, seatIdx + 1, spec.x) * width} ${py}) scale(${scale * (poses[seatIdx].facing === "left" ? -1 : 1)} ${scale})`}>
+      <Chair line={line} lw={lw} fill={style.ground} accent={style.palette[1] ?? style.ground} front={poses[seatIdx].facing === "front"} />
+    </g>
+  );
+
   return (
+    <g>
+    {chair}
     <g transform={`translate(${px} ${py}) scale(${scale * facing} ${scale})`}>
-      <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#000" opacity={0.25} />
+      {seatIdx < 0 && <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#000" opacity={0.25} />}
       {/* brazo y pierna traseros */}
       <Limb d={legB.d} w={20} color={pants} />
       <Shoe p={legB.end} />
@@ -187,6 +198,31 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
         <Limb d={armF.d} w={17} color={cloth} />
         <Hand p={armF.end} />
       </g>
+    </g>
+    </g>
+  );
+};
+
+const SEATED = new Set(["sit", "type"]);
+
+/** Silla simple (asiento a la altura de la cadera de las poses sentadas: crouch 0,48 → cadera en y ≈ −76). */
+const Chair: React.FC<{ line: string; lw: number; fill: string; accent: string; front: boolean }> = ({ line, lw, fill, accent, front }) => {
+  const seatY = -66;
+  const st = { stroke: line, strokeWidth: lw, strokeLinejoin: "round" as const };
+  return front ? (
+    <g>
+      <ellipse cx={0} cy={4} rx={70} ry={12} fill="#000" opacity={0.25} />
+      <rect x={-46} y={seatY - 120} width={92} height={110} rx={18} fill={accent} {...st} />
+      <path d={`M-40,${seatY + 10} L-44,0 M40,${seatY + 10} L44,0`} {...st} strokeWidth={lw * 1.6} strokeLinecap="round" />
+      <rect x={-56} y={seatY} width={112} height={20} rx={9} fill={accent} {...st} />
+    </g>
+  ) : (
+    <g>
+      <ellipse cx={4} cy={4} rx={70} ry={12} fill="#000" opacity={0.25} />
+      <path d={`M-52,${seatY + 14} L-58,0 M38,${seatY + 14} L44,0`} {...st} strokeWidth={lw * 1.8} strokeLinecap="round" />
+      <path d={`M-52,${seatY + 14} L-58,0 M38,${seatY + 14} L44,0`} stroke={accent} strokeWidth={lw * 0.7} strokeLinecap="round" />
+      <rect x={-76} y={seatY - 128} width={24} height={142} rx={10} fill={accent} {...st} />
+      <rect x={-76} y={seatY} width={130} height={20} rx={9} fill={accent} {...st} />
     </g>
   );
 };

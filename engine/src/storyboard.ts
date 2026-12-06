@@ -64,6 +64,8 @@ export const CharacterSchema = z.object({
   /** Bocadillo opcional. */
   say: z.object({ text: z.string(), at: z.number().default(0), until: z.number().optional() }).optional(),
   label: z.string().optional(),
+  /** Silla automática si alguna pose es sit/type (false para quitarla, p. ej. si el escenario ya trae asiento). */
+  chair: z.boolean().optional(),
 });
 
 export const SceneSchema = z.object({
@@ -83,9 +85,21 @@ export const SceneSchema = z.object({
   sfx: z.array(SfxSchema).optional(),
   /** Texto en pantalla extra (además de subtítulos). */
   overlay: z.object({ text: z.string(), position: z.enum(["top", "center", "bottom"]).default("top") }).optional(),
+  /** Variante visual solo para esta escena (p. ej. "marca-ui" para una explicación dentro de un narrativo). */
+  style: z.string().optional(),
+});
+
+/** Tinte global por acto (color script): desde `at` (s) la imagen toma `color` (hex o token de marca: signal, muted…). */
+export const GradeSchema = z.object({
+  at: z.number(),
+  color: z.string(),
+  strength: z.number().default(0.25),
+  blend: z.enum(["soft-light", "multiply", "screen", "color", "overlay"]).default("soft-light"),
 });
 
 export const StoryboardSchema = z.object({
+  /** Color script del director de arte (ver look.md del proyecto). */
+  grade: z.array(GradeSchema).optional(),
   meta: z.object({
     title: z.string(),
     slug: z.string(),
