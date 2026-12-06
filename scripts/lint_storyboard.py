@@ -36,7 +36,17 @@ def _presets() -> set[str]:
     return set(re.findall(r'^\s*"([a-z0-9-]+)":\s*(?:\{|fachada\()', txt, re.M))
 
 
-ITEMS, PRESETS = _items(), _presets()
+def _preset_items() -> dict[str, set[str]]:
+    """{receta: nombres de piezas de la receta} leído de presets.ts (una receta por línea)."""
+    out: dict[str, set[str]] = {}
+    for m in re.finditer(r'^\s*"([a-z0-9-]+)":\s*((?:\{|fachada\().*)$', (SETS / "presets.ts").read_text(encoding="utf-8"), re.M):
+        out[m.group(1)] = set(re.findall(r'i\("([a-z0-9-]+)"', m.group(2)))
+        if m.group(2).startswith("fachada("):
+            out[m.group(1)] |= {"letrero", "ventana", "puerta"}
+    return out
+
+
+ITEMS, PRESETS, PRESET_ITEMS = _items(), _presets(), _preset_items()
 
 
 def shots_de(s: dict) -> list[dict]:
@@ -61,7 +71,9 @@ def revisar_planos(sc: list[dict], prev: dict | None, err: list, warn: list, ok:
         for it in piezas:
             if it.get("item") and it["item"] not in ITEMS:
                 err.append(f"{s['id']}: pieza desconocida '{it['item']}'")
-        validos = {c["id"] for c in s.get("characters") or []} | {it["id"] for it in piezas if it.get("id")} | ITEMS
+        quitar = set(st.get("remove") or [])
+        de_receta = PRESET_ITEMS.get(receta(s) or "", set()) - quitar
+        validos = {c["id"] for c in s.get("characters") or []} | {it["id"] for it in piezas if it.get("id")} | {it["item"] for it in piezas if it.get("item")} | de_receta
         ks = shots_de(s)
         for k in ks:
             if k.get("subject") and k["subject"] not in validos:

@@ -32,3 +32,13 @@ test("lado izquierdo desplaza el sujeto", () => {
   const t = frameShot({ type: "medio", side: "izq" }, andres, view);
   assert.ok((andres.x + andres.w / 2) * t.scale + t.x < view.W / 2);
 });
+test("plano entero con sujeto bajo no pisa subtítulos", () => {
+  const bajo = { x: 1000, y: 1920 * 0.95 - 560, w: 300, h: 560 };
+  const t = frameShot({ type: "entero" }, bajo, view);
+  assert.ok((bajo.y + bajo.h) * t.scale + t.y <= view.safeBottom + 1, `pies en ${(bajo.y + bajo.h) * t.scale + t.y}`);
+});
+test("general horizontal llega al borde inferior", () => {
+  const v = { ...view, W: 1920, H: 1080, locW: 3840 };
+  const g = frameShot({ type: "general" }, null, v);
+  assert.ok(g.y + v.H * 2 * g.scale >= v.H); // el piso se dibuja hasta 2H
+});

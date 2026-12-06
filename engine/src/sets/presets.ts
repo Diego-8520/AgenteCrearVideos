@@ -13,7 +13,8 @@ export type SetSpec = {
   kind?: string; preset?: string; wall?: WallKind; floor?: FloorKind; width?: number;
   items?: PlacedItem[]; remove?: string[]; tint?: string; dim?: number;
 };
-export type ResolvedSet = { preset: string; wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor: boolean; horizon: number; conceptual: boolean };
+/** `frameOffset`: storyboards legados (`kind: "shop"`) escriben x de personajes en 0..1 del cuadro; se suma para centrarlos en la locación. */
+export type ResolvedSet = { preset: string; wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor: boolean; horizon: number; conceptual: boolean; frameOffset: number };
 
 const i = (item: string, x: number, extra: Omit<PlacedItem, "item" | "x"> = {}): PlacedItem => ({ item, x, ...extra });
 
@@ -61,14 +62,16 @@ export function resolveSet(set: SetSpec): ResolvedSet | null {
   if (!p) return null;
   const quitar = new Set(set.remove ?? []);
   const items = [...p.items.filter((it) => !quitar.has(it.item) && !(it.id && quitar.has(it.id))), ...(set.items ?? [])];
+  const width = Math.min(3, Math.max(1, set.width ?? p.width));
   return {
     preset: name,
     wall: set.wall ?? p.wall,
     floor: set.floor ?? p.floor,
-    width: Math.min(3, Math.max(1, set.width ?? p.width)),
+    width,
     items,
     outdoor: !!p.outdoor,
     horizon: p.horizon ?? 0.62,
     conceptual: CONCEPTUAL.has(name),
+    frameOffset: set.preset ? 0 : (width - 1) / 2,
   };
 }

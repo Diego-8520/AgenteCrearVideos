@@ -63,6 +63,17 @@ def test_sujeto_pieza_valido():
     assert not niveles(revisar(sb(s)), "sujeto inexistente")
 
 
+
+def test_sujeto_pieza_ajena_a_la_receta():
+    s = [esc(0, 0, 3, set={"preset": "barberia"}, shots=[{"at": 0, "type": "general"}, {"at": 1, "type": "detalle", "subject": "router"}])]
+    assert "ERROR" in niveles(revisar(sb(s)), "sujeto inexistente")
+
+
+def test_sujeto_quitado_con_remove():
+    s = [esc(0, 0, 3, set={"preset": "barberia", "remove": ["espejo"]}, shots=[{"at": 0, "type": "general"}, {"at": 1, "type": "detalle", "subject": "espejo"}])]
+    assert "ERROR" in niveles(revisar(sb(s)), "sujeto inexistente")
+
+
 if __name__ == "__main__":
     fallas = 0
     for nombre, fn in list(globals().items()):

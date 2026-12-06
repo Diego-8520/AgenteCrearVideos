@@ -20,3 +20,7 @@ test("recetas pedidas", () => {
 });
 test("preset desconocido → null", () => assert.equal(resolveSet({ preset: "xyz" }), null));
 test("ancho acotado 1..3", () => { assert.equal(resolveSet({ preset: "barberia", width: 9 })!.width, 3); assert.equal(resolveSet({ preset: "barberia", width: 0.2 })!.width, 1); });
+test("alias legado conserva x relativa al cuadro", () => {
+  assert.equal(resolveSet({ kind: "shop" })!.frameOffset, 0.5);
+  assert.equal(resolveSet({ preset: "barberia" })!.frameOffset, 0);
+});

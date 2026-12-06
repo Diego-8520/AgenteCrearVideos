@@ -64,6 +64,11 @@ export function frameShot(shot: Shot, subject: Box | null, v: View): Framing {
   let y = targetY - ay * scale + horizonShift * 0.5;
   // sin bordes vacíos: la locación cubre el cuadro en x (y en y cuando es más alta que el cuadro)
   x = Math.min(0, Math.max(W - locW * scale, x));
-  if (H * scale >= H) y = Math.min(0, Math.max(H - H * scale, y));
+  // planos de cuerpo: los pies no bajan a la franja de subtítulos (el piso se dibuja hasta 2H, no hay vacío abajo)
+  if (type === "entero" || type === "americano" || type === "conjunto") {
+    const pies = (subject.y + subject.h) * scale + y;
+    if (pies > v.safeBottom) y -= pies - v.safeBottom;
+  }
+  if (H * scale >= H) y = Math.min(0, y);
   return { scale, x, y, horizonShift };
 }

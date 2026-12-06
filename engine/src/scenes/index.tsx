@@ -93,7 +93,9 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
   const { width, height, fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const f = useFormat();
-  const chars = scene.characters ?? [];
+  // storyboards legados con kind "shop": x de personajes relativa al cuadro → centrar en la locación
+  const off = resolveSet(scene.set ?? { kind: "ground" })?.frameOffset ?? 0;
+  const chars = (scene.characters ?? []).map((c) => (off ? { ...c, x: c.x + off, poses: c.poses.map((p) => (p.toX !== undefined ? { ...p, toX: p.toX + off } : p)) } : c));
   const size = (f.name === "landscape" ? height * 0.42 : height * 0.26) * (P(scene).charScale ?? 1);
   const t = frame / fps;
   // cajas de personajes en px de locación (para encuadrar planos)

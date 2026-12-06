@@ -74,7 +74,7 @@ export const Location: React.FC<{
               <Wall kind={spec.wall} style={s} W={locW} horizon={horizon + H} H={spec.conceptual ? 2 * H : horizon + H} top={-H} />
             )}
           </g>
-          <Floor kind={spec.floor} style={s} W={locW} H={H} horizon={horizon} />
+          <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
           {draw("fondo")}
         </g>
       )}
