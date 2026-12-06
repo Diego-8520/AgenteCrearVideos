@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { frameShot } from "../src/framing.ts";
+import { frameShot, protegerSubtitulos } from "../src/framing.ts";
 
 const view = { W: 1080, H: 1920, locW: 2160, safeBottom: 1500, safeTop: 250 };
 const andres = { x: 1200, y: 1000, w: 300, h: 540 };
@@ -45,4 +45,20 @@ test("general horizontal llega al borde inferior", () => {
 test("caja de tamaño cero no da NaN", () => {
   const t = frameShot({ type: "medio" }, { x: 500, y: 900, w: 0, h: 0 }, view);
   for (const v of [t.scale, t.x, t.y]) assert.ok(Number.isFinite(v), String(v));
+});
+
+// directiva 2026-12-06: subtítulos debajo del torso (banda baja, 0,71 H)
+const conBanda = { ...view, capTop: 1362 };
+for (const type of ["medio", "americano", "entero", "primer-plano", "sobre-hombro"] as const) {
+  test(`${type}: cara y torso quedan por encima de los subtítulos`, () => {
+    const p = type === "primer-plano" ? 0.45 : 0.75;
+    const t = protegerSubtitulos(frameShot({ type }, andres, conBanda), type, andres, conBanda);
+    assert.ok((andres.y + andres.h * p) * t.scale + t.y <= conBanda.capTop, `torso en ${((andres.y + andres.h * p) * t.scale + t.y).toFixed(0)}`);
+    assert.ok(andres.y * t.scale + t.y >= conBanda.safeTop * 0.6 - 1, "la cabeza no se sale por arriba");
+    assert.ok(t.x <= 0 && t.x + view.locW * t.scale >= view.W, "sin bordes vacíos");
+  });
+}
+test("sin banda de subtítulos no cambia el encuadre", () => {
+  const f = frameShot({ type: "medio" }, andres, view);
+  assert.deepEqual(protegerSubtitulos(f, "medio", andres, view), f);
 });

@@ -1,5 +1,7 @@
 # Estilos visuales — catálogo medido
 
+> **Directiva 2026-12-06: dos estilos según el guion.** *Storytelling* (cel-shading: contorno fino oscuro, sombras proyectadas, luz cálida + sombra fría, perspectiva atmosférica, pared limpia tras el personaje) para escenas narrativas; *explicativo/comparativo* (tarjetas claras con texto oscuro y acentos suaves sobre fondo profundo) para datos y comparaciones. Ver `directiva-2026-12.md`.
+
 Fuente: 52 fichas en `referencias/` (14 TikTok únicos + 37 Instagram) y sus resúmenes `_resumen-*.md`. Números = medianas de cada familia. "Cámara %" = cuadros con zoom/paneo global.
 
 ## Familias encontradas

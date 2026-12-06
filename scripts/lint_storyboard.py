@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lint_color import marca_de, revisar_color  # noqa: E402  (contraste y color: knowledge/color.md)
-from lint_guion import revisar_guion  # noqa: E402  (pre-render del guion: knowledge/hooks.md)
+from lint_guion import acciones, revisar_guion  # noqa: E402  (pre-render del guion: knowledge/hooks.md)
 
 ROOT = Path(__file__).resolve().parent.parent
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
@@ -212,6 +212,76 @@ def protagonista(sb: dict) -> tuple | None:
     return c.most_common(1)[0][0] if c else None
 
 
+TEXTO_ESTATICO = {"hook", "kinetic", "title-card", "quote", "stat", "icon"}
+ANIMADAS = {"character", "objects", "phone", "diagram", "versus", "chart", "list", "code", "image"}
+SIGUEME = re.compile(r"s[ií]gue(me|nos)|suscr[ií]be|seguir\b|follow", re.I)
+MARCA_AGUA = re.compile(r"tiktok|capcut|instagram|youtube|reels", re.I)
+
+
+def texto_gancho(s: dict) -> str | None:
+    p = s.get("props") or {}
+    t = (s.get("overlay") or {}).get("text") or p.get("text") or p.get("title")
+    return t.replace("*", "") if isinstance(t, str) else None
+
+
+def revisar_directiva(sb: dict, err: list, warn: list, ok: list) -> None:
+    """Reglas PASS/FAIL pre-render de la directiva 2026-12-06 (apertura, cierre, negros, color, marcas de agua)."""
+    sc = sb.get("scenes", [])
+    if not sc:
+        return
+    # hook_frame_check (pre): el frame 1 es el gancho textual sobre una escena animada, nunca texto sobre fondo plano
+    s0 = sc[0]
+    txt = texto_gancho(s0)
+    if s0.get("template") in TEXTO_ESTATICO and not s0.get("set"):
+        err.append(f"hook_frame_check: {s0['id']} abre con '{s0['template']}' (texto sobre fondo plano); usa una escena animada (character/objects/phone…) con overlay del gancho")
+    if not txt:
+        err.append(f"hook_frame_check: {s0['id']} sin texto de gancho en el frame 1 (overlay.text de 3-7 palabras)")
+    else:
+        nw = len(txt.split())
+        if nw > 8:
+            err.append(f"hook_frame_check: texto de gancho de {nw} palabras (máximo 8; ideal 3-7)")
+        elif nw < 3:
+            warn.append(f"{s0['id']}: texto de gancho de {nw} palabras (ideal 3-7)")
+        else:
+            ok.append(f"hook_frame_check: gancho de {nw} palabras en el frame 1")
+    # el texto del gancho (overlay arriba, ~0,18-0,26 H) no comparte franja con chips o sellos
+    for s in sc:
+        if (s.get("overlay") or {}).get("position", "top") == "top" and s.get("overlay"):
+            for pu in s.get("popups") or []:
+                if isinstance(pu.get("y"), (int, float)) and pu["y"] < 0.3:
+                    warn.append(f"{s['id']}: popup en y={pu['y']} choca con el texto del gancho arriba; bájalo (y ≥ 0,3)")
+    # luminance_check (pre): sin escenas oscurecidas hasta casi negro
+    for s in sc:
+        dim = (s.get("set") or {}).get("dim") or 0
+        if dim >= 0.6:
+            err.append(f"luminance_check: {s['id']} con set.dim {dim} (casi negro); máximo 0,5")
+    # cta_single_action_check (pre): el bloque final pide una sola acción, sin "sígueme" ni botón de seguir
+    last = sc[-1]
+    if last.get("template") == "cta":
+        p = last.get("props") or {}
+        texto = " ".join(str(p.get(k, "")) for k in ("text", "sub", "label", "keyword"))
+        if p.get("button") or SIGUEME.search(texto):
+            err.append(f"cta_single_action_check: {last['id']} pide seguir o trae botón de seguir; deja una sola acción concreta")
+        n = len(acciones(texto)) + (1 if p.get("keyword") and not acciones(texto) else 0)
+        if n > 1:
+            err.append(f"cta_single_action_check: {last['id']} con {n} acciones; deja una")
+        else:
+            ok.append("cta_single_action_check: una sola acción en el cierre")
+    # color_monochrome_check (pre): ningún tinte uniforme sobre la escena narrativa
+    for s in sc:
+        if s.get("template") in ("character", "objects") and (s.get("set") or {}).get("tint"):
+            err.append(f"color_monochrome_check: {s['id']} usa set.tint (baño de un solo color); cada material lleva su color local")
+    # subtítulos: la posición la fija el motor (bajo el torso); avisar si el storyboard pide otra
+    pos = (sb.get("captions") or {}).get("position")
+    if pos and pos != "lower":
+        warn.append(f"captions.position '{pos}' se ignora: el motor pone los subtítulos debajo del torso (lower)")
+    # canvas_check (pre): sin logos ni marcas de agua de plataformas en los recursos
+    for s in sc:
+        for k, v in (s.get("props") or {}).items():
+            if k in ("src", "image", "url", "logo") and isinstance(v, str) and MARCA_AGUA.search(v):
+                err.append(f"canvas_check: {s['id']}.{k} parece un recurso con marca de plataforma ({v})")
+
+
 def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand: str | None = None) -> list[tuple[str, str]]:
     """Devuelve [(nivel, mensaje)] con nivel ERROR | AVISO | ok."""
     sc = sb.get("scenes", [])
@@ -266,12 +336,7 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
     marca = marca_de(proj, brand)
     revisar_color(sb, marca, err, warn, ok)
 
-    # gancho textual: 3-8 palabras en la primera escena con texto (knowledge/hooks.md, capa textual)
-    primera = next((s for s in sc if isinstance((s.get("props") or {}).get("text") or (s.get("props") or {}).get("title"), str)), None)
-    if primera:
-        txt = (primera["props"].get("text") or primera["props"]["title"]).replace("*", "")
-        nw = len(txt.split())
-        (warn if not 3 <= nw <= 8 else ok).append(f"{primera['id']}: texto de gancho de {nw} palabras (objetivo 3-8, ideal < 7)")
+    revisar_directiva(sb, err, warn, ok)
     g = proj / "guion.txt" if proj else None
     if g and g.exists():
         ge, gw, go = revisar_guion(g.read_text(encoding="utf-8"), (marca.get("voice") or {}).get("address", "tuteo"))
@@ -302,7 +367,7 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
         if words:
             dur = (words[-1].get("endMs", 0) - words[0].get("startMs", 0)) / 1000
             wps = len(words) / dur if dur else 0
-            (warn if not 2.8 <= wps <= 3.8 else ok).append(f"voz {wps:.2f} palabras/s (objetivo 3-3,4)")
+            (warn if not 3.4 <= wps <= 4.4 else ok).append(f"voz {wps:.2f} palabras/s (objetivo ~4; sube voice.tts.rate si va lenta)")
 
     return [("ERROR", m) for m in err] + [("AVISO", m) for m in warn] + [("ok", m) for m in ok]
 

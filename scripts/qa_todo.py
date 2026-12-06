@@ -48,6 +48,13 @@ def main() -> None:
     if code != 0:
         print(out[-1500:])
         sys.exit("qa_frames falló: revisa el render antes de seguir.")
+    # puertas PASS/FAIL (directiva 2026-12-06): si alguna falla, el video queda bloqueado
+    qaj = video.parent / "qa" / "qa.json"
+    gates = json.loads(qaj.read_text(encoding="utf-8")).get("gates", {}) if qaj.exists() else {}
+    bloqueado = [k for k, v in gates.items() if v["estado"] == "FAIL"]
+    tabla = [f"{v['estado']:<5} {k}: {v['detalle']}" for k, v in gates.items()]
+    tabla.append("→ BLOQUEADO: " + ", ".join(bloqueado) if bloqueado else "→ PASA")
+    partes.insert(0, ("Puertas PASS/FAIL", "\n".join(tabla)))
     if not a.sin_gemini:
         vid = ["--video", video.relative_to(proj).as_posix()]
         with ThreadPoolExecutor(2) as ex:
@@ -68,10 +75,12 @@ def main() -> None:
     resumen = []
     for titulo, texto in partes:
         lineas = [ln for ln in texto.splitlines() if ln.strip()]
-        clave = [ln for ln in lineas if ln.startswith(("ERROR", "AVISO", "→", "Gemini", "Juez", "  [", "  más bajo", "  ✎"))] or lineas[-3:]
+        clave = [ln for ln in lineas if ln.startswith(("FAIL", "ERROR", "AVISO", "→", "Gemini", "Juez", "  [", "  más bajo", "  ✎"))] or lineas[-3:]
         resumen.append(f"■ {titulo}\n" + "\n".join(clave[:12]))
     print("\n".join(resumen))
     print(f"\nInforme completo: {(qa / 'informe.md').relative_to(ROOT).as_posix()}")
+    if bloqueado:
+        sys.exit(f"BLOQUEADO por {', '.join(bloqueado)}: corrige y vuelve a correr qa_todo antes de entregar.")
 
 
 if __name__ == "__main__":

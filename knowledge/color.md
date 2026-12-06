@@ -1,5 +1,7 @@
 # Guía de color y contraste
 
+> **Directiva 2026-12-06:** prohibido el baño de un solo color. Los ambientes ya no tiñen la pared: pared neutra o crema con temperatura, madera, piso real, metal acero, cielo; la utilería rota colores locales (`utileria`). La temperatura del lugar la ponen la luz cálida y la sombra fría, no la pintura. Validación: `color_monochrome_check` (`directiva-2026-12.md`).
+
 Regla de todo el equipo (Diego, 2026-12-06): los colores deben usarse con intención y crear contraste en tres niveles a la vez: **cada elemento**, **cada cuadro** y **el video completo**. Va de la mano con `knowledge/marca-firma.md` (dónde vive la marca). `scripts/lint_color.py` mide lo medible; corre solo dentro de `lint_storyboard.py` y `qa_todo.py`.
 
 ## 0. Las capas de color (quién pone cada una)

@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Directiva 2026-12-06:** "tú" en los primeros 2 s antes del ejemplo concreto; lo hipotético se dice ("Imagina…"), nunca un caso inventado como real; cierre con una sola acción y nunca "sígueme" (ERROR en `lint_guion`); ~4 palabras/s → 60 s ≈ 240 palabras.
 - **Nunca la primera idea:** proceso divergente + crítico Gemini (`skills/guion`). Diego, 2026-12-06: "siguen siendo planos… quiero más ganchos, más creatividad, diferentes formatos, que cada video se sienta diferente al anterior".
 - **F01 no es ley:** la historia de protagonista es un formato más. 3 de los 4 primeros videos la usaron y por eso se sienten iguales.
 - **Gancho con pérdida o amenaza + pregunta abierta** (confirmado en Carlos v2 y Andrés): "casi nadie lo sabe" solo da curiosidad débil.

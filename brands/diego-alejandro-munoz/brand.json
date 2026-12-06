@@ -94,7 +94,7 @@
     "textColor": "ink",
     "outline": 10,
     "background": false,
-    "position": "upper-middle",
+    "position": "lower",
     "maxWordsPerPage": 3
   },
   "voice": {

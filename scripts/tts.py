@@ -47,12 +47,29 @@ def load_brand_voice(slug: str | None) -> dict:
     return (brand.get("voice") or {}).get("tts") or {}
 
 
+MINUS = "a-záéíóúüñ"
+
+
+def limpiar_tts(t: str) -> str:
+    """Puntuación limpia para la voz (directiva 2026-12-06): nada que corte la frase por la mitad.
+
+    - "…"/"..." o "?" seguidos de minúscula están a mitad de frase: pasan a coma (y se quita el "¿").
+    - ":" y ";" pasan a coma; comillas y paréntesis se quitan.
+    Los signos al final de la frase (antes de mayúscula o del fin) se conservan.
+    """
+    t = re.sub(r"\s*(…|\.\.\.)\s+(?=[" + MINUS + "])", ", ", t)
+    t = re.sub(r"¿([^?¿]*)\?\s+(?=[" + MINUS + "])", r"\1, ", t)
+    t = re.sub(r"\s*[:;]\s*", ", ", t)
+    t = re.sub(r"[«»\"“”()\[\]]", "", t.replace("<PAUSA>", "\x00")).replace("\x00", "<PAUSA>")
+    return re.sub(r",\s*,", ",", t)
+
+
 def clean_script(text: str) -> str:
     lines = [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
     t = " ".join(lines)
     t = t.replace("[pausa]", " <PAUSA> ")
     t = re.sub(r"\*([^*]+)\*", r"\1", t)  # el énfasis *x* es solo visual
-    return re.sub(r"\s+", " ", t).strip()
+    return limpiar_tts(re.sub(r"\s+", " ", t).strip())
 
 
 KEY_MARK = "⁣"  # separador invisible: marca palabra clave para los subtítulos (engine/src/captions)
@@ -109,7 +126,8 @@ def split_sentences(text: str) -> list[tuple[str, bool]]:
     """Devuelve [(frase, pausa_larga_después)]."""
     out: list[tuple[str, bool]] = []
     for block in text.split("<PAUSA>"):
-        parts = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", block.strip()) if p.strip()]
+        # solo se corta antes de mayúscula, número o signo de apertura: nunca a mitad de frase
+        parts = [p.strip() for p in re.split(r"(?<=[.!?…])\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡])", block.strip()) if p.strip()]
         for i, p in enumerate(parts):
             out.append((p, False))
         if out:
@@ -212,7 +230,7 @@ def main() -> None:
     ap.add_argument("--rate")
     ap.add_argument("--pitch")
     ap.add_argument("--gap", type=float, default=0.12, help="silencio entre frases (s)")
-    ap.add_argument("--pause", type=float, default=0.45, help="silencio para [pausa] (s)")
+    ap.add_argument("--pause", type=float, default=0.35, help="silencio para [pausa] (s)")
     ap.add_argument("--tight", type=float, help="silencio máximo dentro de una frase, p. ej. comas (s); 0 = no recortar")
     ap.add_argument("--fx", choices=list(FX), help="cadena de audio: natural | viral")
     a = ap.parse_args()

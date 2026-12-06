@@ -25,8 +25,8 @@ SRC = ROOT / "engine" / "src"
 CALIDOS = {"calido", "atardecer", "dia", "rosa", "retro"}
 FRIOS = {"fresco", "tecno", "hogar", "taller"}
 # ambientes que el personaje no debe repetir: color recomendado del protagonista por ambiente (complementario)
-PERSONAJE_SUGERIDO = {"calido": "cold", "atardecer": "cold", "dia": "cold", "rosa": "ok", "retro": "warn",
-                      "fresco": "warm", "tecno": "warm", "hogar": "warm", "taller": "warn"}
+PERSONAJE_SUGERIDO = {"calido": "cold", "atardecer": "cold", "dia": "cold", "rosa": "cold", "retro": "cold",
+                      "hogar": "cold", "fresco": "warm", "tecno": "warm", "taller": "warm"}  # paredes neutras: el personaje lleva el color
 CONCEPTUALES = {"vacio", "plano-tecnico"}
 
 
@@ -158,8 +158,11 @@ def revisar_color(sb: dict, brand: dict, err: list, warn: list, ok: list) -> Non
     for x, y in zip(g, g[1:]):
         if x.get("color") == y.get("color"):
             warn.append(f"grade: dos actos seguidos con el mismo color '{x.get('color')}' (en {x.get('at')} y {y.get('at')} s): el color script no marca el cambio")
-    if g and max(k.get("strength", 0.3) for k in g) > 0.4:
-        warn.append("grade con fuerza > 0,4: tiñe todo el cuadro y aplana el contraste")
+    # color_monochrome_check: un grade fuerte o en modo "color" baña todos los materiales en un solo tono
+    if g and max(k.get("strength", 0.25) for k in g) > 0.4:
+        err.append("color_monochrome_check: grade con fuerza > 0,4 tiñe todo el cuadro de un solo color (máx. 0,4; ideal ≤ 0,25)")
+    if any(k.get("blend") == "color" for k in g):
+        err.append("color_monochrome_check: grade con blend 'color' reemplaza el tono de todos los materiales (usa soft-light)")
 
 
 def marca_de(proj: Path | None, slug: str | None) -> dict:

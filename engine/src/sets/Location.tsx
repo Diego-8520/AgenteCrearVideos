@@ -49,7 +49,9 @@ export const Location: React.FC<{
     spec.items.map((it, k) => {
       const b = itemBox(it, spec, W, H);
       if (!b || b.layer !== l) return null;
-      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />;
+      // color local por pieza: la utilería rota los colores propios del ambiente (no un solo tono para todo)
+      const local = it.color ?? (s.utileria?.length ? s.utileria[k % s.utileria.length] : undefined);
+      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={local} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />;
     });
   const top = H * 0.18;
   // luz de contexto (no el acento de marca): el exterior respira con cielo propio; la marca queda en el letrero
@@ -110,6 +112,10 @@ export const Location: React.FC<{
           )}
           <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
           {draw("fondo")}
+          {/* perspectiva atmosférica: lo lejano (pared y fondo) más pálido y con menos contraste; el primer plano queda nítido */}
+          {!spec.conceptual && (
+            <rect x={0} y={-H} width={locW} height={horizon + H} fill={spec.outdoor ? sky.cold : amb?.luz ?? s.glow} opacity={spec.outdoor ? 0.2 : 0.1} />
+          )}
         </g>
       )}
       {layers.includes("medio") && <g transform={`translate(${o("medio").x} ${o("medio").y})`}>{draw("medio")}</g>}

@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Un solo CTA, prohibido "sígueme"** (Diego, directiva 2026-12-06): error detectado "SÍGUEME PARA más + SEGUIR > + COMENTA". La plantilla `cta` ya no tiene botón de seguir. Texto del gancho legible en móvil, sin micro-etiquetas. Puerta `cta_single_action_check`.
 - **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
 - **Nunca hex en el storyboard** (principio de marca independiente): popups y `grade` usan tokens (`signal`, `ink`, `muted`, `highlight`…) o semánticos (`danger`, `ok`, `warn`), que la marca puede redefinir en `brand.color`. El lint lo marca como ERROR (2026-12-06: barbería y panadería traían `#ff5a4f` y `#2b3a78`).
 - **Las plantillas siguen la variante visual** (`style`): usa `style.*` en vez de `color.*` de la marca, salvo en plantillas de marca (code, cta, title-card).

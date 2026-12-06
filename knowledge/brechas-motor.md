@@ -22,3 +22,8 @@ Consolidado de las tres listas "lo que le falta al motor" (`referencias/_resumen
 | 15 | **Vestuario y utilería por personaje** (delantal, tijeras, bata) | 2026-12-06 juez | `characters/` (animador de personajes) |
 
 Fuera de alcance (3D, imágenes generadas): familias low-poly, cómic IA, clay. Se toma de ellas solo estructura (A/B, diálogo, POV) y cámara.
+
+## Directiva 2026-12-06 (pendiente)
+- **Estilo explicativo con tarjetas claras** (blanco/crema, texto oscuro, acentos menta/naranja/azul) sobre fondo profundo (azul noche o degradado de atardecer): las plantillas pintan tarjeta y texto con el mismo estilo, así que hace falta separar `card`/`cardText` de `text` en `VisualStyle` y usarlos en `Panel` y en las plantillas list/stat/versus/chart. Mientras tanto: `marca-claro` o `marca-ui`.
+- **Puerta automática de encuadre** (personaje cortado en el borde, micro-letreros ilegibles): hoy la cubre el juez visual.
+- **Retención en los últimos 2-3 s** en `registrar_metricas.py` (campo propio) para diagnosticar cierres lentos.

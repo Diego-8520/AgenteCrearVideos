@@ -34,12 +34,17 @@ def test_malo():
     assert any("saludo" in m for m in err)
     assert any("despedida" in m for m in err)
     assert any("cliché" in m for m in warn)
-    assert any("más de una acción" in m for m in warn)
+    assert any("más de una acción" in m for m in err)
+
+
+def test_sigueme_bloquea():
+    err, _, _ = revisar_guion("Tu negocio pierde clientes de noche.\nSígueme para más consejos.")
+    assert any("seguir" in m for m in err)
 
 
 def test_usted():
     _, warn, _ = revisar_guion("Su negocio pierde clientes cada noche.\nEscríbanos hoy.", "usted")
-    assert not any("primeros 5 s" in m for m in warn)
+    assert not any("primeros 2 s" in m for m in warn)
 
 
 def test_ganchos_sin_prueba():

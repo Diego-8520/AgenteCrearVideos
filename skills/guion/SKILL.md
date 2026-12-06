@@ -21,7 +21,7 @@ Nunca escribas la primera idea. Cada video debe sentirse distinto al anterior.
 8. **Gancho y lint pre-render:** el gancho pasa el gate de 3 preguntas (`hooks.md`) con sus 3 capas definidas (visual, texto 3-8 palabras, frase verbal) y `python scripts/lint_guion.py projects/X --brand <slug>` queda sin errores (saludo, despedida, clichés, "tú" en 5 s, un solo CTA).
 9. **Crítico independiente:** `python scripts/critica_guion.py projects/X` (Gemini, a ciegas). Si no aprueba (promedio < 4 o algún criterio < 3), reescribe atacando el criterio más bajo y sus reescrituras, y vuelve a correrlo. Máximo 2 rondas; si no llega, muéstralo a Diego con la nota.
 
-Estructura de retención: 1-2 bucles abiertos a mitad (`caja-creativa.md` §3) y cierre inmediato tras el pago con **un solo CTA**; sin saludos ni despedidas. Ritmo objetivo: ~3-3,4 palabras/s (medido en nuestras referencias; el paquete de viralidad dice ~4, pero manda la medición); 60 s ≈ 185 palabras. Largos: gancho ≤ 20 s, capítulos de 45-90 s con mini-gancho cada uno.
+Estructura de retención: 1-2 bucles abiertos a mitad (`caja-creativa.md` §3) y cierre inmediato tras el pago con **un solo CTA**; sin saludos ni despedidas. Ritmo objetivo: ~4 palabras/s (directiva 2026-12-06); 60 s ≈ 240 palabras. Lo hipotético se dice ("Imagina…"). Largos: gancho ≤ 20 s, capítulos de 45-90 s con mini-gancho cada uno.
 
 ## Escribir para TTS
 - Números en letras ("veinticuatro horas"), siglas como se pronuncian, sin paréntesis, emojis ni listas.
@@ -40,7 +40,7 @@ Todo dato debe ser verificable; si no puedes verificarlo, quítalo o preséntalo
 - Los 2 borradores (resumen del que perdió) y la autoevaluación.
 - Crítica de Gemini (promedio por ronda) y qué cambiaste por ella.
 - Idea obvia prohibida, lista negra, emoción elegida y el gancho en 3 capas (id de `hooks-library.json` si salió de ahí).
-- 3 ganchos alternativos (curiosidad / dolor / reto), duración estimada (palabras ÷ 3,2), fuentes de los datos e intención de cada bloque.
+- 3 ganchos alternativos (curiosidad / dolor / reto), duración estimada (palabras ÷ 4), fuentes de los datos e intención de cada bloque.
 
 Pide aprobación antes de pasar a voz. Al cerrar el video, anota en tu bitácora el criterio que el crítico marcó más bajo (sección "Puntos débiles").
 

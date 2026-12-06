@@ -11,6 +11,8 @@ Comprobaciones automáticas:
   - resolución/fps/códec/píxel (h264, yuv420p, AAC) según formato del storyboard
   - sonoridad integrada (objetivo redes: -14 LUFS ±2) y picos (true peak < -1 dBTP)
   - cuadros negros (blackdetect) y silencios largos (silencedetect > 0,7 s)
+  - puertas PASS/FAIL de la directiva (scripts/puertas.py): canvas, luminancia, silencio, gancho,
+    CTA único, color no monocromo y subtítulos; quedan en qa.json["gates"]
 Revisión visual (la hace el agente leyendo las imágenes): subtítulos dentro de zona
 segura y sin tapar personajes, sin cajas tipo diapositiva, legibilidad, sincronía.
 """
@@ -21,6 +23,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
+
+from puertas import evaluar, resumen
 
 SPECS = {"vertical": (1080, 1920), "landscape": (1920, 1080), "square": (1080, 1080), "feed": (1080, 1350)}
 
@@ -89,16 +93,22 @@ def main() -> None:
                 issues.append(f"pico {loud['true_peak_dbfs']} dBFS (> -1): riesgo de saturación")
 
     # negros y silencios
-    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", "blackdetect=d=0.15:pix_th=0.06", "-af", "silencedetect=n=-45dB:d=0.7", "-f", "null", "-"])
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", "blackdetect=d=0.1:pix_th=0.06", "-af", "silencedetect=n=-45dB:d=0.3", "-f", "null", "-"])
     blacks = [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr)]
     starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r.stderr)]
     durs = [float(x) for x in re.findall(r"silence_duration: ([\d.]+)", r.stderr)]
     # la cola final (tras la última palabra) no cuenta como silencio de ritmo
-    silences = [d for st, d in zip(starts, durs) if st + d < dur - 0.05]
+    silences = [d for st, d in zip(starts, durs) if st + d < dur - 0.05 and d > 0.7]
+    pares = list(zip(starts, durs))
     if blacks:
         issues.append(f"{len(blacks)} tramo(s) negro(s): {blacks[:5]}")
     if silences:
         issues.append(f"{len(silences)} silencio(s) > 0,7 s (máx {max(silences):.2f} s): revisar ritmo")
+
+    # puertas PASS/FAIL de la directiva (scripts/puertas.py): bloquean la entrega
+    gates = evaluar(video, sb, info, pares, blacks, Path(a.storyboard).resolve().parent if a.storyboard else None)
+    pasa, fallas = resumen(gates)
+    issues += [f"FAIL {x}" for x in fallas]
 
     # hojas visuales
     scene_times = []
@@ -124,6 +134,8 @@ def main() -> None:
         **loud,
         "black_segments": blacks,
         "silences_s": silences,
+        "gates": gates,
+        "gates_ok": pasa,
         "issues": issues,
         "ok": not issues,
     }

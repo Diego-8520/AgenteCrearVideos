@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **~4 palabras/s y cero aire muerto** (Diego, directiva 2026-12-06): `[pausa]` 0,35 s; silencio > 0,5 s dentro de la voz bloquea (`audio_silence_check`); `tts.py` limpia la puntuación que corta frases.
 - **Voz de la marca fija:** es-US-AlonsoNeural, +20 %, fx natural, sin recorte de comas. No cambiar la cadena de voz sin muestra A/B aprobada por Diego.
 - **Sonoridad:** medir LUFS del MP4 final (no solo de voz.mp3): −14 ±1 LUFS, pico < −1 dBTP. La música va a −20 LUFS con `duckTo` 0,2 (no volver a 0,06).
 - **Efectos:** todo sonido que la voz nombra se ancla a su palabra; los efectos de historia quedan 3–6 dB bajo la voz (`sfxGain` 2,0).

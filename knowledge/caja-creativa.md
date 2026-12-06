@@ -53,7 +53,7 @@ Repertorio para que cada guion se sienta distinto. El **formato** (estructura) v
 ## 6. Lo obvio (si aparece, táchalo o dale la vuelta)
 Antes de esta lista va el protocolo anti-obviedades de `ideacion-viral.md` §1 (idea obvia prohibida + lista negra del rubro).
 - Dueño de pequeño negocio en Colombia que pierde clientes y se salva con la herramienta: ya se usó en 3 de 4 videos.
-- "Imagina que…", "¿Sabías que…?" sin cifra, "En el mundo actual…".
+- "¿Sabías que…?" sin cifra, "En el mundo actual…". "Imagina…" no abre el video (el gancho va en "tú" con un dolor real), pero sí marca un ejemplo hipotético más adelante: nunca hagas pasar un caso inventado por real.
 - El celular que no suena / suena demasiado como única imagen del problema.
 - Solución que llega sin decisión ni costo.
 - Final "¿Y tú qué esperas?" o CTA de anuncio.

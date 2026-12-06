@@ -4,7 +4,8 @@ import { useCurrentFrame, useFormat } from "./kit/primitives";
 import type { Scene } from "./storyboard";
 import type { VisualStyle } from "./styles";
 import { Floor } from "./sets/walls";
-import { frameShot, unionBox, type Box, type Framing, type Shot, type ShotType } from "./framing";
+import { frameShot, protegerSubtitulos, unionBox, type Box, type Framing, type Shot, type ShotType } from "./framing";
+import { CaptionBandContext } from "./captions/Captions";
 import { mix, Glow, ItemNode, Location, SetBackground, Sky, Vignette, itemBox, resolveSet, type ResolvedSet, type SetKind } from "./sets";
 
 export type ShotKey = { at: number; type: ShotType; subject?: string; angle?: Shot["angle"]; side?: Shot["side"]; change?: "corte" | "barrido" | "zoom" };
@@ -50,9 +51,17 @@ export const useStage = (scene: Scene, chars: Record<string, Box>, extraItems?: 
   const locW = (rs?.width ?? 1) * W;
   const items = { ...itemSubjects(rs, W, H), ...(extraItems ?? {}) };
   const shots = shotsOf(scene);
-  const view = { W, H, locW, safeBottom: H - f.safe.bottom, safeTop: f.safe.top };
+  const band = React.useContext(CaptionBandContext);
+  const view = { W, H, locW, safeBottom: H - f.safe.bottom, safeTop: f.safe.top, capTop: band ? band[0] * H : undefined };
   const base: Framing = { scale: 1, x: -(locW - W) / 2, y: 0, horizonShift: 0 };
+  const todos = unionBox(Object.values(chars));
+  // cara y torso de los personajes del plano siempre por encima de los subtítulos
   const frameOf = (k: ShotKey): Framing => {
+    const fr = frameOfRaw(k);
+    const subj = k.subject && chars[k.subject] ? chars[k.subject] : k.type === "primer-plano" || k.type === "detalle" ? null : todos;
+    return protegerSubtitulos(fr, k.type, subj, view);
+  };
+  const frameOfRaw = (k: ShotKey): Framing => {
     if (k.type === "conjunto" && !k.subject) return frameShot(k, unionBox(Object.values(chars)), view);
     const subj = k.subject ? chars[k.subject] ?? items[k.subject] ?? null : null;
     if (k.subject && !subj && frame === 0) console.warn(`[stage] sujeto inexistente: ${k.subject} (escena ${scene.id})`);
@@ -68,7 +77,7 @@ export const useStage = (scene: Scene, chars: Record<string, Box>, extraItems?: 
   let idx = -1;
   shots.forEach((k, i) => { if (t >= k.at) idx = i; });
   const shot = idx >= 0 ? shots[idx] : null;
-  let framing = shot ? frameOf(shot) : base;
+  let framing = shot ? frameOf(shot) : protegerSubtitulos(base, "general", todos, view);
   if (shot && idx > 0 && (shot.change === "barrido" || shot.change === "zoom")) {
     const d = frame - shot.at * fps;
     if (d < BLEND) {
@@ -111,7 +120,7 @@ export const Stage: React.FC<{
               <Floor kind={rs.floor} style={style} W={W} H={H} horizon={H * 0.74} />
             </g>
           )}
-          <ellipse cx={W / 2} cy={H * 0.745} rx={W * 0.3} ry={H * 0.02} fill="#000" opacity={0.3} />
+          <ellipse cx={W / 2} cy={H * 0.745} rx={W * 0.3} ry={H * 0.02} fill="#1B2440" opacity={0.3} />
           <ItemNode name={insert.item} x={W / 2} y={H * 0.74} hPx={H * 0.4} style={{ ...style, groundLine: mix(style.groundLine, style.ink, 0.55) }} frame={frame} fx={insert.fx as never} color={insert.color} />
         </svg>
         <Vignette strength={style.vignette} />

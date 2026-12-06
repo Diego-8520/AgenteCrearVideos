@@ -82,12 +82,12 @@ export const Emph: React.FC<{ text: string; accent: string }> = ({ text, accent 
 };
 
 /**
- * Zona de escenario: en vertical los subtítulos ocupan la banda 0.27–0.38 H
- * (medido en referencias), así que el contenido de las plantillas empieza en 0.40 H.
- * En horizontal los subtítulos van abajo y el contenido respeta la zona segura.
+ * Zona de escenario: los subtítulos van debajo del torso, en la banda baja (~0,71–0,82 H en vertical,
+ * directiva 2026-12-06), así que el contenido de las plantillas ocupa de la zona segura superior
+ * hasta 0,69 H. En horizontal los subtítulos van abajo y el contenido respeta la zona segura.
  */
 export const stagePad = (f: { name: string; height: number; safe: { top: number; right: number; bottom: number; left: number } }) => {
-  const top = f.name === "landscape" ? f.safe.top : Math.round(f.height * 0.4);
-  const bottom = f.name === "landscape" ? f.safe.bottom + 170 : f.safe.bottom;
+  const top = f.name === "landscape" ? f.safe.top : f.safe.top + 30;
+  const bottom = f.name === "landscape" ? f.safe.bottom + 170 : Math.round(f.height * 0.31);
   return `${top}px ${f.safe.right}px ${bottom}px ${f.safe.left}px`;
 };

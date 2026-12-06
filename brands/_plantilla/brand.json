@@ -21,7 +21,7 @@
   "motion": { "easeOut": [0.22, 1, 0.36, 1], "easeInOut": [0.65, 0, 0.35, 1], "forbidden": [] },
   "shape": { "radius": 18, "grain": 0.03, "gradients": true, "shadows": true },
   "logo": { "symbol": "logo/simbolo.svg", "symbolOnDark": "logo/simbolo.svg", "horizontal": "logo/simbolo.svg" },
-  "captions": { "style": "karaoke", "uppercase": false, "font": "display", "activeColor": "signal", "textColor": "ink", "outline": 8, "background": true, "position": "upper-middle", "maxWordsPerPage": 4 },
+  "captions": { "style": "karaoke", "uppercase": false, "font": "display", "activeColor": "signal", "textColor": "ink", "outline": 8, "background": true, "position": "lower", "maxWordsPerPage": 4 },
   "voice": {
     "language": "es-MX", "address": "tuteo",
     "tts": { "engine": "edge", "voice": "es-MX-JorgeNeural", "rate": "+5%", "pitch": "+0Hz" },
@@ -31,7 +31,7 @@
     "offer": "Ejemplo de marca para probar que el agente no depende de ninguna marca real.",
     "services": [{ "slug": "servicio-demo", "name": "Servicio de ejemplo", "url": "/" }],
     "audience": { "instagram": "público general", "tiktok": "público general", "youtube": "público general" },
-    "ctas": ["Síguenos para más", "Escríbenos"],
+    "ctas": ["¿Y tú qué harías?", "Comenta DEMO y te paso la guía"],
     "promise": "",
     "pillars": [{ "name": "Curiosidades", "weight": 100, "link": "/" }],
     "utm": "https://marcademo.com/?utm_source={red}&utm_medium=social&utm_campaign={campana}",

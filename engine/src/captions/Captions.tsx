@@ -47,13 +47,18 @@ export const paginate = (captions: Caption[], maxWords: number, maxMs: number): 
   return pages;
 };
 
-const DEFAULT_POS: Record<Exclude<CaptionStyle, "none">, CaptionPos> = {
-  karaoke: "upper-middle",
-  keyword: "top",
-  word: "body",
-  phrase: "body",
-  block: "upper-middle",
-};
+/**
+ * Banda vertical de subtítulos de la escena activa (fracción de alto) o null si la escena no los lleva.
+ * El encuadre (Stage/framing) la usa para que cara y torso queden siempre por encima.
+ */
+export const CaptionBandContext = React.createContext<[number, number] | null>(null);
+
+/**
+ * Posición única (directiva 2026-12-06): debajo del torso del personaje, en la zona segura central-baja,
+ * por encima de la interfaz inferior de TikTok/Reels/Shorts. Las posiciones antiguas se ignoran.
+ */
+const POSICION: CaptionPos = "lower";
+
 
 const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none">; ink?: string; paper?: string }> = ({ tokens, startMs, position, mode, ink, paper: paperIn }) => {
   const paper = paperIn ?? color.paper;
@@ -155,8 +160,8 @@ export const captionBand = (style: CaptionStyle | undefined, position: CaptionPo
   const cfg = brand.captions ?? {};
   const mode = (style ?? (cfg.style as CaptionStyle | undefined) ?? "karaoke") as CaptionStyle;
   if (mode === "none") return null;
-  const brandPos = mode === "karaoke" || mode === "block" ? (cfg.position as CaptionPos | undefined) : undefined;
-  const pos = (position ?? brandPos ?? DEFAULT_POS[mode]) as CaptionPos;
+  void position; // compat: las posiciones antiguas del storyboard o del brand pack ya no aplican
+  const pos = POSICION;
   const size = { karaoke: land ? 62 : 76, keyword: land ? 54 : 62, word: land ? 96 : 118, phrase: land ? 44 : 50, block: land ? 56 : 66 }[mode];
   const lh = mode === "keyword" || mode === "phrase" ? 1.25 : 1.02;
   const top = { top: land ? height * 0.08 : height * 0.18, "upper-middle": height * 0.3, middle: height * 0.45, body: land ? height * 0.72 : height * 0.62, lower: height - safeBottom - size * 2.6 }[pos];
@@ -174,8 +179,8 @@ export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; st
   const pages = useMemo(() => paginate(captions, words, ms), [captions, words, ms]);
   if (mode === "none" || !captions.length) return null;
   // la posición del brand pack aplica a los modos clásicos; los presets A/B/C traen la medida en referencias
-  const brandPos = mode === "karaoke" || mode === "block" ? (cfg.position as CaptionPos | undefined) : undefined;
-  const pos = (position ?? brandPos ?? DEFAULT_POS[mode]) as CaptionPos;
+  void position; // compat: las posiciones antiguas del storyboard o del brand pack ya no aplican
+  const pos = POSICION;
   return (
     <AbsoluteFill>
       {pages.map((page, i) => {

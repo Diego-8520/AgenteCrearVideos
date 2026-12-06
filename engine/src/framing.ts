@@ -7,7 +7,7 @@ export type ShotType = "general" | "conjunto" | "entero" | "americano" | "medio"
 export type ShotAngle = "normal" | "picado" | "contrapicado";
 export type Shot = { type: ShotType; angle?: ShotAngle; side?: "izq" | "der" };
 export type Box = { x: number; y: number; w: number; h: number };
-export type View = { W: number; H: number; locW: number; safeBottom: number; safeTop: number };
+export type View = { W: number; H: number; locW: number; safeBottom: number; safeTop: number; /** Borde superior de la banda de subtítulos (px); cara y torso quedan por encima. */ capTop?: number };
 export type Framing = { scale: number; x: number; y: number; horizonShift: number };
 
 /** Alto del sujeto como fracción del alto del cuadro. */
@@ -15,6 +15,32 @@ export type Framing = { scale: number; x: number; y: number; horizonShift: numbe
 const FRAC: Record<string, number> = { entero: 0.45, americano: 0.6, medio: 0.8, "sobre-hombro": 0.7, pov: 0.65, "primer-plano": 1.4 };
 /** Dónde cae el ojo del sujeto (15 % superior de su caja), en fracción del alto. */
 const EYE: Record<string, number> = { "primer-plano": 0.3 };
+
+/** Fracción del sujeto (desde arriba) que nunca tapan los subtítulos: cabeza en primer plano, cabeza + torso en el resto. */
+const PROTEGE: Partial<Record<ShotType, number>> = { "primer-plano": 0.45, medio: 0.75, americano: 0.75, entero: 0.75, "sobre-hombro": 0.75, pov: 0.75, conjunto: 0.75, general: 0.75 };
+
+/**
+ * Subtítulos debajo del torso (directiva 2026-12-06): si la parte protegida del sujeto baja de la banda de
+ * subtítulos, sube el encuadre; si para eso la cabeza tendría que salirse por arriba, aleja la cámara.
+ */
+export function protegerSubtitulos(fr: Framing, shot: ShotType, subject: Box | null, v: View): Framing {
+  const p = PROTEGE[shot];
+  if (!subject || p === undefined || v.capTop === undefined) return fr;
+  const { W, H, locW } = v;
+  const limite = v.capTop - H * 0.01;
+  const techo = v.safeTop * 0.6; // la cabeza puede rozar la zona de pestañas de arriba, nunca salirse
+  const fondo = (subject.y + subject.h * p) * fr.scale + fr.y;
+  if (fondo <= limite) return fr;
+  const cabeza = subject.y * fr.scale + fr.y;
+  const subir = fondo - limite;
+  if (cabeza - subir >= techo) return { ...fr, y: fr.y - subir };
+  const minScale = W / locW;
+  const scale = Math.max(minScale, Math.min(fr.scale, (limite - techo) / (subject.h * p)));
+  const cxF = (subject.x + subject.w / 2) * fr.scale + fr.x;
+  const x = Math.min(0, Math.max(W - locW * scale, cxF - (subject.x + subject.w / 2) * scale));
+  const y = Math.min(techo - subject.y * scale, limite - (subject.y + subject.h * p) * scale);
+  return { ...fr, scale, x, y };
+}
 
 export const unionBox = (boxes: Box[]): Box | null => {
   if (!boxes.length) return null;

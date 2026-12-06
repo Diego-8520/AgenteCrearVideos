@@ -190,7 +190,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
     <g>
     {chair}
     <g transform={`translate(${px} ${py}) scale(${scale * facing} ${scale})`}>
-      {seatIdx < 0 && <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#000" opacity={0.25} />}
+      {seatIdx < 0 && <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#1B2440" opacity={0.25} />}
       {/* brazo y pierna traseros */}
       <Limb d={legB.d} w={20} color={pants} />
       <Shoe p={legB.end} />
@@ -290,7 +290,7 @@ const BarberChair: React.FC<{ line: string; lw: number; leather: string; chrome:
   const st = { stroke: line, strokeWidth: lw, strokeLinejoin: "round" as const };
   const base = (
     <g>
-      <ellipse cx={0} cy={2} rx={66} ry={12} fill="#000" opacity={0.25} />
+      <ellipse cx={0} cy={2} rx={66} ry={12} fill="#1B2440" opacity={0.25} />
       <ellipse cx={0} cy={-4} rx={46} ry={10} fill={chrome} {...st} />
       <rect x={-9} y={seatY + 14} width={18} height={-seatY - 18} fill={chrome} {...st} />
     </g>
@@ -323,14 +323,14 @@ const Chair: React.FC<{ line: string; lw: number; fill: string; accent: string; 
   const st = { stroke: line, strokeWidth: lw, strokeLinejoin: "round" as const };
   return front ? (
     <g>
-      <ellipse cx={0} cy={4} rx={70} ry={12} fill="#000" opacity={0.25} />
+      <ellipse cx={0} cy={4} rx={70} ry={12} fill="#1B2440" opacity={0.25} />
       <rect x={-46} y={seatY - 120} width={92} height={110} rx={18} fill={accent} {...st} />
       <path d={`M-40,${seatY + 10} L-44,0 M40,${seatY + 10} L44,0`} {...st} strokeWidth={lw * 1.6} strokeLinecap="round" />
       <rect x={-56} y={seatY} width={112} height={20} rx={9} fill={accent} {...st} />
     </g>
   ) : (
     <g>
-      <ellipse cx={4} cy={4} rx={70} ry={12} fill="#000" opacity={0.25} />
+      <ellipse cx={4} cy={4} rx={70} ry={12} fill="#1B2440" opacity={0.25} />
       <path d={`M-52,${seatY + 14} L-58,0 M38,${seatY + 14} L44,0`} {...st} strokeWidth={lw * 1.8} strokeLinecap="round" />
       <path d={`M-52,${seatY + 14} L-58,0 M38,${seatY + 14} L44,0`} stroke={accent} strokeWidth={lw * 0.7} strokeLinecap="round" />
       <rect x={-76} y={seatY - 128} width={24} height={142} rx={10} fill={accent} {...st} />

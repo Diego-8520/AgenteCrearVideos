@@ -98,7 +98,11 @@
      "at": 0.03,
      "volume": 0.44
     }
-   ]
+   ],
+   "overlay": {
+    "text": "Tu local no *existe* en Google",
+    "position": "top"
+   }
   },
   {
    "id": "s2",

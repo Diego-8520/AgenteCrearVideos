@@ -1,5 +1,7 @@
 # Subtítulos — sistemas medidos y configuración
 
+> **Regla vigente (directiva 2026-12-06, `directiva-2026-12.md`):** en el motor los subtítulos van siempre **debajo del torso**, en la banda baja (~0,71–0,82 H), por encima de la UI inferior; el encuadre sube cara y torso sobre ellos. Las posiciones medidas abajo quedan como referencia histórica: el motor ignora `position`.
+
 Posiciones como fracción del alto (0 arriba). Nunca en el centro (ahí va la acción) ni por debajo de 0,80 (UI de la app).
 
 | Sistema | Dónde aparece | Posición | Forma |

@@ -9,7 +9,7 @@ import { brand, color, font, SITE } from "./kit/tokens";
 import { StoryboardSchema, type Scene, type Storyboard } from "./storyboard";
 import { getStyle, resolveColor, type VisualStyle } from "./styles";
 import { Camera } from "./camera";
-import { Captions, captionBand } from "./captions/Captions";
+import { Captions, CaptionBandContext, captionBand } from "./captions/Captions";
 import { TEMPLATES } from "./scenes";
 import { buzz, displayCss, Icon, monoCss } from "./scenes/common";
 import { VoiceContext, type VoiceWord } from "./voice-context";
@@ -41,10 +41,11 @@ const BRAND_TEMPLATES = new Set<Scene["template"]>(["code", "cta", "title-card"]
 const TransitionIn: React.FC<{ kind: Scene["transitionIn"]; focus?: Scene["focus"]; children: React.ReactNode }> = ({ kind, focus, children }) => {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
-  const k = interpolate(frame, [0, kind === "crossfade" ? XF : TRANS], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const k = interpolate(frame, [0, kind === "crossfade" || kind === "fade" ? XF : TRANS], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (kind === "cut" || k >= 1) return <AbsoluteFill>{children}</AbsoluteFill>;
   const style: React.CSSProperties = {};
   switch (kind) {
+    // fade = fundido cruzado: la escena anterior sigue debajo (nunca se ve el fondo vacío ni negro)
     case "fade":
     case "crossfade": style.opacity = k; break;
     case "slide": style.transform = `translateX(${(1 - k) * width}px)`; break;
@@ -63,11 +64,16 @@ const TransitionIn: React.FC<{ kind: Scene["transitionIn"]; focus?: Scene["focus
 const Overlay: React.FC<{ overlay: NonNullable<Scene["overlay"]>; style: VisualStyle }> = ({ overlay, style }) => {
   const f = useFormat();
   const frame = useCurrentFrame();
-  const k = interpolate(frame, [4, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const top = overlay.position === "top" ? f.safe.top : overlay.position === "center" ? f.height * 0.45 : f.height - f.safe.bottom - 120;
+  // visible desde el frame 0 (gancho textual en el primer cuadro): entra con un pop de escala, no con fundido
+  const k = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // top: bajo el handle de la marca; bottom: por encima de la banda de subtítulos (debajo del torso)
+  const top = overlay.position === "top" ? f.safe.top + 90 : overlay.position === "center" ? f.height * 0.45 : f.name === "landscape" ? f.height - f.safe.bottom - 120 : f.height * 0.6;
+  const partes = overlay.text.split(/(\*[^*]+\*)/).filter(Boolean);
   return (
-    <div style={{ position: "absolute", top, left: f.safe.left, right: f.safe.right, textAlign: "center", opacity: k }}>
-      <span style={{ ...displayCss(f.name === "landscape" ? 64 : 70, style.bgTop), background: style.palette[0], padding: "6px 20px", borderRadius: 12 }}>{overlay.text}</span>
+    <div style={{ position: "absolute", top, left: f.safe.left, right: f.safe.right, textAlign: "center", transform: `scale(${1.12 - 0.12 * k})` }}>
+      <span style={{ ...displayCss(f.name === "landscape" ? 64 : 70, style.bgTop), background: style.palette[0], padding: "6px 20px", borderRadius: 12, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", lineHeight: 1.25 }}>
+        {partes.map((x, i) => (x.startsWith("*") ? <span key={i} style={{ color: style.text }}>{x.slice(1, -1)}</span> : <React.Fragment key={i}>{x}</React.Fragment>))}
+      </span>
     </div>
   );
 };
@@ -250,13 +256,16 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
       {sb.scenes.map((sc, i) => {
         const from = Math.round(sc.start * fps);
         const next = sb.scenes[i + 1];
-        // con fundido cruzado la escena sigue XF cuadros debajo de la siguiente
-        const overlap = next && (next.transitionIn === "crossfade" || next.transitionIn === "fade") ? XF : 0;
+        // toda transición que no sea corte deja la escena anterior XF cuadros debajo: sin cuadros vacíos ni negros
+        const overlap = next && next.transitionIn !== "cut" ? XF : 0;
         const end = next ? Math.round(next.start * fps) + overlap : Math.max(Math.round(sc.end * fps), durationInFrames);
         const frames = Math.max(1, end - from);
         return (
           <Sequence key={sc.id} from={from} durationInFrames={frames} name={`${sc.id} · ${sc.template}`}>
-            <SceneView scene={sc} style={sc.style ? getStyle(sc.style) : style} frames={frames} words={words} band={band} />
+            <CaptionBandContext.Provider value={sceneHasCaptions(sc) ? band : null}>
+              {/* la primera escena entra por corte: el frame 1 ya muestra el gancho sobre la escena en movimiento */}
+              <SceneView scene={i === 0 ? { ...sc, transitionIn: "cut" } : sc} style={sc.style ? getStyle(sc.style) : style} frames={frames} words={words} band={band} />
+            </CaptionBandContext.Provider>
           </Sequence>
         );
       })}

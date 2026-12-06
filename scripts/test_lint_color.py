@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lint_color  # noqa: E402
 from lint_color import contraste, revisar_color  # noqa: E402
 
 DIEGO = {"paper": "#0B0B0A", "ink": "#EDEBE6", "signal": "#D4FF3A"}
@@ -39,23 +40,27 @@ def test_personaje_se_funde():
 
 
 def test_acento_vs_pared():
-    _, warn, _ = run([esc(0, "panaderia")], brand=NARANJA)  # acento naranja sobre pared terracota
+    # paredes de color local neutro (directiva 2026-12-06): el acento naranja ya no se funde con la pared
+    _, warn, _ = run([esc(0, "panaderia")], brand=NARANJA)
+    assert not any("acento de marca se funde" in w for w in warn)
+    # la regla sigue viva para un ambiente de marca con pared saturada
+    lint_color.AMB["prueba-terracota"] = {**lint_color.AMB["calido"], "pared": "#E8673A"}
+    _, warn, _ = run([esc(0, "panaderia", "prueba-terracota")], brand=NARANJA)
     assert any("acento de marca se funde" in w for w in warn)
-    _, warn, _ = run([esc(0, "panaderia")])
-    assert not any("acento de marca" in w for w in warn)
+    del lint_color.AMB["prueba-terracota"]
 
 
 def test_video_monotono():
     s = [esc(i, "hamburgueseria") for i in range(4)]
-    _, warn, _ = run(s, grade=[{"at": 0, "color": "warm"}, {"at": 3, "color": "warm", "strength": 0.6}])
+    err, warn, _ = run(s, grade=[{"at": 0, "color": "warm"}, {"at": 3, "color": "warm", "strength": 0.6}])
     assert any("3 escenas seguidas" in w for w in warn)
     assert any("tope 60 %" in w for w in warn)
     assert any("cálidos" in w or "calidos" in w for w in warn)
-    assert any("mismo color 'warm'" in w for w in warn) and any("> 0,4" in w for w in warn)
+    assert any("mismo color 'warm'" in w for w in warn) and any("> 0,4" in e for e in err)
 
 
 def test_video_con_contraste():
-    s = [esc(0, "fachada-hamburgueseria"), esc(1, "hamburgueseria"), esc(2, "consultorio", color="warm"), esc(3, "barberia", color="warn")]
+    s = [esc(0, "fachada-hamburgueseria"), esc(1, "hamburgueseria"), esc(2, "consultorio", color="warm"), esc(3, "barberia", color="cold")]
     _, warn, ok = run(s)
     assert not warn, warn
     assert any("temperatura" in o for o in ok)

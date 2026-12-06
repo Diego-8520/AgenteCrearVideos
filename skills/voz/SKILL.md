@@ -12,7 +12,7 @@ La voz define la duración real del video: el storyboard se temporiza contra ell
 PYTHONIOENCODING=utf-8 python scripts/tts.py projects/X/guion.txt projects/X --brand <slug>
 ```
 Produce `voz.mp3` (normalizada a ≈-14 LUFS), `captions.json` (formato @remotion/captions) y `voz.json` (duración, palabras con ms).
-El script sintetiza frase por frase y recorta los silencios a 0,12 s (`--gap`), porque las referencias virales casi no tienen pausas. `[pausa]` usa `--pause` (0,45 s).
+El script sintetiza frase por frase y recorta los silencios a 0,12 s (`--gap`), porque las referencias virales casi no tienen pausas. `[pausa]` usa `--pause` (0,35 s): nunca más de 0,5 s, que es aire muerto y bloquea la QA. Objetivo ~4 palabras/s (sube `voice.tts.rate` de la marca si va lenta). `limpiar_tts` quita la puntuación que corta frases a mitad ("…" o "?" seguidos de minúscula, ":" ";", comillas, paréntesis).
 
 Voz y velocidad salen de `brand.voice.tts`; puedes forzar `--voice` y `--rate`. Voces masculinas en español probadas: es-CO-GonzaloNeural, es-MX-JorgeNeural, es-ES-AlvaroNeural, es-US-AlonsoNeural; multilingües: en-US-AndrewMultilingualNeural. Lista completa: `edge-tts --list-voices`.
 

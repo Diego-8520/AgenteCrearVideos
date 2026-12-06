@@ -115,7 +115,7 @@ export const Stick: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFra
   return (
     <g transform={`translate(${px} ${py}) scale(${scale * facing} ${scale}) translate(0 ${-U - 10})`}>
       {/* sombra de contacto: el personaje "pisa" el mundo */}
-      <ellipse cx={0} cy={U + 8} rx={70 - J.crouch * 20} ry={10} fill="#000" opacity={0.22} />
+      <ellipse cx={0} cy={U + 8} rx={70 - J.crouch * 20} ry={10} fill="#1B2440" opacity={0.22} />
       <g stroke={c} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" fill="none">
         <path d={limb(hip, J.lLegU, J.lLegL, 62)} />
         <path d={limb(hip, J.rLegU, J.rLegL, 62)} />

@@ -17,6 +17,8 @@ export type VisualStyle = {
   floor?: string;
   /** Utilería (decoración sin color pedido) cuando hay ambiente: contrasta con la pared, no es el acento. */
   prop?: string;
+  /** Colores locales de utilería por pieza (rotan): evita que todo el cuarto quede de un solo tono. */
+  utileria?: string[];
   groundLine: string;
   /** Trazo de personajes y objetos. */
   ink: string;
@@ -291,17 +293,22 @@ export const getStyle = (id?: string): VisualStyle => {
  * Se mezclan con el fondo del estilo activo (`fuerza`), así el video sigue dentro de la marca.
  * Valores por defecto; una marca puede redefinirlos en brand.json → "ambientes".
  */
-export type Ambiente = { pared: string; zocalo: string; piso: string; mueble: string; luz: string; calido: string; frio: string; cieloArriba?: string; cieloAbajo?: string };
+export type Ambiente = { pared: string; zocalo: string; piso: string; mueble: string; luz: string; calido: string; frio: string; cieloArriba?: string; cieloAbajo?: string; utileria?: string[] };
+/**
+ * Color local natural (directiva 2026-12-06): pared neutra o crema con temperatura, madera, piso real,
+ * metal acero, cielo azul o de atardecer. Nada de bañar el cuarto en un solo tono: la utilería rota
+ * colores propios (`utileria`) y el acento de marca queda para letreros y UI.
+ */
 const AMBIENTES_BASE: Record<string, Ambiente> = {
-  calido: { pared: "#E8673A", zocalo: "#B23A2E", piso: "#C98A45", mueble: "#9C4A2C", luz: "#FFC266", calido: "#FFA43A", frio: "#2EC4B6" },
-  fresco: { pared: "#2FA3D6", zocalo: "#1F6FA8", piso: "#A8D8E8", mueble: "#3E86B8", luz: "#D6F3FF", calido: "#FFC93C", frio: "#3ED1F0" },
-  retro: { pared: "#17B39B", zocalo: "#E0413A", piso: "#F2E2BE", mueble: "#B8302A", luz: "#FFE7A8", calido: "#FF7A3D", frio: "#22D3B6" },
-  rosa: { pared: "#F0679A", zocalo: "#B83A72", piso: "#F2C2A8", mueble: "#9E3A78", luz: "#FFD6E4", calido: "#FF8FAB", frio: "#52C7E0" },
-  taller: { pared: "#3F7FBF", zocalo: "#2A4F80", piso: "#7A7468", mueble: "#F2B21E", luz: "#FFDD8A", calido: "#FFB21E", frio: "#4D9BFF" },
-  hogar: { pared: "#7C8CF0", zocalo: "#5560C8", piso: "#C88A52", mueble: "#B0703F", luz: "#FFDCA0", calido: "#FFA94D", frio: "#6FC3FF" },
-  tecno: { pared: "#4B4FD9", zocalo: "#2A2C8F", piso: "#2E3170", mueble: "#6A5CF0", luz: "#A0A8FF", calido: "#FF7A59", frio: "#2FE0F5" },
-  atardecer: { pared: "#D9503A", zocalo: "#9C2E3A", piso: "#7A6C78", mueble: "#B23A48", luz: "#FFB866", calido: "#FFA43A", frio: "#7B6CFF", cieloArriba: "#4B3AA8", cieloAbajo: "#FF8A3D" },
-  dia: { pared: "#F2B33D", zocalo: "#D9622B", piso: "#A89A88", mueble: "#E0703A", luz: "#FFF4C8", calido: "#FFB13D", frio: "#3D9BFF", cieloArriba: "#3FA2FF", cieloAbajo: "#BDE6FF" },
+  calido: { pared: "#C6BDAD", zocalo: "#8A5A3C", piso: "#A8A196", mueble: "#5E8A7E", luz: "#FFD08A", calido: "#E07A3F", frio: "#4FA3A5", utileria: ["#C8553D", "#6B9E5E", "#3F7CAC", "#E0A33A"] },
+  fresco: { pared: "#B6BDC1", zocalo: "#5D7A8C", piso: "#B8B2A7", mueble: "#A57C55", luz: "#E8F4FF", calido: "#E8A94F", frio: "#4A90C2", utileria: ["#4A90C2", "#6FA86A", "#D9734E", "#E3C35A"] },
+  retro: { pared: "#C4BCAA", zocalo: "#2E8C7A", piso: "#E2D8C2", mueble: "#C8553D", luz: "#FFE7A8", calido: "#E2583E", frio: "#2BA89A", utileria: ["#E2583E", "#2BA89A", "#F2B33D", "#3D6FA8"] },
+  rosa: { pared: "#C8BBB6", zocalo: "#A8735E", piso: "#B9B2A8", mueble: "#9A6B4F", luz: "#FFE2D6", calido: "#E58A7A", frio: "#5BA7B8", utileria: ["#D9667A", "#5BA7B8", "#8DB36B", "#E8B04B"] },
+  taller: { pared: "#ABA8A2", zocalo: "#5A6470", piso: "#7D776D", mueble: "#7F868E", luz: "#FFE2A0", calido: "#F0A12B", frio: "#4D8FD1", utileria: ["#F0A12B", "#C84B31", "#4D8FD1", "#5E8C4A"] },
+  hogar: { pared: "#C9C0B2", zocalo: "#7E8FA6", piso: "#A8754A", mueble: "#8E5E3B", luz: "#FFDCA0", calido: "#E9954A", frio: "#6A9FD4", utileria: ["#C9604A", "#6E9E63", "#5C86C4", "#E2B54E"] },
+  tecno: { pared: "#B3B8BF", zocalo: "#48505E", piso: "#6B717C", mueble: "#9AA1AC", luz: "#DDE6FF", calido: "#F08A5D", frio: "#3FB8E8", utileria: ["#3FB8E8", "#F08A5D", "#7D74C9", "#5FB37A"] },
+  atardecer: { pared: "#C4B2A0", zocalo: "#8A6A55", piso: "#7E7A78", mueble: "#8A5A3C", luz: "#FFB866", calido: "#F0904A", frio: "#6C7FD6", cieloArriba: "#4A5DB5", cieloAbajo: "#F5A25A", utileria: ["#C8553D", "#5E8C4A", "#3F7CAC", "#E2B54E"] },
+  dia: { pared: "#CEC5B5", zocalo: "#B5764A", piso: "#9C9890", mueble: "#9A6A45", luz: "#FFF4C8", calido: "#F2A63D", frio: "#3D8FE0", cieloArriba: "#4FA6F0", cieloAbajo: "#CDEBFF", utileria: ["#D9603B", "#4E9A5A", "#3D8FE0", "#E8B83D"] },
 };
 export const AMBIENTES: Record<string, Ambiente> = { ...AMBIENTES_BASE, ...((brand as { ambientes?: Record<string, Ambiente> }).ambientes ?? {}) };
 
@@ -352,6 +359,7 @@ export const conAmbiente = (s: VisualStyle, nombre?: string, fuerza = 0.68): Vis
     palette: [s.palette[0], warm, a.frio, s.palette[3] ?? a.mueble],
     // utilería: de la luz cálida y la fría, la más lejana en tono a la pared (contraste figura-fondo)
     prop: distTono(warm, a.pared) >= distTono(a.frio, a.pared) ? warm : a.frio,
+    utileria: a.utileria,
     glow: a.luz,
     warm,
     cold: a.frio,

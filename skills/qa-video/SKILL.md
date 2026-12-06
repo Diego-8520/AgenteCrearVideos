@@ -11,7 +11,7 @@ Los tutoriales lo repiten: el modelo dirá que quedó bien sin haberlo mirado. E
 ```
 PYTHONIOENCODING=utf-8 python scripts/qa_todo.py projects/X [--video out/borrador.mp4] --brand <slug>
 ```
-Corre lint del storyboard → `qa_frames.py` (técnico + hojas) → en paralelo `qa_gemini.py` (defectos visibles) y `juez_visual.py` (marca + distinción frente a los videos anteriores). Escribe `out/qa/informe.md` e imprime un resumen corto. **No abras todas las imágenes:** abre solo la hoja o el cuadro de un hallazgo que tengas que verificar, o todo si `agy` no está disponible. Cada imagen abierta y cada llamada extra relee el contexto entero.
+Arriba del informe va la tabla de **puertas PASS/FAIL** (`scripts/puertas.py`, `knowledge/directiva-2026-12.md`): canvas, luminancia, aire muerto, frame del gancho, CTA único, color no monocromo y subtítulos. Si alguna es FAIL el comando sale con "BLOQUEADO": corrige y repite; nunca entregues ni digas "listo" con una puerta en rojo. Después: lint del storyboard → `qa_frames.py` (técnico + hojas) → en paralelo `qa_gemini.py` (defectos visibles) y `juez_visual.py` (marca + distinción frente a los videos anteriores). Escribe `out/qa/informe.md` e imprime un resumen corto. **No abras todas las imágenes:** abre solo la hoja o el cuadro de un hallazgo que tengas que verificar, o todo si `agy` no está disponible. Cada imagen abierta y cada llamada extra relee el contexto entero.
 
 Lo que Gemini no puede juzgar sigue siendo tuyo: sincronía voz-imagen (cuadros en tiempos exactos de `voz.json`), ritmo y que el gancho del cuadro 0 comunique.
 
@@ -19,7 +19,7 @@ Lo que Gemini no puede juzgar sigue siendo tuyo: sincronía voz-imagen (cuadros 
 ```
 PYTHONIOENCODING=utf-8 python scripts/qa_frames.py projects/X/out/<video>.mp4 --storyboard projects/X/storyboard.json
 ```
-Lee `out/qa/qa.json`. Esperado en final: resolución del formato (1080×1920 / 1920×1080), 30 fps, h264 yuv420p, AAC, -14 ±2 LUFS, pico < -1 dBFS, sin tramos negros, sin silencios > 0,7 s (salvo pausas intencionales del guion). En borrador la resolución es la mitad: ignora solo ese aviso.
+Lee `out/qa/qa.json`. Esperado en final: resolución del formato (1080×1920 / 1920×1080), 30 fps, h264 yuv420p, AAC, -14 ±2 LUFS, pico < -1 dBFS, sin cuadros negros ni casi negros, sin silencios > 0,5 s dentro de la voz (puertas). En borrador la resolución es la mitad: ignora solo ese aviso.
 
 ## 2. Visual (criterios; los revisa Gemini y tú verificas hallazgos)
 Revisa `knowledge/qa-checklist.md` completo; lo mínimo:

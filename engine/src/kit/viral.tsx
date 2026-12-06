@@ -324,6 +324,25 @@ export const FollowCTA: React.FC<{ text?: string; handle?: string; button?: stri
   );
 };
 
+/**
+ * Cierre de una sola acción: marca + la pregunta o la petición (una) + el usuario como firma, sin botón.
+ * Reemplaza a FollowCTA en la plantilla `cta` (directiva 2026-12-06: prohibido "sígueme" y CTA doble).
+ */
+export const ActionCTA: React.FC<{ text: string; handle?: string; delay?: number }> = ({ text, handle = SITE.handle, delay = 0 }) => {
+  const f = useFormat();
+  const m = useP(delay, 20);
+  const h = useP(delay + 18, 20);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: f.mono * 1.6, alignItems: "flex-start" }}>
+      <div style={{ opacity: m, transform: `translateY(${(1 - m) * 20}px)` }}>
+        <BrandMark size={f.display * 0.9} blinkFrom={delay + 20} />
+      </div>
+      <Display lines={[text.toUpperCase().replace(/\*([^*]+)\*/g, (_, w: string) => `*${w.toLowerCase()}*`)]} delay={delay + 6} size={f.display * 0.8} />
+      <div style={{ ...mono(f.mono * 1.1, color.muted), opacity: h }}>{handle}</div>
+    </div>
+  );
+};
+
 /** "Comenta X y te envío…": palabra clave con banda lima. Patrón de CTA muy usado. ~1.2 s */
 export const CommentPrompt: React.FC<{ keyword: string; label?: string; sub?: string; delay?: number }> = ({ keyword, label = "Comenta", sub, delay = 0 }) => {
   const f = useFormat();

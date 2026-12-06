@@ -5,7 +5,7 @@ import { useCurrentFrame, useFormat } from "../kit/primitives";
 import { color as brandColor, SITE } from "../kit/tokens";
 import { Counter } from "../kit/motions";
 import { CodeBlock } from "../kit/primitives";
-import { Terminal, FollowCTA, EndScreenYouTube } from "../kit/viral";
+import { Terminal, ActionCTA, CommentPrompt, EndScreenYouTube } from "../kit/viral";
 import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
@@ -55,7 +55,7 @@ const Hook: React.FC<SceneProps> = ({ scene, style, flat }) => {
             const k = interpolate(t, [0, 6], [0, 1], clamp);
             const em = w.startsWith("*");
             return (
-              <span key={i} style={{ opacity: t >= 0 ? 1 : 0, transform: `scale(${1.25 - 0.25 * k})`, display: "inline-block", color: em ? style.palette[0] : style.text }}>
+              <span key={i} style={{ transform: `scale(${t >= 0 ? 1.25 - 0.25 * k : 1.25})`, display: "inline-block", color: em ? style.palette[0] : style.text }}>
                 {w.replace(/\*/g, "")}
               </span>
             );
@@ -402,8 +402,12 @@ const Cta: React.FC<SceneProps> = ({ scene, style }) => {
       {/* cierre = ancla de marca: halo del acento + luz fría de contexto para que no quede plano */}
       <Glow style={{ ...style, glow: brandColor.signal, glowStrength: 0.26 }} x={0.85} y={0.15} r={0.65} />
       <Glow style={{ ...style, glow: style.cold, glowStrength: 0.34 }} x={0.1} y={0.95} r={0.7} />
-      <FollowCTA text={p.text ?? "Sígueme para *más*"} handle={p.handle ?? SITE.handle} button={p.button ?? "Seguir"} />
-      {p.sub && <div style={{ ...bodyCss(40, brandColor.muted), marginTop: 40 }}>{p.sub}</div>}
+      {/* una sola acción (directiva 2026-12-06): palabra clave para comentar o pregunta; sin "sígueme" ni botón de seguir */}
+      {p.keyword ? (
+        <CommentPrompt keyword={p.keyword} label={p.label ?? "Comenta"} sub={p.sub} />
+      ) : (
+        <ActionCTA text={p.text ?? "¿Y tú qué *harías*?"} handle={p.handle ?? SITE.handle} />
+      )}
     </AbsoluteFill>
   );
 };

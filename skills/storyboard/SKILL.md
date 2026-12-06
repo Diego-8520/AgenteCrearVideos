@@ -58,6 +58,13 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
   "shots": [{ "at": 0, "type": "general" }, { "at": 2.2, "type": "detalle", "subject": "r" }, { "at": 3.3, "type": "medio", "subject": "t", "change": "zoom" }] }
 ```
 
+## Directiva 2026-12-06 (`knowledge/directiva-2026-12.md`)
+- **Escena 1:** animada (character/objects/phone…) con `overlay: {"text": "3-7 palabras con *clave*"}`; nunca hook/kinetic/title-card sobre fondo plano. Entra por corte (el motor lo fuerza).
+- **Sin negros:** cualquier transición sirve (todas dejan la escena anterior debajo); `set.dim` ≤ 0,5.
+- **Color local:** nada de `set.tint` en escenas narrativas, `grade` ≤ 0,25 en soft-light (0,4 es el tope duro, nunca `blend: color`). Si un plano queda todo de un material (madera, ladrillo), cambia el ambiente o el plano.
+- **Subtítulos:** el motor los pone debajo del torso; no muevas personajes a la banda baja ni pongas popups sobre el gancho (y ≥ 0,3 si hay overlay arriba).
+- **Cierre:** `cta` con `keyword` (Comenta X) o una pregunta en `text`; sin "sígueme", sin `button`.
+
 ## Validar
 Antes de renderizar: `python scripts/lint_storyboard.py projects/X` (sin IA, gratis). Corrige los ERROR; los AVISO se corrigen o se justifican en una línea.
 
