@@ -187,7 +187,14 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
       {sb.progressBar && <ProgressBar />}
       <Grain opacity={0.04} />
       {sb.audio.voice && <Audio src={staticFile(sb.audio.voice)} />}
-      {music && <Audio src={staticFile(music.src)} volume={sb.audio.voice ? music.duckTo : music.volume} loop />}
+      {music && (
+        <Audio
+          src={staticFile(music.src)}
+          loop
+          // entrada de 0,5 s y salida de 1,5 s; bajo la voz queda en duckTo
+          volume={(f) => (sb.audio.voice ? music.duckTo : music.volume) * Math.min(1, f / (fps * 0.5), Math.max(0, (durationInFrames - f) / (fps * 1.5)))}
+        />
+      )}
     </AbsoluteFill>
   );
 };

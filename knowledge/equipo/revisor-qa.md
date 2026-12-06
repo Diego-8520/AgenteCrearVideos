@@ -18,3 +18,6 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## 2026-12-06 — Revisar solapes en los instantes de popup
 - Además de las hojas de contacto, extraer cuadros justo en los `at` de cada popup: ahí aparecen los choques con subtítulos.
+
+## 2026-12-06 — Gemini como primer revisor visual
+- `qa_gemini.py` (agy, gemini-4-hydrogen-medium, ~30 s): en Laura detectó el celular casi vacío en 43,9 s, el mismo defecto que vio Claude. Flujo nuevo: Gemini revisa → Claude solo abre imágenes para confirmar hallazgos.

@@ -30,12 +30,14 @@ python scripts/costo_video.py inicio projects/X --plan <% límite 5 h>  # medir 
 python scripts/anclar.py projects/X                                  # storyboard.src.json (anclado a palabras) → storyboard.json
 python scripts/build_project.py projects/X --brand <slug> --draft     # borrador 540p
 python scripts/qa_frames.py projects/X/out/borrador.mp4 --storyboard projects/X/storyboard.json
-python scripts/build_project.py projects/X --brand <slug>             # final 1080p
+python scripts/qa_gemini.py projects/X       # Gemini (agy) mira las hojas y devuelve texto; Claude abre imágenes solo si hay hallazgos
+python scripts/build_project.py projects/X --brand <slug>             # final 1080p (usa projects/X/musica.mp3 si existe)
 python scripts/build_project.py projects/X --brand <slug> --still 1.2 # miniatura
 python scripts/costo_video.py fin projects/X --plan <antes>:<después> # tokens + US$ equivalente API → costo.json
 cd engine && npm run typecheck && npx remotion studio
 ```
 En Windows exporta `PYTHONIOENCODING=utf-8` antes de los scripts.
+Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemini CLI personal ya no sirve); música con Flow Music a mano (`knowledge/musica.md`). Graphify se probó (2026-12-06) y no ahorra en este repo pequeño: usa grep.
 Costo: haz cada video en una sesión nueva (el historial largo multiplica los tokens leídos) y escribe el storyboard anclado a palabras para no re-temporizar a mano.
 
 ## Reglas del motor

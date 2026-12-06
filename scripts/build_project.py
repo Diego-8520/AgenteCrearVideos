@@ -94,6 +94,12 @@ def main() -> None:
         audio["voice"] = localize(audio["voice"], slug)
     else:
         audio.pop("voice", None)
+    # música de fondo: si el storyboard no la trae, usa projects/X/musica.(mp3|wav|m4a) (p. ej. generada en Flow Music)
+    if not audio.get("music"):
+        for ext in ("mp3", "wav", "m4a"):
+            if (proj / f"musica.{ext}").exists():
+                audio["music"] = {"src": f"musica.{ext}"}
+                break
     if audio.get("music"):
         audio["music"]["src"] = localize(audio["music"]["src"], slug)
     for sc in sb.get("scenes", []):

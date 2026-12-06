@@ -28,3 +28,6 @@ Para dudas de sincronía, extrae cuadros en tiempos exactos de palabras de `voz.
 
 ## Informe
 Escribe `out/qa/informe.md`: tabla técnico (valor/esperado/estado), hallazgos visuales con tiempo y escena, correcciones aplicadas. Corrige, vuelve a renderizar y repite hasta cerrar todo. Lo que se repita entre videos va a `knowledge/lecciones.md`.
+
+## Revisión visual con Gemini (ahorra tokens)
+Después de `qa_frames.py`, corre `python scripts/qa_gemini.py projects/X`. Gemini (Antigravity CLI `agy`) revisa `escenas.jpg` y la hoja de cuadros de cada popup y devuelve hallazgos en texto (`out/qa/qa_gemini.json`). Abre una imagen tú mismo solo para verificar un hallazgo o si Gemini no está disponible. Lo que Gemini no ve (sincronía con la voz, ritmo) sigue siendo tuyo.
