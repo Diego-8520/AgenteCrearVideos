@@ -26,13 +26,17 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 ## Comandos clave (desde la raíz)
 ```
 python scripts/tts.py projects/X/guion.txt projects/X --brand <slug>
+python scripts/costo_video.py inicio projects/X --plan <% límite 5 h>  # medir costo del video
+python scripts/anclar.py projects/X                                  # storyboard.src.json (anclado a palabras) → storyboard.json
 python scripts/build_project.py projects/X --brand <slug> --draft     # borrador 540p
 python scripts/qa_frames.py projects/X/out/borrador.mp4 --storyboard projects/X/storyboard.json
 python scripts/build_project.py projects/X --brand <slug>             # final 1080p
 python scripts/build_project.py projects/X --brand <slug> --still 1.2 # miniatura
+python scripts/costo_video.py fin projects/X --plan <antes>:<después> # tokens + US$ equivalente API → costo.json
 cd engine && npm run typecheck && npx remotion studio
 ```
 En Windows exporta `PYTHONIOENCODING=utf-8` antes de los scripts.
+Costo: haz cada video en una sesión nueva (el historial largo multiplica los tokens leídos) y escribe el storyboard anclado a palabras para no re-temporizar a mano.
 
 ## Reglas del motor
 - Toda animación sale de `useCurrentFrame()` (del kit, respeta FrameOverride). Prohibidas animaciones CSS/transiciones CSS.
