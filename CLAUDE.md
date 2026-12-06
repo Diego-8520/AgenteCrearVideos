@@ -27,6 +27,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 ```
 python scripts/tts.py projects/X/guion.txt projects/X --brand <slug>
 python scripts/costo_video.py inicio projects/X --plan <% límite 5 h>  # medir costo del video
+python scripts/musica.py projects/X --mood <calido|tension|esperanza|energico>  # música procedural → musica.mp3
 python scripts/anclar.py projects/X                                  # storyboard.src.json (anclado a palabras) → storyboard.json
 python scripts/build_project.py projects/X --brand <slug> --draft     # borrador 540p
 python scripts/qa_frames.py projects/X/out/borrador.mp4 --storyboard projects/X/storyboard.json
@@ -38,7 +39,7 @@ cd engine && npm run typecheck && npx remotion studio
 ```
 En Windows exporta `PYTHONIOENCODING=utf-8` antes de los scripts.
 Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemini CLI personal ya no sirve); música con Flow Music a mano (`knowledge/musica.md`). Graphify se probó (2026-12-06) y no ahorra en este repo pequeño: usa grep.
-Costo: haz cada video en una sesión nueva (el historial largo multiplica los tokens leídos) y escribe el storyboard anclado a palabras para no re-temporizar a mano.
+Costo: cada llamada a herramienta relee todo el contexto (~130 k tokens incluso en sesión nueva): agrupa pasos en un solo comando y evita llamadas sueltas; sesión nueva por video y escribe el storyboard anclado a palabras para no re-temporizar a mano.
 
 ## Reglas del motor
 - Toda animación sale de `useCurrentFrame()` (del kit, respeta FrameOverride). Prohibidas animaciones CSS/transiciones CSS.
