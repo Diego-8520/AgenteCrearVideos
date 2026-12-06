@@ -14,6 +14,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - 2026-12-06, rediseño del rol: el investigador pasa a explorador creativo. Diagnóstico: 3 de 4 videos usaron F01 (historia de protagonista) en tono emotivo, con dueño de negocio colombiano en 3.ª persona. Las ~50 fichas tenían variedad que nunca llegó al guion porque nadie registraba ni proponía formatos.
 
 ## Actualizaciones
+- 2026-12-06, paquete de viralidad de Diego: el brief creativo lleva idea obvia prohibida, lista negra del rubro, idea ganadora x/8 y emoción de alta activación por ángulo (`ideacion-viral.md`).
 
 ## Fuentes que sigue
 - blogs oficiales de YouTube Creators, TikTok Creators e Instagram @creators

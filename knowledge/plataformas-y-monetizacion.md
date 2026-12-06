@@ -84,6 +84,12 @@ Los tutoriales dan pocos datos de política. Lo que sí dicen:
 - El patrón "comenta PALABRA y te envío el enlace" es la mecánica habitual de captación en IG/TikTok [Blender3][DUO][5Herramientas].
 - Formato: 9:16 para Shorts/Reels/TikTok y 16:9 para YouTube largo [2D-QuéPasaría][2.5D].
 
+**Paquete de viralidad (Diego, 2026-12-06; `research/fuentes/viralidad-2026-12/04-…`):**
+- Grafo de intereses: cada video pasa su propia audición (lote de prueba ~1 000 → 10 k → 100 k…). Estancado bajo 1 000-5 000 vistas = falla de gancho, retención o idea, no de horario.
+- Jerarquía de señales: tiempo de visionado/finalización/repeticiones y envíos por DM/guardados > comentarios con conversación > likes.
+- Reels: DM (alcance no conectado), ver > 95 %, salto < 3 s; penaliza marcas de agua de TikTok/CapCut; 0-5 hashtags y pregunta final (Metricool). TikTok: finalización y velocidad en las primeras 24 h; exige coherencia temática de la cuenta. Shorts: retención y "visto vs. deslizado"; título buscable; hasta 3 min; cola larga.
+- Avatares de IA haciéndose pasar por médicos, abogados, asesores financieros o políticos: prohibido (riesgo de desmonetización). Escenas hiperrealistas con IA: etiqueta de contenido sintético; animación 2D estilizada normalmente no la requiere.
+
 **Pendiente** (no cubierto en los tutoriales; investigar en las fuentes oficiales): etiquetado de IA en TikTok (AIGC) y Meta ("Info de IA"), duraciones óptimas actuales y política de contenido no original en Reels.
 
 ## 7. Estrategia de nicho [Nichos-Pagan]

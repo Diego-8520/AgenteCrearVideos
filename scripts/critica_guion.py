@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from gemini import MODELO, preguntar  # noqa: E402
-CRITERIOS = ["gancho", "sorpresa", "especificidad", "emocion", "novedad", "ritmo", "marca"]
+CRITERIOS = ["gancho", "sorpresa", "especificidad", "emocion", "novedad", "ritmo", "marca", "promesa"]
 
 SCHEMA = {
     "type": "object",
@@ -58,7 +58,7 @@ GUION (las líneas con # son notas de puesta en escena; *palabra* es énfasis vi
 ---
 
 Puntúa cada criterio de 1 a 5 con una razón concreta (cita la línea). Criterios: gancho, sorpresa,
-especificidad, emocion, novedad, ritmo, marca.
+especificidad, emocion, novedad, ritmo, marca, promesa.
 - lo_predecible: qué adivina el espectador antes de tiempo y en qué parte.
 - linea_mas_debil: la frase que más baja el video.
 - reescrituras: 3 cambios concretos (línea original → propuesta) que suban los criterios más bajos.

@@ -30,6 +30,8 @@ Repertorio para que cada guion se sienta distinto. El **formato** (estructura) v
 - **Elección A/B:** el espectador decide en comentarios (F11).
 - **Bisagra a mitad:** "Lo que casi nadie sabe…" / "¿Su secreto?" para reenganchar al 45-55 %.
 - **Segundo gancho a 3-8 s:** la anomalía escala ("Y la única salida se la acaba de tragar el mar").
+- **Bucles abiertos en 8 piezas** (retención máxima, 20-60 s): gancho → promesa en 1 frase → cuerpo 1 → bucle ("pero eso no es lo más grave…") → cuerpo 2 → bucle → cuerpo 3 (resolución) → un solo CTA. Mínimo 1-2 bucles por video.
+- **Técnicas que no tienen formato propio** (rotarlas sobre el formato elegido): PAS (problema concreto → escena exacta de frustración sin manipular → solución con prueba); guion inverso o *twist* (situación creíble y giro limpio que obliga a reinterpretar todo: alto valor de repetición); datos primero (dato sorprendente y enseguida "¿qué significa para ti?"); demostración sin fricción (acción y resultado en pantalla, sin pasos obvios); llamado a nicho ("Si eres [rol] y te pasa [dolor]…", solo para piezas de conversión, no de alcance).
 
 ## 4. Recursos de lenguaje
 - Cifra concreta en el gancho o antes de 20 s ("siete clientes", "tres centímetros").
@@ -49,9 +51,12 @@ Repertorio para que cada guion se sienta distinto. El **formato** (estructura) v
 8. **Serie:** la marca es la anfitriona recurrente (ritual de apertura, votación).
 
 ## 6. Lo obvio (si aparece, táchalo o dale la vuelta)
+Antes de esta lista va el protocolo anti-obviedades de `ideacion-viral.md` §1 (idea obvia prohibida + lista negra del rubro).
 - Dueño de pequeño negocio en Colombia que pierde clientes y se salva con la herramienta: ya se usó en 3 de 4 videos.
 - "Imagina que…", "¿Sabías que…?" sin cifra, "En el mundo actual…".
 - El celular que no suena / suena demasiado como única imagen del problema.
 - Solución que llega sin decisión ni costo.
 - Final "¿Y tú qué esperas?" o CTA de anuncio.
+- Saludos ("Hola, hoy te voy a hablar de…") y despedidas ("gracias por ver, sígueme para más"): el video corta tras el pago y un único CTA.
+- "¡Mira hasta el final!", "No te lo vas a creer" como texto de gancho.
 - Tres golpes que escalan siempre con la misma forma (cliente perdido, cliente perdido, cliente perdido).

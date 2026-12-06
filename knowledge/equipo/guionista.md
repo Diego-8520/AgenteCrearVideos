@@ -24,6 +24,7 @@ Conteo del criterio más bajo en cada crítica (`critica.json`). Antes de escrib
 - 2026-12-06, rediseño del rol: el problema ya no es falta de historia sino **repetición de la misma historia**. Corregir cada "falta conexión" con más F01 convirtió una plantilla en ley. Desde ahora: formatos (`formatos.md`), caja creativa, rúbrica y crítico independiente.
 
 ## Actualizaciones
+- 2026-12-06, paquete de viralidad de Diego (`research/fuentes/viralidad-2026-12/`): se integraron anti-obviedades (`ideacion-viral.md`), gancho en 3 capas + gate de 3 preguntas (`hooks.md`), banco de 150 aperturas (`scripts/ganchos.py`), bucles abiertos y técnicas (`caja-creativa.md` §3), criterio 8 "promesa" en la rúbrica y `scripts/lint_guion.py`.
 
 ## Fuentes que sigue
 - Save the Cat / estructura en 3 actos (Blake Snyder)

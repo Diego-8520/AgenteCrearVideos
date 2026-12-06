@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lint_color import marca_de, revisar_color  # noqa: E402  (contraste y color: knowledge/color.md)
+from lint_guion import revisar_guion  # noqa: E402  (pre-render del guion: knowledge/hooks.md)
 
 ROOT = Path(__file__).resolve().parent.parent
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
@@ -262,14 +263,28 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
 
     revisar_planos(sc, prev, err, warn, ok)
     revisar_firma(sb, prev, warn, ok)
-    revisar_color(sb, marca_de(proj, brand), err, warn, ok)
+    marca = marca_de(proj, brand)
+    revisar_color(sb, marca, err, warn, ok)
+
+    # gancho textual: 3-8 palabras en la primera escena con texto (knowledge/hooks.md, capa textual)
+    primera = next((s for s in sc if isinstance((s.get("props") or {}).get("text") or (s.get("props") or {}).get("title"), str)), None)
+    if primera:
+        txt = (primera["props"].get("text") or primera["props"]["title"]).replace("*", "")
+        nw = len(txt.split())
+        (warn if not 3 <= nw <= 8 else ok).append(f"{primera['id']}: texto de gancho de {nw} palabras (objetivo 3-8, ideal < 7)")
+    g = proj / "guion.txt" if proj else None
+    if g and g.exists():
+        ge, gw, go = revisar_guion(g.read_text(encoding="utf-8"), (marca.get("voice") or {}).get("address", "tuteo"))
+        err += [f"guion: {m}" for m in ge]
+        warn += [f"guion: {m}" for m in gw]
+        ok += [f"guion: {m}" for m in go]
 
     # frente al video anterior
     if prev:
         pm = prev.get("meta", {})
         if pm.get("style", "marca") == meta.get("style", "marca"):
             warn.append(f"misma variante visual que el video anterior ({meta.get('style', 'marca')})")
-        sets = lambda s: Counter((x.get("set") or {}).get("kind") for x in s.get("scenes", []) if x.get("set"))  # noqa: E731
+        sets = lambda s: Counter((x.get("set") or {}).get("kind") for x in s.get("scenes", []) if (x.get("set") or {}).get("kind"))  # noqa: E731
         a_set, p_set = sets(sb).most_common(1), sets(prev).most_common(1)
         if a_set and p_set and a_set[0][0] == p_set[0][0]:
             warn.append(f"mismo mundo principal que el video anterior (set {a_set[0][0]})")

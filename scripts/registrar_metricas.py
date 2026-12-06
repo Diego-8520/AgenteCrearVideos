@@ -6,8 +6,13 @@ y el investigador usa el resumen por formato para el próximo brief creativo.
 
 Uso:
   python scripts/registrar_metricas.py projects/X --plataforma tiktok --vistas 12400 --retencion 41 \\
-      [--completado 18] [--likes 900] [--comentarios 45] [--compartidos 30] [--guardados 60] [--seguidores 25] [--dias 7]
-  python scripts/registrar_metricas.py --resumen
+      [--retencion3s 70] [--completado 18] [--likes 900] [--comentarios 45] [--compartidos 30] [--guardados 60] \\
+      [--seguidores 25] [--dias 7]
+  python scripts/registrar_metricas.py --resumen   # por formato + diagnóstico de curva + regla 80/20
+
+Diagnóstico (knowledge/plataformas-y-monetizacion.md, paquete de viralidad): acantilado en 0-3 s = gancho;
+cae a mitad = ritmo; retiene pero no se comparte = idea tibia. Umbrales iniciales (UMBRAL), sin
+calibrar: ajústalos con los datos propios cuando haya 10-20 videos medidos.
 """
 from __future__ import annotations
 
@@ -20,7 +25,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "knowledge" / "registro-creativo.md"
-CAMPOS = ["vistas", "retencion", "completado", "likes", "comentarios", "compartidos", "guardados", "seguidores"]
+CAMPOS = ["vistas", "retencion", "retencion3s", "completado", "likes", "comentarios", "compartidos", "guardados", "seguidores"]
+
+
+UMBRAL = {"retencion3s": 65.0, "retencion": 35.0, "comparte_pct": 1.0}
+
+
+def diagnostico(m: dict) -> str:
+    """Lee la forma de la curva con lo que haya y devuelve causa → acción."""
+    r3, ret = m.get("retencion3s"), m.get("retencion")
+    comparte = 100 * (m.get("compartidos", 0) + m.get("guardados", 0)) / m["vistas"] if m.get("vistas") else None
+    if r3 is not None and r3 < UMBRAL["retencion3s"]:
+        return "acantilado 0-3 s: falló el gancho → otra categoría de hooks-library.json y primer fotograma en acción"
+    if ret is not None and ret < UMBRAL["retencion"]:
+        if r3 is None:
+            return "retención baja: gancho o ritmo (registra --retencion3s para distinguirlos)"
+        return "cae a mitad: falló el ritmo → acorta el contexto, bucles abiertos, cambio visual cada 2-3 s"
+    if comparte is not None and comparte < UMBRAL["comparte_pct"]:
+        return f"retiene pero no se comparte ({comparte:.1f} % envíos+guardados): idea tibia → más polaridad, emoción de alta activación, CTA con palabra clave o pregunta"
+    return "sano"
 
 
 def filas() -> tuple[list[str], list[str], list[list[str]]]:
@@ -75,6 +98,21 @@ def resumen() -> None:
     for fmt, items in sorted(por.items(), key=lambda kv: -sum(m.get("vistas", 0) for *_, m in kv[1]) / len(kv[1])):
         med = lambda k: round(sum(m.get(k, 0) for *_, m in items) / len(items), 1)  # noqa: E731
         print(f"{fmt} | {len(items)} | {med('vistas')} | {med('retencion')} % | {med('engagement_pct')} %")
+    # diagnóstico y 80/20 sobre la última medición de cada video y red
+    ult = {}
+    for items in por.values():
+        for slug, gancho, m in items:
+            ult[(slug, m.get("plataforma"))] = (slug, gancho, m)
+    print("\nDiagnóstico por video (última medición):")
+    orden = sorted(ult.values(), key=lambda it: -it[2].get("vistas", 0))
+    for slug, _, m in orden:
+        print(f"  {slug} · {m.get('plataforma')} · {m.get('vistas', '?')} v → {diagnostico(m)}")
+    if len(orden) >= 5:
+        k = max(1, round(len(orden) * 0.2))
+        print("Regla 80/20 → duplica (variantes con otro gancho, formato visual o ejemplo): " + ", ".join(f"{s} [{g}]" for s, g, _ in orden[:k]))
+        print("            → descarta tema y tipo de gancho de: " + ", ".join(s for s, _, _ in orden[k:]))
+    else:
+        print(f"Regla 80/20: hacen falta ≥ 5 videos medidos (hay {len(orden)}); con 10-20 es fiable.")
     mejor = max((it for v in por.values() for it in v), key=lambda it: it[2].get("retencion", 0))
     print(f"Mejor retención: {mejor[0]} ({mejor[2].get('retencion')} %) · gancho: {mejor[1]}")
 

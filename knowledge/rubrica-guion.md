@@ -11,6 +11,7 @@ La usan el guionista (autoevaluación) y el crítico Gemini (`scripts/critica_gu
 | 5 | **Novedad** frente al registro | mismo formato, tono y PdV que los últimos videos | cambia 1-2 ejes | cambia ≥ 3 ejes y trae un recurso que nunca usamos |
 | 6 | **Ritmo para voz y pantalla** | frases largas, ideas abstractas, se pasa de duración | correcto | frases de 4-14 palabras; cada una es una toma; duración dentro del objetivo |
 | 7 | **Marca natural** | suena a anuncio o la marca es la heroína | aceptable | la marca entra por una de las formas de `caja-creativa.md` §5 sin romper la historia |
+| 8 | **Promesa y apertura** | el gancho no se entiende sin contexto, no dice para quién es o el video no cumple lo que promete; saludo o despedida | cumple la promesa pero abre lento o cierra con varias acciones | pasa las 3 preguntas de `hooks.md`, "tú" en los primeros 5 s, 1-2 bucles abiertos, corta tras el pago con un solo CTA |
 
 **Aprobado:** promedio ≥ 4,0 y ningún criterio < 3.
 **Si no pasa:** reescribe atacando primero el criterio más bajo y las reescrituras del crítico (2 rondas como máximo). Si tras 2 rondas no llega, se muestra a Diego con la nota y lo que falla.

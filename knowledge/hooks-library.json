@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total_hooks": 150,
+    "rules": [
+      "El gancho no es un truco, es una promesa que el resto del video debe cumplir.",
+      "Primero valida la idea con 01-ideacion-y-psicologia.md; luego elige el gancho aqui.",
+      "Prohibido copiar literalmente: reemplaza los espacios en blanco por situaciones cotidianas hiperconcretas y reescribe para que suene natural al hablar.",
+      "Si requires_real_proof es true, PROHIBIDO usarlo sin datos, experiencias o casos reales inyectados en el contexto.",
+      "Gate obligatorio: 1) Se entiende sin contexto previo, 2) Deja claro para quien es, 3) El video cumple exactamente la promesa."
+    ],
+    "common_errors_to_avoid": [
+      "Prometer de mas (clickbait enganoso).",
+      "Ser demasiado general.",
+      "Alargar la entrada mas alla de una frase (1-3 segundos).",
+      "Copiar la plantilla literal si no suena natural en voz alta."
+    ]
+  },
+  "hooks_100_virales": [
+    {
+      "id": "H100-001",
+      "category": "curiosidad",
+      "template": "Nadie te está contando esto sobre ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-002",
+      "category": "curiosidad",
+      "template": "El secreto que ___ no quiere que sepas",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-003",
+      "category": "curiosidad",
+      "template": "Esto que estás viendo no debería existir",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-004",
+      "category": "curiosidad",
+      "template": "Lo que descubrí después de ___ años haciendo ___ me dejó sin palabras",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-005",
+      "category": "curiosidad",
+      "template": "El truco que usan los expertos y nunca enseñan",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-006",
+      "category": "curiosidad",
+      "template": "Hay algo que nadie te dice sobre ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-007",
+      "category": "curiosidad",
+      "template": "Esto lo hacen todos pero nadie sabe por qué funciona",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-008",
+      "category": "curiosidad",
+      "template": "El método que los de arriba usan y los de abajo desconocen",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-009",
+      "category": "curiosidad",
+      "template": "Te voy a mostrar algo que el 99% nunca verá",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-010",
+      "category": "curiosidad",
+      "template": "Esto parece normal pero tiene algo que te va a volar la cabeza",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-011",
+      "category": "curiosidad",
+      "template": "La verdad incómoda sobre ___ que nadie quiere admitir",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-012",
+      "category": "curiosidad",
+      "template": "Llevo ___ años en esto y recién descubrí esto",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-013",
+      "category": "curiosidad",
+      "template": "Esto no lo vas a encontrar en Google",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-014",
+      "category": "curiosidad",
+      "template": "El dato sobre ___ que cambia todo lo que creías saber",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-015",
+      "category": "curiosidad",
+      "template": "Lo que pasa detrás de cámaras en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-016",
+      "category": "controversia",
+      "template": "Estaba completamente equivocado sobre ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-017",
+      "category": "controversia",
+      "template": "Me dijeron que esto era imposible — lo hice igual",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-018",
+      "category": "controversia",
+      "template": "Hice lo que nadie recomendaba y funcionó",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-019",
+      "category": "controversia",
+      "template": "Todo lo que te enseñaron sobre ___ está mal",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-020",
+      "category": "controversia",
+      "template": "Dejé de hacer ___ por 30 días y esto pasó",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-021",
+      "category": "controversia",
+      "template": "La razón por la que ___ no te funciona no es lo que crees",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-022",
+      "category": "controversia",
+      "template": "Me cancelaron por decir esto pero lo voy a decir igual",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-023",
+      "category": "controversia",
+      "template": "La opinión más impopular sobre ___ que tengo",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-024",
+      "category": "controversia",
+      "template": "Paré de escuchar a los expertos e hice esto",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-025",
+      "category": "controversia",
+      "template": "El consejo más peligroso que se da sobre ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-026",
+      "category": "controversia",
+      "template": "Por qué estás perdiendo tiempo haciendo ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-027",
+      "category": "controversia",
+      "template": "Nadie habla de esto porque da miedo",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-028",
+      "category": "controversia",
+      "template": "Lo intenté 100 veces y fallé — hasta que encontré esto",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-029",
+      "category": "urgencia",
+      "template": "Si tienes menos de 30 años necesitas ver esto ahora",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-030",
+      "category": "urgencia",
+      "template": "Esto desaparece en ___ días y nadie lo sabe",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-031",
+      "category": "urgencia",
+      "template": "Para todo lo que estás haciendo y mira esto",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-032",
+      "category": "urgencia",
+      "template": "Antes de que sigas con tu día necesito mostrarte algo",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-033",
+      "category": "urgencia",
+      "template": "Guarda este video antes de que lo borre",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-034",
+      "category": "urgencia",
+      "template": "Esto cambia completamente en ___ meses, prepárate",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-035",
+      "category": "urgencia",
+      "template": "El tiempo se acaba para hacer esto y la mayoría lo ignora",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-036",
+      "category": "urgencia",
+      "template": "Si no sabes esto ahora ya vas tarde",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-037",
+      "category": "urgencia",
+      "template": "Esto que ves ahora no va a estar disponible siempre",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-038",
+      "category": "urgencia",
+      "template": "La ventana para hacer ___ se está cerrando",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-039",
+      "category": "urgencia",
+      "template": "En 60 segundos te doy lo que me tomó ___ años aprender",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-040",
+      "category": "urgencia",
+      "template": "Lo que nadie está aprovechando todavía pero pronto todos querrán",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-041",
+      "category": "transformacion",
+      "template": "Cómo pasé de ___ a ___ en solo ___ días",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-042",
+      "category": "transformacion",
+      "template": "Lo que cambié para finalmente lograr ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-043",
+      "category": "transformacion",
+      "template": "Hice una sola cosa diferente y los resultados fueron estos",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-044",
+      "category": "transformacion",
+      "template": "El sistema exacto que uso para ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-045",
+      "category": "transformacion",
+      "template": "Cómo logré ___ sin ___ ni ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-046",
+      "category": "transformacion",
+      "template": "La fórmula que nadie te da para ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-047",
+      "category": "transformacion",
+      "template": "Esto me tomó ___ años aprenderlo, a ti te toma 60 segundos",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-048",
+      "category": "transformacion",
+      "template": "Por qué la gente exitosa en ___ hace exactamente lo contrario",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-049",
+      "category": "transformacion",
+      "template": "El proceso paso a paso que nadie explica de verdad",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-050",
+      "category": "transformacion",
+      "template": "Lo que separa a los que logran ___ de los que no",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-051",
+      "category": "transformacion",
+      "template": "Gané ___ haciendo solo esto — sin complicarlo",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-052",
+      "category": "transformacion",
+      "template": "Cambié ___ cosa y mis resultados se duplicaron",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-053",
+      "category": "transformacion",
+      "template": "La diferencia entre los que triunfan y los que no en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-054",
+      "category": "identificacion_y_dolor",
+      "template": "Si alguna vez sentiste que ___ este video es para ti",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-055",
+      "category": "identificacion_y_dolor",
+      "template": "Para todos los que están cansados de ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-056",
+      "category": "identificacion_y_dolor",
+      "template": "Si llevas tiempo intentando ___ sin resultados, escucha esto",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-057",
+      "category": "identificacion_y_dolor",
+      "template": "El problema no eres tú, es que nadie te enseñó esto",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-058",
+      "category": "identificacion_y_dolor",
+      "template": "¿Por qué a ti no te funciona lo que a otros sí?",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-059",
+      "category": "identificacion_y_dolor",
+      "template": "Si te pasa esto con ___ no estás solo",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-060",
+      "category": "identificacion_y_dolor",
+      "template": "La razón real por la que sigues atascado en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-061",
+      "category": "identificacion_y_dolor",
+      "template": "Todos sienten esto pero nadie lo dice en voz alta",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-062",
+      "category": "identificacion_y_dolor",
+      "template": "¿Cuánto tiempo más vas a esperar para hacer ___?",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-063",
+      "category": "identificacion_y_dolor",
+      "template": "Esto es exactamente lo que yo sentía antes de descubrir ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-064",
+      "category": "identificacion_y_dolor",
+      "template": "Si estás en ___ situación, esto va a cambiar tu perspectiva",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-065",
+      "category": "identificacion_y_dolor",
+      "template": "El error que cometen el 90% de las personas en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-066",
+      "category": "listas",
+      "template": "___ errores que estás cometiendo en ___ sin saberlo",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-067",
+      "category": "listas",
+      "template": "Las ___ reglas que nadie te dice sobre ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-068",
+      "category": "listas",
+      "template": "___ cosas que hacen diferente los que triunfan en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-069",
+      "category": "listas",
+      "template": "Los ___ tipos de ___ y cuál te está costando dinero",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-070",
+      "category": "listas",
+      "template": "___ señales de que estás haciendo ___ mal",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-071",
+      "category": "listas",
+      "template": "Las ___ mentiras que te vendieron sobre ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-072",
+      "category": "listas",
+      "template": "___ formas de ___ que funcionan de verdad",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-073",
+      "category": "listas",
+      "template": "Los ___ pasos que nadie te explica completos",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-074",
+      "category": "listas",
+      "template": "___ razones por las que ___ no te está dando resultados",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-075",
+      "category": "listas",
+      "template": "Las ___ preguntas que debes hacerte antes de ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-076",
+      "category": "autoridad",
+      "template": "Analicé ___ casos de éxito y encontré esto en común",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-077",
+      "category": "autoridad",
+      "template": "Entrevisté a ___ expertos en ___ y todos dijeron lo mismo",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-078",
+      "category": "autoridad",
+      "template": "Después de ___ años haciendo esto aprendí una sola cosa",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-079",
+      "category": "autoridad",
+      "template": "Lo que hacen diferente las personas top en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-080",
+      "category": "autoridad",
+      "template": "Estudié a los mejores en ___ y copié exactamente esto",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-081",
+      "category": "autoridad",
+      "template": "Trabajé con ___ personas en ___ y el patrón siempre es el mismo",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-082",
+      "category": "autoridad",
+      "template": "Lo que los más grandes en ___ nunca revelan en público",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-083",
+      "category": "autoridad",
+      "template": "El patrón que encontré después de revisar ___ casos",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-084",
+      "category": "autoridad",
+      "template": "Así es como lo hacen los que realmente saben de ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-085",
+      "category": "autoridad",
+      "template": "Lo que aprendí trabajando con alguien que gana ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-086",
+      "category": "comparacion",
+      "template": "La diferencia entre ___ y ___ que nadie te explica",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-087",
+      "category": "comparacion",
+      "template": "Esto vs esto — y la respuesta te va a sorprender",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-088",
+      "category": "comparacion",
+      "template": "Por qué ___ funciona y ___ no, aunque parezcan iguales",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-089",
+      "category": "comparacion",
+      "template": "Lo que creía antes vs lo que sé ahora sobre ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-090",
+      "category": "comparacion",
+      "template": "El antes y después real de hacer ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-091",
+      "category": "comparacion",
+      "template": "___ barato vs ___ caro — cuál vale la pena de verdad",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-092",
+      "category": "comparacion",
+      "template": "Lo que dice la gente común vs lo que hacen los exitosos en ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-093",
+      "category": "comparacion",
+      "template": "La versión fácil vs la versión que realmente funciona de ___",
+      "requires_real_proof": false
+    },
+    {
+      "id": "H100-094",
+      "category": "storytelling",
+      "template": "Hace ___ años tomé una decisión que cambió todo",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-095",
+      "category": "storytelling",
+      "template": "Nadie creyó que podía hacer ___ — hasta que pasó esto",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-096",
+      "category": "storytelling",
+      "template": "El día que perdí ___ fue el mejor día de mi vida, aquí por qué",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-097",
+      "category": "storytelling",
+      "template": "Me dijeron que era una locura — tenían razón, pero lo hice igual",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-098",
+      "category": "storytelling",
+      "template": "La historia que nunca había contado sobre ___",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-099",
+      "category": "storytelling",
+      "template": "Esto empezó como un fracaso total y terminó siendo lo mejor que me pasó",
+      "requires_real_proof": true
+    },
+    {
+      "id": "H100-100",
+      "category": "storytelling",
+      "template": "El momento exacto en que todo cambió para mí en ___",
+      "requires_real_proof": true
+    }
+  ],
+  "ganchos_50_victor_medina": [
+    {
+      "id": "VM50-01",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Nadie te cuenta esto sobre [tu sector].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-02",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Lo que pasa de verdad cuando [situación habitual de tu cliente].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-03",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Hay una razón por la que [algo que tu cliente no entiende]. Y no es la que piensas.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-04",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Esto es lo primero que miro cuando [un cliente llega con este problema].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-05",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Llevo [X años] en [tu sector] y esto me sigue sorprendiendo.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-06",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "La pregunta que me hace todo el mundo antes de [contratar / comprar].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-07",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Lo que [un profesional de tu sector] ve y tú no.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-08",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Si [te pasa esto], este vídeo es para ti.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-09",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Tres cosas que haría hoy si empezara de cero en [tu sector].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-10",
+      "category": "curiosidad",
+      "when_to_use": "Cuando sabes algo que tu cliente o audiencia no sabe.",
+      "template": "Lo que me habría gustado saber antes de [decisión importante].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-11",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "No necesitas [lo que todos recomiendan]. Necesitas [lo que de verdad hace falta].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-12",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "[Opción barata] contra [opción cara]: cuál elegiría yo y por qué.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-13",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Lo que crees que hace [un profesional de tu sector] y lo que hace de verdad.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-14",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Antes hacía [método antiguo]. Ahora hago esto.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-15",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Todo el mundo mira [el dato evidente]. Yo miro [el dato que importa].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-16",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Lo que parece [una buena señal] y en realidad es [una mala].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-17",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Así lo hace la mayoría. Así lo hago yo.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-18",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "[Hacer más de lo mismo] no es la solución. [Hacer esto otro] sí.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-19",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Lo barato en [tu sector] sale caro. Te pongo un ejemplo.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-20",
+      "category": "contraste",
+      "when_to_use": "Cuando quieres que se vea tu criterio poniendo dos cosas frente a frente.",
+      "template": "Dos [clientes / casos] con el mismo problema. Uno lo resolvió y el otro no.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-21",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "«[Creencia muy extendida]». No es verdad, y te explico por qué.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-22",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "Deja de [consejo que da todo el mundo].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-23",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "El peor consejo que he oído sobre [tu tema].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-24",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "Te han dicho que [creencia]. A mí también. Hasta que [lo que te pasó].",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-25",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "No es que [excusa habitual]. Es que [causa real].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-26",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "Esto que haces para [objetivo] te está [consecuencia contraria].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-27",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "El mito de [tu sector] que más me encuentro.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-28",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "[Algo que se considera imprescindible] no es tan importante como crees.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-29",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "Opinión impopular: [tu opinión sobre el sector].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-30",
+      "category": "creencias_populares",
+      "when_to_use": "Cuando puedes explicar por qué algo que la audiencia da por hecho no es así.",
+      "template": "Si alguien te promete [promesa habitual del sector], desconfía.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-31",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "El error que veo cada semana en [tu sector].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-32",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Si haces esto, estás perdiendo [clientes / tiempo / dinero].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-33",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Tres señales de que [problema que tu cliente aún no ha detectado].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-34",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Antes de [contratar / comprar / firmar], comprueba esto.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-35",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Por esto no te funciona [lo que tu cliente ya ha intentado].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-36",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Lo que nadie revisa cuando [situación] y debería.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-37",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Me llegó un cliente con [problema]. Esto fue lo primero que cambiamos.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-38",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "El fallo no está en [donde todos miran]. Está en [donde está de verdad].",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-39",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "Esto te cuesta [tiempo / dinero] y seguramente no lo sabes.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-40",
+      "category": "errores_y_problemas",
+      "when_to_use": "Cuando tienes la solución a algo que a la audiencia ya le duele.",
+      "template": "No hagas [acción] sin saber esto.",
+      "requires_real_proof": false
+    },
+    {
+      "id": "VM50-41",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Ayer me pasó algo con un cliente que tengo que contarte.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-42",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Un cliente me dijo: «[frase real]». Le contesté esto.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-43",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Así fue como [resultado real] en [plazo real].",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-44",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Te enseño cómo hacemos [proceso] por dentro.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-45",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Esto es lo que pasa en [tu negocio] antes de abrir.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-46",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Me equivoqué con [decisión]. Esto es lo que aprendí.",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-47",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "El caso más raro que he visto en [X años].",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-48",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Lo que hice cuando [situación difícil].",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-49",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "Mira la diferencia entre [antes] y [después].",
+      "requires_real_proof": true
+    },
+    {
+      "id": "VM50-50",
+      "category": "historias_y_prueba",
+      "when_to_use": "EXCLUSIVAMENTE cuando tienes un caso, experiencia o dato real verificable.",
+      "template": "La vez que dije que no a [un cliente / un encargo] y por qué.",
+      "requires_real_proof": true
+    }
+  ]
+}

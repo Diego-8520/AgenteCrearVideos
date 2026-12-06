@@ -11,6 +11,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Lecciones
 
 ## Actualizaciones
+- 2026-12-06, paquete de viralidad de Diego: señales DM/guardados > likes; IG 0-5 hashtags + pregunta final; Shorts con título buscable; `registrar_metricas.py --retencion3s` y diagnóstico de curva + 80/20 en `--resumen`.
 
 ## Fuentes que sigue
 - YouTube Help (títulos, capítulos, políticas)

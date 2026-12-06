@@ -18,9 +18,9 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 - `agents/` equipo de especialistas: investigador, guionista, director-arte, disenador-sonido, editor-montaje, animador-personajes, motion-designer, revisor-qa, estratega-publicacion. Cada uno con bitácora viva en `knowledge/equipo/<rol>.md` (la lee antes y la actualiza después de cada trabajo).
 - `commands/` `/video-nuevo`, `/analizar-referencia`, `/actualizar-equipo`.
 - `engine/` Remotion 4 (data-driven). Contrato: `engine/src/storyboard.ts`. Plantillas: `engine/src/scenes/index.tsx`. Locaciones: `engine/src/sets/` (piezas `items/`, recetas `presets.ts`). Planos: `engine/src/framing.ts` + `Stage.tsx` (`shot`/`shots`). Explicativos: plantilla `objects`. Estilos: `engine/src/styles.ts` (variantes de marca: marca, marca-ui, marca-neon, marca-cabezon, marca-claro; `grade` = color script; `style` por escena). Personaje: `engine/src/characters/Stick.tsx`.
-- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, juez_visual.py, lint_storyboard.py, lint_color.py (contraste y color, corre dentro del lint), qa_todo.py, registrar_metricas.py, muestras_estilo.py, catalogo_sets.py, reglas_equipo.py, gemini.py (llamada común a agy).
+- `scripts/` tts.py, musica.py, sfx.py (efectos procedurales → `engine/public/audio/sfx`, reglas en `knowledge/sonido-efectos.md`), transcribe.py, build_project.py, qa_frames.py, analyze_video.py, batch_analyze.py, ficha_creativa.py, critica_guion.py, ganchos.py (banco de 150 aperturas), lint_guion.py (pre-render del guion, corre dentro del lint), juez_visual.py, lint_storyboard.py, lint_color.py (contraste y color, corre dentro del lint), qa_todo.py, registrar_metricas.py, muestras_estilo.py, catalogo_sets.py, reglas_equipo.py, gemini.py (llamada común a agy).
 - `brands/` brand packs (`brand.schema.json`).
-- `knowledge/` reglas medidas y fórmulas; `marca-firma.md` (marca como firma, doble criterio de todos los roles); `color.md` (capas 60-30-10, contraste WCAG, ambientes y color script); `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `caja-creativa.md` + `rubrica-guion.md` (guionista); `knowledge/referencias/` fichas de videos.
+- `knowledge/` reglas medidas y fórmulas; `marca-firma.md` (marca como firma, doble criterio de todos los roles); `color.md` (capas 60-30-10, contraste WCAG, ambientes y color script); `formatos.md` (catálogo) + `registro-creativo.md` (qué usó cada video: no repetir); `ideacion-viral.md` (anti-obviedades, idea ganadora, emoción; investigador y guionista) + `hooks.md` (gancho en 3 capas, gate de 3 preguntas) + `hooks-library.json`; `caja-creativa.md` + `rubrica-guion.md` (guionista); `research/fuentes/` documentos fuente originales; `knowledge/referencias/` fichas de videos.
 - `.claude/skills/remotion-*` skills oficiales de Remotion (consulta para API del motor).
 
 ## Comandos clave (desde la raíz)
@@ -34,9 +34,11 @@ python scripts/lint_storyboard.py projects/X                       # antes de re
 python scripts/catalogo_sets.py --brand <slug> [--presets a,b]   # director de arte: hoja de locaciones + juez visual
 python scripts/qa_todo.py projects/X --brand <slug>               # QA en un comando: lint + qa_frames + qa_gemini + juez_visual (paralelo) → out/qa/informe.md
 python scripts/ficha_creativa.py --bandeja      # investigador: ficha creativa (gancho/formato) de los links en research/bandeja con Gemini
+python scripts/ganchos.py [--categoria a,b] [--n 2] [--con-prueba]  # guionista: aperturas del banco (sin las que exigen prueba real)
+python scripts/lint_guion.py projects/X --brand <slug>  # gate objetivo del guion: sin saludo/despedida, gancho 1 frase, "tú" en 5 s, 1 CTA
 python scripts/critica_guion.py projects/X       # guionista: crítico Gemini a ciegas con knowledge/rubrica-guion.md → critica.json
 python scripts/juez_visual.py projects/X [--imagen out/muestras-estilos.jpg]  # director de arte: marca + distinción vs videos anteriores (Gemini)
-python scripts/registrar_metricas.py projects/X --plataforma tiktok --vistas N --retencion %   # tras publicar; --resumen por formato
+python scripts/registrar_metricas.py projects/X --plataforma tiktok --vistas N --retencion % [--retencion3s %]   # tras publicar; --resumen: formato + diagnóstico de curva + 80/20
 python scripts/muestras_estilo.py projects/X --brand <slug>       # director de arte: 3 variantes en stills (aunque no haya storyboard) + juez visual
 python scripts/reglas_equipo.py                                  # director: solo las reglas vigentes de las 9 bitácoras (no leerlas enteras)
 python scripts/build_project.py projects/X --brand <slug>             # final 1080p (usa projects/X/musica.mp3 si existe)

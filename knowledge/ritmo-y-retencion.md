@@ -10,6 +10,8 @@ Medianas por fuente (detalles en `referencias/_resumen-*.md`):
 | Cámara en movimiento | 46 % | 31,9 % | 26 % | depende del estilo (ver `estilos-visuales.md`) |
 | Voz arranca en | 0,0 s (14/14) | 0,0 s (17/19) | frame 1 con objeto (15/18) | **0,0 s**, objeto/personaje del gancho visible en el frame 0 |
 
+Nota: el paquete de viralidad (2026-12) pide ~4 palabras/s y cámara en movimiento en 65-93 % de los cuadros. Mantenemos lo medido en nuestras referencias (3,0-3,6 palabras/s; cámara ≥ 80 % en shorts según `qa-checklist.md`) hasta que una medición nueva diga otra cosa.
+
 Nota: el detector de cortes infravalora fundidos y fondos oscuros; para el ritmo real usa las hojas de contacto.
 
 ## Estructura temporal (consenso)

@@ -64,6 +64,9 @@ Herramientas: FFmpeg (extracción de frames, `tile`, `silencedetect`, `ebur128`/
 - [ ] **Falta de "apuesta" o de conflicto** (la v1 "demasiado bonita") [Medir-3D]. *Detectar:* el storyboard marca el punto de escalada y el giro.
 - [ ] **Temas o personajes prohibidos** (profesión sensible, política, armas…) [Nichos-Desmonetizan][6Canales]. *Detectar:* filtro de palabras y temas en el brief y en el guion.
 
+- [ ] **Pre-render PASS/FAIL** (paquete de viralidad). *Detectar:* `lint_guion.py` (corre dentro del lint): sin saludo ni despedida, gancho de una frase ≤ 12 palabras, 2.ª persona en los primeros 5 s, sin clichés de apertura, un solo CTA; texto del gancho en pantalla 3-8 palabras. Juzgable (en `guion.md` y la rúbrica, criterio 8): idea obvia prohibida, idea ganadora ≥ 5/8, gate de 3 preguntas, duración = la versión más corta que entrega la idea.
+- [ ] **Se entiende sin sonido.** *Detectar:* cada bloque tiene apoyo visual que ilustra literalmente lo narrado + subtítulos sincronizados (juez visual y hojas de contacto).
+
 ## 6. Proceso y honestidad del agente
 
 - [ ] **Claude dice "ya quedó" y no es verdad** [Medir-3D]. *Detectar:* bloqueo duro: "terminado" solo con `qa_report.json` en verde y las hojas de contacto mostradas o resumidas.
