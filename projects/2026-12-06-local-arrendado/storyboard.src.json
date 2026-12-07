@@ -15,42 +15,42 @@
  "watermark": true,
  "grade": [
   {
-   "at": 0,
-   "color": "cold",
-   "strength": 0.18
-  },
-  {
-   "at": 3.2,
+   "at": 0.0,
    "color": "warm",
-   "strength": 0.18
+   "strength": 0.16
   },
   {
-   "at": 8.6,
+   "at": 3.46,
+   "color": "cold",
+   "strength": 0.2
+  },
+  {
+   "at": 7.38,
    "color": "muted",
    "strength": 0.2
   },
   {
-   "at": 13.4,
-   "color": "danger",
-   "strength": 0.22
+   "at": 10.7,
+   "color": "highlight",
+   "strength": 0.25
   },
   {
-   "at": 17.6,
+   "at": 14.5,
+   "color": "cold",
+   "strength": 0.14
+  },
+  {
+   "at": 15.83,
    "color": "muted",
    "strength": 0.16
   },
   {
-   "at": 19.2,
-   "color": "warm",
-   "strength": 0.2
-  },
-  {
-   "at": 22.6,
+   "at": 18.07,
    "color": "highlight",
    "strength": 0.2
   },
   {
-   "at": 25.6,
+   "at": 21.43,
    "color": "signal",
    "strength": 0.22
   }
@@ -58,14 +58,34 @@
  "scenes": [
   {
    "from": "^",
-   "template": "kinetic",
+   "template": "phone",
+   "overlay": {
+    "text": "¿Solo IG? *Error.*",
+    "position": "top"
+   },
    "props": {
-    "lines": [
-     "“Tengo Instagram,",
-     "no necesito página web.”",
-     "*Error.*"
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "No necesito página web",
+      "me": true,
+      "at": 1.5
+     },
+     {
+      "text": "Error.",
+      "at": 2.9
+     }
     ],
-    "align": "center"
+    "captions": false
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     {
+      "word": "Error"
+     }
+    ]
    },
    "sfx": [
     {
@@ -73,16 +93,7 @@
      "word": "Error",
      "volume": 0.4
     }
-   ],
-   "camera": {
-    "move": "push",
-    "rate": 0.04,
-    "punches": [
-     {
-      "word": "Error"
-     }
-    ]
-   }
+   ]
   },
   {
    "from": "Instagram es un local",
@@ -144,7 +155,7 @@
      "word": "dueño",
      "type": "entero",
      "subject": "tu",
-     "change": "zoom"
+     "change": "corte"
     }
    ],
    "popups": [
@@ -308,18 +319,18 @@
    }
   },
   {
-   "from": "tu dirección",
+   "from": "Tu dirección",
    "template": "character",
    "transitionIn": "iris",
    "set": {
     "preset": "tienda-ropa",
-    "ambiente": "dia"
+    "ambiente": "fresco"
    },
    "characters": [
     {
      "id": "tu",
      "x": 0.75,
-     "color": "cold",
+     "color": "ok",
      "accessory": "hair-long",
      "outfit": "vest",
      "poses": [
@@ -405,21 +416,9 @@
    "template": "cta",
    "transitionIn": "iris",
    "props": {
+    "text": "¿*Arrendado* o propio?",
     "captions": false
-   },
-   "popups": [
-    {
-     "word": "comentarios",
-     "text": "¿Arrendado o propio?",
-     "role": "llamada",
-     "x": 0.5,
-     "y": 0.8
-    }
-   ]
+   }
   }
- ],
- "signature": {
-  "at": 26.5,
-  "kind": "firma"
- }
+ ]
 }

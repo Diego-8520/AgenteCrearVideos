@@ -18,8 +18,8 @@ engine/public/projects/
 engine/.remotion/
 
 # Proyectos: se versiona guion/storyboard, no los renders ni el audio
-projects/*/out/
-projects/*/voz.mp3
+projects/**/out/
+projects/**/voz.mp3
 
 # Python / SO
 __pycache__/
@@ -32,5 +32,8 @@ Thumbs.db
 .env
 *.env
 tokens.txt
-projects/*/musica.*
+projects/**/musica.*
 graphify-out/
+
+# Registros de herramientas
+*.log

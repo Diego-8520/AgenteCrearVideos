@@ -71,8 +71,9 @@ const Overlay: React.FC<{ overlay: NonNullable<Scene["overlay"]>; style: VisualS
   const partes = overlay.text.split(/(\*[^*]+\*)/).filter(Boolean);
   return (
     <div style={{ position: "absolute", top, left: f.safe.left, right: f.safe.right, textAlign: "center", transform: `scale(${1.12 - 0.12 * k})` }}>
+      {/* énfasis invertido (fondo oscuro, texto acento): nunca acento sobre acento (knowledge/color.md §1) */}
       <span style={{ ...displayCss(f.name === "landscape" ? 64 : 70, style.bgTop), background: style.palette[0], padding: "6px 20px", borderRadius: 12, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", lineHeight: 1.25 }}>
-        {partes.map((x, i) => (x.startsWith("*") ? <span key={i} style={{ color: style.text }}>{x.slice(1, -1)}</span> : <React.Fragment key={i}>{x}</React.Fragment>))}
+        {partes.map((x, i) => (x.startsWith("*") ? <span key={i} style={{ color: style.palette[0], background: style.bgTop, padding: "0 12px", borderRadius: 8 }}>{x.slice(1, -1)}</span> : <React.Fragment key={i}>{x}</React.Fragment>))}
       </span>
     </div>
   );

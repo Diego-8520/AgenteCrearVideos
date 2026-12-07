@@ -21,12 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "engine" / "src"
 
-# temperatura de cada ambiente (contraste cálido/frío entre tramos)
-CALIDOS = {"calido", "atardecer", "dia", "rosa", "retro"}
-FRIOS = {"fresco", "tecno", "hogar", "taller"}
-# ambientes que el personaje no debe repetir: color recomendado del protagonista por ambiente (complementario)
-PERSONAJE_SUGERIDO = {"calido": "cold", "atardecer": "cold", "dia": "cold", "rosa": "cold", "retro": "cold",
-                      "hogar": "cold", "fresco": "warm", "tecno": "warm", "taller": "warm"}  # paredes neutras: el personaje lleva el color
+# grade: temperatura de cada tinte (neutros: muted, highlight, ink…)
+GRADE_CALIDO = {"warm", "danger", "warn"}
+GRADE_FRIO = {"cold"}
 CONCEPTUALES = {"vacio", "plano-tecnico"}
 
 
@@ -50,6 +47,19 @@ def _ambiente_de() -> dict[str, str]:
 AMB, FUERZA = _ambientes()
 SEM = AMB.pop("_semantic")
 AMB_DE = _ambiente_de()
+
+
+def _temperatura(a: dict[str, str]) -> str:
+    """La temperatura del lugar la pone su luz (directiva 2026-12: paredes de color local, no pintadas)."""
+    h = colorsys.rgb_to_hls(*(int(a["luz"][i:i + 2], 16) / 255 for i in (1, 3, 5)))[0] * 360
+    return "calido" if h < 90 or h > 330 else "frio"
+
+
+TEMP = {k: _temperatura(v) for k, v in AMB.items()}
+CALIDOS = {k for k, v in TEMP.items() if v == "calido"}
+FRIOS = {k for k, v in TEMP.items() if v == "frio"}
+# color del protagonista: del lado opuesto a la luz del lugar
+PERSONAJE_SUGERIDO = {k: ("cold" if v == "calido" else "warm") for k, v in TEMP.items()}
 
 
 def rgb(h: str) -> tuple[float, float, float]:
@@ -130,10 +140,25 @@ def revisar_color(sb: dict, brand: dict, err: list, warn: list, ok: list) -> Non
         for ch in s.get("characters", []):
             col = color_token(ch.get("color"), brand) or ink
             dt, cr = dist_tono(col, A["pared"]), contraste(col, pared)
-            if dt < 35 and cr < 3:
+            # pared neutra (color local, directiva 2026-12): el tono no cuenta; basta un personaje saturado o luminancia
+            neutra = tono(A["pared"])[1] < 0.25
+            se_funde = (tono(col)[1] < 0.35 and cr < 3) if neutra else (dt < 35 and cr < 3)
+            if se_funde:
                 sug = PERSONAJE_SUGERIDO.get(a, "cold")
                 peores.append(f"{sid}:{ch.get('id', '?')}")
                 warn.append(f"{sid}: personaje '{ch.get('id')}' ({ch.get('color', 'ink')}) se funde con la pared {a} (tono {dt:.0f}°, contraste {cr:.1f}:1); prueba color '{sug}'")
+    g_ord = sorted(sb.get("grade") or [], key=lambda k: k.get("at", 0))
+    for s, a in con_set:
+        if a not in TEMP or not isinstance(s.get("start"), (int, float)):
+            continue
+        mid = (s["start"] + s.get("end", s["start"])) / 2
+        act = [k for k in g_ord if k.get("at", 0) <= mid]
+        if not act:
+            continue
+        gc, gs = act[-1].get("color"), act[-1].get("strength", 0.3)
+        mismo = (gc in GRADE_CALIDO and TEMP[a] == "calido") or (gc in GRADE_FRIO and TEMP[a] == "frio")
+        if mismo and gs > 0.1:
+            warn.append(f"{s.get('id')}: grade '{gc}' del mismo lado que la luz del lugar ({a}, {TEMP[a]}): baña la escena en un tono (color_monochrome_check); usa muted/highlight o el lado opuesto")
     if not peores:
         ok.append("personajes contrastan con su ambiente (tono ≥ 35° o luminancia ≥ 3:1)")
 

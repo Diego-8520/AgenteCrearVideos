@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **El tinte no refuerza el lugar** (2026-12-06, local-arrendado bloqueado por `color_monochrome_check`): con paredes de color local, `grade` cálido sobre lugar cálido (o frío sobre frío) baña la escena; en escenas con locación usa `muted`/`highlight` o el lado opuesto.
 - **Color local, no baños** (Diego, directiva 2026-12-06): "teñir toda una habitación bajo una sola escala de rojos, rosas o morados aplana la imagen". Cada material con su color natural; storytelling = contorno fino, sombra fría, luz cálida, perspectiva atmosférica; explicativo = tarjetas claras sobre fondo profundo. Puerta `color_monochrome_check`.
 - **Decoración no es ancla** (2026-12-06, video local-arrendado): la utilería toma color del ambiente (`prop`); el acento solo en letreros, avisos, placas de énfasis/llamada y firma.
 - **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.

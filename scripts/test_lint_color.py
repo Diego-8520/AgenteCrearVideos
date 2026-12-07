@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lint_color  # noqa: E402
 from lint_color import contraste, revisar_color  # noqa: E402
 
-DIEGO = {"paper": "#0B0B0A", "ink": "#EDEBE6", "signal": "#D4FF3A"}
-NARANJA = {"paper": "#14161F", "ink": "#F4F1EA", "signal": "#FF6B4A"}
+DIEGO = {"paper": "#0B0B0A", "ink": "#EDEBE6", "signal": "#D4FF3A", "muted": "#A3A09A"}
+GRIS = {"paper": "#0B0B0A", "ink": "#EDEBE6", "signal": "#8A8F92"}  # acento apagado: se pierde en pared neutra
 
 
 def esc(i, preset, amb=None, color="cold"):
@@ -33,21 +33,18 @@ def test_sin_ambiente_y_desconocido():
 
 
 def test_personaje_se_funde():
-    _, warn, _ = run([esc(0, "consultorio", color="cold")])  # azul sobre pared azul
+    # pared neutra (color local): un personaje gris se funde; uno saturado no
+    _, warn, _ = run([esc(0, "consultorio", color="muted")])
     assert any("se funde" in w and "'warm'" in w for w in warn)
-    _, warn, ok = run([esc(0, "hamburgueseria", color="cold")])  # azul sobre terracota
+    _, warn, _ = run([esc(0, "consultorio", color="cold")])
     assert not any("se funde" in w for w in warn)
 
 
 def test_acento_vs_pared():
-    # paredes de color local neutro (directiva 2026-12-06): el acento naranja ya no se funde con la pared
-    _, warn, _ = run([esc(0, "panaderia")], brand=NARANJA)
-    assert not any("acento de marca se funde" in w for w in warn)
-    # la regla sigue viva para un ambiente de marca con pared saturada
-    lint_color.AMB["prueba-terracota"] = {**lint_color.AMB["calido"], "pared": "#E8673A"}
-    _, warn, _ = run([esc(0, "panaderia", "prueba-terracota")], brand=NARANJA)
+    _, warn, _ = run([esc(0, "consultorio")], brand=GRIS)
     assert any("acento de marca se funde" in w for w in warn)
-    del lint_color.AMB["prueba-terracota"]
+    _, warn, _ = run([esc(0, "consultorio")])
+    assert not any("acento de marca" in w for w in warn)
 
 
 def test_video_monotono():
@@ -57,6 +54,14 @@ def test_video_monotono():
     assert any("tope 60 %" in w for w in warn)
     assert any("cálidos" in w or "calidos" in w for w in warn)
     assert any("mismo color 'warm'" in w for w in warn) and any("> 0,4" in e for e in err)
+
+
+def test_grade_refuerza_lugar():
+    s = [dict(esc(0, "panaderia"), start=0, end=3)]
+    _, warn, _ = run(s, grade=[{"at": 0, "color": "warm", "strength": 0.2}])
+    assert any("mismo lado que la luz" in w for w in warn)
+    _, warn, _ = run(s, grade=[{"at": 0, "color": "cold", "strength": 0.2}])
+    assert not any("mismo lado" in w for w in warn)
 
 
 def test_video_con_contraste():

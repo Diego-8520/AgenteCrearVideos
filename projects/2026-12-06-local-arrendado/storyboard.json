@@ -6,7 +6,7 @@
   "fps": 30,
   "style": "marca-cabezon",
   "platform": "multi",
-  "durationSeconds": 28.44
+  "durationSeconds": 24.37
  },
  "audio": {},
  "captions": {
@@ -16,42 +16,42 @@
  "watermark": true,
  "grade": [
   {
-   "at": 0,
-   "color": "cold",
-   "strength": 0.18
-  },
-  {
-   "at": 3.2,
+   "at": 0.0,
    "color": "warm",
-   "strength": 0.18
+   "strength": 0.16
   },
   {
-   "at": 8.6,
+   "at": 3.46,
+   "color": "cold",
+   "strength": 0.2
+  },
+  {
+   "at": 7.38,
    "color": "muted",
    "strength": 0.2
   },
   {
-   "at": 13.4,
-   "color": "danger",
-   "strength": 0.22
+   "at": 10.7,
+   "color": "highlight",
+   "strength": 0.25
   },
   {
-   "at": 17.6,
+   "at": 14.5,
+   "color": "cold",
+   "strength": 0.14
+  },
+  {
+   "at": 15.83,
    "color": "muted",
    "strength": 0.16
   },
   {
-   "at": 19.2,
-   "color": "warm",
-   "strength": 0.2
-  },
-  {
-   "at": 22.6,
+   "at": 18.07,
    "color": "highlight",
    "strength": 0.2
   },
   {
-   "at": 25.6,
+   "at": 21.43,
    "color": "signal",
    "strength": 0.22
   }
@@ -60,35 +60,51 @@
   {
    "id": "s1",
    "start": 0.0,
-   "end": 3.7,
-   "template": "kinetic",
+   "end": 3.46,
+   "template": "phone",
+   "overlay": {
+    "text": "¿Solo IG? *Error.*",
+    "position": "top"
+   },
    "props": {
-    "lines": [
-     "“Tengo Instagram,",
-     "no necesito página web.”",
-     "*Error.*"
+    "mode": "chat",
+    "messages": [
+     {
+      "text": "No necesito página web",
+      "me": true,
+      "at": 1.5
+     },
+     {
+      "text": "Error.",
+      "at": 2.9
+     }
     ],
-    "align": "center"
+    "captions": false
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     2.92
+    ]
    },
    "sfx": [
     {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 1.5,
+     "volume": 0.6
+    },
+    {
      "volume": 0.8,
-     "at": 3.04,
+     "at": 2.92,
      "src": "audio/sfx/golpe.wav"
     }
-   ],
-   "camera": {
-    "move": "push",
-    "rate": 0.04,
-    "punches": [
-     3.04
-    ]
-   }
+   ]
   },
   {
    "id": "s2",
-   "start": 3.7,
-   "end": 8.36,
+   "start": 3.46,
+   "end": 7.38,
    "template": "character",
    "transitionIn": "whip",
    "set": {
@@ -113,7 +129,7 @@
        "pose": "shrug",
        "face": "worried",
        "facing": "left",
-       "at": 3.7
+       "at": 3.15
       }
      ]
     },
@@ -141,13 +157,13 @@
      "type": "conjunto",
      "subject": "clienta",
      "change": "barrido",
-     "at": 2.42
+     "at": 2.19
     },
     {
      "type": "entero",
      "subject": "tu",
-     "change": "zoom",
-     "at": 3.7
+     "change": "corte",
+     "at": 3.15
     }
    ],
    "popups": [
@@ -156,7 +172,7 @@
      "role": "contexto",
      "x": 0.3,
      "y": 0.22,
-     "at": 1.13
+     "at": 0.99
     }
    ],
    "sfx": [
@@ -167,15 +183,15 @@
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 1.13,
+     "at": 0.99,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s3",
-   "start": 8.36,
-   "end": 12.35,
+   "start": 7.38,
+   "end": 10.7,
    "template": "character",
    "transitionIn": "wipe",
    "set": {
@@ -200,7 +216,7 @@
        "pose": "point",
        "face": "smirk",
        "facing": "right",
-       "at": 2.05
+       "at": 1.72
       }
      ]
     }
@@ -215,13 +231,13 @@
      "subject": "dueno",
      "change": "zoom",
      "angle": "contrapicado",
-     "at": 1.13
+     "at": 0.95
     },
     {
      "type": "medio",
      "subject": "dueno",
      "change": "zoom",
-     "at": 2.05
+     "at": 1.72
     }
    ],
    "popups": [
@@ -231,21 +247,21 @@
      "x": 0.5,
      "y": 0.2,
      "size": 0.6,
-     "at": 2.96
+     "at": 2.47
     }
    ],
    "sfx": [
     {
      "src": "audio/sfx/pop.wav",
-     "at": 2.96,
+     "at": 2.47,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s4",
-   "start": 12.35,
-   "end": 16.94,
+   "start": 10.7,
+   "end": 14.5,
    "template": "character",
    "transitionIn": "cut",
    "set": {
@@ -258,7 +274,7 @@
       "y": 0.82,
       "scale": 1.3,
       "fx": "close",
-      "at": 0.84
+      "at": 0.71
      }
     ]
    },
@@ -280,13 +296,13 @@
        "pose": "surprised",
        "face": "surprised",
        "facing": "right",
-       "at": 0.84
+       "at": 0.71
       },
       {
        "pose": "sad",
        "face": "sad",
        "facing": "left",
-       "at": 3.71
+       "at": 3.08
       }
      ]
     }
@@ -301,7 +317,7 @@
      "subject": "tu",
      "change": "zoom",
      "angle": "picado",
-     "at": 2.05
+     "at": 1.71
     }
    ],
    "popups": [
@@ -310,26 +326,26 @@
      "role": "enfasis",
      "x": 0.5,
      "y": 0.2,
-     "at": 1.26
+     "at": 1.05
     }
    ],
    "sfx": [
     {
      "volume": 1.0,
-     "at": 0.84,
+     "at": 0.71,
      "src": "audio/sfx/reja.wav"
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 1.26,
+     "at": 1.05,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s5",
-   "start": 16.94,
-   "end": 18.41,
+   "start": 14.5,
+   "end": 15.83,
    "template": "kinetic",
    "transitionIn": "fade",
    "props": {
@@ -342,19 +358,19 @@
   },
   {
    "id": "s6",
-   "start": 18.41,
-   "end": 21.1,
+   "start": 15.83,
+   "end": 18.07,
    "template": "character",
    "transitionIn": "iris",
    "set": {
     "preset": "tienda-ropa",
-    "ambiente": "dia"
+    "ambiente": "fresco"
    },
    "characters": [
     {
      "id": "tu",
      "x": 0.75,
-     "color": "cold",
+     "color": "ok",
      "accessory": "hair-long",
      "outfit": "vest",
      "poses": [
@@ -368,7 +384,7 @@
        "pose": "celebrate",
        "face": "happy",
        "facing": "left",
-       "at": 1.91
+       "at": 1.61
       }
      ]
     }
@@ -382,7 +398,7 @@
      "type": "entero",
      "subject": "tu",
      "change": "zoom",
-     "at": 1.91
+     "at": 1.61
     }
    ],
    "popups": [
@@ -391,21 +407,21 @@
      "role": "contexto",
      "x": 0.3,
      "y": 0.2,
-     "at": 0.19
+     "at": 0.17
     }
    ],
    "sfx": [
     {
      "src": "audio/sfx/pop.wav",
-     "at": 0.19,
+     "at": 0.17,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s7",
-   "start": 21.1,
-   "end": 25.15,
+   "start": 18.07,
+   "end": 21.43,
    "template": "versus",
    "transitionIn": "whip",
    "props": {
@@ -429,7 +445,7 @@
     "move": "push",
     "rate": 0.04,
     "punches": [
-     2.91
+     2.43
     ]
    },
    "popups": [
@@ -438,7 +454,7 @@
      "role": "transicion",
      "x": 0.5,
      "y": 0.85,
-     "at": 2.91
+     "at": 2.43
     }
    ],
    "sfx": [
@@ -449,40 +465,21 @@
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 2.91,
+     "at": 2.43,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s8",
-   "start": 25.15,
-   "end": 28.44,
+   "start": 21.43,
+   "end": 24.37,
    "template": "cta",
    "transitionIn": "iris",
    "props": {
+    "text": "¿*Arrendado* o propio?",
     "captions": false
-   },
-   "popups": [
-    {
-     "text": "¿Arrendado o propio?",
-     "role": "llamada",
-     "x": 0.5,
-     "y": 0.8,
-     "at": 1.85
-    }
-   ],
-   "sfx": [
-    {
-     "src": "audio/sfx/pop.wav",
-     "at": 1.85,
-     "volume": 0.44
-    }
-   ]
+   }
   }
- ],
- "signature": {
-  "at": 26.5,
-  "kind": "firma"
- }
+ ]
 }

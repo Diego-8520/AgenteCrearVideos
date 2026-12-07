@@ -18,14 +18,8 @@ Medibles (`scripts/lint_storyboard.py` los avisa):
 - Color script (`grade`) **no** todo en `signal`: alterna `warm`, `cold`, `muted` por acto según la historia.
 - `set.tint` del acento en ≤ 40 % de escenas. `marca-neon` en ≤ 60 % de escenas.
 
-### Ambientes: color propio de cada lugar
-Cómo combinarlos y medir el contraste (elemento, cuadro, video): `knowledge/color.md`.
-Una marca de grises + un acento, aplicada sola, deja las escenas "muertas" (Diego, 2026-12-06). Cada locación tiene un **ambiente** (`engine/src/styles.ts` → `AMBIENTES`) que tiñe pared, zócalo, piso, muebles y luz de lámpara, mezclado al 68 % con el fondo de la marca:
-- `calido` (panadería, cafetería, hamburguesería), `retro` (barbería, restaurante), `rosa` (salón), `fresco` (consultorio, mapa), `taller`, `hogar` (hogar, tienda de ropa), `tecno` (servidores, chip, ciudad-red), `atardecer` (fachadas, por defecto), `dia`, `marca` (sin ambiente: solo para plano técnico o vacío).
-- Por defecto lo pone la receta; cámbialo con `set.ambiente` para contar algo (noche → `tecno`, mañana → `dia`). Alterna ambientes entre tramos vecinos.
-- `warm`/`cold` del estilo ya **no** son el acento: son luz de contexto. El acento (`palette[0]`) queda en letreros, UI, placas de énfasis y firma.
-- Escenas sin locación (phone, stat, kinetic…) llevan dos luces de contexto en el fondo (fría arriba, cálida abajo); el cierre CTA, halo del acento.
-- Una marca puede redefinir los ambientes en `brand.json` → `"ambientes"`.
+### Color de escenas
+Todo lo de color (ambientes por lugar, utilería, contraste, color script del video) vive en **`knowledge/color.md`**. Aquí solo el peso de la marca: el acento es ancla, no relleno.
 
 ## 2. Contraste y respiro
 - Cada video tiene al menos un tramo de **respiro visual**: fondo más limpio, menos piezas, menos texto, para que el siguiente golpe pegue.
