@@ -50,3 +50,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - documentación de Remotion (spring, interpolate)
 
 - 2026-12-06 · celular-narrador: nuevo actor no humano. `phone` con `mode: "face"`: ojos que parpadean, boca sincronizada con la voz (mismo método de vocales que Toon), `faces` (neutral/happy/sad/worried/sleepy/surprised/proud), `down` (boca abajo con volteo), `counts` (globo de notificaciones), `glow` (destello de pantalla), `messages` como notificaciones (`slot`, `untilWord`) y `set` detrás atenuado (`bgDim`, `phoneScale`, `phoneTop`). Todo se ancla a palabras con `anclar.py`.
+
+- 2026-12-09 · Diego (celular-narrador v2): "Los ojos de cada persona tiene los parpados al contrario." Causa: cejas de Toon con la inclinación invertida (sad/worried bajaban la punta interior). Arreglo: punta interior arriba en sad/worried, abajo en angry, y párpado superior que sigue a la ceja; misma corrección en la cara del celular. Verificar con hoja de caras (projects/_pruebas/caras) cuando se toque la cara.

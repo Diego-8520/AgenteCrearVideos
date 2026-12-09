@@ -6,6 +6,8 @@
   hook_frame_check        el frame 1 se mueve (diferencia con 0,33-1 s) y el texto de gancho tiene ≤ 8 palabras
   cta_single_action_check el cierre (escena cta + 3 últimas frases del guion) pide una sola acción, sin "sígueme"
   color_monochrome_check  ninguna escena narrativa con > 85 % de los píxeles de color en un mismo tono (ventana de 45°)
+  distinto_anterior_check nada se repite de los 3 videos anteriores (por fecha de creación): ni locación (preset),
+                          ni fondo degradado genérico (Backdrop), ni superficie, ni personaje (color+accesorio+vestuario)
   subtitle_overlap_check  subtítulos en la banda baja (motor) y cara/torso por encima (framing.protegerSubtitulos,
                           probado en engine/test/framing.test.ts); falla si el storyboard desactiva esa garantía
 
@@ -147,6 +149,8 @@ def evaluar(video: Path, sb: dict | None, info: dict, silencios: list[tuple[floa
     g["color_monochrome_check"] = ({"estado": "FAIL", "detalle": f"escenas bañadas en un solo tono: {malos}"} if malos
                                    else {"estado": "PASS", "detalle": f"tonos variados en {sum(1 for s in scenes if s.get('template') in ('character', 'objects'))} escenas narrativas"})
 
+    g["distinto_anterior_check"] = distinto_anterior(sb or {}, proj)
+
     # subtitle_overlap_check
     caps = (sb or {}).get("captions") or {}
     regla = Path(__file__).resolve().parent.parent / "engine" / "src" / "framing.ts"
@@ -157,6 +161,53 @@ def evaluar(video: Path, sb: dict | None, info: dict, silencios: list[tuple[floa
     else:
         g["subtitle_overlap_check"] = {"estado": "PASS", "detalle": "banda baja fija del motor + encuadre que sube cara/torso sobre ella (engine/test/framing.test.ts); confirma en la hoja de escenas"}
     return g
+
+
+FONDO_DEGRADADO = {"hook", "kinetic", "versus", "list", "stat", "icon", "diagram", "quote", "chart", "image", "phone"}
+GENERICOS = {"ground", "vacio", None}
+
+
+def huella(sb: dict) -> dict[str, set]:
+    """Lo que no puede repetirse entre videos (Diego 2026-12-09: regla infalible)."""
+    h = {"locacion": set(), "fondo": set(), "superficie": set(), "personaje": set()}
+    for s in sb.get("scenes", []):
+        st = s.get("set") or {}
+        loc = st.get("preset") or st.get("kind")
+        if loc not in GENERICOS:
+            h["locacion"].add(loc)
+        surf = (s.get("props") or {}).get("surface")
+        if surf:
+            h["superficie"].add(surf)
+        elif s.get("template") in FONDO_DEGRADADO and loc in GENERICOS:
+            h["fondo"].add("degradado")
+        for c in s.get("characters") or []:
+            h["personaje"].add(f"{c.get('color') or 'base'}/{c.get('accessory', 'none')}/{c.get('outfit', 'none')}")
+    return h
+
+
+def anteriores(proj: Path, n: int = 3) -> list[Path]:
+    """Los n videos creados justo antes (fecha de creación de la carpeta; no cuenta _pruebas ni posteriores)."""
+    t0 = proj.stat().st_ctime
+    cands = [p.parent for p in proj.parent.glob("2*/storyboard.json") if p.parent != proj and p.parent.stat().st_ctime < t0]
+    return sorted(cands, key=lambda d: d.stat().st_ctime)[-n:]
+
+
+def distinto_anterior(sb: dict, proj: Path | None) -> dict:
+    if not proj or "_pruebas" in proj.parts:
+        return {"estado": "SKIP", "detalle": "prueba del motor"}
+    prev = anteriores(proj)
+    if not prev:
+        return {"estado": "PASS", "detalle": "primer video"}
+    mia, rep = huella(sb), []
+    for d in prev:
+        otra = huella(json.loads((d / "storyboard.json").read_text(encoding="utf-8")))
+        for k in mia:
+            comun = mia[k] & otra[k]
+            if comun:
+                rep.append(f"{k} {sorted(comun)} ya usado en {d.name}")
+    if rep:
+        return {"estado": "FAIL", "detalle": "; ".join(rep)}
+    return {"estado": "PASS", "detalle": f"sin repetir locación/fondo/superficie/personaje de {[d.name for d in prev]}"}
 
 
 def resumen(g: dict[str, dict]) -> tuple[bool, list[str]]:

@@ -53,7 +53,8 @@ Herramientas Google (AI Plus): revisión visual con `agy` (Antigravity CLI; Gemi
 Costo: cada llamada a herramienta relee todo el contexto (~130 k tokens incluso en sesión nueva): agrupa pasos en un solo comando y evita llamadas sueltas; sesión nueva por video y escribe el storyboard anclado a palabras para no re-temporizar a mano.
 
 ## Reglas del motor
-- Toda animación sale de `useCurrentFrame()` (del kit, respeta FrameOverride). Prohibidas animaciones CSS/transiciones CSS.
+- Toda animación sale de `useCurrentFrame()` (del kit, respeta FrameOverride). Prohibidas animaciones CSS/transiciones CSS. Animaciones nuevas con GSAP vía `engine/src/anim/gsap.ts` (`useGsap`: timeline pausado + `seek(frame/fps)`; nunca el reloj de GSAP).
+- Cada video distinto de los 3 anteriores (locación, fondo, superficie, personaje): `distinto_anterior_check` en `puertas.py` + lint lo bloquean. Texto sobre superficies físicas (`props.surface`), no sobre degradado.
 - Si una escena necesita algo que el motor no tiene, añádelo como plantilla/prop reutilizable (no hardcodees en un proyecto) y corre `npm run typecheck`.
 - No modifiques el video-kit original de la marca de Diego (`MarcaDiegoAlejandroMuñoz/video-kit`); el motor tiene su copia en `engine/src/kit`.
 - Nunca leas ni copies `MarcaDiegoAlejandroMuñoz/tokens.txt` (secretos).

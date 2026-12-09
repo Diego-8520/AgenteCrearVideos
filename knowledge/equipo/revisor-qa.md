@@ -36,3 +36,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Fuentes que sigue
 - knowledge/qa-checklist.md
 - specs de plataformas
+
+- 2026-12-09 · Diego (celular-narrador v2): feedback de 6 puntos (subtítulos sobre la boca del celular, frase poco clara, cejas invertidas, sin profundidad, repetición del video anterior, palomilla invisible sobre lima). Nueva puerta `distinto_anterior_check`. En la revisión manual mirar: objetos clave bajo la franja de subtítulos, íconos sobre lima, cejas en caras tristes/enojadas.

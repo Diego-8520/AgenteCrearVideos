@@ -33,3 +33,5 @@ Conteo del criterio más bajo en cada crítica (`critica.json`). Antes de escrib
 - knowledge/referencias y knowledge/referencias/creativa-* (ganchos y moldes medidos)
 
 - 2026-12-06 · celular-narrador (F13, 86 s): 262 palabras → 85,7 s a la voz de la marca (3,06 palabras/s); para 70-90 s escribir 230-270 palabras. Crítico Gemini no corrió (cuota): autoevaluación 4,1, criterio más bajo **sorpresa 3** (el giro "alguien me enseñó" se intuye).
+
+- 2026-12-09 · Diego (celular-narrador v2): "Cuando dice 'Me quejo por las 40 empanadas' no se entiende muy bien… mejor si dijera '…que no se vendieron'." Regla: una cifra de gancho necesita su consecuencia en la misma frase (qué pasó con esas 40), no dejarla para después.

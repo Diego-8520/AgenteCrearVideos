@@ -388,7 +388,13 @@ def main() -> None:
     a = ap.parse_args()
     proj = Path(a.project).resolve()
     path = proj / ("storyboard.src.json" if a.src else "storyboard.json")
-    res = revisar(json.loads(path.read_text(encoding="utf-8")), anterior(proj), proj, a.brand)
+    sb = json.loads(path.read_text(encoding="utf-8"))
+    res = revisar(sb, anterior(proj), proj, a.brand)
+    # regla infalible (Diego 2026-12-09): nada repetido de los videos anteriores; misma prueba que la puerta
+    from puertas import distinto_anterior  # import tardío: puertas importa este módulo
+    d = distinto_anterior(sb, proj)
+    if d["estado"] == "FAIL":
+        res.insert(0, ("ERROR", f"repite del video anterior: {d['detalle']}"))
     for lvl, m in res:
         print(f"{lvl:<6} {m}")
     n_err = sum(1 for lvl, _ in res if lvl == "ERROR")

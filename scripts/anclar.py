@@ -88,7 +88,7 @@ def main() -> None:
                 o = pr[key]
                 at(o)
                 pr[key] = o["at"]
-        for it in pr.get("items", []):
+        for it in pr.get("items", []) + pr.get("nodes", []):
             if isinstance(it, dict):
                 at(it)
         for m in pr.get("messages", []):
@@ -142,14 +142,14 @@ def main() -> None:
                 t_res = pr.get("resultsAt", t_type + len(q) / 16 + 0.3)
                 for i, _ in enumerate(pr.get("results", []) or pr.get("pins", [])):
                     add("pop", t_res + i * 0.18, 0.25, 0.08)
-            if tpl == "diagram":  # mismos tiempos que Diagram en scenes/index.tsx
+            if tpl == "diagram":  # mismos tiempos que DiagramPro en scenes/diagram.tsx
                 nodes = pr.get("nodes", [])
-                edges = pr.get("edges") or nodes[1:]
-                step = sc_dur * 0.7 / max(1, len(nodes) + len(edges)) * 0.6
-                for i in range(len(nodes)):
-                    add("pop", i * step, 0.25, 0.08)
-                for e in range(len(edges)):
-                    add("whoosh", (len(nodes) + e) * step, 0.12, 0.08)
+                n = max(1, len(nodes))
+                for i, nd in enumerate(nodes):
+                    t_n = nd.get("at", 0.15 + i * sc_dur * 0.6 / n) if isinstance(nd, dict) else 0.15 + i * sc_dur * 0.6 / n
+                    add("pop", t_n, 0.25, 0.08)
+                    if i:
+                        add("whoosh", max(0, t_n - 0.35), 0.12, 0.08)
             if tpl == "stat" and 0 < float(pr.get("value", 0)) <= 40:  # contador: un tic por número (easing outExpo)
                 v0, v1 = float(pr.get("from", 0)), float(pr.get("value", 0))
                 dur_c = pr.get("duration", 30) / fps
