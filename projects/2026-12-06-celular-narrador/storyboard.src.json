@@ -173,10 +173,12 @@
     "lines": [
      "No me quejo por mí.",
      "Me quejo por las",
-     "*cuarenta empanadas.*"
+     "*cuarenta empanadas*",
+     "que no se vendieron."
     ],
     "align": "left",
-    "captions": false
+    "captions": false,
+    "surface": "cuaderno"
    }
   },
   {
@@ -283,9 +285,8 @@
    "template": "character",
    "transitionIn": "slide",
    "set": {
-    "preset": "fachada-hamburgueseria",
-    "ambiente": "retro",
-    "wall": "ladrillo"
+    "preset": "fachada-panaderia",
+    "ambiente": "fresco"
    },
    "characters": [
     {
@@ -414,6 +415,11 @@
    "camera": {
     "move": "push",
     "rate": 0.03
+   },
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "calido",
+    "dim": 0.45
    }
   },
   {
@@ -524,7 +530,12 @@
      "x": 0.5,
      "y": 0.34
     }
-   ]
+   ],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "atardecer",
+    "dim": 0.5
+   }
   },
   {
    "from": "Pero eso no fue",
@@ -534,7 +545,8 @@
    "props": {
     "index": "11:47 p.m.",
     "title": "Lo peor llegó *de noche*",
-    "captions": false
+    "captions": false,
+    "surface": "pizarra"
    }
   },
   {
@@ -767,7 +779,8 @@
      "*Harvard Business Review.*"
     ],
     "align": "center",
-    "captions": false
+    "captions": false,
+    "surface": "kraft"
    }
   },
   {
@@ -783,7 +796,8 @@
     "icon": "clock",
     "label": "más chance de *seguir la conversación* si contestas en la primera hora",
     "source": "Harvard Business Review, 2011",
-    "captions": false
+    "captions": false,
+    "surface": "tiquete"
    },
    "popups": [
     {
@@ -813,7 +827,8 @@
      }
     ],
     "suffix": "×",
-    "captions": false
+    "captions": false,
+    "surface": "pizarra"
    }
   },
   {
@@ -869,7 +884,12 @@
      "x": 0.5,
      "y": 0.22
     }
-   ]
+   ],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "fresco",
+    "dim": 0.45
+   }
   },
   {
    "from": "Ahora a las once",
@@ -932,7 +952,12 @@
     "phoneScale": 0.7,
     "phoneTop": 0.185
    },
-   "popups": []
+   "popups": [],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "tecno",
+    "dim": 0.5
+   }
   },
   {
    "from": "Tú duermes",

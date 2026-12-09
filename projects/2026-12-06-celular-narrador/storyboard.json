@@ -6,7 +6,7 @@
   "fps": 30,
   "style": "marca-claro",
   "platform": "multi",
-  "durationSeconds": 86.27
+  "durationSeconds": 87.0
  },
  "audio": {},
  "captions": {
@@ -23,37 +23,37 @@
   {
    "color": "muted",
    "strength": 0.14,
-   "at": 10.64
+   "at": 11.37
   },
   {
    "color": "highlight",
    "strength": 0.16,
-   "at": 20.08
+   "at": 20.8
   },
   {
    "color": "muted",
    "strength": 0.2,
-   "at": 32.07
+   "at": 32.8
   },
   {
    "color": "highlight",
    "strength": 0.2,
-   "at": 51.77
+   "at": 52.5
   },
   {
    "color": "warm",
    "strength": 0.18,
-   "at": 65.74
+   "at": 66.47
   },
   {
    "color": "muted",
    "strength": 0.14,
-   "at": 72.97
+   "at": 73.69
   },
   {
    "color": "signal",
    "strength": 0.2,
-   "at": 77.12
+   "at": 77.84
   }
  ],
  "scenes": [
@@ -163,17 +163,19 @@
   {
    "id": "s2",
    "start": 7.38,
-   "end": 10.64,
+   "end": 11.37,
    "template": "kinetic",
    "transitionIn": "whip",
    "props": {
     "lines": [
      "No me quejo por mí.",
      "Me quejo por las",
-     "*cuarenta empanadas.*"
+     "*cuarenta empanadas*",
+     "que no se vendieron."
     ],
     "align": "left",
-    "captions": false
+    "captions": false,
+    "surface": "cuaderno"
    },
    "sfx": [
     {
@@ -185,8 +187,8 @@
   },
   {
    "id": "s3",
-   "start": 10.64,
-   "end": 17.59,
+   "start": 11.37,
+   "end": 18.31,
    "template": "character",
    "transitionIn": "iris",
    "focus": {
@@ -218,7 +220,7 @@
       {
        "pose": "idle",
        "facing": "left",
-       "at": 5.97
+       "at": 5.96
       }
      ]
     }
@@ -242,7 +244,7 @@
     {
      "type": "detalle",
      "subject": "caja-registradora",
-     "at": 5.12
+     "at": 5.11
     }
    ],
    "popups": [
@@ -291,14 +293,13 @@
   },
   {
    "id": "s4",
-   "start": 17.59,
-   "end": 20.08,
+   "start": 18.31,
+   "end": 20.8,
    "template": "character",
    "transitionIn": "slide",
    "set": {
-    "preset": "fachada-hamburgueseria",
-    "ambiente": "retro",
-    "wall": "ladrillo"
+    "preset": "fachada-panaderia",
+    "ambiente": "fresco"
    },
    "characters": [
     {
@@ -318,7 +319,7 @@
        "pose": "walk",
        "facing": "right",
        "toX": 1.3,
-       "at": 1.11
+       "at": 1.12
       }
      ]
     }
@@ -358,8 +359,8 @@
   },
   {
    "id": "s5",
-   "start": 20.08,
-   "end": 24.91,
+   "start": 20.8,
+   "end": 25.63,
    "template": "phone",
    "transitionIn": "zoom",
    "props": {
@@ -396,7 +397,7 @@
       "slot": 1,
       "from": "Cliente",
       "app": "Mensajes",
-      "at": 3.13,
+      "at": 3.14,
       "until": 4.91
      },
      {
@@ -416,7 +417,7 @@
      },
      {
       "n": 5,
-      "at": 3.13
+      "at": 3.14
      },
      {
       "n": 6,
@@ -425,7 +426,7 @@
     ],
     "shakes": [
      1.15,
-     3.13,
+     3.14,
      3.89
     ],
     "clock": "12:33",
@@ -435,6 +436,11 @@
    "camera": {
     "move": "push",
     "rate": 0.03
+   },
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "calido",
+    "dim": 0.45
    },
    "sfx": [
     {
@@ -449,7 +455,7 @@
     },
     {
      "src": "audio/sfx/mensaje.wav",
-     "at": 3.13,
+     "at": 3.14,
      "volume": 0.6
     },
     {
@@ -461,8 +467,8 @@
   },
   {
    "id": "s6",
-   "start": 24.91,
-   "end": 27.52,
+   "start": 25.63,
+   "end": 28.24,
    "template": "character",
    "transitionIn": "whip",
    "set": {
@@ -534,8 +540,8 @@
   },
   {
    "id": "s7",
-   "start": 27.52,
-   "end": 32.07,
+   "start": 28.24,
+   "end": 32.8,
    "template": "phone",
    "transitionIn": "wipe",
    "style": "marca-ui",
@@ -581,9 +587,14 @@
      "rotate": -8,
      "x": 0.5,
      "y": 0.34,
-     "at": 3.82
+     "at": 3.83
     }
    ],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "atardecer",
+    "dim": 0.5
+   },
    "sfx": [
     {
      "src": "audio/sfx/mensaje.wav",
@@ -607,28 +618,29 @@
     },
     {
      "src": "audio/sfx/golpe.wav",
-     "at": 3.82,
+     "at": 3.83,
      "volume": 0.9
     }
    ]
   },
   {
    "id": "s8",
-   "start": 32.07,
-   "end": 35.02,
+   "start": 32.8,
+   "end": 35.74,
    "template": "title-card",
    "transitionIn": "curtain",
    "style": "marca-neon",
    "props": {
     "index": "11:47 p.m.",
     "title": "Lo peor llegó *de noche*",
-    "captions": false
+    "captions": false,
+    "surface": "pizarra"
    }
   },
   {
    "id": "s9",
-   "start": 35.02,
-   "end": 39.19,
+   "start": 35.74,
+   "end": 39.92,
    "template": "character",
    "transitionIn": "crossfade",
    "style": "marca-neon",
@@ -660,7 +672,7 @@
      "role": "contexto",
      "x": 0.5,
      "y": 0.2,
-     "at": 0.07
+     "at": 0.08
     },
     {
      "text": "Cerrado",
@@ -674,7 +686,7 @@
    "sfx": [
     {
      "src": "audio/sfx/pop.wav",
-     "at": 0.07,
+     "at": 0.08,
      "volume": 0.44
     },
     {
@@ -686,8 +698,8 @@
   },
   {
    "id": "s10",
-   "start": 39.19,
-   "end": 47.46,
+   "start": 39.92,
+   "end": 48.18,
    "template": "phone",
    "transitionIn": "match",
    "focus": {
@@ -712,15 +724,15 @@
      },
      {
       "face": "surprised",
-      "at": 1.83
+      "at": 1.82
      },
      {
       "face": "worried",
-      "at": 4.48
+      "at": 4.47
      },
      {
       "face": "sad",
-      "at": 9.04
+      "at": 9.03
      }
     ],
     "messages": [
@@ -731,7 +743,7 @@
       "slot": 0,
       "app": "Mensajes",
       "at": 1.31,
-      "until": 7.53
+      "until": 7.52
      }
     ],
     "counts": [
@@ -741,7 +753,7 @@
      },
      {
       "n": 22,
-      "at": 4.48
+      "at": 4.47
      },
      {
       "n": 23,
@@ -750,12 +762,12 @@
     ],
     "shakes": [
      1.31,
-     4.48,
+     4.47,
      5.58
     ],
     "glow": [
-     6.86,
-     7.53
+     6.85,
+     7.52
     ],
     "clock": "11:47",
     "phoneTop": 0.185
@@ -764,7 +776,7 @@
     "move": "push",
     "rate": 0.05,
     "punches": [
-     6.86
+     6.85
     ]
    },
    "sfx": [
@@ -775,7 +787,7 @@
     },
     {
      "volume": 1.0,
-     "at": 4.48,
+     "at": 4.47,
      "src": "audio/sfx/vibracion.wav"
     },
     {
@@ -788,8 +800,8 @@
   },
   {
    "id": "s11",
-   "start": 47.46,
-   "end": 51.07,
+   "start": 48.18,
+   "end": 51.8,
    "template": "character",
    "transitionIn": "crossfade",
    "set": {
@@ -845,7 +857,7 @@
      "icon": "message-circle",
      "x": 0.5,
      "y": 0.34,
-     "at": 2.67
+     "at": 2.68
     }
    ],
    "sfx": [
@@ -856,15 +868,15 @@
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 2.67,
+     "at": 2.68,
      "volume": 0.44
     }
    ]
   },
   {
    "id": "s12",
-   "start": 51.07,
-   "end": 54.3,
+   "start": 51.8,
+   "end": 55.02,
    "template": "kinetic",
    "transitionIn": "whip",
    "style": "marca-ui",
@@ -875,7 +887,8 @@
      "*Harvard Business Review.*"
     ],
     "align": "center",
-    "captions": false
+    "captions": false,
+    "surface": "kraft"
    },
    "sfx": [
     {
@@ -887,8 +900,8 @@
   },
   {
    "id": "s13",
-   "start": 54.3,
-   "end": 59.08,
+   "start": 55.02,
+   "end": 59.8,
    "template": "stat",
    "transitionIn": "zoom",
    "style": "marca-ui",
@@ -900,7 +913,8 @@
     "icon": "clock",
     "label": "más chance de *seguir la conversación* si contestas en la primera hora",
     "source": "Harvard Business Review, 2011",
-    "captions": false
+    "captions": false,
+    "surface": "tiquete"
    },
    "popups": [
     {
@@ -956,8 +970,8 @@
   },
   {
    "id": "s14",
-   "start": 59.08,
-   "end": 62.1,
+   "start": 59.8,
+   "end": 62.82,
    "template": "chart",
    "transitionIn": "slide",
    "style": "marca-ui",
@@ -974,7 +988,8 @@
      }
     ],
     "suffix": "×",
-    "captions": false
+    "captions": false,
+    "surface": "pizarra"
    },
    "sfx": [
     {
@@ -986,8 +1001,8 @@
   },
   {
    "id": "s15",
-   "start": 62.1,
-   "end": 67.98,
+   "start": 62.82,
+   "end": 68.71,
    "template": "phone",
    "transitionIn": "iris",
    "focus": {
@@ -1009,15 +1024,15 @@
      },
      {
       "face": "surprised",
-      "at": 3.72
+      "at": 3.73
      },
      {
       "face": "happy",
-      "at": 5.24
+      "at": 5.25
      }
     ],
     "glow": [
-     5.24
+     5.25
     ]
    },
    "camera": {
@@ -1036,6 +1051,11 @@
      "at": 4.41
     }
    ],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "fresco",
+    "dim": 0.45
+   },
    "sfx": [
     {
      "src": "audio/sfx/pop.wav",
@@ -1046,8 +1066,8 @@
   },
   {
    "id": "s16",
-   "start": 67.98,
-   "end": 72.97,
+   "start": 68.71,
+   "end": 73.69,
    "template": "phone",
    "transitionIn": "whip",
    "style": "marca-neon",
@@ -1070,7 +1090,7 @@
       "text": "¡Claro! Este es el menú:",
       "me": true,
       "time": "11:47 p.m.",
-      "at": 2.29
+      "at": 2.28
      },
      {
       "kind": "menu",
@@ -1096,7 +1116,7 @@
        }
       ],
       "button": "Pedir y escoger hora →",
-      "at": 3.2
+      "at": 3.19
      }
     ],
     "shakes": [
@@ -1106,6 +1126,11 @@
     "phoneTop": 0.185
    },
    "popups": [],
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "tecno",
+    "dim": 0.5
+   },
    "sfx": [
     {
      "src": "audio/sfx/whoosh.wav",
@@ -1114,20 +1139,20 @@
     },
     {
      "src": "audio/sfx/mensaje.wav",
-     "at": 2.29,
+     "at": 2.28,
      "volume": 0.6
     },
     {
      "src": "audio/sfx/mensaje.wav",
-     "at": 3.2,
+     "at": 3.19,
      "volume": 0.6
     }
    ]
   },
   {
    "id": "s17",
-   "start": 72.97,
-   "end": 77.12,
+   "start": 73.69,
+   "end": 77.84,
    "template": "character",
    "transitionIn": "crossfade",
    "set": {
@@ -1189,8 +1214,8 @@
   },
   {
    "id": "s18",
-   "start": 77.12,
-   "end": 86.27,
+   "start": 77.84,
+   "end": 87.0,
    "template": "phone",
    "transitionIn": "zoom",
    "set": {
