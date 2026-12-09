@@ -12,6 +12,8 @@ import { Camera } from "./camera";
 import { Captions, CaptionBandContext, captionBand } from "./captions/Captions";
 import { TEMPLATES } from "./scenes";
 import { buzz, darker, displayCss, Icon, monoCss } from "./scenes/common";
+import { useGsap } from "./anim/gsap";
+import { isSurface, useSheetTransform, SurfaceContext, SurfaceSheet, surfaceInfo, surfaceStyle } from "./scenes/surfaces";
 import { VoiceContext, type VoiceWord } from "./voice-context";
 import { KEY_MARK } from "./captions/Captions";
 
@@ -86,9 +88,14 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   const f = useFormat();
   const t0 = p.at * fps;
   const t1 = p.until !== undefined ? p.until * fps : frames;
+  // GSAP: entra con rebote elástico y sale encogiéndose (línea de tiempo pausada, movida por el cuadro)
+  const g = useGsap(() => ({ k: { s: 0, out: 1 } }), (tl, v) => {
+    tl.to(v.k, { s: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, p.at);
+    tl.to(v.k, { out: 0, duration: 0.2, ease: "power2.in" }, Math.max(p.at + 0.55, t1 / fps - 0.2));
+  }, [p.at, t1, fps]);
   if (frame < t0 || frame >= t1) return null;
-  const s = spring({ frame: frame - t0, fps, config: { damping: 9, stiffness: 180, mass: 0.6 } });
-  const out = interpolate(frame, [t1 - 6, t1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const s = g.k.s;
+  const out = g.k.out;
   const accent = resolveColor(p.color) ?? style.palette[0];
   const base = (f.name === "landscape" ? 46 : 54) * p.size;
   const [bx, br] = p.shake ? buzz((frame - t0) / fps, frame) : [0, 0]; // vibra junto con el sonido
@@ -138,14 +145,15 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   return (
     <div style={box}>
       {p.kind === "icon" || (!p.text && p.icon) ? (
-        <div style={{ background: style.bgTop, border: `4px solid ${accent}`, borderRadius: 999, padding: base * 0.35, display: "flex" }}>
+        <div style={{ background: darker(style.bgTop, style.ink), border: `4px solid ${accent}`, borderRadius: 999, padding: base * 0.35, display: "flex" }}>
           <Icon name={p.icon} size={base * 1.6} color={accent} />
         </div>
       ) : (
         <div
           style={{
             ...displayCss(base, p.kind === "stamp" ? accent : darker(style.bgTop, style.ink)),
-            background: p.kind === "stamp" ? "transparent" : accent,
+            // sello: placa oscura bajo el acento (nunca lima sobre fondo claro); chip: acento con tinta oscura
+            background: p.kind === "stamp" ? darker(style.bgTop, style.ink) : accent,
             border: p.kind === "stamp" ? `6px solid ${accent}` : undefined,
             padding: "8px 22px",
             borderRadius: p.kind === "stamp" ? 10 : 999,
@@ -155,7 +163,7 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
             whiteSpace: "nowrap",
           }}
         >
-          {p.icon && <Icon name={p.icon} size={base} color={p.kind === "stamp" ? accent : style.bgTop} />}
+          {p.icon && <Icon name={p.icon} size={base} color={p.kind === "stamp" ? accent : darker(style.bgTop, style.ink)} stroke={2.6} />}
           {p.text}
         </div>
       )}
@@ -196,11 +204,23 @@ const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; wo
   const { fps } = useVideoConfig();
   const Tpl = TEMPLATES[scene.template];
   const flat = BRAND_TEMPLATES.has(scene.template);
+  // superficie física (pizarra, cuaderno…): mesa + hoja en perspectiva; el texto se escribe sobre la hoja
+  const surfKind = (scene.props as Record<string, unknown>).surface;
+  const surf = isSurface(surfKind) ? surfKind : null;
+  const sStyle = surf ? surfaceStyle(style, surf) : style;
+  const body = <Tpl scene={scene} style={sStyle} frames={frames} flat={flat} />;
+  const sheetT = useSheetTransform();
   return (
     <VoiceContext.Provider value={{ words, sceneStart: scene.start }}>
+    <SurfaceContext.Provider value={surf ? surfaceInfo(surf, style) : null}>
     <TransitionIn kind={scene.transitionIn} focus={scene.focus}>
       <Camera spec={scene.camera ?? (flat ? { move: "static", amount: 0 } : undefined)} durationInFrames={frames}>
-        <Tpl scene={scene} style={style} frames={frames} flat={flat} />
+        {surf ? (
+          <>
+            <SurfaceSheet kind={surf} style={style} />
+            <AbsoluteFill style={{ transform: sheetT, transformOrigin: "50% 45%", paddingTop: "4%", paddingBottom: "22%" }}>{body}</AbsoluteFill>
+          </>
+        ) : body}
       </Camera>
       {scene.overlay && <Overlay overlay={scene.overlay} style={style} />}
       {scene.signature && <Signature sig={scene.signature} />}
@@ -213,6 +233,7 @@ const SceneView: React.FC<{ scene: Scene; style: VisualStyle; frames: number; wo
         </Sequence>
       ))}
     </TransitionIn>
+    </SurfaceContext.Provider>
     </VoiceContext.Provider>
   );
 };

@@ -1,0 +1,220 @@
+{
+ "meta": {
+  "title": "caras",
+  "slug": "pruebas-caras",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "durationSeconds": 6
+ },
+ "audio": {},
+ "captions": {
+  "style": "none"
+ },
+ "scenes": [
+  {
+   "id": "c0",
+   "start": 0,
+   "end": 1,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "neutral",
+    "position": "top"
+   }
+  },
+  {
+   "id": "c1",
+   "start": 1,
+   "end": 2,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "happy",
+    "position": "top"
+   }
+  },
+  {
+   "id": "c2",
+   "start": 2,
+   "end": 3,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "sad",
+    "position": "top"
+   }
+  },
+  {
+   "id": "c3",
+   "start": 3,
+   "end": 4,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "worried",
+    "position": "top"
+   }
+  },
+  {
+   "id": "c4",
+   "start": 4,
+   "end": 5,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "angry"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "angry",
+    "position": "top"
+   }
+  },
+  {
+   "id": "c5",
+   "start": 5,
+   "end": 6,
+   "template": "character",
+   "props": {},
+   "set": {
+    "kind": "ground"
+   },
+   "characters": [
+    {
+     "id": "a",
+     "x": 0.5,
+     "y": 0.75,
+     "color": "warm",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "surprised"
+      }
+     ]
+    }
+   ],
+   "shot": {
+    "type": "primer-plano",
+    "subject": "a"
+   },
+   "overlay": {
+    "text": "surprised",
+    "position": "top"
+   }
+  }
+ ]
+}

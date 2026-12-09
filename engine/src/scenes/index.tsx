@@ -1,3 +1,5 @@
+import { CaptionBandContext } from "../captions/Captions";
+import { useGsap } from "../anim/gsap";
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useVideoConfig } from "remotion";
 import { evolvePath } from "@remotion/paths";
@@ -11,19 +13,23 @@ import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
 import { ObjectsScene } from "./objects";
 import { PhoneFace, type ObjFace } from "./phoneFace";
+import { DiagramPro } from "./diagram";
 import { ChatScreen, NotifStack, ScanScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
-import { Toon } from "../characters/Toon";
-import { clamp, displayCss, bodyCss, monoCss, Icon, Panel, Emph, useP, stagePad, buzz } from "./common";
+import { charXAt, Toon } from "../characters/Toon";
+import { clamp, displayCss, bodyCss, monoCss, Icon, Panel, Emph, useP, stagePad, buzz, SurfaceContext } from "./common";
 
 export type SceneProps = { scene: Scene; style: VisualStyle; frames: number; flat: boolean };
 
 const P = (scene: Scene) => scene.props as Record<string, any>;
 
 /* ---------- fondo genérico para plantillas sin escenario ---------- */
-const Backdrop: React.FC<{ style: VisualStyle; flat: boolean }> = ({ style, flat }) => (
+/** Tinta sobre una placa de acento (`palette[0]`): sobre superficie clara el acento es la tinta oscura → blanco; sobre oscura el acento es claro → casi negro. */
+const onBadge = (surf: { light: boolean } | null, style: VisualStyle) => (surf ? (surf.light ? "#FFFFFF" : "#141414") : style.bgTop);
+
+const Backdrop: React.FC<{ style: VisualStyle; flat: boolean }> = ({ style, flat }) => React.useContext(SurfaceContext) ? null : (
   <>
     <Sky style={style} flat={flat} />
     <Glow style={style} y={0.4} r={0.7} />
@@ -76,14 +82,22 @@ const Kinetic: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
   const lines: string[] = p.lines ?? [p.text ?? ""];
   const gap = Math.max(6, Math.floor((frames * 0.6) / Math.max(1, lines.length)));
   const size = p.size ?? (f.name === "landscape" ? 96 : 92);
+  const { fps } = useVideoConfig();
+  // GSAP: cada línea cae escalonada con rebote y se endereza (back.out), en vez de un fundido lineal
+  const g = useGsap(
+    () => Object.fromEntries(lines.map((_, i) => [`l${i}`, { o: 0, y: 70, r: i % 2 ? 3 : -3, sc: 0.9 }])) as Record<string, Record<string, number>>,
+    (tl, v) => lines.forEach((_, i) => tl.to(v[`l${i}`], { o: 1, y: 0, r: 0, sc: 1, duration: 0.5, ease: "back.out(2.2)" }, (i * gap) / fps)),
+    [lines.join("|"), gap, fps],
+  );
+  void frame;
   return (
     <AbsoluteFill>
       <Backdrop style={style} flat={flat} />
       <AbsoluteFill style={{ justifyContent: "center", padding: stagePad(f), gap: 18 }}>
         {lines.map((l, i) => {
-          const k = interpolate(frame - i * gap, [0, 12], [0, 1], clamp);
+          const v = g[`l${i}`];
           return (
-            <div key={i} style={{ ...displayCss(size, style.text), opacity: k, transform: `translateY(${(1 - k) * 40}px)`, textAlign: p.align ?? "left" }}>
+            <div key={i} style={{ ...displayCss(size, style.text), opacity: v.o, transform: `translateY(${v.y}px) rotate(${v.r}deg) scale(${v.sc})`, transformOrigin: "left center", textAlign: p.align ?? "left" }}>
               <Emph text={l} accent={style.palette[0]} />
             </div>
           );
@@ -104,9 +118,13 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
   const size = (f.name === "landscape" ? height * 0.42 : height * 0.26) * (P(scene).charScale ?? 1);
   const t = frame / fps;
   // cajas de personajes en px de locación (para encuadrar planos)
+  // x actual (sigue la caminata toX): un plano sobre alguien que camina lo encuadra donde está, no donde empezó.
+  // Se evalúa 0,5 s después del corte (fijo) para que el encuadre no persiga al personaje cuadro a cuadro.
+  const shotAt = (() => { let a = 0; for (const k of shotsOf(scene)) if (t >= k.at) a = k.at; return a; })();
   const boxes: Record<string, Box> = Object.fromEntries(chars.map((c) => {
     const h = size * 1.15 * (c.scale ?? 1);
-    return [c.id, { x: c.x * width - h * 0.3, y: c.y * height - h, w: h * 0.6, h }];
+    const tx = shotAt + 0.5;
+    return [c.id, { x: charXAt(c, tx) * width - h * 0.3, y: c.y * height - h, w: h * 0.6, h }];
   }));
   const st = useStage(scene, boxes);
   const staged = !!resolveSet(scene.set ?? { kind: "ground" }) || shotsOf(scene).length > 0;
@@ -169,13 +187,14 @@ const Versus: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
   const vertical = f.name !== "landscape";
   const sides = [p.left ?? {}, p.right ?? {}];
   const colors = [style.cold, style.warm];
+  const surf = React.useContext(SurfaceContext);
   return (
     <AbsoluteFill>
       <Backdrop style={style} flat={flat} />
       {/* El VS va en el flujo, entre las dos tarjetas: nunca las tapa */}
       <AbsoluteFill style={{ flexDirection: vertical ? "column" : "row", padding: stagePad(f), gap: 24, alignItems: "stretch" }}>
         <Side side={sides[0]} accent={colors[0]} delay={0} style={style} winner={p.winner === "left"} />
-        <div style={{ alignSelf: "center", ...displayCss(64, style.bgTop), background: style.palette[0], padding: "6px 22px", borderRadius: 999, flex: "none" }}>VS</div>
+        <div style={{ alignSelf: "center", ...displayCss(64, onBadge(surf, style)), background: style.palette[0], padding: "6px 22px", borderRadius: 999, flex: "none" }}>VS</div>
         <Side side={sides[1]} accent={colors[1]} delay={Math.min(20, frames / 4)} style={style} winner={p.winner === "right"} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -217,10 +236,11 @@ const List: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
 };
 const ListItem: React.FC<{ i: number; it: { text: string; icon?: string }; delay: number; style: VisualStyle; numbered: boolean }> = ({ i, it, delay, style, numbered }) => {
   const k = useP(delay, 16);
+  const fg = onBadge(React.useContext(SurfaceContext), style);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 28, opacity: k, transform: `translateX(${(1 - k) * -80}px)` }}>
-      <div style={{ ...displayCss(64, style.bgTop), background: style.palette[i % style.palette.length], minWidth: 96, height: 96, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 18 }}>
-        {it.icon ? <Icon name={it.icon} size={56} color={style.bgTop} /> : numbered ? i + 1 : "•"}
+      <div style={{ ...displayCss(64, fg), background: style.palette[i % style.palette.length], minWidth: 96, height: 96, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 18 }}>
+        {it.icon ? <Icon name={it.icon} size={56} color={fg} /> : numbered ? i + 1 : "•"}
       </div>
       <div style={{ ...bodyCss(50, style.text), fontWeight: 700 }}>
         <Emph text={it.text} accent={style.palette[0]} />
@@ -232,14 +252,15 @@ const ListItem: React.FC<{ i: number; it: { text: string; icon?: string }; delay
 /* ---------- STAT: número grande ---------- */
 const Stat: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
+  const surf = React.useContext(SurfaceContext);
   const f = useFormat();
   return (
     <AbsoluteFill>
       <Backdrop style={style} flat={flat} />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 30, padding: stagePad(f) }}>
-        {p.icon && <Icon name={p.icon} size={160} color={style.palette[0]} />}
-        <div style={{ color: style.palette[0] }}>
-          <Counter to={p.value ?? 0} from={p.from ?? 0} prefix={p.prefix} suffix={p.suffix} decimals={p.decimals ?? 0} size={p.size ?? (f.name === "landscape" ? 220 : 200)} duration={p.duration ?? 30} />
+        {p.icon && <Icon name={p.icon} size={160} color={surf?.light ? style.text : style.palette[0]} />}
+        <div style={{ color: surf?.light ? style.text : style.palette[0], ...(surf?.light ? { background: `linear-gradient(transparent 62%, ${surf.accent} 62%, ${surf.accent} 92%, transparent 92%)`, padding: "0 0.2em" } : {}) }}>
+          <Counter to={p.value ?? 0} from={p.from ?? 0} prefix={p.prefix} suffix={p.suffix} decimals={p.decimals ?? 0} color={surf ? style.text : undefined} size={p.size ?? (f.name === "landscape" ? 220 : 200)} duration={p.duration ?? 30} />
         </div>
         <div style={{ ...displayCss(64, style.text), textAlign: "center" }}><Emph text={p.label ?? ""} accent={style.palette[0]} /></div>
         {p.source && <div style={{ ...monoCss(26, style.text), opacity: 0.7 }}>Fuente: {p.source}</div>}
@@ -269,67 +290,12 @@ const IconScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   );
 };
 
-/* ---------- DIAGRAM: nodos + flechas + flujo de datos ("cómo funciona") ---------- */
-const Diagram: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
-  const p = P(scene);
-  const { width, height } = useVideoConfig();
-  const frame = useCurrentFrame();
-  const f = useFormat();
-  const nodes: { id: string; label: string; icon?: string; item?: string }[] = p.nodes ?? [];
-  const edges: [string, string, string?][] = p.edges ?? nodes.slice(1).map((n, i) => [nodes[i].id, n.id]);
-  const vertical = (p.layout ?? (f.name === "landscape" ? "row" : "column")) === "column";
-  const n = Math.max(1, nodes.length);
-  const pos = (i: number) =>
-    vertical
-      ? { x: width / 2, y: height * 0.47 + (i * (height * 0.53 - f.safe.bottom - 60)) / Math.max(1, n - 1) }
-      : { x: f.safe.left + 140 + (i * (width - f.safe.left - f.safe.right - 280)) / Math.max(1, n - 1), y: height / 2 };
-  const idx = (id: string) => nodes.findIndex((x) => x.id === id);
-  const step = (frames * 0.7) / Math.max(1, nodes.length + edges.length);
-  return (
-    <AbsoluteFill>
-      <Backdrop style={style} flat={flat} />
-      <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
-        {edges.map(([a, b], e) => {
-          const A = pos(idx(a));
-          const B = pos(idx(b));
-          const d = `M${A.x},${A.y} L${B.x},${B.y}`;
-          const k = interpolate(frame - (nodes.length + e) * step * 0.6, [0, 14], [0, 1], clamp);
-          const ev = evolvePath(k, d);
-          const dot = (frame / 30 + e * 0.3) % 1;
-          return (
-            <g key={e}>
-              <path d={d} stroke={style.text} strokeOpacity={0.5} strokeWidth={6} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} fill="none" strokeLinecap="round" />
-              {k >= 1 && <circle cx={A.x + (B.x - A.x) * dot} cy={A.y + (B.y - A.y) * dot} r={12} fill={style.palette[0]} />}
-            </g>
-          );
-        })}
-      </svg>
-      {nodes.map((nd, i) => {
-        const P0 = pos(i);
-        const k = interpolate(frame - i * step * 0.6, [0, 12], [0, 1], clamp);
-        return (
-          <div key={nd.id} style={{ position: "absolute", left: P0.x - 170, top: P0.y - 95, width: 340, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, transform: `scale(${k})` }}>
-            {nd.item && getItem(nd.item) ? (
-              <svg width={200} height={150} style={{ overflow: "visible" }}>
-                <ItemNode name={nd.item} x={100} y={150} hPx={140} style={{ ...style, groundLine: style.ink }} frame={frame} />
-              </svg>
-            ) : (
-            <Panel bg={style.bgTop} border={style.palette[i % style.palette.length]} style={{ width: 130, height: 130, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 30 }}>
-              <Icon name={nd.icon ?? "Circle"} size={74} color={style.palette[i % style.palette.length]} />
-            </Panel>
-            )}
-            <div style={{ ...bodyCss(38, style.text), fontWeight: 800, textAlign: "center", textShadow: `0 2px 0 ${style.bgTop}` }}>{nd.label}</div>
-          </div>
-        );
-      })}
-      {p.title && (
-        <div style={{ position: "absolute", top: f.name === "landscape" ? 40 : f.safe.top - 110, left: f.safe.left, right: f.safe.right, ...displayCss(70, style.text), textAlign: "center" }}>
-          <Emph text={p.title} accent={style.palette[0]} />
-        </div>
-      )}
-    </AbsoluteFill>
-  );
-};
+/* ---------- DIAGRAM: nodos + flechas + flujo de datos ("cómo funciona"); dibujo en scenes/diagram.tsx ---------- */
+const Diagram: React.FC<SceneProps> = ({ scene, style, flat, frames }) => (
+  <AbsoluteFill>
+    <DiagramPro p={P(scene)} style={style} frames={frames} backdrop={<Backdrop style={style} flat={flat} />} />
+  </AbsoluteFill>
+);
 
 /* ---------- CODE / TERMINAL ---------- */
 const Code: React.FC<SceneProps> = ({ scene }) => {
@@ -377,7 +343,7 @@ const Chart: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
             <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ ...bodyCss(36, style.text), fontWeight: 700 }}>{b.label}</div>
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <div style={{ height: 54, width: `${(b.value / max) * 78 * k}%`, background: style.palette[i % style.palette.length], borderRadius: 12 }} />
+                <div style={{ height: 54, width: `${(b.value / max) * 78 * k}%`, background: style.palette[i % style.palette.length], borderRadius: 12, border: `3px solid ${style.text}55` }} />
                 <div style={{ ...monoCss(34, style.text) }}>{Math.round(b.value * k)}{p.suffix ?? ""}</div>
               </div>
             </div>
@@ -415,17 +381,19 @@ const Cta: React.FC<SceneProps> = ({ scene, style }) => {
 };
 
 /* ---------- TITLE CARD (capítulos de videos largos, marca) ---------- */
-const TitleCard: React.FC<SceneProps> = ({ scene }) => {
+const TitleCard: React.FC<SceneProps> = ({ scene, style }) => {
   const p = P(scene);
   const f = useFormat();
   const k = useP(0, 22);
+  const surf = React.useContext(SurfaceContext);
+  const ink = surf ? style.text : brandColor.ink;
   return (
-    <AbsoluteFill style={{ background: brandColor.paper, justifyContent: "center", padding: stagePad(f) }}>
-      {p.index && <div style={{ ...monoCss(f.mono * 1.4, brandColor.signal), opacity: k }}>{p.index}</div>}
-      <div style={{ ...displayCss(f.display, brandColor.ink), opacity: k, transform: `translateY(${(1 - k) * 50}px)`, marginTop: 20 }}>
+    <AbsoluteFill style={{ background: surf ? "transparent" : brandColor.paper, justifyContent: "center", padding: stagePad(f) }}>
+      {p.index && <div style={{ ...monoCss(f.mono * 1.4, surf?.light ? ink : brandColor.signal), opacity: k }}>{p.index}</div>}
+      <div style={{ ...displayCss(f.display, ink), opacity: k, transform: `translateY(${(1 - k) * 50}px)`, marginTop: 20 }}>
         <Emph text={p.title ?? ""} accent={brandColor.signal} />
       </div>
-      <div style={{ height: 2, background: brandColor.lineFocus, width: `${k * 100}%`, marginTop: 40 }} />
+      <div style={{ height: 2, background: surf ? ink + "66" : brandColor.lineFocus, width: `${k * 100}%`, marginTop: 40 }} />
     </AbsoluteFill>
   );
 };
@@ -453,9 +421,20 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const f = useFormat();
   const t = frame / fps;
   const k = useP(0, 14);
-  const pw = (f.name === "landscape" ? height * 0.42 : width * 0.64) * (p.phoneScale ?? 1);
-  const ph = pw * 1.86;
-  const top = p.phoneTop !== undefined ? height * p.phoneTop : f.name === "landscape" ? (height - ph) / 2 : height * 0.29;
+  let pw = (f.name === "landscape" ? height * 0.42 : width * 0.64) * (p.phoneScale ?? 1);
+  let ph = pw * 1.86;
+  let top = p.phoneTop !== undefined ? height * p.phoneTop : f.name === "landscape" ? (height - ph) / 2 : height * 0.29;
+  // los subtítulos nunca tapan el celular (ni su boca): sube y, si no cabe, encoge hasta quedar sobre la franja
+  const capBand = React.useContext(CaptionBandContext);
+  if (capBand) {
+    const limit = capBand[0] * height - height * 0.015;
+    const minTop = height * 0.07;
+    if (top + ph > limit) top = Math.max(minTop, limit - ph);
+    if (top + ph > limit) {
+      ph = limit - top;
+      pw = ph / 1.86;
+    }
+  }
   // locación detrás (celular sobre el mostrador): misma Stage que character, atenuada para dar foco
   const st = useStage(scene, {});
   const staged = !!resolveSet(scene.set ?? { kind: "ground" });

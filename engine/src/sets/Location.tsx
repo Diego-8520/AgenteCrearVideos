@@ -51,7 +51,10 @@ export const Location: React.FC<{
       if (!b || b.layer !== l) return null;
       // color local por pieza: la utilería rota los colores propios del ambiente (no un solo tono para todo)
       const local = it.color ?? (s.utileria?.length ? s.utileria[k % s.utileria.length] : undefined);
-      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={local} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />;
+      // sombra de contacto: lo que se apoya en el piso proyecta una elipse (ancla la pieza al suelo)
+      const onFloor = it.y === undefined && l !== "frente";
+      const shadow = onFloor ? <ellipse key={`sh-${l}-${k}`} cx={b.cx} cy={b.baseY + 2} rx={b.hPx * 0.42} ry={Math.max(6, b.hPx * 0.06)} fill="#000" opacity={0.22} /> : null;
+      return [shadow, <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={local} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />];
     });
   const top = H * 0.18;
   // luz de contexto (no el acento de marca): el exterior respira con cielo propio; la marca queda en el letrero

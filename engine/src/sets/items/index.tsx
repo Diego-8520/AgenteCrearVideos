@@ -2,6 +2,7 @@ import React from "react";
 import type { VisualStyle } from "../../styles";
 import { resolveColor } from "../../styles";
 import { OFICIO } from "./oficio";
+import { FACHADA } from "./fachada";
 import { TECNOLOGIA } from "./tecnologia";
 import type { ItemName } from "./names";
 import type { ItemDef, ItemFx } from "./types";
@@ -11,7 +12,7 @@ export { ITEM_NAMES } from "./names";
 export type { ItemName } from "./names";
 
 /** Registro único de piezas: el typecheck obliga a que cada nombre de names.ts tenga dibujo. */
-export const ITEMS: Record<ItemName, ItemDef> = { ...OFICIO, ...TECNOLOGIA };
+export const ITEMS: Record<ItemName, ItemDef> = { ...OFICIO, ...FACHADA, ...TECNOLOGIA };
 
 export const getItem = (name: string): ItemDef | undefined => (ITEMS as Record<string, ItemDef>)[name];
 

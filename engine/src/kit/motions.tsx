@@ -253,7 +253,7 @@ export const IndexTag: React.FC<{ index: string; label: string; size?: number; d
 };
 
 /** Cifra que cuenta hasta su valor (las cifras de la home). Sin decimales por defecto. ~1.2 s */
-export const Counter: React.FC<{ to: number; from?: number; size?: number; delay?: number; duration?: number; prefix?: string; suffix?: string; decimals?: number }> = ({
+export const Counter: React.FC<{ to: number; from?: number; size?: number; delay?: number; duration?: number; prefix?: string; suffix?: string; decimals?: number; color?: string }> = ({
   to,
   from = 0,
   size,
@@ -262,15 +262,16 @@ export const Counter: React.FC<{ to: number; from?: number; size?: number; delay
   prefix = "",
   suffix = "",
   decimals = 0,
+  color: ink,
 }) => {
   const f = useFormat();
   const p = useP(delay, duration);
   const v = from + (to - from) * p;
   return (
-    <div style={{ ...displayStyle(size ?? f.display * 1.4), fontVariantNumeric: "tabular-nums" }}>
+    <div style={{ ...displayStyle(size ?? f.display * 1.4), fontVariantNumeric: "tabular-nums", ...(ink ? { color: ink } : {}) }}>
       {prefix}
       {v.toFixed(decimals)}
-      <span style={{ ...serifStyle, color: color.muted }}>{suffix}</span>
+      <span style={{ ...serifStyle, color: ink ?? color.muted }}>{suffix}</span>
     </div>
   );
 };

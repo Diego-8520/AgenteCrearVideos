@@ -64,8 +64,25 @@ export const Panel: React.FC<{ children: React.ReactNode; bg: string; border: st
 );
 
 /** Texto con *énfasis* en color de acento. */
+/** Superficie física activa (scenes/surfaces.tsx): en materiales claros el énfasis va como resaltador. */
+export const SurfaceContext = React.createContext<{ kind: string; light: boolean; ink: string; accent: string } | null>(null);
+
 export const Emph: React.FC<{ text: string; accent: string }> = ({ text, accent }) => {
+  const surf = React.useContext(SurfaceContext);
   const parts = text.split(/(\*[^*]+\*)/g);
+  if (surf?.light) {
+    return (
+      <>
+        {parts.map((p, i) =>
+          p.startsWith("*") && p.endsWith("*") ? (
+            <span key={i} style={{ background: surf.accent, color: surf.ink, padding: "0 0.12em", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{p.slice(1, -1)}</span>
+          ) : (
+            <React.Fragment key={i}>{p}</React.Fragment>
+          ),
+        )}
+      </>
+    );
+  }
   return (
     <>
       {parts.map((p, i) =>

@@ -339,6 +339,19 @@ const Chair: React.FC<{ line: string; lw: number; fill: string; accent: string; 
   );
 };
 
+/** x (0..ancho de locación) del personaje en el segundo `t`, con su caminata (toX): la usa el encuadre de planos. */
+export function charXAt(spec: Pick<CharacterSpec, "x" | "poses">, t: number): number {
+  const poses = [...spec.poses].sort((a, b) => a.at - b.at);
+  let idx = 0;
+  poses.forEach((p, i) => { if (t >= p.at) idx = i; });
+  const cur = poses[idx];
+  if (!cur) return spec.x;
+  if (cur.toX === undefined) return prevX(poses, idx + 1, spec.x);
+  const next = poses[idx + 1];
+  const endT = next ? next.at : cur.at + 2;
+  return interpolate(t, [cur.at, endT], [prevX(poses, idx, spec.x), cur.toX], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+}
+
 function prevX(poses: CharacterSpec["poses"], upto: number, x0: number) {
   let x = x0;
   for (let i = 0; i < upto && i < poses.length; i++) if (poses[i].toX !== undefined) x = poses[i].toX!;
@@ -424,8 +437,13 @@ const Head: React.FC<{
   const brow = (side: -1 | 1) => {
     const bx = fx + side * ex;
     const by = eyeY - 24 - (face === "surprised" ? 8 : 0);
-    const tilt = { angry: 9, worried: -8, sad: -8, smirk: side === 1 ? -6 : 0, surprised: 0 }[face as string] ?? 0;
-    return <path d={`M${bx - 11},${by + side * tilt * -0.5 * -1} L${bx + 11},${by - side * tilt * 0.5 * -1}`} stroke={line} strokeWidth={lw * 0.9} strokeLinecap="round" />;
+    // a > 0 levanta la punta interior (tristeza, preocupación); a < 0 la baja (enojo)
+    const a = ({ angry: -7, worried: 7, sad: 6, smirk: side === 1 ? 5 : 0, happy: 1.5 } as Record<string, number>)[face as string] ?? 0;
+    const innerY = by - a;
+    const outerY = by + a * 0.45;
+    // ojo izquierdo (side -1): la punta interior es la derecha; ojo derecho: la izquierda
+    const [yL, yR] = side === -1 ? [outerY, innerY] : [innerY, outerY];
+    return <path d={`M${bx - 11},${yL} L${bx + 11},${yR}`} stroke={line} strokeWidth={lw * 0.9} strokeLinecap="round" />;
   };
 
   const acc = spec.accessory;
@@ -451,6 +469,23 @@ const Head: React.FC<{
             <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="#fff" stroke={line} strokeWidth={lw * 0.7} />
             <circle cx={fx + s * ex + look} cy={eyeY + 2 + pupil} r={6.5} fill={line} />
             <circle cx={fx + s * ex + look + 2} cy={eyeY - 1 + pupil} r={2} fill="#fff" />
+            {/* párpado superior: cae por fuera en tristeza/preocupación, por dentro en enojo (sigue a la ceja) */}
+            {(() => {
+              const drop = ({ sad: [11, 3], worried: [7, 1], angry: [2, 11], smirk: s === 1 ? [6, 6] : [0, 0] } as Record<string, [number, number]>)[face as string];
+              if (!drop) return null;
+              const [outer, inner] = drop;
+              const cxE = fx + s * ex;
+              const top = eyeY - 15 * eyeR - 2;
+              const xo = cxE - s * 14 * eyeR; // borde exterior
+              const xi = cxE + s * 14 * eyeR; // borde interior
+              return (
+                <path d={`M${xo},${top} L${xi},${top} L${xi},${top + 2 + inner} L${xo},${top + 2 + outer} Z`} fill={style.skin} stroke="none" clipPath={`url(#ojo-${seed}-${s})`} />
+              );
+            })()}
+            <clipPath id={`ojo-${seed}-${s}`}><ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} /></clipPath>
+            {({ sad: 1, worried: 1, angry: 1 } as Record<string, number>)[face as string] ? (
+              <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="none" stroke={line} strokeWidth={lw * 0.7} />
+            ) : null}
           </g>
         ))
       )}

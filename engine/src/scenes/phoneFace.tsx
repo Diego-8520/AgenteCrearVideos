@@ -47,10 +47,14 @@ export const PhoneFace: React.FC<{ w: number; h: number; t: number; frame: numbe
   const brow = (side: -1 | 1) => {
     const bx = cx + side * eyeDx;
     const by = eyeY - eyeR * 1.7;
-    const tilt = face === "worried" || face === "sad" ? -side * 0.35 : face === "proud" || face === "happy" ? side * 0.08 : face === "surprised" ? 0 : 0;
+    // a > 0 levanta la punta interior (tristeza/preocupación); a < 0 la baja (orgullo pícaro)
+    const a = (face === "worried" || face === "sad" ? 0.4 : face === "proud" ? -0.12 : 0) * er;
     const lift = face === "surprised" ? -er * 0.5 : face === "worried" ? -er * 0.2 : 0;
     const dx = er * 1.1;
-    return <line x1={bx - dx} y1={by + lift + tilt * dx * side} x2={bx + dx} y2={by + lift - tilt * dx * side} stroke={ink} strokeWidth={er * 0.32} strokeLinecap="round" />;
+    const inner = by + lift - a;
+    const outer = by + lift + a * 0.5;
+    const [y1, y2] = side === -1 ? [outer, inner] : [inner, outer];
+    return <line x1={bx - dx} y1={y1} x2={bx + dx} y2={y2} stroke={ink} strokeWidth={er * 0.32} strokeLinecap="round" />;
   };
   const eye = (side: -1 | 1) => {
     const ex = cx + side * eyeDx;

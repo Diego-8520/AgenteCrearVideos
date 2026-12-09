@@ -68,14 +68,50 @@ export const Wall: React.FC<{ kind: WallKind; style: VisualStyle; W: number; hor
 export const Floor: React.FC<{ kind: FloorKind; style: VisualStyle; W: number; H: number; horizon: number }> = ({ kind, style: s, W, H, horizon }) => {
   const lw = s.lineWidth * 0.35;
   if (kind === "ninguno") return null;
+  // profundidad: piso en perspectiva de un punto (fuga al centro, sobre el horizonte); las juntas
+  // horizontales se juntan al alejarse y el piso se aclara a lo lejos (perspectiva atmosférica)
+  const vx = W / 2;
+  const vy = horizon - H * 0.32;
+  const depth = H - horizon;
+  const gid = `piso-${Math.round(W)}-${Math.round(horizon)}`;
+  const rowY = (k: number, n: number) => horizon + depth * Math.pow(k / n, 1.9);
+  const rays = (step: number) => Array.from({ length: Math.ceil((W * 3) / step) + 1 }, (_, k) => -W + k * step);
+  // punto del rayo que nace en xb (al pie del cuadro, y = H) a la altura y
+  const along = (xb: number, y: number) => vx + (xb - vx) * ((y - vy) / (H - vy));
   return (
     <g>
-      <rect x={0} y={horizon} width={W} height={H - horizon} fill={s.floor ?? s.ground} />
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={s.bgTop} stopOpacity={0.28} />
+          <stop offset="0.35" stopColor={s.bgTop} stopOpacity={0.06} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.22} />
+        </linearGradient>
+      </defs>
+      <rect x={0} y={horizon} width={W} height={depth} fill={s.floor ?? s.ground} />
       {kind === "damero" &&
-        Array.from({ length: Math.ceil((H - horizon) / 60) }, (_, r) =>
-          Array.from({ length: Math.ceil(W / 60) }, (_, c) => ((r + c) % 2 ? <rect key={`${r}-${c}`} x={c * 60} y={horizon + r * 60} width={60} height={60} fill={s.bgTop} opacity={0.35} /> : null)),
+        Array.from({ length: 9 }, (_, r) =>
+          rays(150).map((xb, c) => {
+            if ((r + c) % 2) return null;
+            const y0 = rowY(r, 9), y1 = rowY(r + 1, 9);
+            const pts = [[along(xb, y0), y0], [along(xb + 150, y0), y0], [along(xb + 150, y1), y1], [along(xb, y1), y1]];
+            return <polygon key={`${r}-${c}`} points={pts.map((q) => q.join(",")).join(" ")} fill={s.bgTop} opacity={0.3} />;
+          }),
         )}
-      {kind === "tablas" && Array.from({ length: Math.ceil((H - horizon) / 34) }, (_, r) => <path key={r} d={`M0,${horizon + r * 34} H${W}`} stroke={s.groundLine} strokeWidth={lw} opacity={0.5} />)}
+      {kind === "tablas" && (
+        <g stroke={s.groundLine} strokeWidth={lw} opacity={0.5}>
+          {rays(110).map((xb, k) => <path key={`r${k}`} d={`M${along(xb, horizon)},${horizon} L${xb},${H}`} />)}
+          {Array.from({ length: 7 }, (_, k) => <path key={`h${k}`} d={`M0,${rowY(k + 1, 8)} H${W}`} opacity={0.5} />)}
+        </g>
+      )}
+      {kind === "liso" && (
+        <g stroke={s.groundLine} strokeWidth={lw * 0.8} opacity={0.22}>
+          {rays(260).map((xb, k) => <path key={`r${k}`} d={`M${along(xb, horizon)},${horizon} L${xb},${H}`} />)}
+        </g>
+      )}
+      <rect x={0} y={horizon} width={W} height={depth} fill={`url(#${gid})`} />
+      {/* oclusión: sombra suave donde la pared toca el piso, y zócalo */}
+      <rect x={0} y={horizon - H * 0.035} width={W} height={H * 0.035} fill="#000" opacity={0.1} />
+      <rect x={0} y={horizon} width={W} height={H * 0.03} fill="#000" opacity={0.16} />
       <path d={`M0,${horizon} H${W}`} stroke={s.groundLine} strokeWidth={s.lineWidth} />
     </g>
   );

@@ -175,7 +175,7 @@ export const NotifStack: React.FC<{ items: { n: Notif; k: number }[]; c: UiColor
 /**
  * Cámara escaneando un QR (modo `scan` de la plantilla `phone`): visor oscuro, QR al centro, línea que barre
  * desde `scanAt`, esquinas que se vuelven acento al detectar (scanAt + 0,8 s) y hoja inferior con el contacto
- * desde `savedAt` ("Guardar contacto" → "Guardado" 0,7 s después).
+ * desde `savedAt` bajo el código, fuera de la banda de subtítulos ("Guardar contacto" → "Guardado" 0,7 s después).
  */
 export const ScanScreen: React.FC<{
   c: UiColors; t: number; w: number; h: number; scanAt: number; savedAt: number; clock?: string;
@@ -183,7 +183,7 @@ export const ScanScreen: React.FC<{
 }> = ({ c, t, w, h, scanAt, savedAt, contact, clock }) => {
   const side = w * 0.62;
   const x0 = (w - side) / 2;
-  const y0 = h * 0.26;
+  const y0 = h * 0.2;
   const found = t >= scanAt + 0.8;
   const sweep = interpolate(t - scanAt, [0, 0.8], [0, 1], clamp);
   const lineY = y0 + side * (0.08 + 0.84 * (found ? 0.5 : (Math.sin(sweep * Math.PI * 2 - Math.PI / 2) + 1) / 2));
@@ -210,7 +210,7 @@ export const ScanScreen: React.FC<{
         </g>
       </svg>
       {sheet > 0 && (
-        <div style={{ position: "absolute", left: w * 0.04, right: w * 0.04, bottom: w * 0.05, transform: `translateY(${(1 - sheet) * h * 0.4}px)`, background: c.screen, borderRadius: w * 0.06, padding: w * 0.05, display: "flex", flexDirection: "column", gap: w * 0.035, boxShadow: "0 -10px 40px #0008" }}>
+        <div style={{ position: "absolute", left: w * 0.04, right: w * 0.04, top: y0 + side + w * 0.12, transform: `translateY(${(1 - sheet) * h * 0.4}px)`, background: c.screen, borderRadius: w * 0.06, padding: w * 0.05, display: "flex", flexDirection: "column", gap: w * 0.035, boxShadow: "0 -10px 40px #0008" }}>
           <div style={{ display: "flex", alignItems: "center", gap: w * 0.04 }}>
             <div style={{ width: w * 0.16, height: w * 0.16, borderRadius: "50%", background: c.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Icon name={contact?.icon ?? "scissors"} size={w * 0.09} color={c.onAccent} stroke={2.4} />

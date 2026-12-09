@@ -2,6 +2,7 @@ import React from "react";
 import { accent, pen, type ItemDef, type ItemProps, signal } from "./types";
 import { font } from "../../kit/tokens";
 import type { OFICIO_NAMES } from "./names";
+import { QrGlyph } from "./qr";
 
 /* Piezas de oficio: formas planas con el trazo del estilo, base apoyada en y = h. */
 type D = React.FC<ItemProps>;
@@ -436,6 +437,21 @@ const Secador: D = ({ style: s, w, h, color, frame }) => (
   </g>
 );
 
+/** Placa con código QR pegada al espejo o al mostrador (señalización = acento de marca). fx "pulse": anillo que late; `text`: rótulo bajo el código. */
+const CodigoQr: D = ({ style: s, w, h, frame, fx, color, text }) => {
+  const c = signal(s, color);
+  const q = (frame / 30) % 1;
+  const side = w * 0.8;
+  return (
+    <g>
+      {fx === "pulse" && <rect x={-w * 0.1 * q} y={-w * 0.1 * q} width={w * (1 + 0.2 * q)} height={h * (1 + 0.2 * q) - w * 0.0} rx={w * 0.12} fill="none" stroke={c} strokeWidth={s.lineWidth * 0.6} opacity={1 - q} />}
+      <rect x={0} y={0} width={w} height={h} rx={w * 0.1} fill={c} {...pen(s)} />
+      <QrGlyph x={w * 0.1} y={w * 0.1} size={side} fg="#151515" bg="#FAFAF7" />
+      <text x={w / 2} y={w * 0.1 + side + (h - side - w * 0.1) / 2} textAnchor="middle" dominantBaseline="central" fontFamily={font.display} fontWeight={800} fontSize={w * 0.13} fill="#151515" style={{ textTransform: "uppercase" }}>{text ?? "Escanea"}</text>
+    </g>
+  );
+};
+
 export const OFICIO = {
   espejo: def(Espejo, 0.75, 0.3, "fondo"),
   "sillon-barbero": def(SillonBarbero, 0.85, 0.24),
@@ -472,4 +488,5 @@ export const OFICIO = {
   silla: def(Silla, 0.55, 0.15),
   "mesa-sillas": def(MesaSillas, 1.1, 0.26),
   "pin-mapa": def(PinMapa, 0.7, 0.1),
+  "codigo-qr": def(CodigoQr, 0.78, 0.075, "fondo"),
 } satisfies Record<(typeof OFICIO_NAMES)[number], ItemDef>;
