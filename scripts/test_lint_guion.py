@@ -53,6 +53,19 @@ def test_ganchos_sin_prueba():
     assert "historias_y_prueba" not in sel
 
 
+def test_ganchos_familias_y_banco():
+    import random
+    todos = cargar()
+    assert len(todos) == len({h["id"] for h in todos}) >= 1000  # ids únicos
+    norm = __import__("importar_hooks").norm
+    assert len({norm(h["template"]) for h in todos}) == len(todos)  # sin duplicados entre listas
+    sel = elegir(cargar({"hooks_1000_virales"}), {"storytelling"}, 30, True, random.Random(4))
+    fams = [h["familia"] for h in sel["storytelling"]]
+    assert len(fams) == len(set(fams)) == 30  # una por familia
+    b = elegir(todos, None, 99, False, random.Random(1), buscar="nadie")
+    assert all("nadie" in h["template"].lower() for v in b.values() for h in v)
+
+
 def test_diagnostico():
     assert diagnostico({"vistas": 1000, "retencion3s": 50}).startswith("acantilado")
     assert diagnostico({"vistas": 1000, "retencion3s": 80, "retencion": 20}).startswith("cae a mitad")

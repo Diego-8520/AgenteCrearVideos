@@ -2,6 +2,11 @@
 
 Qué cambió, dónde vive y cómo usarlo. Lo más reciente arriba.
 
+## 2026-12-09 · 1000 hooks virales
+- **Banco de ganchos de 150 a 1025:** el docx "1000 Hooks virales" entra como `hooks_1000_virales` (875; 125 eran duplicados). Original en `research/fuentes/viralidad-2026-12/`.
+- **`scripts/importar_hooks.py`:** importa cualquier lista (docx o txt) al banco sin IA: quita duplicados, clasifica por reglas, marca `requires_real_proof` (1.ª persona) y agrupa en familias de molde.
+- **`scripts/ganchos.py`:** una plantilla por familia en cada tanda (sin clones), `--buscar` y `--fuente`; nueva categoría `contraste`.
+
 ## 2026-12-06 · Orden general
 - **Guía de color unificada:** `knowledge/color.md` es la única fuente de color (capas, contraste, ambientes, color script, personaje). `knowledge/marca-firma.md` queda solo con el peso de la marca y remite a la guía.
 - **Índice de conocimiento:** `knowledge/README.md` agrupa los documentos por etapa del flujo.

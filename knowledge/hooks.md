@@ -29,11 +29,13 @@ Fuente: paquete de viralidad (`research/fuentes/viralidad-2026-12/02-…`).
 
 Errores típicos: prometer de más · ser demasiado general ("errores en tu negocio" no frena; "el error por el que pierdes citas en WhatsApp" sí) · alargar la entrada más allá de una frase · copiar la plantilla literal (si suena robótico en voz alta, se reescribe).
 
-## Banco de 150 aperturas (`hooks-library.json`)
-100 hooks virales + 50 ganchos clasificados por categoría, con `when_to_use` y la bandera `requires_real_proof`. Úsalo para salir de los moldes de arriba, no para copiar:
+## Banco de 1025 aperturas (`hooks-library.json`)
+Tres listas: `hooks_100_virales` (100) + `ganchos_50_victor_medina` (50), clasificadas a mano con `when_to_use`; y `hooks_1000_virales` (875 = el docx "1000 Hooks virales" sin sus 125 duplicados; original en `research/fuentes/viralidad-2026-12/1000-hooks-virales.docx`), importada con `scripts/importar_hooks.py`: categoría y `requires_real_proof` por reglas, `familia` (molde de las primeras palabras) y `example_url` (reel de Instagram de referencia, sin verificar: sirve para ver el estilo, nunca para copiar ni citar). Úsalo para salir de los moldes de arriba, no para copiar:
 ```
-python scripts/ganchos.py --lista                     # categorías y cuántas hay
+python scripts/ganchos.py --lista                     # categorías, cuántas hay y por fuente
 python scripts/ganchos.py --categoria curiosidad,contraste --n 3
+python scripts/ganchos.py --buscar "nadie" --n 2      # plantillas que contengan un texto
+python scripts/ganchos.py --fuente hooks_1000_virales  # limita a una lista
 python scripts/ganchos.py --con-prueba                # solo si hay casos o datos reales en fuentes.md
 ```
-Por defecto excluye los que exigen prueba real. La plantilla se adapta a una situación hiperconcreta del tema y se reescribe para voz; el gancho elegido se anota con su id en `guion.md`.
+Por defecto excluye los que exigen prueba real (la lista de 1000 es casi toda en 1.ª persona: 480 de 875 la exigen; un "me pasó" sin caso real es un caso inventado, prohibido por la directiva). Cada tanda saca una plantilla por familia: la lista de 1000 repite moldes ("Esto es lo que parecía X pero fue Y" tiene decenas de variantes) y sin eso saldrían clones. Nueva categoría `contraste` ("parecía X pero fue Y", "pero en realidad"). Para añadir otra lista: `python scripts/importar_hooks.py <docx|txt> --clave <nombre> --prefijo <ID>` (quita duplicados contra el banco). La plantilla se adapta a una situación hiperconcreta del tema y se reescribe para voz; el gancho elegido se anota con su id en `guion.md`.

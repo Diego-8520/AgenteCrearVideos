@@ -10,7 +10,7 @@ Reglas medidas del equipo, agrupadas por etapa del flujo. Cada especialista lee 
 ## Idea y guion
 - `ideacion-viral.md`: anti-obviedades, idea ganadora, emoción.
 - `formatos.md`: catálogo de formatos (F01-F14). `registro-creativo.md`: qué usó cada video (no repetir).
-- `hooks.md` + `hooks-library.json`: biblioteca de ganchos medidos.
+- `hooks.md` + `hooks-library.json`: biblioteca de ganchos medidos + banco de 1025 aperturas (3 listas).
 - `guiones-formulas.md`, `narrativa.md`, `caja-creativa.md`, `rubrica-guion.md` (crítico Gemini).
 
 ## Imagen y animación
