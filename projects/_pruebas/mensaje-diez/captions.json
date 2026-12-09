@@ -1,0 +1,478 @@
+[
+ {
+  "text": "Tu",
+  "startMs": 30,
+  "endMs": 143,
+  "timestampMs": 30,
+  "confidence": null
+ },
+ {
+  "text": " celular",
+  "startMs": 143,
+  "endMs": 532,
+  "timestampMs": 143,
+  "confidence": null
+ },
+ {
+  "text": " vio",
+  "startMs": 532,
+  "endMs": 727,
+  "timestampMs": 532,
+  "confidence": null
+ },
+ {
+  "text": " algo",
+  "startMs": 727,
+  "endMs": 962,
+  "timestampMs": 727,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 962,
+  "endMs": 1075,
+  "timestampMs": 962,
+  "confidence": null
+ },
+ {
+  "text": " tú",
+  "startMs": 1075,
+  "endMs": 1188,
+  "timestampMs": 1075,
+  "confidence": null
+ },
+ {
+  "text": " no.",
+  "startMs": 1188,
+  "endMs": 1403,
+  "timestampMs": 1188,
+  "confidence": null
+ },
+ {
+  "text": " Anoche",
+  "startMs": 1663,
+  "endMs": 2308,
+  "timestampMs": 1663,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 2308,
+  "endMs": 2390,
+  "timestampMs": 2308,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 2390,
+  "endMs": 2565,
+  "timestampMs": 2390,
+  "confidence": null
+ },
+ {
+  "text": " diez",
+  "startMs": 2565,
+  "endMs": 2841,
+  "timestampMs": 2565,
+  "confidence": null
+ },
+ {
+  "text": " alguien",
+  "startMs": 3046,
+  "endMs": 3323,
+  "timestampMs": 3046,
+  "confidence": null
+ },
+ {
+  "text": " preguntó",
+  "startMs": 3323,
+  "endMs": 3722,
+  "timestampMs": 3323,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 3722,
+  "endMs": 3896,
+  "timestampMs": 3722,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 3896,
+  "endMs": 3989,
+  "timestampMs": 3896,
+  "confidence": null
+ },
+ {
+  "text": " servicio",
+  "startMs": 3989,
+  "endMs": 4491,
+  "timestampMs": 3989,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 4491,
+  "endMs": 4562,
+  "timestampMs": 4491,
+  "confidence": null
+ },
+ {
+  "text": " nadie",
+  "startMs": 4562,
+  "endMs": 4860,
+  "timestampMs": 4562,
+  "confidence": null
+ },
+ {
+  "text": " respondió",
+  "startMs": 4860,
+  "endMs": 5413,
+  "timestampMs": 4860,
+  "confidence": null
+ },
+ {
+  "text": " Hoy",
+  "startMs": 5673,
+  "endMs": 5868,
+  "timestampMs": 5673,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 5868,
+  "endMs": 5960,
+  "timestampMs": 5868,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 5960,
+  "endMs": 6031,
+  "timestampMs": 5960,
+  "confidence": null
+ },
+ {
+  "text": " mañana",
+  "startMs": 6031,
+  "endMs": 6400,
+  "timestampMs": 6031,
+  "confidence": null
+ },
+ {
+  "text": " ya",
+  "startMs": 6400,
+  "endMs": 6554,
+  "timestampMs": 6400,
+  "confidence": null
+ },
+ {
+  "text": " le",
+  "startMs": 6554,
+  "endMs": 6656,
+  "timestampMs": 6554,
+  "confidence": null
+ },
+ {
+  "text": " compró",
+  "startMs": 6656,
+  "endMs": 7015,
+  "timestampMs": 6656,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 7015,
+  "endMs": 7107,
+  "timestampMs": 7015,
+  "confidence": null
+ },
+ {
+  "text": " otro⁣",
+  "startMs": 7107,
+  "endMs": 7425,
+  "timestampMs": 7107,
+  "confidence": null
+ },
+ {
+  "text": " No",
+  "startMs": 7685,
+  "endMs": 7869,
+  "timestampMs": 7685,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 7869,
+  "endMs": 7972,
+  "timestampMs": 7869,
+  "confidence": null
+ },
+ {
+  "text": " faltan",
+  "startMs": 7972,
+  "endMs": 8310,
+  "timestampMs": 7972,
+  "confidence": null
+ },
+ {
+  "text": " clientes",
+  "startMs": 8310,
+  "endMs": 8863,
+  "timestampMs": 8310,
+  "confidence": null
+ },
+ {
+  "text": " Te",
+  "startMs": 9123,
+  "endMs": 9236,
+  "timestampMs": 9123,
+  "confidence": null
+ },
+ {
+  "text": " falta",
+  "startMs": 9236,
+  "endMs": 9523,
+  "timestampMs": 9236,
+  "confidence": null
+ },
+ {
+  "text": " respuesta⁣",
+  "startMs": 9523,
+  "endMs": 10025,
+  "timestampMs": 9523,
+  "confidence": null
+ },
+ {
+  "text": " Un",
+  "startMs": 10285,
+  "endMs": 10418,
+  "timestampMs": 10285,
+  "confidence": null
+ },
+ {
+  "text": " asistente",
+  "startMs": 10418,
+  "endMs": 10879,
+  "timestampMs": 10418,
+  "confidence": null
+ },
+ {
+  "text": " contesta",
+  "startMs": 10879,
+  "endMs": 11299,
+  "timestampMs": 10879,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 11299,
+  "endMs": 11473,
+  "timestampMs": 11299,
+  "confidence": null
+ },
+ {
+  "text": " ti",
+  "startMs": 11473,
+  "endMs": 11658,
+  "timestampMs": 11473,
+  "confidence": null
+ },
+ {
+  "text": " saluda",
+  "startMs": 11873,
+  "endMs": 12252,
+  "timestampMs": 11873,
+  "confidence": null
+ },
+ {
+  "text": " muestra",
+  "startMs": 12508,
+  "endMs": 12795,
+  "timestampMs": 12508,
+  "confidence": null
+ },
+ {
+  "text": " precios",
+  "startMs": 12795,
+  "endMs": 13205,
+  "timestampMs": 12795,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 13205,
+  "endMs": 13277,
+  "timestampMs": 13205,
+  "confidence": null
+ },
+ {
+  "text": " agenda",
+  "startMs": 13277,
+  "endMs": 13594,
+  "timestampMs": 13277,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 13594,
+  "endMs": 13686,
+  "timestampMs": 13594,
+  "confidence": null
+ },
+ {
+  "text": " cita",
+  "startMs": 13686,
+  "endMs": 14045,
+  "timestampMs": 13686,
+  "confidence": null
+ },
+ {
+  "text": " Tú",
+  "startMs": 14305,
+  "endMs": 14418,
+  "timestampMs": 14305,
+  "confidence": null
+ },
+ {
+  "text": " duermes",
+  "startMs": 14418,
+  "endMs": 14807,
+  "timestampMs": 14418,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 15012,
+  "endMs": 15145,
+  "timestampMs": 15012,
+  "confidence": null
+ },
+ {
+  "text": " mensaje",
+  "startMs": 15145,
+  "endMs": 15555,
+  "timestampMs": 15145,
+  "confidence": null
+ },
+ {
+  "text": " llega",
+  "startMs": 15555,
+  "endMs": 15862,
+  "timestampMs": 15555,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 15862,
+  "endMs": 15934,
+  "timestampMs": 15862,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 15934,
+  "endMs": 16047,
+  "timestampMs": 15934,
+  "confidence": null
+ },
+ {
+  "text": " cita",
+  "startMs": 16047,
+  "endMs": 16344,
+  "timestampMs": 16047,
+  "confidence": null
+ },
+ {
+  "text": " queda",
+  "startMs": 16344,
+  "endMs": 16580,
+  "timestampMs": 16344,
+  "confidence": null
+ },
+ {
+  "text": " lista⁣",
+  "startMs": 16580,
+  "endMs": 16938,
+  "timestampMs": 16580,
+  "confidence": null
+ },
+ {
+  "text": " Comenta",
+  "startMs": 17198,
+  "endMs": 17547,
+  "timestampMs": 17198,
+  "confidence": null
+ },
+ {
+  "text": " AGENDA",
+  "startMs": 17547,
+  "endMs": 17834,
+  "timestampMs": 17547,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 17834,
+  "endMs": 17895,
+  "timestampMs": 17834,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 17895,
+  "endMs": 17987,
+  "timestampMs": 17895,
+  "confidence": null
+ },
+ {
+  "text": " muestro",
+  "startMs": 17987,
+  "endMs": 18325,
+  "timestampMs": 17987,
+  "confidence": null
+ },
+ {
+  "text": " cómo",
+  "startMs": 18325,
+  "endMs": 18520,
+  "timestampMs": 18325,
+  "confidence": null
+ },
+ {
+  "text": " se",
+  "startMs": 18520,
+  "endMs": 18643,
+  "timestampMs": 18520,
+  "confidence": null
+ },
+ {
+  "text": " ve",
+  "startMs": 18643,
+  "endMs": 18756,
+  "timestampMs": 18643,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 18756,
+  "endMs": 18858,
+  "timestampMs": 18756,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 18858,
+  "endMs": 18950,
+  "timestampMs": 18858,
+  "confidence": null
+ },
+ {
+  "text": " negocio",
+  "startMs": 18950,
+  "endMs": 19370,
+  "timestampMs": 18950,
+  "confidence": null
+ }
+]

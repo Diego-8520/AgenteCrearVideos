@@ -1,0 +1,393 @@
+{
+ "meta": {
+  "title": "El mensaje de las diez",
+  "slug": "pruebas-mensaje-diez",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "muted",
+   "strength": 0.12
+  },
+  {
+   "word": "Hoy",
+   "color": "cold",
+   "strength": 0.16
+  },
+  {
+   "word": "asistente",
+   "color": "highlight",
+   "strength": 0.1
+  },
+  {
+   "word": "duermes",
+   "color": "warm",
+   "strength": 0.14
+  },
+  {
+   "word": "Comenta",
+   "color": "signal",
+   "strength": 0.16
+  }
+ ],
+ "scenes": [
+  {
+   "from": "^",
+   "template": "three",
+   "overlay": {
+    "text": "Tu celular *vio algo*",
+    "position": "top"
+   },
+   "props": {
+    "faces": [
+     {
+      "at": 0,
+      "face": "worried"
+     },
+     {
+      "word": "tú",
+      "face": "surprised"
+     }
+    ],
+    "shakes": [
+     {
+      "word": "algo"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 1.1,
+      "el": 12
+     },
+     {
+      "at": 0,
+      "dur": 1.6,
+      "dist": 0.97,
+      "el": 4,
+      "ease": "sine.inOut"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "algo",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Anoche a las",
+   "template": "phone",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "fachada-barberia",
+    "ambiente": "fresco",
+    "dim": 0.35
+   },
+   "props": {
+    "mode": "chat",
+    "bgDim": 0.45,
+    "phoneScale": 0.7,
+    "phoneTop": 0.185,
+    "clock": "22:00",
+    "maxVisible": 4,
+    "contact": {
+     "name": "Cliente nuevo",
+     "sub": "en línea",
+     "icon": "user"
+    },
+    "messages": [
+     {
+      "text": "Hola, ¿atienden mañana?",
+      "word": "alguien",
+      "time": "22:00"
+     },
+     {
+      "text": "¿Cuánto vale el servicio?",
+      "word": "servicio",
+      "time": "22:01"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "diez",
+     "text": "22:00",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.12,
+     "until": 1.2
+    },
+    {
+     "word": "nadie",
+     "text": "Sin respuesta",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -6,
+     "x": 0.5,
+     "y": 0.62
+    }
+   ],
+   "sfx": [
+    {
+     "name": "golpe",
+     "word": "nadie",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Hoy en la",
+   "template": "three",
+   "transitionIn": "crossfade",
+   "props": {
+    "faces": [
+     {
+      "at": 0,
+      "face": "sad"
+     }
+    ],
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "ry": -12,
+      "rx": 4
+     },
+     {
+      "word": "compró",
+      "dur": 0.55,
+      "ry": 180,
+      "rx": -6,
+      "ease": "back.inOut(1.2)"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 1.05,
+      "az": -20,
+      "el": 14
+     },
+     {
+      "at": 0,
+      "dur": 2.2,
+      "dist": 0.95,
+      "az": 18,
+      "el": 4,
+      "ease": "sine.inOut"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "otro",
+     "text": "Venta perdida",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -5,
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "word": "compró",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "No te faltan",
+   "template": "versus",
+   "transitionIn": "slide",
+   "props": {
+    "surface": "pizarra",
+    "winner": "left",
+    "left": {
+     "icon": "users",
+     "title": "Clientes",
+     "items": [
+      "Sí escriben"
+     ]
+    },
+    "right": {
+     "icon": "message-circle-off",
+     "title": "Respuesta",
+     "items": [
+      "Nadie contesta"
+     ]
+    }
+   }
+  },
+  {
+   "from": "Un asistente",
+   "template": "diagram",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "layout": "column",
+    "title": "Contesta *por ti*",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Saluda",
+      "sub": "Al instante, 24 h",
+      "icon": "hand",
+      "word": "saluda"
+     },
+     {
+      "id": "b",
+      "label": "Muestra precios",
+      "sub": "Lista clara",
+      "icon": "tag",
+      "word": "precios"
+     },
+     {
+      "id": "c",
+      "label": "Agenda la cita",
+      "sub": "Sin que muevas un dedo",
+      "icon": "calendar-check",
+      "word": "agenda"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b",
+      "1 mensaje"
+     ],
+     [
+      "b",
+      "c",
+      "1 toque"
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "name": "pop",
+     "word": "saluda",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Tú duermes",
+   "template": "three",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "props": {
+    "faces": [
+     {
+      "at": 0,
+      "face": "sleepy"
+     },
+     {
+      "word": "llega",
+      "face": "surprised"
+     },
+     {
+      "word": "lista",
+      "face": "happy"
+     }
+    ],
+    "talk": true,
+    "glow": [
+     {
+      "word": "llega"
+     }
+    ],
+    "clock": "3:12",
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "rz": 8,
+      "ry": 20
+     },
+     {
+      "word": "llega",
+      "dur": 0.35,
+      "y": 0.18,
+      "rz": 0,
+      "ry": 0,
+      "ease": "back.out(2)"
+     },
+     {
+      "word": "cita",
+      "dur": 0.4,
+      "y": 0,
+      "ease": "power2.out"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 1.12,
+      "az": 28,
+      "el": 18
+     },
+     {
+      "at": 0,
+      "dur": 2.4,
+      "dist": 0.96,
+      "az": -16,
+      "el": 6,
+      "ease": "sine.inOut"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "lista",
+     "text": "Cita 10:00 a. m.",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "notificacion",
+     "word": "llega",
+     "volume": 0.35
+    },
+    {
+     "name": "exito",
+     "word": "lista",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Comenta AGENDA",
+   "template": "cta",
+   "transitionIn": "crossfade",
+   "props": {
+    "keyword": "AGENDA",
+    "label": "Comenta",
+    "sub": "y te muestro cómo se ve en tu negocio"
+   }
+  }
+ ]
+}

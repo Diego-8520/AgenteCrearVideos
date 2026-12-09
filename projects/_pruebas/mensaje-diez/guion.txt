@@ -1,0 +1,9 @@
+# Prueba del motor · testigo 3D (el celular ve lo que el dueño no) · 2.ª persona · tensión → alivio
+# usa: three (giro, espalda, órbita) + chat sobre fachada + superficie pizarra + diagrama + GSAP en carteles
+Tu celular vio algo que tú no.
+Anoche, a las diez, alguien preguntó por tu servicio y nadie respondió.
+Hoy en la mañana ya le compró a *otro*.
+No te faltan clientes. Te falta *respuesta*.
+Un asistente contesta por ti: saluda, muestra precios y agenda la cita.
+Tú duermes, el mensaje llega y la cita queda *lista*.
+Comenta AGENDA y te muestro cómo se ve en tu negocio.
