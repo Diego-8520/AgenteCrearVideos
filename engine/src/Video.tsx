@@ -272,6 +272,7 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
       .map((sc) => [sc.start * 1000, sc.end * 1000] as const);
     return captions.filter((c) => !hidden.some(([a, b]) => c.startMs >= a && c.startMs < b));
   }, [captions, sb.scenes]);
+  const plates = useMemo(() => sb.scenes.filter((sc) => isSurface((sc.props as Record<string, unknown>).surface)).map((sc) => [sc.start * 1000, sc.end * 1000] as [number, number]), [sb.scenes]);
   const words = useMemo<VoiceWord[]>(() => captions.map((c) => ({ text: c.text.split(KEY_MARK).join("").trim(), startMs: c.startMs, endMs: c.endMs })), [captions]);
   const f = useFormat();
   const capMode = sb.captions.style ?? brand.captions?.style ?? "karaoke";
@@ -296,7 +297,7 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
         );
       })}
       {sb.grade && sb.grade.length > 0 && <Grade keys={sb.grade} />}
-      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={style.captionInk} paper={style.captionPaper} />}
+      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={style.captionInk} paper={style.captionPaper} plates={plates} />}
       {sb.watermark && <Watermark />}
       {sb.progressBar && <ProgressBar />}
       <Grain opacity={0.04} />

@@ -295,7 +295,8 @@ export const ThreeScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const fov = 30;
   // distancia base: el celular ocupa `fill` del alto del canvas (más chico en horizontal)
   // con gancho arriba (overlay/caption) el celular baja y se achica: el texto nunca tapa la cara
-  const topText = scene.overlay?.position === "top" || !!p.caption;
+  // también los popups del tercio superior (sellos, datos): el celular les deja el espacio
+  const topText = scene.overlay?.position === "top" || !!p.caption || (scene.popups ?? []).some((q) => (q.y ?? 0.5) < 0.3);
   const fill = p.fill ?? (f.name === "landscape" ? 0.7 : topText ? 0.5 : 0.62);
   const aim = p.aim ?? (topText ? H * 0.3 : 0);
   const base = (H / fill / 2) / Math.tan((fov / 2) * (Math.PI / 180));

@@ -58,9 +58,16 @@ export const CaptionBandContext = React.createContext<[number, number] | null>(n
  * por encima de la interfaz inferior de TikTok/Reels/Shorts. Las posiciones antiguas se ignoran.
  */
 const POSICION: CaptionPos = "lower";
+/** Placa de subtítulos sobre superficies: opuesta al texto (casi negra si el texto es claro, papel si es oscuro). */
+const plateFor = (text: string): string => {
+  const m = /^#?([0-9a-f]{6})/i.exec(text.trim());
+  if (!m) return "rgba(12,12,16,0.82)";
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? "rgba(12,12,16,0.82)" : "rgba(250,248,242,0.92)";
+};
 
 
-const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none">; ink?: string; paper?: string }> = ({ tokens, startMs, position, mode, ink, paper: paperIn }) => {
+const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mode: Exclude<CaptionStyle, "none">; ink?: string; paper?: string; plates?: [number, number][] }> = ({ tokens, startMs, position, mode, ink, paper: paperIn, plates }) => {
   const paper = paperIn ?? color.paper;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -86,7 +93,10 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
   const fam = mode === "word" || mode === "karaoke" ? (cfg.font === "mono" ? font.mono : cfg.font === "body" ? font.body : font.display) : font.body;
   const upper = mode === "word" ? true : mode === "karaoke" ? cfg.uppercase ?? displayType.uppercase : false;
   const outline = mode === "word" ? Math.max(cfg.outline ?? 10, 12) : mode === "karaoke" ? cfg.outline ?? 10 : 0;
-  const boxedPage = mode === "karaoke" && !!cfg.background;
+  // sobre superficies físicas el subtítulo cae en la mesa (clara o con textura): placa oscura detrás, siempre legible
+  const onSurface = !!plates?.some(([a, b]) => nowMs >= a && nowMs < b);
+  const plate = onSurface && !outline;
+  const boxedPage = (mode === "karaoke" && !!cfg.background) || plate;
   // modo word: una palabra larga ("HAMBURGUESERÍA") no puede salirse del cuadro → encoge hasta caber
   const longest = Math.max(1, ...tokens.map((t) => clean(t.text).trim().length));
   const fit = mode === "word" ? Math.min(size, (f.width - f.safe.left - f.safe.right - outline * 2) / (longest * 0.66)) : size;
@@ -108,8 +118,9 @@ const Page: React.FC<{ tokens: Tok[]; startMs: number; position: CaptionPos; mod
             whiteSpace: "pre-wrap",
             WebkitTextStroke: outline ? `${outline}px ${paper}` : undefined,
             paintOrder: "stroke fill",
-            textShadow: outline ? undefined : "0 3px 12px rgba(0,0,0,0.55)",
-            background: boxedPage ? paper : undefined,
+            textShadow: outline || plate ? undefined : "0 3px 12px rgba(0,0,0,0.55)",
+            background: plate ? plateFor(base) : boxedPage ? paper : undefined,
+            boxShadow: plate ? "0 8px 24px rgba(0,0,0,0.35)" : undefined,
             padding: boxedPage ? "10px 22px" : undefined,
             borderRadius: boxedPage ? shape.radius : undefined,
           }}
@@ -170,7 +181,8 @@ export const captionBand = (style: CaptionStyle | undefined, position: CaptionPo
 };
 
 /** ink/paper: colores de subtítulo según la variante visual (p. ej. marca-claro invierte tinta y fondo). */
-export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; style?: CaptionStyle; ink?: string; paper?: string }> = ({ captions, position, style, ink, paper }) => {
+/** plates: tramos [ms inicio, ms fin) con superficie física: ahí el subtítulo va sobre placa. */
+export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; style?: CaptionStyle; ink?: string; paper?: string; plates?: [number, number][] }> = ({ captions, position, style, ink, paper, plates }) => {
   const { fps } = useVideoConfig();
   const cfg = brand.captions ?? {};
   const mode = (style ?? (cfg.style as CaptionStyle | undefined) ?? "karaoke") as CaptionStyle;
@@ -190,7 +202,7 @@ export const Captions: React.FC<{ captions: Caption[]; position?: CaptionPos; st
         const dur = Math.max(1, Math.round(((endMs - page.startMs) / 1000) * fps));
         return (
           <Sequence key={i} from={from} durationInFrames={dur} layout="none">
-            <Page tokens={page.tokens} startMs={page.startMs} position={pos} mode={mode} ink={ink} paper={paper} />
+            <Page tokens={page.tokens} startMs={page.startMs} position={pos} mode={mode} ink={ink} paper={paper} plates={plates} />
           </Sequence>
         );
       })}
