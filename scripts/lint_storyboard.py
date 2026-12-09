@@ -213,7 +213,7 @@ def protagonista(sb: dict) -> tuple | None:
 
 
 TEXTO_ESTATICO = {"hook", "kinetic", "title-card", "quote", "stat", "icon"}
-ANIMADAS = {"character", "objects", "phone", "diagram", "versus", "chart", "list", "code", "image"}
+ANIMADAS = {"character", "objects", "phone", "diagram", "versus", "chart", "list", "code", "image", "three"}
 SIGUEME = re.compile(r"s[ií]gue(me|nos)|suscr[ií]be|seguir\b|follow", re.I)
 MARCA_AGUA = re.compile(r"tiktok|capcut|instagram|youtube|reels", re.I)
 

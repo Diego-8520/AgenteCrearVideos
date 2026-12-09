@@ -8,3 +8,5 @@ Config.setPixelFormat("yuv420p");
 Config.setCrf(20);
 Config.setColorSpace("bt709");
 Config.setOverwriteOutput(true);
+// WebGL (plantilla three): ANGLE evita cuadros negros del canvas 3D en Chrome headless (Windows).
+Config.setChromiumOpenGlRenderer("angle");

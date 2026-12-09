@@ -98,7 +98,7 @@ def main() -> None:
                 at(o)
                 m["until"] = o["at"]
         # celular narrador (mode "face"): caras, boca abajo/arriba y contador anclados a palabras
-        for key in ("faces", "down", "counts"):
+        for key in ("faces", "down", "counts", "keys", "cam"):  # keys/cam: poses y cámara de la plantilla three
             for o in pr.get(key, []):
                 if isinstance(o, dict):
                     at(o)

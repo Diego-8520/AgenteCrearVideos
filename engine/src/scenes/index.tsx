@@ -12,6 +12,7 @@ import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
 import { ObjectsScene } from "./objects";
+import { ThreeScene } from "./three";
 import { PhoneFace, type ObjFace } from "./phoneFace";
 import { DiagramPro } from "./diagram";
 import { ChatScreen, NotifStack, ScanScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
@@ -565,4 +566,5 @@ export const TEMPLATES: Record<Scene["template"], React.FC<SceneProps>> = {
   image: ImageScene,
   phone: PhoneScene,
   objects: ObjectsScene,
+  three: ThreeScene,
 };

@@ -1,0 +1,301 @@
+{
+ "durationSeconds": 17.287,
+ "voice": "es-MX-JorgeNeural",
+ "rate": "+5%",
+ "words": [
+  {
+   "text": "Tu",
+   "startMs": 40,
+   "endMs": 135,
+   "key": false
+  },
+  {
+   "text": "negocio",
+   "startMs": 147,
+   "endMs": 564,
+   "key": false
+  },
+  {
+   "text": "pierde",
+   "startMs": 576,
+   "endMs": 897,
+   "key": false
+  },
+  {
+   "text": "clientes",
+   "startMs": 909,
+   "endMs": 1409,
+   "key": false
+  },
+  {
+   "text": "mientras",
+   "startMs": 1421,
+   "endMs": 1778,
+   "key": false
+  },
+  {
+   "text": "duermes",
+   "startMs": 1790,
+   "endMs": 2326,
+   "key": false
+  },
+  {
+   "text": "Alguien",
+   "startMs": 2626,
+   "endMs": 2983,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 2995,
+   "endMs": 3078,
+   "key": false
+  },
+  {
+   "text": "busca",
+   "startMs": 3090,
+   "endMs": 3423,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 3435,
+   "endMs": 3459,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 3471,
+   "endMs": 3661,
+   "key": false
+  },
+  {
+   "text": "once",
+   "startMs": 3673,
+   "endMs": 3911,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 3923,
+   "endMs": 4019,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 4030,
+   "endMs": 4102,
+   "key": false
+  },
+  {
+   "text": "noche",
+   "startMs": 4114,
+   "endMs": 4459,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 4733,
+   "endMs": 4840,
+   "key": false
+  },
+  {
+   "text": "encuentra",
+   "startMs": 4852,
+   "endMs": 5280,
+   "key": false
+  },
+  {
+   "text": "nada",
+   "startMs": 5292,
+   "endMs": 5626,
+   "key": true
+  },
+  {
+   "text": "y",
+   "startMs": 5864,
+   "endMs": 5959,
+   "key": false
+  },
+  {
+   "text": "le",
+   "startMs": 5971,
+   "endMs": 6090,
+   "key": false
+  },
+  {
+   "text": "compra",
+   "startMs": 6102,
+   "endMs": 6471,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 6483,
+   "endMs": 6590,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 6602,
+   "endMs": 6959,
+   "key": true
+  },
+  {
+   "text": "Una",
+   "startMs": 7259,
+   "endMs": 7473,
+   "key": false
+  },
+  {
+   "text": "página",
+   "startMs": 7485,
+   "endMs": 7890,
+   "key": false
+  },
+  {
+   "text": "web",
+   "startMs": 7902,
+   "endMs": 8140,
+   "key": false
+  },
+  {
+   "text": "trabaja",
+   "startMs": 8152,
+   "endMs": 8580,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 8592,
+   "endMs": 8807,
+   "key": false
+  },
+  {
+   "text": "ti",
+   "startMs": 8818,
+   "endMs": 8949,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 8961,
+   "endMs": 9140,
+   "key": false
+  },
+  {
+   "text": "veinticuatro",
+   "startMs": 9152,
+   "endMs": 9735,
+   "key": true
+  },
+  {
+   "text": "horas",
+   "startMs": 9747,
+   "endMs": 10199,
+   "key": true
+  },
+  {
+   "text": "Google",
+   "startMs": 10499,
+   "endMs": 10868,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 10880,
+   "endMs": 10964,
+   "key": false
+  },
+  {
+   "text": "muestra",
+   "startMs": 10976,
+   "endMs": 11392,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 11690,
+   "endMs": 11785,
+   "key": false
+  },
+  {
+   "text": "página",
+   "startMs": 11797,
+   "endMs": 12202,
+   "key": false
+  },
+  {
+   "text": "convence",
+   "startMs": 12214,
+   "endMs": 12761,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 13011,
+   "endMs": 13095,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 13107,
+   "endMs": 13190,
+   "key": false
+  },
+  {
+   "text": "formulario",
+   "startMs": 13202,
+   "endMs": 13785,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 13797,
+   "endMs": 13928,
+   "key": false
+  },
+  {
+   "text": "trae",
+   "startMs": 13940,
+   "endMs": 14226,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 14238,
+   "endMs": 14333,
+   "key": false
+  },
+  {
+   "text": "cliente",
+   "startMs": 14345,
+   "endMs": 14845,
+   "key": true
+  },
+  {
+   "text": "Quieres",
+   "startMs": 15145,
+   "endMs": 15526,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 15538,
+   "endMs": 15621,
+   "key": false
+  },
+  {
+   "text": "tuya",
+   "startMs": 15633,
+   "endMs": 16026,
+   "key": false
+  },
+  {
+   "text": "Escríbenos",
+   "startMs": 16326,
+   "endMs": 17147,
+   "key": false
+  }
+ ]
+}

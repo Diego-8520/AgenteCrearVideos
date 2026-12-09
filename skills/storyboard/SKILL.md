@@ -47,6 +47,12 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
 - **Locación:** `set: { "preset": "<receta>", "wall": ..., "floor": ..., "width": 1-3, "items": [...], "remove": [...] }`. Recetas: oficios (`panaderia, barberia, cafeteria, consultorio, taller, restaurante, salon-belleza, tienda-ropa`), `fachada-<oficio>` y conceptuales (`vacio, plano-tecnico, mapa, interior-chip, sala-servidores, hogar, ciudad-red`). En una locación con receta, `x` de personajes y piezas va en anchos de cuadro (0..width).
 - **Planos:** `shot: { type, subject, angle?, side? }` o cortes internos `shots: [{ at, type, subject, change: corte|barrido|zoom }]`. Tipos: `general, conjunto, entero, americano, medio, primer-plano, detalle` (sobre una pieza = inserto nítido), `sobre-hombro, pov`. `angle`: `picado`/`contrapicado`. El sujeto es un id de personaje, un id de pieza o el nombre de una pieza de la receta.
 - **Explicativos sin personajes:** plantilla `objects` con `props.items` (piezas con id, `fx`: pulse/blink/spin/emit/shake/glow/off), `props.links` y `props.callouts`. Ver `engine/src/scenes/objects.tsx`.
+- **Objeto 3D (plantilla `three`):** celular narrador en 3D con look toon de la marca (`engine/src/scenes/three.tsx`). Úsala para momentos de volumen (giro que revela la espalda, caída, órbita de cámara), no como fondo de todo el video. `props.keys` = poses `[{at|word, dur, ease, rx, ry, rz, x, y, z, s}]` (grados; x/y/z en alturas del celular; cada llave parte de la anterior), `props.cam` = cámara `[{at|word, dur, dist, az, el}]`, más `faces`, `talk`, `glow`, `shakes`, `screen: "off"`. Sin `keys` entra girando desde abajo. Con gancho arriba (`overlay` top) el celular baja solo.
+```json
+{ "id": "s2", "template": "three", "props": { "faces": [{"word": "nadie", "face": "sad"}],
+  "keys": [{"at": 0, "dur": 0, "ry": -10}, {"word": "espalda", "dur": 0.5, "ry": 180}],
+  "cam": [{"at": 0, "dur": 4, "dist": 0.95, "az": 20, "ease": "sine.inOut"}] } }
+```
 - **Transiciones:** `iris` y `match` usan `focus: {x, y}` (fracción del cuadro donde está el sujeto).
 - Reglas de gramática: bitácora del editor; el lint avisa planos repetidos, < 4 tipos, locación sin general, y los avisos de firma (poses frontales, placas idénticas, acento saturado, exteriores cerrados).
 

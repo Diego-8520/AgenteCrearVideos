@@ -163,7 +163,7 @@ def evaluar(video: Path, sb: dict | None, info: dict, silencios: list[tuple[floa
     return g
 
 
-FONDO_DEGRADADO = {"hook", "kinetic", "versus", "list", "stat", "icon", "diagram", "quote", "chart", "image", "phone"}
+FONDO_DEGRADADO = {"hook", "kinetic", "versus", "list", "stat", "icon", "diagram", "quote", "chart", "image", "phone", "three"}
 GENERICOS = {"ground", "vacio", None}
 
 
