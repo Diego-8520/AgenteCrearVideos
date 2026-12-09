@@ -44,6 +44,7 @@ export const PRESETS: Record<string, Preset> = {
   "fachada-tienda-ropa": fachada([i("maniqui", 0.6, { y: 0.72, scale: 0.8 })]),
 
   "hamburgueseria": { hero: "parrilla", wall: "franja", floor: "tablas", width: 2, items: [i("letrero", 0.55, { y: 0.14, scale: 0.7, color: "warm" }), i("pizarra-menu", 1.45, { y: 0.4 }), i("mostrador", 0.55), i("parrilla", 1.05, { y: 0.66, scale: 0.9 }), i("caja-registradora", 0.35, { y: 0.63 }), i("mesa-sillas", 1.65), i("lampara", 1.0, { y: 0.16 }), i("planta", 1.95, { layer: "frente" })] },
+  "empanaderia": { hero: "reloj", wall: "azulejo", floor: "liso", width: 2, items: [i("letrero", 0.5, { y: 0.14, scale: 0.7, color: "warm" }), i("reloj", 1.25, { y: 0.28, scale: 1.2 }), i("pizarra-menu", 1.75, { y: 0.42 }), i("horno", 0.25), i("vitrina", 0.8), i("mostrador", 1.3), i("caja-registradora", 1.45, { y: 0.63 }), i("lampara", 1.0, { y: 0.16 }), i("planta", 1.95, { layer: "frente" })] },
   "vacio": { wall: "ninguna", floor: "ninguno", width: 1, items: [] },
   "plano-tecnico": { wall: "reticula", floor: "ninguno", width: 2, items: [] },
   "mapa": { hero: "casa", wall: "mapa", floor: "ninguno", width: 2, items: [i("casa", 0.4, { y: 0.45, scale: 0.6 }), i("edificio", 1.5, { y: 0.4, scale: 0.4 }), i("torre-antena", 1, { y: 0.62, scale: 0.5 })] },
@@ -58,7 +59,7 @@ const ALIAS: Record<string, string> = { shop: "panaderia" };
 /** Color propio de cada lugar (styles.ts AMBIENTES); "marca" = sin ambiente (solo grises de la marca). */
 export const AMBIENTE_DE: Record<string, string> = {
   panaderia: "calido", barberia: "retro", cafeteria: "calido", consultorio: "fresco", taller: "taller", restaurante: "retro",
-  "salon-belleza": "rosa", "tienda-ropa": "hogar", hamburgueseria: "calido", hogar: "hogar", "sala-servidores": "tecno",
+  "salon-belleza": "rosa", "tienda-ropa": "hogar", hamburgueseria: "calido", empanaderia: "dia", hogar: "hogar", "sala-servidores": "tecno",
   "interior-chip": "tecno", "ciudad-red": "tecno", mapa: "fresco", "plano-tecnico": "marca", vacio: "marca",
 };
 

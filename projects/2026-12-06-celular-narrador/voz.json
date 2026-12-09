@@ -1,0 +1,1579 @@
+{
+ "durationSeconds": 85.672,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Qué",
+   "startMs": 30,
+   "endMs": 129,
+   "key": false
+  },
+  {
+   "text": "pasaría",
+   "startMs": 140,
+   "endMs": 534,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 545,
+   "endMs": 677,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 688,
+   "endMs": 776,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 787,
+   "endMs": 1203,
+   "key": false
+  },
+  {
+   "text": "pudiera",
+   "startMs": 1214,
+   "endMs": 1554,
+   "key": false
+  },
+  {
+   "text": "hablar",
+   "startMs": 1565,
+   "endMs": 1927,
+   "key": false
+  },
+  {
+   "text": "Te",
+   "startMs": 2187,
+   "endMs": 2275,
+   "key": false
+  },
+  {
+   "text": "diría",
+   "startMs": 2286,
+   "endMs": 2636,
+   "key": false
+  },
+  {
+   "text": "esto",
+   "startMs": 2647,
+   "endMs": 2954,
+   "key": false
+  },
+  {
+   "text": "Soy",
+   "startMs": 3214,
+   "endMs": 3510,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 3521,
+   "endMs": 3620,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 3631,
+   "endMs": 4135,
+   "key": false
+  },
+  {
+   "text": "Hoy",
+   "startMs": 4395,
+   "endMs": 4560,
+   "key": false
+  },
+  {
+   "text": "vibré",
+   "startMs": 4571,
+   "endMs": 4812,
+   "key": false
+  },
+  {
+   "text": "veintitrés",
+   "startMs": 4823,
+   "endMs": 5316,
+   "key": true
+  },
+  {
+   "text": "veces",
+   "startMs": 5327,
+   "endMs": 5711,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 5909,
+   "endMs": 5963,
+   "key": false
+  },
+  {
+   "text": "me",
+   "startMs": 5974,
+   "endMs": 6084,
+   "key": false
+  },
+  {
+   "text": "pusiste",
+   "startMs": 6095,
+   "endMs": 6523,
+   "key": false
+  },
+  {
+   "text": "boca",
+   "startMs": 6534,
+   "endMs": 6819,
+   "key": false
+  },
+  {
+   "text": "abajo",
+   "startMs": 6830,
+   "endMs": 7202,
+   "key": false
+  },
+  {
+   "text": "No",
+   "startMs": 7462,
+   "endMs": 7638,
+   "key": false
+  },
+  {
+   "text": "me",
+   "startMs": 7649,
+   "endMs": 7758,
+   "key": false
+  },
+  {
+   "text": "quejo",
+   "startMs": 7769,
+   "endMs": 8055,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 8065,
+   "endMs": 8241,
+   "key": false
+  },
+  {
+   "text": "mí",
+   "startMs": 8252,
+   "endMs": 8438,
+   "key": false
+  },
+  {
+   "text": "Me",
+   "startMs": 8698,
+   "endMs": 8852,
+   "key": false
+  },
+  {
+   "text": "quejo",
+   "startMs": 8863,
+   "endMs": 9148,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 9159,
+   "endMs": 9323,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 9334,
+   "endMs": 9466,
+   "key": false
+  },
+  {
+   "text": "cuarenta",
+   "startMs": 9477,
+   "endMs": 9828,
+   "key": true
+  },
+  {
+   "text": "empanadas",
+   "startMs": 9839,
+   "endMs": 10464,
+   "key": true
+  },
+  {
+   "text": "Siete",
+   "startMs": 10724,
+   "endMs": 11140,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 11151,
+   "endMs": 11217,
+   "key": false
+  },
+  {
+   "text": "diez",
+   "startMs": 11228,
+   "endMs": 11469,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 11480,
+   "endMs": 11546,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 11557,
+   "endMs": 11634,
+   "key": false
+  },
+  {
+   "text": "mañana",
+   "startMs": 11645,
+   "endMs": 12094,
+   "key": false
+  },
+  {
+   "text": "Alguien",
+   "startMs": 12354,
+   "endMs": 12672,
+   "key": false
+  },
+  {
+   "text": "pregunta",
+   "startMs": 12683,
+   "endMs": 13144,
+   "key": false
+  },
+  {
+   "text": "abren",
+   "startMs": 13374,
+   "endMs": 13681,
+   "key": false
+  },
+  {
+   "text": "hoy",
+   "startMs": 13692,
+   "endMs": 13922,
+   "key": false
+  },
+  {
+   "text": "Tú",
+   "startMs": 14182,
+   "endMs": 14281,
+   "key": false
+  },
+  {
+   "text": "estabas",
+   "startMs": 14292,
+   "endMs": 14632,
+   "key": false
+  },
+  {
+   "text": "subiendo",
+   "startMs": 14643,
+   "endMs": 15015,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 15026,
+   "endMs": 15114,
+   "key": false
+  },
+  {
+   "text": "reja",
+   "startMs": 15125,
+   "endMs": 15498,
+   "key": false
+  },
+  {
+   "text": "Yo",
+   "startMs": 15758,
+   "endMs": 15944,
+   "key": false
+  },
+  {
+   "text": "vibré",
+   "startMs": 15955,
+   "endMs": 16350,
+   "key": false
+  },
+  {
+   "text": "Nadie",
+   "startMs": 16610,
+   "endMs": 16972,
+   "key": false
+  },
+  {
+   "text": "me",
+   "startMs": 16983,
+   "endMs": 17060,
+   "key": false
+  },
+  {
+   "text": "miró",
+   "startMs": 17071,
+   "endMs": 17410,
+   "key": false
+  },
+  {
+   "text": "A",
+   "startMs": 17670,
+   "endMs": 17780,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 17791,
+   "endMs": 17977,
+   "key": false
+  },
+  {
+   "text": "ocho",
+   "startMs": 17988,
+   "endMs": 18197,
+   "key": false
+  },
+  {
+   "text": "ya",
+   "startMs": 18208,
+   "endMs": 18350,
+   "key": false
+  },
+  {
+   "text": "le",
+   "startMs": 18361,
+   "endMs": 18438,
+   "key": false
+  },
+  {
+   "text": "había",
+   "startMs": 18449,
+   "endMs": 18690,
+   "key": false
+  },
+  {
+   "text": "preguntado",
+   "startMs": 18701,
+   "endMs": 19195,
+   "key": false
+  },
+  {
+   "text": "al",
+   "startMs": 19206,
+   "endMs": 19271,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 19282,
+   "endMs": 19359,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 19370,
+   "endMs": 19436,
+   "key": false
+  },
+  {
+   "text": "esquina",
+   "startMs": 19447,
+   "endMs": 19896,
+   "key": false
+  },
+  {
+   "text": "Doce",
+   "startMs": 20156,
+   "endMs": 20496,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 20507,
+   "endMs": 20573,
+   "key": false
+  },
+  {
+   "text": "media",
+   "startMs": 20584,
+   "endMs": 20968,
+   "key": false
+  },
+  {
+   "text": "Tres",
+   "startMs": 21228,
+   "endMs": 21469,
+   "key": false
+  },
+  {
+   "text": "mensajes",
+   "startMs": 21480,
+   "endMs": 21907,
+   "key": false
+  },
+  {
+   "text": "seguidos",
+   "startMs": 21918,
+   "endMs": 22401,
+   "key": false
+  },
+  {
+   "text": "precio",
+   "startMs": 22620,
+   "endMs": 22993,
+   "key": false
+  },
+  {
+   "text": "domicilio",
+   "startMs": 23212,
+   "endMs": 23772,
+   "key": false
+  },
+  {
+   "text": "foto",
+   "startMs": 23969,
+   "endMs": 24254,
+   "key": false
+  },
+  {
+   "text": "del",
+   "startMs": 24265,
+   "endMs": 24397,
+   "key": false
+  },
+  {
+   "text": "menú",
+   "startMs": 24407,
+   "endMs": 24725,
+   "key": false
+  },
+  {
+   "text": "Tú",
+   "startMs": 24985,
+   "endMs": 25106,
+   "key": false
+  },
+  {
+   "text": "tenías",
+   "startMs": 25117,
+   "endMs": 25501,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 25512,
+   "endMs": 25665,
+   "key": false
+  },
+  {
+   "text": "manos",
+   "startMs": 25676,
+   "endMs": 25972,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 25983,
+   "endMs": 26060,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 26071,
+   "endMs": 26137,
+   "key": false
+  },
+  {
+   "text": "masa",
+   "startMs": 26148,
+   "endMs": 26499,
+   "key": false
+  },
+  {
+   "text": "Literal",
+   "startMs": 26759,
+   "endMs": 27340,
+   "key": false
+  },
+  {
+   "text": "Contestaste",
+   "startMs": 27600,
+   "endMs": 28181,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 28192,
+   "endMs": 28214,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 28225,
+   "endMs": 28378,
+   "key": false
+  },
+  {
+   "text": "cuatro",
+   "startMs": 28389,
+   "endMs": 28663,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 28674,
+   "endMs": 28828,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 28839,
+   "endMs": 28959,
+   "key": false
+  },
+  {
+   "text": "sí",
+   "startMs": 28970,
+   "endMs": 29179,
+   "key": false
+  },
+  {
+   "text": "hay",
+   "startMs": 29387,
+   "endMs": 29584,
+   "key": false
+  },
+  {
+   "text": "Ya",
+   "startMs": 29844,
+   "endMs": 30053,
+   "key": false
+  },
+  {
+   "text": "había",
+   "startMs": 30064,
+   "endMs": 30316,
+   "key": false
+  },
+  {
+   "text": "almorzado",
+   "startMs": 30327,
+   "endMs": 30897,
+   "key": false
+  },
+  {
+   "text": "En",
+   "startMs": 31157,
+   "endMs": 31332,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 31343,
+   "endMs": 31563,
+   "key": false
+  },
+  {
+   "text": "lado",
+   "startMs": 31574,
+   "endMs": 31892,
+   "key": false
+  },
+  {
+   "text": "Pero",
+   "startMs": 32152,
+   "endMs": 32382,
+   "key": false
+  },
+  {
+   "text": "eso",
+   "startMs": 32393,
+   "endMs": 32590,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 32601,
+   "endMs": 32733,
+   "key": false
+  },
+  {
+   "text": "fue",
+   "startMs": 32744,
+   "endMs": 32886,
+   "key": false
+  },
+  {
+   "text": "lo",
+   "startMs": 32897,
+   "endMs": 32985,
+   "key": false
+  },
+  {
+   "text": "peor",
+   "startMs": 32996,
+   "endMs": 33369,
+   "key": false
+  },
+  {
+   "text": "Lo",
+   "startMs": 33629,
+   "endMs": 33793,
+   "key": false
+  },
+  {
+   "text": "peor",
+   "startMs": 33804,
+   "endMs": 34078,
+   "key": false
+  },
+  {
+   "text": "llegó",
+   "startMs": 34089,
+   "endMs": 34341,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 34352,
+   "endMs": 34440,
+   "key": false
+  },
+  {
+   "text": "noche",
+   "startMs": 34451,
+   "endMs": 34835,
+   "key": false
+  },
+  {
+   "text": "Once",
+   "startMs": 35095,
+   "endMs": 35402,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 35413,
+   "endMs": 35479,
+   "key": false
+  },
+  {
+   "text": "cuarenta",
+   "startMs": 35490,
+   "endMs": 35829,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 35840,
+   "endMs": 35884,
+   "key": false
+  },
+  {
+   "text": "siete",
+   "startMs": 35895,
+   "endMs": 36290,
+   "key": false
+  },
+  {
+   "text": "Tú",
+   "startMs": 36550,
+   "endMs": 36660,
+   "key": false
+  },
+  {
+   "text": "dormías",
+   "startMs": 36671,
+   "endMs": 37263,
+   "key": false
+  },
+  {
+   "text": "Yo",
+   "startMs": 37523,
+   "endMs": 37698,
+   "key": false
+  },
+  {
+   "text": "cargaba",
+   "startMs": 37709,
+   "endMs": 38126,
+   "key": false
+  },
+  {
+   "text": "al",
+   "startMs": 38137,
+   "endMs": 38224,
+   "key": false
+  },
+  {
+   "text": "lado",
+   "startMs": 38235,
+   "endMs": 38444,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 38455,
+   "endMs": 38542,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 38553,
+   "endMs": 38641,
+   "key": false
+  },
+  {
+   "text": "caja",
+   "startMs": 38652,
+   "endMs": 39014,
+   "key": false
+  },
+  {
+   "text": "Una",
+   "startMs": 39274,
+   "endMs": 39460,
+   "key": false
+  },
+  {
+   "text": "señora",
+   "startMs": 39471,
+   "endMs": 39811,
+   "key": false
+  },
+  {
+   "text": "escribe",
+   "startMs": 39822,
+   "endMs": 40217,
+   "key": false
+  },
+  {
+   "text": "necesito",
+   "startMs": 40502,
+   "endMs": 41006,
+   "key": false
+  },
+  {
+   "text": "cuarenta",
+   "startMs": 41017,
+   "endMs": 41357,
+   "key": false
+  },
+  {
+   "text": "empanadas",
+   "startMs": 41368,
+   "endMs": 41862,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 41873,
+   "endMs": 42037,
+   "key": false
+  },
+  {
+   "text": "mañana",
+   "startMs": 42048,
+   "endMs": 42465,
+   "key": false
+  },
+  {
+   "text": "me",
+   "startMs": 42717,
+   "endMs": 42794,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 42805,
+   "endMs": 42980,
+   "key": false
+  },
+  {
+   "text": "haces",
+   "startMs": 42991,
+   "endMs": 43408,
+   "key": false
+  },
+  {
+   "text": "Vibré",
+   "startMs": 43668,
+   "endMs": 44139,
+   "key": false
+  },
+  {
+   "text": "Vibré",
+   "startMs": 44399,
+   "endMs": 44761,
+   "key": false
+  },
+  {
+   "text": "otra",
+   "startMs": 44772,
+   "endMs": 44991,
+   "key": false
+  },
+  {
+   "text": "vez",
+   "startMs": 45002,
+   "endMs": 45375,
+   "key": false
+  },
+  {
+   "text": "Me",
+   "startMs": 45635,
+   "endMs": 45789,
+   "key": false
+  },
+  {
+   "text": "puse",
+   "startMs": 45799,
+   "endMs": 46041,
+   "key": false
+  },
+  {
+   "text": "brillante",
+   "startMs": 46052,
+   "endMs": 46479,
+   "key": false
+  },
+  {
+   "text": "como",
+   "startMs": 46490,
+   "endMs": 46710,
+   "key": false
+  },
+  {
+   "text": "pude",
+   "startMs": 46721,
+   "endMs": 47049,
+   "key": false
+  },
+  {
+   "text": "A",
+   "startMs": 47539,
+   "endMs": 47660,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 47671,
+   "endMs": 47847,
+   "key": false
+  },
+  {
+   "text": "seis",
+   "startMs": 47857,
+   "endMs": 48132,
+   "key": false
+  },
+  {
+   "text": "le",
+   "startMs": 48143,
+   "endMs": 48219,
+   "key": false
+  },
+  {
+   "text": "respondiste",
+   "startMs": 48230,
+   "endMs": 48888,
+   "key": false
+  },
+  {
+   "text": "Ella",
+   "startMs": 49148,
+   "endMs": 49389,
+   "key": false
+  },
+  {
+   "text": "ya",
+   "startMs": 49400,
+   "endMs": 49554,
+   "key": false
+  },
+  {
+   "text": "se",
+   "startMs": 49565,
+   "endMs": 49696,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 49707,
+   "endMs": 49850,
+   "key": false
+  },
+  {
+   "text": "había",
+   "startMs": 49861,
+   "endMs": 50124,
+   "key": false
+  },
+  {
+   "text": "pedido",
+   "startMs": 50135,
+   "endMs": 50475,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 50486,
+   "endMs": 50552,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 50563,
+   "endMs": 50892,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 51152,
+   "endMs": 51272,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 51283,
+   "endMs": 51470,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 51480,
+   "endMs": 51623,
+   "key": false
+  },
+  {
+   "text": "mala",
+   "startMs": 51634,
+   "endMs": 51842,
+   "key": false
+  },
+  {
+   "text": "suerte",
+   "startMs": 51853,
+   "endMs": 52281,
+   "key": false
+  },
+  {
+   "text": "Lo",
+   "startMs": 52541,
+   "endMs": 52683,
+   "key": false
+  },
+  {
+   "text": "midió",
+   "startMs": 52694,
+   "endMs": 52980,
+   "key": false
+  },
+  {
+   "text": "Harvard",
+   "startMs": 52990,
+   "endMs": 53363,
+   "key": false
+  },
+  {
+   "text": "Business",
+   "startMs": 53374,
+   "endMs": 53747,
+   "key": false
+  },
+  {
+   "text": "Review",
+   "startMs": 53758,
+   "endMs": 54120,
+   "key": false
+  },
+  {
+   "text": "El",
+   "startMs": 54380,
+   "endMs": 54544,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 54555,
+   "endMs": 54665,
+   "key": false
+  },
+  {
+   "text": "contesta",
+   "startMs": 54676,
+   "endMs": 55114,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 55125,
+   "endMs": 55191,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 55202,
+   "endMs": 55279,
+   "key": false
+  },
+  {
+   "text": "primera",
+   "startMs": 55290,
+   "endMs": 55652,
+   "key": false
+  },
+  {
+   "text": "hora",
+   "startMs": 55663,
+   "endMs": 55871,
+   "key": false
+  },
+  {
+   "text": "tiene",
+   "startMs": 55882,
+   "endMs": 56145,
+   "key": false
+  },
+  {
+   "text": "casi",
+   "startMs": 56156,
+   "endMs": 56452,
+   "key": false
+  },
+  {
+   "text": "siete",
+   "startMs": 56463,
+   "endMs": 56759,
+   "key": true
+  },
+  {
+   "text": "veces",
+   "startMs": 56770,
+   "endMs": 57110,
+   "key": true
+  },
+  {
+   "text": "más",
+   "startMs": 57121,
+   "endMs": 57318,
+   "key": false
+  },
+  {
+   "text": "chance",
+   "startMs": 57329,
+   "endMs": 57636,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 57647,
+   "endMs": 57735,
+   "key": false
+  },
+  {
+   "text": "seguir",
+   "startMs": 57746,
+   "endMs": 58075,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 58086,
+   "endMs": 58174,
+   "key": false
+  },
+  {
+   "text": "conversación",
+   "startMs": 58185,
+   "endMs": 58897,
+   "key": false
+  },
+  {
+   "text": "Siete",
+   "startMs": 59157,
+   "endMs": 59519,
+   "key": false
+  },
+  {
+   "text": "veces",
+   "startMs": 59530,
+   "endMs": 59870,
+   "key": false
+  },
+  {
+   "text": "más",
+   "startMs": 59881,
+   "endMs": 60100,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 60111,
+   "endMs": 60221,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 60232,
+   "endMs": 60342,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 60353,
+   "endMs": 60451,
+   "key": false
+  },
+  {
+   "text": "contesta",
+   "startMs": 60462,
+   "endMs": 60945,
+   "key": false
+  },
+  {
+   "text": "una",
+   "startMs": 60956,
+   "endMs": 61175,
+   "key": false
+  },
+  {
+   "text": "hora",
+   "startMs": 61186,
+   "endMs": 61372,
+   "key": false
+  },
+  {
+   "text": "después",
+   "startMs": 61383,
+   "endMs": 61921,
+   "key": false
+  },
+  {
+   "text": "Yo",
+   "startMs": 62181,
+   "endMs": 62356,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 62367,
+   "endMs": 62488,
+   "key": false
+  },
+  {
+   "text": "soy",
+   "startMs": 62498,
+   "endMs": 62696,
+   "key": false
+  },
+  {
+   "text": "lento",
+   "startMs": 62707,
+   "endMs": 63069,
+   "key": false
+  },
+  {
+   "text": "Yo",
+   "startMs": 63329,
+   "endMs": 63515,
+   "key": false
+  },
+  {
+   "text": "solo",
+   "startMs": 63526,
+   "endMs": 63767,
+   "key": false
+  },
+  {
+   "text": "vibro",
+   "startMs": 63778,
+   "endMs": 64129,
+   "key": false
+  },
+  {
+   "text": "No",
+   "startMs": 64389,
+   "endMs": 64565,
+   "key": false
+  },
+  {
+   "text": "sé",
+   "startMs": 64575,
+   "endMs": 64696,
+   "key": false
+  },
+  {
+   "text": "contestar",
+   "startMs": 64707,
+   "endMs": 65299,
+   "key": false
+  },
+  {
+   "text": "O",
+   "startMs": 65559,
+   "endMs": 65647,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 65658,
+   "endMs": 65811,
+   "key": false
+  },
+  {
+   "text": "sabía",
+   "startMs": 65822,
+   "endMs": 66250,
+   "key": false
+  },
+  {
+   "text": "Hasta",
+   "startMs": 66510,
+   "endMs": 66795,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 66806,
+   "endMs": 66948,
+   "key": false
+  },
+  {
+   "text": "alguien",
+   "startMs": 66959,
+   "endMs": 67255,
+   "key": false
+  },
+  {
+   "text": "me",
+   "startMs": 67266,
+   "endMs": 67332,
+   "key": false
+  },
+  {
+   "text": "enseñó",
+   "startMs": 67343,
+   "endMs": 67804,
+   "key": false
+  },
+  {
+   "text": "Ahora",
+   "startMs": 68064,
+   "endMs": 68469,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 68700,
+   "endMs": 68787,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 68798,
+   "endMs": 68985,
+   "key": false
+  },
+  {
+   "text": "once",
+   "startMs": 68996,
+   "endMs": 69237,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 69248,
+   "endMs": 69303,
+   "key": false
+  },
+  {
+   "text": "cuarenta",
+   "startMs": 69314,
+   "endMs": 69621,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 69632,
+   "endMs": 69676,
+   "key": false
+  },
+  {
+   "text": "siete",
+   "startMs": 69687,
+   "endMs": 70026,
+   "key": false
+  },
+  {
+   "text": "respondo",
+   "startMs": 70268,
+   "endMs": 70695,
+   "key": false
+  },
+  {
+   "text": "yo",
+   "startMs": 70706,
+   "endMs": 70959,
+   "key": false
+  },
+  {
+   "text": "menú",
+   "startMs": 71178,
+   "endMs": 71485,
+   "key": false
+  },
+  {
+   "text": "precio",
+   "startMs": 71737,
+   "endMs": 72077,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 72088,
+   "endMs": 72143,
+   "key": false
+  },
+  {
+   "text": "dónde",
+   "startMs": 72154,
+   "endMs": 72384,
+   "key": false
+  },
+  {
+   "text": "pedir",
+   "startMs": 72395,
+   "endMs": 72790,
+   "key": false
+  },
+  {
+   "text": "Tú",
+   "startMs": 73050,
+   "endMs": 73159,
+   "key": false
+  },
+  {
+   "text": "duermes",
+   "startMs": 73170,
+   "endMs": 73708,
+   "key": false
+  },
+  {
+   "text": "Yo",
+   "startMs": 73968,
+   "endMs": 74187,
+   "key": false
+  },
+  {
+   "text": "anoto",
+   "startMs": 74198,
+   "endMs": 74483,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 74494,
+   "endMs": 74571,
+   "key": false
+  },
+  {
+   "text": "pedido",
+   "startMs": 74582,
+   "endMs": 74987,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 75247,
+   "endMs": 75357,
+   "key": false
+  },
+  {
+   "text": "mañana",
+   "startMs": 75368,
+   "endMs": 75795,
+   "key": false
+  },
+  {
+   "text": "amaneces",
+   "startMs": 75806,
+   "endMs": 76311,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 76322,
+   "endMs": 76475,
+   "key": false
+  },
+  {
+   "text": "él",
+   "startMs": 76486,
+   "endMs": 76563,
+   "key": false
+  },
+  {
+   "text": "listo",
+   "startMs": 76574,
+   "endMs": 76936,
+   "key": false
+  },
+  {
+   "text": "Hoy",
+   "startMs": 77196,
+   "endMs": 77371,
+   "key": false
+  },
+  {
+   "text": "vibré",
+   "startMs": 77382,
+   "endMs": 77634,
+   "key": false
+  },
+  {
+   "text": "veintitrés",
+   "startMs": 77645,
+   "endMs": 78194,
+   "key": false
+  },
+  {
+   "text": "veces",
+   "startMs": 78205,
+   "endMs": 78676,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 78936,
+   "endMs": 79057,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 79068,
+   "endMs": 79243,
+   "key": false
+  },
+  {
+   "text": "primera",
+   "startMs": 79254,
+   "endMs": 79572,
+   "key": false
+  },
+  {
+   "text": "vez",
+   "startMs": 79583,
+   "endMs": 79868,
+   "key": false
+  },
+  {
+   "text": "nadie",
+   "startMs": 80087,
+   "endMs": 80394,
+   "key": true
+  },
+  {
+   "text": "se",
+   "startMs": 80405,
+   "endMs": 80537,
+   "key": true
+  },
+  {
+   "text": "fue",
+   "startMs": 80548,
+   "endMs": 80833,
+   "key": true
+  },
+  {
+   "text": "Si",
+   "startMs": 81093,
+   "endMs": 81312,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 81323,
+   "endMs": 81411,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 81422,
+   "endMs": 81839,
+   "key": false
+  },
+  {
+   "text": "también",
+   "startMs": 81850,
+   "endMs": 82189,
+   "key": false
+  },
+  {
+   "text": "vibra",
+   "startMs": 82200,
+   "endMs": 82453,
+   "key": false
+  },
+  {
+   "text": "solo",
+   "startMs": 82464,
+   "endMs": 82825,
+   "key": false
+  },
+  {
+   "text": "escríbele",
+   "startMs": 83023,
+   "endMs": 83527,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 83538,
+   "endMs": 83560,
+   "key": false
+  },
+  {
+   "text": "Diego",
+   "startMs": 83571,
+   "endMs": 83966,
+   "key": false
+  },
+  {
+   "text": "Él",
+   "startMs": 84226,
+   "endMs": 84412,
+   "key": false
+  },
+  {
+   "text": "le",
+   "startMs": 84423,
+   "endMs": 84489,
+   "key": false
+  },
+  {
+   "text": "enseña",
+   "startMs": 84500,
+   "endMs": 84906,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 84917,
+   "endMs": 84960,
+   "key": false
+  },
+  {
+   "text": "contestar",
+   "startMs": 84971,
+   "endMs": 85563,
+   "key": false
+  }
+ ]
+}

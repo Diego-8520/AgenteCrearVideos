@@ -30,3 +30,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Fuentes que sigue
 - remotion.dev/docs y Remotion Elements
 - School of Motion
+
+- **Interfaces creíbles** (Diego, 2026-12-09: "mejora el diseño de las interfaces y disposición de los menús"): el chat del celular lleva barra de estado (la hora va ahí, no en una placa aparte), cabecera con avatar y estado ("escribiendo…"), burbujas con hora y checks, barra de escritura y menús como tarjeta (platos con precios, línea punteada y botón). Las notificaciones son banners con ícono de app, remitente y hora, y apartan la cara del celular. En escenas de chat el celular termina encima de la banda de subtítulos (`phoneScale` 0,7, `phoneTop` 0,185). Placas y énfasis legibles también en variantes claras (`darker()` en el motor). Props nuevas en `phone`: `contact`, `clock`, `maxVisible`; en mensajes: `time`, `typing`, `read`, `kind: "menu"` (`title`, `items`, `button`).

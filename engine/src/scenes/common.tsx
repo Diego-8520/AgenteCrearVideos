@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate } from "remotion";
 import { icons } from "lucide-react";
 import { useCurrentFrame } from "../kit/primitives";
-import { displayType, ease, font, shape } from "../kit/tokens";
+import { color as brandTok, displayType, ease, font, shape } from "../kit/tokens";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -70,7 +70,8 @@ export const Emph: React.FC<{ text: string; accent: string }> = ({ text, accent 
     <>
       {parts.map((p, i) =>
         p.startsWith("*") && p.endsWith("*") ? (
-          <span key={i} style={{ color: accent }}>
+          // contorno fino del papel de la marca: el acento se lee igual sobre fondo claro (marca-claro) y oscuro
+          <span key={i} style={{ color: accent, WebkitTextStroke: `0.045em ${brandTok.paper}`, paintOrder: "stroke fill" }}>
             {p.slice(1, -1)}
           </span>
         ) : (
@@ -91,3 +92,14 @@ export const stagePad = (f: { name: string; height: number; safe: { top: number;
   const bottom = f.name === "landscape" ? f.safe.bottom + 170 : Math.round(f.height * 0.31);
   return `${top}px ${f.safe.right}px ${bottom}px ${f.safe.left}px`;
 };
+
+/** Luminancia relativa aproximada de un hex (#rgb o #rrggbb); 0.5 si no es hex. */
+export const lum = (hex: string): number => {
+  const m = hex.replace("#", "");
+  const h = m.length === 3 ? m.split("").map((c) => c + c).join("") : m.slice(0, 6);
+  if (!/^[0-9a-f]{6}$/i.test(h)) return 0.5;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** El más oscuro de dos colores (tinta sobre una placa de acento claro). */
+export const darker = (a: string, b: string): string => (lum(a) <= lum(b) ? a : b);

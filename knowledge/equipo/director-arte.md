@@ -46,3 +46,6 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - knowledge/estilos-visuales.md
 
 - 2026-12-06 · Diego: "se sigue viendo muy muerto". Causa raíz: todos los estilos `marca-*` salían de grises + lima (warm = acento), así que paredes, piso y muebles eran grises y los props lima. Arreglo: ambientes por locación (`set.ambiente`, ver knowledge/marca-firma.md §1) y warm/cold como luz de contexto. Regla: ninguna escena narrativa en ambiente `marca`; alterna ambientes entre tramos.
+
+- 2026-12-06 · celular-narrador: `color_monochrome_check` falló en la fachada con `fresco`, `calido`, `dia`, `atardecer` y `taller` (83-93 % en un tono: el cielo y el ladrillo toman el mismo tinte); `retro` dio 51 % y pasó. Para medir sin render completo: `build_project.py --still <s>` + `tono_dominante` de `puertas.py`. En la empanadería (azulejo crema + madera) `dia` bañó la escena (97-99 %); `fresco` pasó.
+- `marca-claro`: el acento lima sobre fondo claro no se leía (énfasis y gancho). El motor ahora contornea el énfasis con el papel de la marca y el gancho usa la tinta más oscura; revisar de cerca el primer video que use otra variante clara.

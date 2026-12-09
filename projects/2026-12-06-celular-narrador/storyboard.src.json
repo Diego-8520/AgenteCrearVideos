@@ -1,0 +1,1041 @@
+{
+ "meta": {
+  "title": "Si tu celular hablara",
+  "slug": "2026-12-06-celular-narrador",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-claro",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "word"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "signal",
+   "strength": 0.2
+  },
+  {
+   "word": "Siete",
+   "color": "muted",
+   "strength": 0.14
+  },
+  {
+   "word": "Doce",
+   "color": "highlight",
+   "strength": 0.16
+  },
+  {
+   "word": "Pero",
+   "color": "muted",
+   "strength": 0.2
+  },
+  {
+   "word": "suerte",
+   "color": "highlight",
+   "strength": 0.2
+  },
+  {
+   "word": "sabía",
+   "color": "warm",
+   "strength": 0.18
+  },
+  {
+   "word": "Tú duermes",
+   "color": "muted",
+   "strength": 0.14
+  },
+  {
+   "word": "Hoy vibré veintitrés",
+   "color": "signal",
+   "strength": 0.2
+  }
+ ],
+ "scenes": [
+  {
+   "from": "^",
+   "template": "phone",
+   "overlay": {
+    "text": "Si tu celular *hablara*…",
+    "position": "top"
+   },
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "calido"
+   },
+   "props": {
+    "mode": "face",
+    "captions": true,
+    "bgDim": 0.4,
+    "phoneScale": 0.7,
+    "phoneTop": 0.36,
+    "down": [
+     {
+      "at": 0,
+      "down": true
+     },
+     {
+      "word": "Soy",
+      "down": false
+     },
+     {
+      "word": "abajo",
+      "down": true
+     }
+    ],
+    "faces": [
+     {
+      "word": "Soy",
+      "face": "neutral"
+     },
+     {
+      "word": "veintitrés",
+      "face": "worried"
+     },
+     {
+      "word": "pusiste",
+      "face": "sad"
+     }
+    ],
+    "counts": [
+     {
+      "at": 0.2,
+      "n": 21
+     },
+     {
+      "at": 1.4,
+      "n": 22
+     },
+     {
+      "word": "veintitrés",
+      "n": 23
+     }
+    ],
+    "shakes": [
+     {
+      "at": 0.2
+     },
+     {
+      "at": 1.4
+     },
+     {
+      "word": "vibré"
+     }
+    ],
+    "clock": "5:48 p.m."
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     {
+      "word": "veintitrés"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "vibracion",
+     "at": 0.2,
+     "volume": 0.5
+    },
+    {
+     "name": "vibracion",
+     "at": 1.4,
+     "volume": 0.5
+    },
+    {
+     "name": "vibracion",
+     "word": "vibré",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "word": "Soy",
+     "volume": 0.25
+    },
+    {
+     "name": "golpe",
+     "word": "abajo",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "No me quejo",
+   "template": "kinetic",
+   "transitionIn": "whip",
+   "props": {
+    "lines": [
+     "No me quejo por mí.",
+     "Me quejo por las",
+     "*cuarenta empanadas.*"
+    ],
+    "align": "left",
+    "captions": false
+   }
+  },
+  {
+   "from": "Siete y diez",
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.62,
+    "y": 0.3
+   },
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "fresco"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.55,
+     "color": "warm",
+     "accessory": "cap",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "facing": "left"
+      },
+      {
+       "word": "subiendo",
+       "pose": "point",
+       "facing": "left"
+      },
+      {
+       "word": "Nadie",
+       "pose": "idle",
+       "facing": "left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "detalle",
+     "subject": "reloj"
+    },
+    {
+     "word": "Alguien",
+     "type": "general"
+    },
+    {
+     "word": "Tú",
+     "type": "medio",
+     "subject": "tu",
+     "angle": "picado"
+    },
+    {
+     "word": "Yo",
+     "type": "detalle",
+     "subject": "caja-registradora"
+    }
+   ],
+   "popups": [
+    {
+     "word": "Siete",
+     "text": "7:10 a.m.",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "word": "pregunta",
+     "text": "¿Abren hoy?",
+     "icon": "smartphone",
+     "shake": true,
+     "x": 0.5,
+     "y": 0.34,
+     "until": 3.2
+    },
+    {
+     "word": "vibré",
+     "icon": "smartphone",
+     "kind": "icon",
+     "shake": true,
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "pregunta",
+     "volume": 0.4
+    },
+    {
+     "name": "vibracion",
+     "word": "vibré",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "from": "A las ocho",
+   "template": "character",
+   "transitionIn": "slide",
+   "set": {
+    "preset": "fachada-hamburgueseria",
+    "ambiente": "retro",
+    "wall": "ladrillo"
+   },
+   "characters": [
+    {
+     "id": "cliente",
+     "x": 0.6,
+     "color": "cold",
+     "accessory": "glasses",
+     "outfit": "hoodie",
+     "hold": "phone",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "facing": "right"
+      },
+      {
+       "word": "preguntado",
+       "pose": "walk",
+       "facing": "right",
+       "toX": 1.3
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "esquina",
+     "type": "conjunto",
+     "subject": "cliente"
+    }
+   ],
+   "popups": [
+    {
+     "word": "ocho",
+     "text": "8:00 a.m.",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "from": "Doce y media",
+   "template": "phone",
+   "transitionIn": "zoom",
+   "props": {
+    "mode": "face",
+    "captions": true,
+    "phoneScale": 0.7,
+    "faces": [
+     {
+      "at": 0,
+      "face": "neutral"
+     },
+     {
+      "word": "precio",
+      "face": "surprised"
+     },
+     {
+      "word": "foto",
+      "face": "worried"
+     }
+    ],
+    "messages": [
+     {
+      "word": "Tres",
+      "text": "¿Precio de la docena?",
+      "time": "12:31",
+      "slot": 0,
+      "untilWord": "Tú",
+      "from": "Cliente",
+      "app": "Mensajes"
+     },
+     {
+      "word": "domicilio",
+      "text": "¿Hacen domicilio?",
+      "time": "12:32",
+      "slot": 1,
+      "untilWord": "Tú",
+      "from": "Cliente",
+      "app": "Mensajes"
+     },
+     {
+      "word": "foto",
+      "text": "Mándame foto del menú",
+      "time": "12:33",
+      "slot": 2,
+      "untilWord": "Tú",
+      "from": "Cliente",
+      "app": "Mensajes"
+     }
+    ],
+    "counts": [
+     {
+      "word": "Tres",
+      "n": 4
+     },
+     {
+      "word": "domicilio",
+      "n": 5
+     },
+     {
+      "word": "foto",
+      "n": 6
+     }
+    ],
+    "shakes": [
+     {
+      "word": "Tres"
+     },
+     {
+      "word": "domicilio"
+     },
+     {
+      "word": "foto"
+     }
+    ],
+    "clock": "12:33",
+    "phoneTop": 0.185
+   },
+   "popups": [],
+   "camera": {
+    "move": "push",
+    "rate": 0.03
+   }
+  },
+  {
+   "from": "Tú tenías las manos",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "calido"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.9,
+     "color": "warm",
+     "accessory": "cap",
+     "outfit": "apron",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "cut",
+       "facing": "right",
+       "face": "smirk"
+      },
+      {
+       "word": "Literal",
+       "pose": "shrug",
+       "facing": "right"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "manos",
+     "type": "medio",
+     "subject": "tu",
+     "angle": "contrapicado"
+    },
+    {
+     "word": "masa",
+     "type": "primer-plano",
+     "subject": "tu"
+    }
+   ],
+   "popups": [
+    {
+     "word": "Literal",
+     "text": "LITERAL",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -8,
+     "x": 0.5,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Contestaste a las cuatro",
+   "template": "phone",
+   "transitionIn": "wipe",
+   "style": "marca-ui",
+   "props": {
+    "mode": "chat",
+    "captions": true,
+    "clock": "4:02 p.m.",
+    "contact": {
+     "name": "Cliente",
+     "status": "últ. vez 12:33"
+    },
+    "messages": [
+     {
+      "at": 0,
+      "text": "¿Precio de la docena?",
+      "time": "12:31"
+     },
+     {
+      "at": 0.25,
+      "text": "¿Hacen domicilio?",
+      "time": "12:32"
+     },
+     {
+      "at": 0.5,
+      "text": "Mándame foto del menú",
+      "time": "12:33"
+     },
+     {
+      "word": "sí",
+      "text": "sí, hay",
+      "me": true,
+      "time": "4:02 p.m.",
+      "read": false
+     }
+    ],
+    "phoneScale": 0.7,
+    "phoneTop": 0.185
+   },
+   "popups": [
+    {
+     "word": "otro",
+     "text": "EN OTRO LADO",
+     "kind": "stamp",
+     "rotate": -8,
+     "x": 0.5,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "from": "Pero eso no fue",
+   "template": "title-card",
+   "transitionIn": "curtain",
+   "style": "marca-neon",
+   "props": {
+    "index": "11:47 p.m.",
+    "title": "Lo peor llegó *de noche*",
+    "captions": false
+   }
+  },
+  {
+   "from": "Once y cuarenta",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "style": "marca-neon",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "tecno",
+    "dim": 0.35
+   },
+   "characters": [],
+   "shots": [
+    {
+     "at": 0,
+     "type": "detalle",
+     "subject": "reloj"
+    },
+    {
+     "word": "dormías",
+     "type": "general"
+    },
+    {
+     "word": "cargaba",
+     "type": "detalle",
+     "subject": "caja-registradora"
+    }
+   ],
+   "popups": [
+    {
+     "word": "Once",
+     "text": "11:47 p.m.",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "word": "dormías",
+     "text": "Cerrado",
+     "role": "transicion",
+     "x": 0.5,
+     "y": 0.32,
+     "until": 2.0
+    }
+   ]
+  },
+  {
+   "from": "Una señora escribe",
+   "template": "phone",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca-neon",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "tecno",
+    "dim": 0.5
+   },
+   "props": {
+    "mode": "face",
+    "captions": true,
+    "bgDim": 0.55,
+    "phoneScale": 0.7,
+    "faces": [
+     {
+      "at": 0,
+      "face": "neutral"
+     },
+     {
+      "word": "cuarenta",
+      "face": "surprised"
+     },
+     {
+      "word": "Vibré",
+      "face": "worried"
+     },
+     {
+      "word": "respondiste",
+      "face": "sad"
+     }
+    ],
+    "messages": [
+     {
+      "word": "necesito",
+      "text": "Necesito 40 empanadas para mañana, ¿me las haces?",
+      "from": "Clienta nueva",
+      "time": "ahora",
+      "slot": 0,
+      "untilWord": "pude",
+      "app": "Mensajes"
+     }
+    ],
+    "counts": [
+     {
+      "word": "necesito",
+      "n": 21
+     },
+     {
+      "word": "Vibré",
+      "n": 22
+     },
+     {
+      "word": "otra",
+      "n": 23
+     }
+    ],
+    "shakes": [
+     {
+      "word": "necesito"
+     },
+     {
+      "word": "Vibré"
+     },
+     {
+      "word": "otra"
+     }
+    ],
+    "glow": [
+     {
+      "word": "brillante"
+     },
+     {
+      "word": "pude"
+     }
+    ],
+    "clock": "11:47",
+    "phoneTop": 0.185
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05,
+    "punches": [
+     {
+      "word": "brillante"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "necesito",
+     "volume": 0.5
+    },
+    {
+     "name": "vibracion",
+     "word": "Vibré",
+     "volume": 0.5
+    },
+    {
+     "name": "vibracion",
+     "word": "otra",
+     "volume": 0.5
+    }
+   ],
+   "popups": []
+  },
+  {
+   "from": "A las seis le respondiste",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "fresco"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.7,
+     "color": "warm",
+     "accessory": "cap",
+     "outfit": "apron",
+     "hold": "phone",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "facing": "right",
+       "face": "happy"
+      },
+      {
+       "word": "Ella",
+       "pose": "sad",
+       "facing": "right",
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "Ella",
+     "type": "medio",
+     "subject": "tu",
+     "angle": "picado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "seis",
+     "text": "6:02 a.m.",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "word": "pedido",
+     "text": "Ya las pedí en otro lado",
+     "icon": "message-circle",
+     "x": 0.5,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "from": "Y no es mala",
+   "template": "kinetic",
+   "transitionIn": "whip",
+   "style": "marca-ui",
+   "props": {
+    "lines": [
+     "No es mala suerte.",
+     "Lo midió",
+     "*Harvard Business Review.*"
+    ],
+    "align": "center",
+    "captions": false
+   }
+  },
+  {
+   "from": "El que contesta en",
+   "template": "stat",
+   "transitionIn": "zoom",
+   "style": "marca-ui",
+   "props": {
+    "value": 7,
+    "from": 1,
+    "suffix": "×",
+    "duration": 66,
+    "icon": "clock",
+    "label": "más chance de *seguir la conversación* si contestas en la primera hora",
+    "source": "Harvard Business Review, 2011",
+    "captions": false
+   },
+   "popups": [
+    {
+     "word": "primera",
+     "text": "primera hora",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "from": "Siete veces más que",
+   "template": "chart",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "title": "Contestar *a tiempo*",
+    "bars": [
+     {
+      "label": "1.ª hora",
+      "value": 7
+     },
+     {
+      "label": "1 hora después",
+      "value": 1
+     }
+    ],
+    "suffix": "×",
+    "captions": false
+   }
+  },
+  {
+   "from": "Yo no soy lento",
+   "template": "phone",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "props": {
+    "mode": "face",
+    "captions": true,
+    "phoneScale": 0.9,
+    "faces": [
+     {
+      "at": 0,
+      "face": "proud"
+     },
+     {
+      "word": "vibro",
+      "face": "sad"
+     },
+     {
+      "word": "sabía",
+      "face": "surprised"
+     },
+     {
+      "word": "enseñó",
+      "face": "happy"
+     }
+    ],
+    "glow": [
+     {
+      "word": "enseñó"
+     }
+    ]
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.04,
+    "punches": [
+     {
+      "word": "Hasta"
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "Hasta",
+     "text": "Hasta que…",
+     "role": "transicion",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "from": "Ahora a las once",
+   "template": "phone",
+   "transitionIn": "whip",
+   "style": "marca-neon",
+   "props": {
+    "mode": "chat",
+    "captions": true,
+    "clock": "11:47",
+    "contact": {
+     "name": "Clienta nueva",
+     "status": "en línea"
+    },
+    "messages": [
+     {
+      "word": "Ahora",
+      "text": "¿Tienen 40 empanadas para mañana?",
+      "time": "11:47 p.m.",
+      "typing": 0.6
+     },
+     {
+      "word": "respondo",
+      "text": "¡Claro! Este es el menú:",
+      "me": true,
+      "time": "11:47 p.m."
+     },
+     {
+      "word": "menú",
+      "kind": "menu",
+      "me": true,
+      "time": "11:47 p.m.",
+      "title": "Empanadas · Menú",
+      "items": [
+       {
+        "name": "Carne",
+        "price": "$3.000"
+       },
+       {
+        "name": "Pollo",
+        "price": "$3.000"
+       },
+       {
+        "name": "Queso",
+        "price": "$2.500"
+       },
+       {
+        "name": "Docena surtida",
+        "price": "$32.000"
+       }
+      ],
+      "button": "Pedir y escoger hora →"
+     }
+    ],
+    "shakes": [
+     {
+      "word": "Ahora"
+     }
+    ],
+    "phoneScale": 0.7,
+    "phoneTop": 0.185
+   },
+   "popups": []
+  },
+  {
+   "from": "Tú duermes",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "fresco"
+   },
+   "characters": [
+    {
+     "id": "tu",
+     "x": 0.75,
+     "color": "warm",
+     "accessory": "cap",
+     "outfit": "apron",
+     "hold": "phone",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "facing": "right",
+       "toX": 0.95
+      },
+      {
+       "word": "amaneces",
+       "pose": "celebrate",
+       "facing": "left",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "amaneces",
+     "type": "medio",
+     "subject": "tu",
+     "angle": "contrapicado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "anoto",
+     "text": "Pedido anotado",
+     "icon": "check",
+     "x": 0.5,
+     "y": 0.28
+    }
+   ]
+  },
+  {
+   "from": "Hoy vibré veintitrés",
+   "template": "phone",
+   "transitionIn": "zoom",
+   "set": {
+    "preset": "empanaderia",
+    "ambiente": "dia"
+   },
+   "props": {
+    "mode": "face",
+    "captions": true,
+    "bgDim": 0.3,
+    "phoneScale": 0.72,
+    "phoneTop": 0.34,
+    "faces": [
+     {
+      "at": 0,
+      "face": "proud"
+     },
+     {
+      "word": "nadie",
+      "face": "happy"
+     }
+    ],
+    "counts": [
+     {
+      "at": 0,
+      "n": 23
+     }
+    ]
+   },
+   "popups": [
+    {
+     "word": "nadie",
+     "text": "nadie se fue",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 3.6
+    }
+   ],
+   "signature": {
+    "word": "Diego",
+    "x": 0.5,
+    "y": 0.2,
+    "kind": "sticker",
+    "rotate": -4
+   }
+  }
+ ]
+}

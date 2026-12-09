@@ -24,3 +24,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Fuentes que sigue
 - In the Blink of an Eye (W. Murch)
 - knowledge/ritmo-y-retencion.md
+
+- 2026-12-06 · celular-narrador: `grade` ahora se ancla a palabras en `storyboard.src.json` (`{"word": …}`); el lint cuenta como cambios internos las caras/volteos/contador/mensajes del celular y las líneas de `kinetic`. 18 tomas en 86 s, `phone` 33 %, 5 tipos de plano.

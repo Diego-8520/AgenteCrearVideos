@@ -10,6 +10,8 @@ import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
 import { ObjectsScene } from "./objects";
+import { PhoneFace, type ObjFace } from "./phoneFace";
+import { ChatScreen, NotifStack, ScanScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
@@ -442,7 +444,7 @@ const ImageScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
 };
 
 /* ---------- PHONE: pantalla de celular (búsqueda, resultados, mapa, chat) ----------
- * props: mode "search" | "map" | "chat"; shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
+ * props: mode "search" | "map" | "chat" | "face" | "scan" (scanAt, savedAt, contact {name, sub, icon, button, done}); shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
  *        resultsAt (s); pins [{x, y, label, highlight}]; messages [{text, me, at}]; caption; tilt */
 const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
@@ -451,10 +453,32 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const f = useFormat();
   const t = frame / fps;
   const k = useP(0, 14);
-  const pw = f.name === "landscape" ? height * 0.42 : width * 0.64;
+  const pw = (f.name === "landscape" ? height * 0.42 : width * 0.64) * (p.phoneScale ?? 1);
   const ph = pw * 1.86;
-  const top = f.name === "landscape" ? (height - ph) / 2 : height * 0.29;
+  const top = p.phoneTop !== undefined ? height * p.phoneTop : f.name === "landscape" ? (height - ph) / 2 : height * 0.29;
+  // locación detrás (celular sobre el mostrador): misma Stage que character, atenuada para dar foco
+  const st = useStage(scene, {});
+  const staged = !!resolveSet(scene.set ?? { kind: "ground" });
+  // modo "face" (objeto narrador): cara en pantalla, boca abajo/arriba, contador y notificaciones
+  const isFace = p.mode === "face";
+  const lastAt = <T extends { at?: number }>(arr: T[] | undefined, def: T): [T, number] => {
+    let cur = def; let at = -99;
+    for (const x of arr ?? []) if (t >= (x.at ?? 0) && (x.at ?? 0) >= at) { cur = x; at = x.at ?? 0; }
+    return [cur, at];
+  };
+  const [faceK] = lastAt<{ at?: number; face?: ObjFace }>(p.faces, { face: "neutral" });
+  const [downK, downAt] = lastAt<{ at?: number; down?: boolean }>(p.down, { down: false });
+  const prevDown = ((p.down ?? []) as { at: number; down: boolean }[]).filter((d) => d.at < downAt).sort((a, b) => a.at - b.at).pop()?.down ?? false;
+  const flipK = downAt < -1 ? 1 : interpolate(t - downAt, [0, 0.35], [0, 1], clamp);
+  const isDown = flipK < 0.5 ? prevDown : !!downK.down;
+  const flipScale = downAt < -1 || prevDown === !!downK.down ? 1 : Math.max(0.04, Math.abs(Math.cos(flipK * Math.PI)));
+  const [countK, countAt] = lastAt<{ at?: number; n?: number }>(p.counts, { n: 0 });
+  const countPop = interpolate(t - countAt, [0, 0.12, 0.28], [1.5, 0.9, 1], clamp);
+  const glowK = ((p.glow ?? []) as number[]).reduce((m, g) => Math.max(m, interpolate(t - g, [0, 0.15, 0.9], [0, 1, 0], clamp)), 0);
   const accent = style.palette[0];
+  const ui = uiColors(style, accent);
+  const notifs = isFace ? useNotifs(p.messages ?? [], t) : [];
+  const faceShift = notifs.reduce((m, x) => Math.max(m, x.k * Math.min(1, 0.55 + 0.25 * ((x.n.slot ?? 0) + 1))), 0);
   const screenBg = style.bgTop;
   const query: string = p.query ?? "";
   const typeAt = p.typeAt ?? 0.3;
@@ -479,11 +503,40 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   };
   return (
     <AbsoluteFill>
-      <Backdrop style={style} flat={flat} />
-      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translate(${shake[0]}px, ${(1 - k) * 120}px) rotate(${tilt}deg)`, borderRadius: pw * 0.12, background: style.ink === style.text ? "#111" : style.ink, padding: pw * 0.035, boxShadow: `0 30px 80px #0008, 0 0 0 4px ${style.ink}33` }}>
-        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: screenBg, display: "flex", flexDirection: "column", gap: 20, padding: "70px 26px 26px" }}>
-          <div style={{ position: "absolute", top: 18, left: "50%", width: pw * 0.28, height: 30, marginLeft: -pw * 0.14, borderRadius: 20, background: "#000" }} />
-          {p.mode !== "chat" && (
+      {staged ? (
+        <>
+          <Stage scene={scene} style={style} flat={flat} st={st} mid={[]} />
+          <AbsoluteFill style={{ background: "#000", opacity: p.bgDim ?? 0.35 }} />
+        </>
+      ) : (
+        <Backdrop style={style} flat={flat} />
+      )}
+      {glowK > 0 && !isDown && <div style={{ position: "absolute", left: width / 2 - pw, top: top - pw * 0.3, width: pw * 2, height: ph + pw * 0.6, borderRadius: "50%", background: `radial-gradient(closest-side, ${accent}66, transparent)`, opacity: glowK }} />}
+      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translate(${shake[0]}px, ${(1 - k) * 120}px) rotate(${tilt}deg) scaleX(${flipScale})`, borderRadius: pw * 0.12, background: style.ink === style.text ? "#111" : style.ink, padding: pw * 0.035, boxShadow: `0 30px 80px #0008, 0 0 0 4px ${style.ink}33` }}>
+        {isFace && countK.n ? (
+          <div style={{ position: "absolute", right: -pw * 0.08, top: -pw * 0.08, zIndex: 3, minWidth: pw * 0.2, height: pw * 0.2, borderRadius: pw * 0.1, background: accent, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${countPop})`, ...displayCss(pw * 0.11, "#111"), padding: "0 12px" }}>{countK.n}</div>
+        ) : null}
+        {isFace && isDown ? (
+          <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: style.bgBottom, border: `3px solid ${style.ink}22` }}>
+            <div style={{ position: "absolute", left: pw * 0.08, top: pw * 0.08, width: pw * 0.3, height: pw * 0.3, borderRadius: pw * 0.07, background: "#0006", display: "flex", flexWrap: "wrap", gap: pw * 0.02, padding: pw * 0.03 }}>
+              {[0, 1, 2].map((c) => <div key={c} style={{ width: pw * 0.1, height: pw * 0.1, borderRadius: "50%", background: "#111", border: `3px solid ${style.ink}44` }} />)}
+            </div>
+            {p.backSticker && <div style={{ position: "absolute", left: "50%", top: "62%", transform: "translate(-50%,-50%) rotate(-6deg)", background: accent, padding: "10px 18px", ...monoCss(pw * 0.06, "#111"), whiteSpace: "nowrap" }}>{p.backSticker}</div>}
+          </div>
+        ) : (
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: screenBg, display: "flex", flexDirection: "column", gap: 20, padding: isFace || p.mode === "chat" || p.mode === "scan" ? 0 : "70px 26px 26px", filter: glowK > 0 ? `brightness(${1 + glowK * 0.6})` : undefined }}>
+          {isFace && (
+            <div style={{ position: "absolute", inset: 0 }}>
+              <StatusBar c={ui} clock={p.clock} w={pw * 0.93} />
+              <div style={{ position: "absolute", inset: 0, transform: `translateY(${faceShift * ph * 0.2}px) scale(${1 - faceShift * 0.22})`, transformOrigin: "50% 70%" }}>
+                <PhoneFace w={pw * 0.93} h={ph * 0.93} t={t} frame={frame} face={faceK.face ?? "neutral"} talk={p.talk !== false} style={style} ink={style.text} accent={accent} />
+              </div>
+              <NotifStack items={notifs} c={ui} w={pw * 0.93} top={pw * 0.1} />
+            </div>
+          )}
+          {p.mode === "chat" && <ChatScreen c={ui} t={t} w={pw * 0.93} messages={p.messages ?? []} contact={p.contact} clock={p.clock} maxVisible={p.maxVisible ?? 4} />}
+          {p.mode === "scan" && <ScanScreen c={ui} t={t} w={pw * 0.93} h={ph * 0.93} clock={p.clock} scanAt={p.scanAt ?? 0.3} savedAt={p.savedAt ?? (p.scanAt ?? 0.3) + 1.2} contact={p.contact} />}
+          {p.mode !== "chat" && p.mode !== "scan" && !isFace && (
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 22px", borderRadius: 40, background: style.bgBottom, border: `3px solid ${accent}` }}>
               <Icon name="search" size={50} color={accent} stroke={2.4} />
               <div style={{ ...bodyCss(42, style.text) }}>{typed}{t < resultsAt && caret ? "|" : ""}</div>
@@ -507,14 +560,9 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
               })}
             </div>
           )}
-          {p.mode !== "chat" && (p.results ?? []).map(row)}
-          {p.mode === "chat" && (p.messages ?? []).map((m: any, i: number) => {
-            const km = interpolate(t - (m.at ?? i * 0.8), [0, 0.2], [0, 1], clamp);
-            return (
-              <div key={i} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "82%", opacity: km, transform: `scale(${0.8 + km * 0.2})`, transformOrigin: m.me ? "100% 100%" : "0 100%", padding: "16px 22px", borderRadius: 26, background: m.me ? accent : style.bgBottom, ...bodyCss(42, m.me ? "#111" : style.text), fontWeight: 600 }}>{m.text}</div>
-            );
-          })}
+          {p.mode !== "chat" && p.mode !== "scan" && !isFace && (p.results ?? []).map(row)}
         </div>
+        )}
       </div>
       {p.caption && <div style={{ position: "absolute", left: 0, right: 0, top: top - 120, textAlign: "center", ...displayCss(64, style.text) }}><Emph text={p.caption} accent={accent} /></div>}
     </AbsoluteFill>

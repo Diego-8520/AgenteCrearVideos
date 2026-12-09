@@ -309,7 +309,15 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
         warn.append(f"solo {len(tpl)} plantillas distintas: {dict(tpl)}")
 
     # ritmo: tomas largas sin popups ni cambios
-    durs = [(s["id"], s["end"] - s["start"], len(s.get("popups") or []) + max(0, len(shots_de(s)) - 1) + sum(len(c.get("poses") or []) - 1 for c in s.get("characters") or []))
+    def cambios_props(s: dict) -> int:
+        """Cambios que anima la plantilla misma: caras/volteos/contador del celular narrador, mensajes, líneas de kinetic."""
+        pr = s.get("props") or {}
+        n = sum(max(0, len(pr.get(k) or []) - 1) for k in ("faces", "down", "counts"))
+        n += len(pr.get("messages") or []) + len(pr.get("glow") or [])
+        if s.get("template") == "kinetic":
+            n += max(0, len(pr.get("lines") or []) - 1)
+        return n
+    durs = [(s["id"], s["end"] - s["start"], len(s.get("popups") or []) + max(0, len(shots_de(s)) - 1) + sum(len(c.get("poses") or []) - 1 for c in s.get("characters") or []) + cambios_props(s))
             for s in sc if isinstance(s.get("start"), (int, float)) and isinstance(s.get("end"), (int, float))]
     if durs:
         media = sum(d for _, d, _ in durs) / len(durs)

@@ -11,7 +11,7 @@ import { getStyle, resolveColor, type VisualStyle } from "./styles";
 import { Camera } from "./camera";
 import { Captions, CaptionBandContext, captionBand } from "./captions/Captions";
 import { TEMPLATES } from "./scenes";
-import { buzz, displayCss, Icon, monoCss } from "./scenes/common";
+import { buzz, darker, displayCss, Icon, monoCss } from "./scenes/common";
 import { VoiceContext, type VoiceWord } from "./voice-context";
 import { KEY_MARK } from "./captions/Captions";
 
@@ -72,8 +72,8 @@ const Overlay: React.FC<{ overlay: NonNullable<Scene["overlay"]>; style: VisualS
   return (
     <div style={{ position: "absolute", top, left: f.safe.left, right: f.safe.right, textAlign: "center", transform: `scale(${1.12 - 0.12 * k})` }}>
       {/* énfasis invertido (fondo oscuro, texto acento): nunca acento sobre acento (knowledge/color.md §1) */}
-      <span style={{ ...displayCss(f.name === "landscape" ? 64 : 70, style.bgTop), background: style.palette[0], padding: "6px 20px", borderRadius: 12, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", lineHeight: 1.25 }}>
-        {partes.map((x, i) => (x.startsWith("*") ? <span key={i} style={{ color: style.palette[0], background: style.bgTop, padding: "0 12px", borderRadius: 8 }}>{x.slice(1, -1)}</span> : <React.Fragment key={i}>{x}</React.Fragment>))}
+      <span style={{ ...displayCss(f.name === "landscape" ? 64 : 70, darker(style.bgTop, style.ink)), background: style.palette[0], padding: "6px 20px", borderRadius: 12, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", lineHeight: 1.25 }}>
+        {partes.map((x, i) => (x.startsWith("*") ? <span key={i} style={{ color: style.palette[0], background: darker(style.bgTop, style.ink), padding: "0 12px", borderRadius: 8 }}>{x.slice(1, -1)}</span> : <React.Fragment key={i}>{x}</React.Fragment>))}
       </span>
     </div>
   );
@@ -106,27 +106,31 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
   if (p.role && p.text) {
     // jerarquía por función: el acento pesa en énfasis y llamada; dato, contexto y transición respiran
     const grow = interpolate(frame - t0, [4, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    const icon = p.icon ? <Icon name={p.icon} size={base * 0.9} color={p.role === "contexto" ? style.palette[2] ?? accent : accent} /> : null;
+    // placa legible en variantes claras y oscuras: fondo = el más oscuro de (fondo, tinta), texto = el otro
+    const plateBg = darker(style.bgTop, style.ink);
+    const plateInk = plateBg === style.bgTop ? style.ink : style.bgTop;
+    const outline = { WebkitTextStroke: `0.06em ${plateBg}`, paintOrder: "stroke fill" } as React.CSSProperties;
+    const icon = p.icon ? <Icon name={p.icon} size={base * 0.9} color={p.role === "contexto" ? plateInk : accent} /> : null;
     const body: Record<string, React.ReactNode> = {
       enfasis: (
-        <div style={{ ...displayCss(base, style.bgTop), background: accent, padding: "8px 22px", borderRadius: 999, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>{icon}{p.text}</div>
+        <div style={{ ...displayCss(base, plateBg), background: accent, padding: "8px 22px", borderRadius: 999, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>{icon}{p.text}</div>
       ),
       dato: (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <div style={{ ...displayCss(base * 1.9, color.ink), whiteSpace: "nowrap", textShadow: "0 4px 18px rgba(0,0,0,0.45)" }}>{p.text}</div>
+          <div style={{ ...displayCss(base * 1.9, plateInk), ...outline, whiteSpace: "nowrap" }}>{p.text}</div>
           <div style={{ height: base * 0.16, width: `${grow * 100}%`, background: accent, borderRadius: 99, marginTop: 4 }} />
         </div>
       ),
       contexto: (
-        <div style={{ ...monoCss(base * 0.5, color.ink), background: style.bgTop, border: `2px solid ${style.palette[2] ?? color.muted}`, padding: "6px 14px", borderRadius: 6, display: "flex", alignItems: "center", gap: 10, whiteSpace: "nowrap", opacity: 0.94 }}>{icon}{p.text}</div>
+        <div style={{ ...monoCss(base * 0.55, plateInk), background: plateBg, border: `2px solid ${plateInk}44`, padding: "8px 16px", borderRadius: 8, display: "flex", alignItems: "center", gap: 10, whiteSpace: "nowrap", opacity: 0.94 }}>{icon}{p.text}</div>
       ),
       llamada: (
-        <div style={{ ...displayCss(base * 0.85, color.ink), background: style.bgTop, border: `5px solid ${accent}`, padding: "8px 22px", borderRadius: 14, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>
+        <div style={{ ...displayCss(base * 0.85, plateInk), background: plateBg, border: `5px solid ${accent}`, padding: "8px 22px", borderRadius: 14, display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>
           {icon ?? <Icon name="arrow-right" size={base * 0.8} color={accent} />}{p.text}
         </div>
       ),
       transicion: (
-        <div style={{ fontFamily: font.serif, fontStyle: "italic", fontSize: base * 1.25, color: color.ink, whiteSpace: "nowrap", textShadow: "0 3px 14px rgba(0,0,0,0.5)", opacity: grow }}>{p.text}</div>
+        <div style={{ fontFamily: font.serif, fontStyle: "italic", fontSize: base * 1.25, color: plateInk, ...outline, whiteSpace: "nowrap", opacity: grow }}>{p.text}</div>
       ),
     };
     return <div style={box}>{body[p.role]}</div>;
@@ -140,7 +144,7 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
       ) : (
         <div
           style={{
-            ...displayCss(base, p.kind === "stamp" ? accent : style.bgTop),
+            ...displayCss(base, p.kind === "stamp" ? accent : darker(style.bgTop, style.ink)),
             background: p.kind === "stamp" ? "transparent" : accent,
             border: p.kind === "stamp" ? `6px solid ${accent}` : undefined,
             padding: "8px 22px",

@@ -48,3 +48,5 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - Los 12 principios de animación (Thomas & Johnston)
 - The Animator's Survival Kit (R. Williams)
 - documentación de Remotion (spring, interpolate)
+
+- 2026-12-06 · celular-narrador: nuevo actor no humano. `phone` con `mode: "face"`: ojos que parpadean, boca sincronizada con la voz (mismo método de vocales que Toon), `faces` (neutral/happy/sad/worried/sleepy/surprised/proud), `down` (boca abajo con volteo), `counts` (globo de notificaciones), `glow` (destello de pantalla), `messages` como notificaciones (`slot`, `untilWord`) y `set` detrás atenuado (`bgDim`, `phoneScale`, `phoneTop`). Todo se ancla a palabras con `anclar.py`.

@@ -5,7 +5,7 @@ Uso:
 
 En storyboard.src.json cada escena lleva "from": "primeras palabras de su frase" (sin tiempos).
 Dentro de la escena, popups, poses, items de lista, mensajes de chat, punches de cámara y
-typeAt/resultsAt aceptan "word": "palabra" (+ "offset" opcional en s) en lugar de "at".
+typeAt/resultsAt/scanAt/savedAt aceptan "word": "palabra" (+ "offset" opcional en s) en lugar de "at".
 Efectos: "sfx": [{"name": "vibracion", "word": "vibra"}] → audio/sfx/vibracion.wav (scripts/sfx.py);
 además añade solos whoosh en transiciones, pop/golpe en carteles y burbuja en chats ("autoSfx": false los apaga).
 Si cambias guion o voz, vuelve a correr tts.py y este script: todo se re-temporiza solo.
@@ -48,6 +48,14 @@ def main() -> None:
         cursor = i + 1
     starts = [0.0 if i == 0 and k == 0 else round(max(0, words[i]["startMs"] / 1000 - 0.08), 2) for k, i in enumerate(idx)]
     dur = round(voz["durationSeconds"] + 0.6, 2)
+    # color script global: {"word": "...", "color", "strength"} → at en segundos del video
+    gcur = 0
+    for g in src.get("grade", []):
+        if "word" in g:
+            i = 0 if g["word"] in ("^", "") else find(g.pop("word"), gcur)
+            g.pop("word", None)
+            g["at"] = round(max(0, words[i]["startMs"] / 1000 - 0.08) + g.pop("offset", 0), 2) if i else 0.0
+            gcur = i
     auto_sfx = src.pop("autoSfx", True)
     fps = src.get("meta", {}).get("fps", 30)
     sfx_gain = src.pop("sfxGain", 2.0)  # ×2 ≈ +6 dB sobre los volúmenes escritos (tope 1,0)
@@ -75,7 +83,7 @@ def main() -> None:
         pr = sc.get("props", {})
         if pr.get("shakes"):  # el celular vibra: [{"word": "vibra"}] → [s]
             pr["shakes"] = [(lambda o: (at(o), o["at"])[1])(dict(x)) if isinstance(x, dict) else x for x in pr["shakes"]]
-        for key in ("typeAt", "resultsAt"):
+        for key in ("typeAt", "resultsAt", "scanAt", "savedAt"):
             if isinstance(pr.get(key), dict):
                 o = pr[key]
                 at(o)
@@ -85,6 +93,17 @@ def main() -> None:
                 at(it)
         for m in pr.get("messages", []):
             at(m)
+            if "untilWord" in m:  # notificación visible hasta una palabra
+                o = {"word": m.pop("untilWord")}
+                at(o)
+                m["until"] = o["at"]
+        # celular narrador (mode "face"): caras, boca abajo/arriba y contador anclados a palabras
+        for key in ("faces", "down", "counts"):
+            for o in pr.get(key, []):
+                if isinstance(o, dict):
+                    at(o)
+        if pr.get("glow"):  # destello de pantalla: [{"word": "brillante"}] → [s]
+            pr["glow"] = [(lambda o: (at(o), o["at"])[1])(dict(x)) if isinstance(x, dict) else x for x in pr["glow"]]
         # planos (shots), conexiones, rótulos y piezas de objects/set también aceptan "word"
         for lst in (sc.get("shots", []), pr.get("links", []), pr.get("callouts", []), pr.get("items", []), (sc.get("set") or {}).get("items", [])):
             for o in lst:
@@ -110,7 +129,7 @@ def main() -> None:
             for p in sc.get("popups", []):
                 kind = p.get("kind", "chip")
                 add("golpe" if kind == "stamp" else "pop", p.get("at", 0), 0.45 if kind == "stamp" else 0.22)
-            if pr.get("mode") == "chat":
+            if pr.get("mode") in ("chat", "face"):
                 for m in pr.get("messages", []):
                     add("mensaje", m.get("at", 0), 0.3)
             # cada animación que aparece suena (Diego: "que la mayoría de animaciones coincida con los sonidos")
