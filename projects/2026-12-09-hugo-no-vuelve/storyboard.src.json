@@ -1,0 +1,881 @@
+{
+ "meta": {
+  "title": "Hugo nunca volvió",
+  "slug": "2026-12-09-hugo-no-vuelve",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-cabezon",
+  "platform": "multi"
+ },
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "muted",
+   "strength": 0.12
+  },
+  {
+   "word": "aparece",
+   "color": "cold",
+   "strength": 0.16
+  },
+  {
+   "word": "pasa",
+   "color": "muted",
+   "strength": 0.18
+  },
+  {
+   "word": "pudieras",
+   "color": "highlight",
+   "strength": 0.14
+  },
+  {
+   "word": "interesante",
+   "color": "cold",
+   "strength": 0.1
+  },
+  {
+   "word": "recordatorio",
+   "color": "warm",
+   "strength": 0.12
+  },
+  {
+   "word": "Comenta",
+   "color": "signal",
+   "strength": 0.18
+  }
+ ],
+ "scenes": [
+  {
+   "from": "^",
+   "template": "character",
+   "overlay": {
+    "text": "¿Por qué Hugo *no volvió*?",
+    "position": "top"
+   },
+   "set": {
+    "preset": "barberia",
+    "ambiente": "retro",
+    "remove": [
+     "sillon-barbero"
+    ]
+   },
+   "characters": [
+    {
+     "id": "silla1",
+     "x": 0.62,
+     "chair": "barberia",
+     "empty": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "tu",
+     "x": 0.46,
+     "accessory": "glasses",
+     "outfit": "vest",
+     "hold": "clipper",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "cut",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "Nos",
+       "pose": "wave",
+       "face": "happy",
+       "facing": "right",
+       "hold": "none"
+      }
+     ]
+    },
+    {
+     "id": "hugo",
+     "x": 0.62,
+     "color": "cold",
+     "accessory": "mustache",
+     "outfit": "hoodie",
+     "chair": false,
+     "cape": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "Nos",
+       "pose": "wave",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "word": "vemos",
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 1.6
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "fade",
+     "type": "medio",
+     "subject": "hugo"
+    },
+    {
+     "word": "Nos",
+     "type": "entero",
+     "subject": "tu"
+    },
+    {
+     "word": "nunca",
+     "type": "detalle",
+     "subject": "silla1"
+    }
+   ],
+   "popups": [
+    {
+     "word": "fade",
+     "text": "Fade",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.3,
+     "until": 1.4
+    },
+    {
+     "word": "nunca",
+     "text": "Nunca volvió",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -6,
+     "x": 0.5,
+     "y": 0.34
+    }
+   ],
+   "sfx": [
+    {
+     "name": "maquina",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "name": "campanita",
+     "word": "vemos",
+     "volume": 0.35
+    },
+    {
+     "name": "golpe",
+     "word": "nunca",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Día 15 Hugo",
+   "template": "title-card",
+   "transitionIn": "whip",
+   "props": {
+    "index": "DÍA 15",
+    "title": "Hugo *no aparece*",
+    "captions": false
+   }
+  },
+  {
+   "from": "Día 21 El",
+   "template": "versus",
+   "transitionIn": "slide",
+   "props": {
+    "left": {
+     "icon": "sparkles",
+     "title": "Día 0",
+     "items": [
+      "Fade impecable"
+     ]
+    },
+    "right": {
+     "icon": "wind",
+     "title": "Día 21",
+     "items": [
+      "Perdió la forma"
+     ]
+    },
+    "winner": "left",
+    "surface": "agenda"
+   }
+  },
+  {
+   "from": "Día 30 Hugo",
+   "template": "character",
+   "transitionIn": "wipe",
+   "set": {
+    "preset": "fachada-barberia",
+    "ambiente": "atardecer"
+   },
+   "characters": [
+    {
+     "id": "hugo",
+     "x": 0.1,
+     "color": "cold",
+     "accessory": "mustache",
+     "outfit": "hoodie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 0.55
+      },
+      {
+       "word": "barbería",
+       "pose": "walk",
+       "face": "worried",
+       "facing": "right",
+       "toX": 1.15
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "frente",
+     "type": "general",
+     "angle": "picado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "Día",
+     "text": "Día 30",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 1.6
+    },
+    {
+     "word": "barbería",
+     "text": "Tu barbería",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "from": "pero termina entrando",
+   "template": "character",
+   "transitionIn": "slide",
+   "set": {
+    "preset": "fachada-barberia",
+    "ambiente": "calido",
+    "wall": "madera",
+    "remove": [
+     "letrero-texto",
+     "banca",
+     "toldo",
+     "escaparate"
+    ],
+    "items": [
+     {
+      "item": "aviso-luminoso",
+      "x": 0.36,
+      "y": 0.45,
+      "scale": 1.3,
+      "text": "BARBER"
+     },
+     {
+      "item": "toldo",
+      "x": 0.34,
+      "y": 0.6,
+      "scale": 1.25,
+      "color": "ok"
+     },
+     {
+      "item": "escaparate",
+      "x": 0.34,
+      "y": 0.79,
+      "text": "Barber shop"
+     },
+     {
+      "item": "matera",
+      "x": 0.12,
+      "y": 0.84,
+      "scale": 0.9
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "hugo",
+     "x": 0.1,
+     "color": "cold",
+     "accessory": "mustache",
+     "outfit": "hoodie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 0.62
+      },
+      {
+       "word": "otro",
+       "pose": "idle",
+       "face": "happy",
+       "facing": "right"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "otro",
+     "type": "general",
+     "angle": "contrapicado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "otro",
+     "text": "Otro barbero",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -6,
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "puerta",
+     "word": "otro",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Y si pudieras",
+   "template": "kinetic",
+   "transitionIn": "zoom",
+   "style": "marca-ui",
+   "props": {
+    "lines": [
+     "¿Y si pudieras",
+     "*evitar*",
+     "que eso pase?"
+    ],
+    "align": "center",
+    "captions": false,
+    "surface": "espejo"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Antes de salir",
+   "template": "phone",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca-ui",
+   "set": {
+    "preset": "barberia",
+    "ambiente": "fresco",
+    "items": [
+     {
+      "id": "qr",
+      "item": "codigo-qr",
+      "x": 0.74,
+      "y": 0.42,
+      "fx": "pulse"
+     }
+    ]
+   },
+   "props": {
+    "mode": "scan",
+    "bgDim": 0.35,
+    "phoneScale": 0.8,
+    "phoneTop": 0.3,
+    "scanAt": {
+     "word": "escanea"
+    },
+    "savedAt": {
+     "word": "contacto"
+    },
+    "contact": {
+     "name": "Tu barbería",
+     "sub": "Contacto · WhatsApp",
+     "icon": "scissors"
+    },
+    "clock": "6:40"
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.03
+   },
+   "popups": [
+    {
+     "word": "espejo",
+     "text": "QR en el espejo",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 1.6
+    },
+    {
+     "word": "celular",
+     "text": "Contacto guardado",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "código",
+     "volume": 0.35
+    },
+    {
+     "name": "exito",
+     "word": "directamente",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Sin instalar",
+   "template": "list",
+   "transitionIn": "slide",
+   "props": {
+    "numbered": false,
+    "items": [
+     {
+      "text": "Sin instalar *apps*",
+      "icon": "x",
+      "word": "Sin"
+     },
+     {
+      "text": "Sin *registros*",
+      "icon": "x",
+      "word": "registros"
+     }
+    ],
+    "title": "Para Hugo, *cero fricción*",
+    "surface": "agenda"
+   },
+   "sfx": [
+    {
+     "name": "pop",
+     "word": "Sin",
+     "volume": 0.3
+    },
+    {
+     "name": "pop",
+     "word": "registros",
+     "volume": 0.3
+    }
+   ],
+   "popups": [
+    {
+     "word": "complicados",
+     "text": "Solo escanear",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "from": "Ahora viene",
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "preset": "cafeteria",
+    "ambiente": "taller"
+   },
+   "characters": [
+    {
+     "id": "hugo",
+     "x": 0.75,
+     "color": "cold",
+     "accessory": "mustache",
+     "outfit": "hoodie",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "left"
+      },
+      {
+       "word": "corte",
+       "pose": "think",
+       "face": "worried",
+       "facing": "front"
+      },
+      {
+       "word": "recibe",
+       "pose": "phone",
+       "face": "surprised",
+       "facing": "left",
+       "hold": "phone"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "recibe",
+     "type": "entero",
+     "subject": "hugo",
+     "angle": "contrapicado"
+    }
+   ],
+   "popups": [
+    {
+     "at": 0,
+     "text": "Ahora viene lo interesante…",
+     "role": "transicion",
+     "x": 0.5,
+     "y": 0.22,
+     "until": 1.4
+    },
+    {
+     "word": "día",
+     "text": "Día 21",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 1.8
+    },
+    {
+     "word": "retoque",
+     "text": "Necesita retoque",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.22,
+     "until": 1.4
+    },
+    {
+     "word": "recibe",
+     "icon": "smartphone",
+     "kind": "icon",
+     "shake": true,
+     "x": 0.3,
+     "y": 0.42
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibracion",
+     "word": "recibe",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "from": "Hugo qué tal",
+   "template": "phone",
+   "transitionIn": "zoom",
+   "style": "marca-ui",
+   "props": {
+    "mode": "chat",
+    "captions": true,
+    "clock": "10:02",
+    "contact": {
+     "name": "Tu barbería",
+     "status": "mensaje automático"
+    },
+    "messages": [
+     {
+      "at": 0,
+      "text": "Hugo, ¿qué tal si dejamos ese fade impecable otra vez? ✂️",
+      "time": "10:02",
+      "typing": 0.4
+     },
+     {
+      "word": "vez",
+      "text": "¡De una! ¿Sábado 10 a.m.?",
+      "me": true,
+      "time": "10:03",
+      "read": true
+     }
+    ],
+    "shakes": [
+     {
+      "at": 0.4
+     }
+    ],
+    "bgDim": 0.45
+   },
+   "popups": [
+    {
+     "word": "fade",
+     "text": "Automático · día 21",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "mensaje",
+     "at": 0.4,
+     "volume": 0.4
+    },
+    {
+     "name": "pop",
+     "word": "vez",
+     "volume": 0.3
+    }
+   ],
+   "set": {
+    "preset": "cafeteria",
+    "ambiente": "taller",
+    "dim": 0.3
+   }
+  },
+  {
+   "from": "Un recordatorio",
+   "template": "diagram",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "surface": "espejo",
+    "layout": "column",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Corte",
+      "sub": "Día 0 · QR en el espejo",
+      "icon": "scissors",
+      "at": 0
+     },
+     {
+      "id": "b",
+      "label": "Recordatorio",
+      "sub": "Día 21 · automático",
+      "icon": "bell-ring",
+      "word": "momento"
+     },
+     {
+      "id": "c",
+      "label": "Vuelve",
+      "sub": "A tu silla",
+      "icon": "armchair",
+      "word": "justo"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b",
+      "21 días"
+     ],
+     [
+      "b",
+      "c",
+      "1 mensaje"
+     ]
+    ],
+    "title": "En el *momento justo*"
+   },
+   "popups": [],
+   "sfx": [
+    {
+     "name": "notificacion",
+     "word": "momento",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "que convierte",
+   "template": "character",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.6,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "barberia",
+    "ambiente": "fresco",
+    "remove": [
+     "sillon-barbero"
+    ],
+    "items": [
+     {
+      "id": "qr",
+      "item": "codigo-qr",
+      "x": 0.74,
+      "y": 0.42
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "silla1",
+     "x": 0.62,
+     "chair": "barberia",
+     "empty": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit",
+       "facing": "right"
+      }
+     ]
+    },
+    {
+     "id": "tu",
+     "x": 0.42,
+     "accessory": "glasses",
+     "outfit": "vest",
+     "hold": "clipper",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "word": "alguien",
+       "pose": "wave",
+       "face": "happy",
+       "facing": "right",
+       "hold": "none"
+      },
+      {
+       "word": "silla",
+       "pose": "cut",
+       "face": "happy",
+       "facing": "right",
+       "hold": "clipper"
+      }
+     ]
+    },
+    {
+     "id": "hugo",
+     "x": 1.4,
+     "color": "cold",
+     "accessory": "mustache",
+     "outfit": "hoodie",
+     "chair": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "left",
+       "toX": 0.62
+      },
+      {
+       "word": "sentarse",
+       "pose": "sit",
+       "face": "happy",
+       "facing": "right"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "vuelve",
+     "type": "entero",
+     "subject": "hugo"
+    },
+    {
+     "word": "silla",
+     "type": "entero",
+     "subject": "tu",
+     "angle": "contrapicado"
+    }
+   ],
+   "popups": [
+    {
+     "word": "olvidarte",
+     "text": "Podía olvidarte",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.22,
+     "until": 1.0
+    },
+    {
+     "word": "sentarse",
+     "text": "Vuelve a tu silla",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ],
+   "sfx": [
+    {
+     "name": "campanita",
+     "at": 0.1,
+     "volume": 0.35
+    },
+    {
+     "name": "maquina",
+     "word": "silla",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Comenta SILLA",
+   "template": "cta",
+   "transitionIn": "crossfade",
+   "props": {
+    "keyword": "SILLA",
+    "label": "Comenta",
+    "sub": "y te muestro cómo hacerlo en tu barbería"
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# F07 cuenta regresiva / día a día · 2.ª persona (tú, el barbero) · tensión → alivio · guion entregado por Diego
+# gancho: pérdida en 3 frases
+Le haces el fade a Hugo. Nos vemos en 15 días. Y *nunca vuelve*.
+# cuenta de días
+Día 15. Hugo no aparece.
+Día 21. El degradado perdió la forma.
+Día 30. Hugo pasa frente a tu barbería, pero termina entrando donde *otro barbero*.
+# giro
+¿Y si pudieras evitar que eso pase?
+# solución
+Antes de salir, Hugo escanea el código QR que tienes en el espejo
+y guarda tu contacto directamente en su celular.
+Sin instalar aplicaciones, sin registros complicados.
+Ahora viene lo interesante: llega el día 21,
+su corte empieza a necesitar un retoque
+y recibe automáticamente un mensaje:
+«Hugo, ¿qué tal si dejamos ese fade impecable otra vez?».
+Un recordatorio en el momento justo,
+que convierte a un cliente que podría olvidarte en alguien que *vuelve a sentarse en tu silla*.
+# CTA
+Comenta SILLA y te muestro cómo implementar esto en tu barbería.

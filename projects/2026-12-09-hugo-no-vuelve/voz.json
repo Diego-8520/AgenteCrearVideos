@@ -1,0 +1,828 @@
+{
+ "durationSeconds": 44.185,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Le",
+   "startMs": 30,
+   "endMs": 216,
+   "key": false
+  },
+  {
+   "text": "haces",
+   "startMs": 227,
+   "endMs": 523,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 534,
+   "endMs": 633,
+   "key": false
+  },
+  {
+   "text": "fade",
+   "startMs": 644,
+   "endMs": 852,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 863,
+   "endMs": 929,
+   "key": false
+  },
+  {
+   "text": "Hugo",
+   "startMs": 940,
+   "endMs": 1258,
+   "key": false
+  },
+  {
+   "text": "Nos",
+   "startMs": 1518,
+   "endMs": 1726,
+   "key": false
+  },
+  {
+   "text": "vemos",
+   "startMs": 1737,
+   "endMs": 2001,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 2011,
+   "endMs": 2110,
+   "key": false
+  },
+  {
+   "text": "15 días",
+   "startMs": 2121,
+   "endMs": 2845
+  },
+  {
+   "text": "Y",
+   "startMs": 3105,
+   "endMs": 3214,
+   "key": false
+  },
+  {
+   "text": "nunca",
+   "startMs": 3225,
+   "endMs": 3532,
+   "key": true
+  },
+  {
+   "text": "vuelve",
+   "startMs": 3543,
+   "endMs": 3927,
+   "key": true
+  },
+  {
+   "text": "Día",
+   "startMs": 4187,
+   "endMs": 4472,
+   "key": false
+  },
+  {
+   "text": "15",
+   "startMs": 4483,
+   "endMs": 4900,
+   "key": false
+  },
+  {
+   "text": "Hugo",
+   "startMs": 5160,
+   "endMs": 5401,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 5412,
+   "endMs": 5577,
+   "key": false
+  },
+  {
+   "text": "aparece",
+   "startMs": 5588,
+   "endMs": 6070,
+   "key": false
+  },
+  {
+   "text": "Día",
+   "startMs": 6330,
+   "endMs": 6593,
+   "key": false
+  },
+  {
+   "text": "21",
+   "startMs": 6604,
+   "endMs": 7130,
+   "key": false
+  },
+  {
+   "text": "El",
+   "startMs": 7390,
+   "endMs": 7555,
+   "key": false
+  },
+  {
+   "text": "degradado",
+   "startMs": 7566,
+   "endMs": 8048,
+   "key": false
+  },
+  {
+   "text": "perdió",
+   "startMs": 8059,
+   "endMs": 8388,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 8399,
+   "endMs": 8498,
+   "key": false
+  },
+  {
+   "text": "forma",
+   "startMs": 8509,
+   "endMs": 8904,
+   "key": false
+  },
+  {
+   "text": "Día",
+   "startMs": 9164,
+   "endMs": 9438,
+   "key": false
+  },
+  {
+   "text": "30",
+   "startMs": 9449,
+   "endMs": 9898,
+   "key": false
+  },
+  {
+   "text": "Hugo",
+   "startMs": 10158,
+   "endMs": 10399,
+   "key": false
+  },
+  {
+   "text": "pasa",
+   "startMs": 10410,
+   "endMs": 10674,
+   "key": false
+  },
+  {
+   "text": "frente",
+   "startMs": 10685,
+   "endMs": 10937,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 10948,
+   "endMs": 10981,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 10992,
+   "endMs": 11090,
+   "key": false
+  },
+  {
+   "text": "barbería",
+   "startMs": 11101,
+   "endMs": 11595,
+   "key": false
+  },
+  {
+   "text": "pero",
+   "startMs": 11858,
+   "endMs": 12044,
+   "key": false
+  },
+  {
+   "text": "termina",
+   "startMs": 12055,
+   "endMs": 12384,
+   "key": false
+  },
+  {
+   "text": "entrando",
+   "startMs": 12395,
+   "endMs": 12801,
+   "key": false
+  },
+  {
+   "text": "donde",
+   "startMs": 12812,
+   "endMs": 13064,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 13075,
+   "endMs": 13305,
+   "key": true
+  },
+  {
+   "text": "barbero",
+   "startMs": 13316,
+   "endMs": 13766,
+   "key": true
+  },
+  {
+   "text": "Y",
+   "startMs": 14026,
+   "endMs": 14124,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 14135,
+   "endMs": 14267,
+   "key": false
+  },
+  {
+   "text": "pudieras",
+   "startMs": 14278,
+   "endMs": 14694,
+   "key": false
+  },
+  {
+   "text": "evitar",
+   "startMs": 14705,
+   "endMs": 15056,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 15067,
+   "endMs": 15221,
+   "key": false
+  },
+  {
+   "text": "eso",
+   "startMs": 15232,
+   "endMs": 15429,
+   "key": false
+  },
+  {
+   "text": "pase",
+   "startMs": 15440,
+   "endMs": 15813,
+   "key": false
+  },
+  {
+   "text": "Antes",
+   "startMs": 16073,
+   "endMs": 16391,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 16402,
+   "endMs": 16468,
+   "key": false
+  },
+  {
+   "text": "salir",
+   "startMs": 16479,
+   "endMs": 16797,
+   "key": false
+  },
+  {
+   "text": "Hugo",
+   "startMs": 17071,
+   "endMs": 17202,
+   "key": false
+  },
+  {
+   "text": "escanea",
+   "startMs": 17213,
+   "endMs": 17608,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 17619,
+   "endMs": 17707,
+   "key": false
+  },
+  {
+   "text": "código",
+   "startMs": 17718,
+   "endMs": 18090,
+   "key": false
+  },
+  {
+   "text": "QR",
+   "startMs": 18101,
+   "endMs": 18463,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 18474,
+   "endMs": 18606,
+   "key": false
+  },
+  {
+   "text": "tienes",
+   "startMs": 18617,
+   "endMs": 18935,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 18946,
+   "endMs": 19033,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 19044,
+   "endMs": 19132,
+   "key": false
+  },
+  {
+   "text": "espejo",
+   "startMs": 19143,
+   "endMs": 19527,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 19538,
+   "endMs": 19571,
+   "key": false
+  },
+  {
+   "text": "guarda",
+   "startMs": 19582,
+   "endMs": 19889,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 19900,
+   "endMs": 20020,
+   "key": false
+  },
+  {
+   "text": "contacto",
+   "startMs": 20031,
+   "endMs": 20503,
+   "key": false
+  },
+  {
+   "text": "directamente",
+   "startMs": 20514,
+   "endMs": 21139,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 21150,
+   "endMs": 21215,
+   "key": false
+  },
+  {
+   "text": "su",
+   "startMs": 21226,
+   "endMs": 21336,
+   "key": false
+  },
+  {
+   "text": "celular",
+   "startMs": 21347,
+   "endMs": 21840,
+   "key": false
+  },
+  {
+   "text": "Sin",
+   "startMs": 22100,
+   "endMs": 22342,
+   "key": false
+  },
+  {
+   "text": "instalar",
+   "startMs": 22353,
+   "endMs": 22791,
+   "key": false
+  },
+  {
+   "text": "aplicaciones",
+   "startMs": 22802,
+   "endMs": 23449,
+   "key": false
+  },
+  {
+   "text": "sin",
+   "startMs": 23657,
+   "endMs": 23877,
+   "key": false
+  },
+  {
+   "text": "registros",
+   "startMs": 23888,
+   "endMs": 24381,
+   "key": false
+  },
+  {
+   "text": "complicados",
+   "startMs": 24392,
+   "endMs": 25094,
+   "key": false
+  },
+  {
+   "text": "Ahora",
+   "startMs": 25354,
+   "endMs": 25639,
+   "key": false
+  },
+  {
+   "text": "viene",
+   "startMs": 25650,
+   "endMs": 25891,
+   "key": false
+  },
+  {
+   "text": "lo",
+   "startMs": 25902,
+   "endMs": 25968,
+   "key": false
+  },
+  {
+   "text": "interesante",
+   "startMs": 25979,
+   "endMs": 26604,
+   "key": false
+  },
+  {
+   "text": "llega",
+   "startMs": 26867,
+   "endMs": 27064,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 27075,
+   "endMs": 27152,
+   "key": false
+  },
+  {
+   "text": "día",
+   "startMs": 27163,
+   "endMs": 27339,
+   "key": false
+  },
+  {
+   "text": "21",
+   "startMs": 27349,
+   "endMs": 27832,
+   "key": false
+  },
+  {
+   "text": "su",
+   "startMs": 28062,
+   "endMs": 28183,
+   "key": false
+  },
+  {
+   "text": "corte",
+   "startMs": 28194,
+   "endMs": 28468,
+   "key": false
+  },
+  {
+   "text": "empieza",
+   "startMs": 28479,
+   "endMs": 28852,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 28863,
+   "endMs": 28885,
+   "key": false
+  },
+  {
+   "text": "necesitar",
+   "startMs": 28896,
+   "endMs": 29411,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 29422,
+   "endMs": 29510,
+   "key": false
+  },
+  {
+   "text": "retoque",
+   "startMs": 29521,
+   "endMs": 29915,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 29926,
+   "endMs": 30025,
+   "key": false
+  },
+  {
+   "text": "recibe",
+   "startMs": 30036,
+   "endMs": 30376,
+   "key": false
+  },
+  {
+   "text": "automáticamente",
+   "startMs": 30387,
+   "endMs": 31165,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 31176,
+   "endMs": 31275,
+   "key": false
+  },
+  {
+   "text": "mensaje",
+   "startMs": 31286,
+   "endMs": 31779,
+   "key": false
+  },
+  {
+   "text": "Hugo",
+   "startMs": 31999,
+   "endMs": 32240,
+   "key": false
+  },
+  {
+   "text": "qué",
+   "startMs": 32470,
+   "endMs": 32591,
+   "key": false
+  },
+  {
+   "text": "tal",
+   "startMs": 32602,
+   "endMs": 32788,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 32799,
+   "endMs": 32920,
+   "key": false
+  },
+  {
+   "text": "dejamos",
+   "startMs": 32931,
+   "endMs": 33347,
+   "key": false
+  },
+  {
+   "text": "ese",
+   "startMs": 33358,
+   "endMs": 33545,
+   "key": false
+  },
+  {
+   "text": "fade",
+   "startMs": 33556,
+   "endMs": 33731,
+   "key": false
+  },
+  {
+   "text": "impecable",
+   "startMs": 33742,
+   "endMs": 34235,
+   "key": false
+  },
+  {
+   "text": "otra",
+   "startMs": 34246,
+   "endMs": 34466,
+   "key": false
+  },
+  {
+   "text": "vez",
+   "startMs": 34477,
+   "endMs": 34838,
+   "key": false
+  },
+  {
+   "text": "Un",
+   "startMs": 35098,
+   "endMs": 35219,
+   "key": false
+  },
+  {
+   "text": "recordatorio",
+   "startMs": 35230,
+   "endMs": 35855,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 35866,
+   "endMs": 35932,
+   "key": false
+  },
+  {
+   "text": "el",
+   "startMs": 35943,
+   "endMs": 36030,
+   "key": false
+  },
+  {
+   "text": "momento",
+   "startMs": 36041,
+   "endMs": 36403,
+   "key": false
+  },
+  {
+   "text": "justo",
+   "startMs": 36414,
+   "endMs": 36787,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 37028,
+   "endMs": 37138,
+   "key": false
+  },
+  {
+   "text": "convierte",
+   "startMs": 37149,
+   "endMs": 37566,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 37577,
+   "endMs": 37609,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 37620,
+   "endMs": 37730,
+   "key": false
+  },
+  {
+   "text": "cliente",
+   "startMs": 37741,
+   "endMs": 38136,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 38147,
+   "endMs": 38267,
+   "key": false
+  },
+  {
+   "text": "podría",
+   "startMs": 38278,
+   "endMs": 38607,
+   "key": false
+  },
+  {
+   "text": "olvidarte",
+   "startMs": 38618,
+   "endMs": 39079,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 39090,
+   "endMs": 39199,
+   "key": false
+  },
+  {
+   "text": "alguien",
+   "startMs": 39210,
+   "endMs": 39506,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 39517,
+   "endMs": 39627,
+   "key": false
+  },
+  {
+   "text": "vuelve",
+   "startMs": 39638,
+   "endMs": 39890,
+   "key": true
+  },
+  {
+   "text": "a",
+   "startMs": 39901,
+   "endMs": 39923,
+   "key": true
+  },
+  {
+   "text": "sentarse",
+   "startMs": 39934,
+   "endMs": 40416,
+   "key": true
+  },
+  {
+   "text": "en",
+   "startMs": 40427,
+   "endMs": 40504,
+   "key": true
+  },
+  {
+   "text": "tu",
+   "startMs": 40515,
+   "endMs": 40603,
+   "key": true
+  },
+  {
+   "text": "silla",
+   "startMs": 40614,
+   "endMs": 40987,
+   "key": true
+  },
+  {
+   "text": "Comenta",
+   "startMs": 41247,
+   "endMs": 41630,
+   "key": false
+  },
+  {
+   "text": "SILLA",
+   "startMs": 41641,
+   "endMs": 41937,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 41948,
+   "endMs": 42014,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 42025,
+   "endMs": 42113,
+   "key": false
+  },
+  {
+   "text": "muestro",
+   "startMs": 42124,
+   "endMs": 42453,
+   "key": false
+  },
+  {
+   "text": "cómo",
+   "startMs": 42464,
+   "endMs": 42639,
+   "key": false
+  },
+  {
+   "text": "implementar",
+   "startMs": 42650,
+   "endMs": 43165,
+   "key": false
+  },
+  {
+   "text": "esto",
+   "startMs": 43176,
+   "endMs": 43352,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 43363,
+   "endMs": 43440,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 43451,
+   "endMs": 43538,
+   "key": false
+  },
+  {
+   "text": "barbería",
+   "startMs": 43549,
+   "endMs": 44076,
+   "key": false
+  }
+ ]
+}
