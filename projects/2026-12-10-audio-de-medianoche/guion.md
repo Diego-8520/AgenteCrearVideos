@@ -55,3 +55,9 @@ Riesgo de A: el tema (agenda automática por WhatsApp) se parece al de `barberia
 - 188 palabras ≈ 55–58 s con la voz de la marca (es-US-AlonsoNeural +20 %).
 - **Crítico Gemini (`critica_guion.py`) pendiente:** `agy` no puede iniciar sesión en esta sesión en la nube. Correrlo en el PC de Diego, o aprobar sin él.
 - Autoevaluación (rúbrica): gancho 4,5 · novedad 4,5 · claridad 4 · valor 4 · cierre 4,5. Lo más débil: la parada dos ("entienden qué quiere Mateo") es abstracta; en pantalla se resuelve con la intención extraída en tres etiquetas.
+
+## 7. Versión 2 (feedback de Diego, 2026-12-10)
+- **Gancho con pérdida:** "Si nadie me responde antes de las nueve, Mateo se tatúa en otro estudio." El estudio rival aparece en pantalla y vuelve al final.
+- **El salto elegir → cita, explicado:** parada cinco = verificar que el hueco siga libre (evita dobles reservas), apartar la cita en el calendario y enviar la confirmación. Ahora son cinco paradas.
+- **CTA concreto:** del problema del espectador ("¿Cuántos audios esperan en tu WhatsApp hasta mañana?") al servicio ("Conecto tu WhatsApp con tu agenda…") y "Hablemos".
+- Voz medida: 205 palabras, 64,2 s (v1: 188 palabras ≈ 56 s estimados). La v1 queda en `guion.v1.txt`.
