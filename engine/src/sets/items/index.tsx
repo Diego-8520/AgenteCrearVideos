@@ -5,14 +5,18 @@ import { OFICIO } from "./oficio";
 import { TECNOLOGIA } from "./tecnologia";
 import { NARRATIVA } from "./narrativa";
 import type { ItemName } from "./names";
-import type { ItemDef, ItemFx } from "./types";
+import type { ItemDef, ItemFx, ItemProps } from "./types";
+import { CalendarioIl, CarpetaIl, CandadoIl, LupaIl, RelojIl } from "./ilustrados";
 
 export type { ItemDef, ItemFx, ItemProps, Layer } from "./types";
 export { ITEM_NAMES } from "./names";
 export type { ItemName } from "./names";
 
 /** Registro único de piezas: el typecheck obliga a que cada nombre de names.ts tenga dibujo. */
-export const ITEMS: Record<ItemName, ItemDef> = { ...OFICIO, ...TECNOLOGIA, ...NARRATIVA };
+const ILLUS: Partial<Record<ItemName, React.FC<ItemProps>>> = { calendario: CalendarioIl, carpeta: CarpetaIl, reloj: RelojIl, lupa: LupaIl, candado: CandadoIl };
+const withIllus = (all: Record<ItemName, ItemDef>) =>
+  Object.fromEntries(Object.entries(all).map(([k, v]) => [k, ILLUS[k as ItemName] ? { ...v, illus: ILLUS[k as ItemName] } : v])) as Record<ItemName, ItemDef>;
+export const ITEMS: Record<ItemName, ItemDef> = withIllus({ ...OFICIO, ...TECNOLOGIA, ...NARRATIVA } as Record<ItemName, ItemDef>);
 
 export const getItem = (name: string): ItemDef | undefined => (ITEMS as Record<string, ItemDef>)[name];
 
@@ -46,7 +50,7 @@ export const ItemNode: React.FC<{
   const shake = fx === "shake" ? Math.sin(frame * 1.7) * h * 0.02 : 0;
   const op = fx === "blink" ? 0.35 + 0.65 * (Math.sin(frame / 4) > 0 ? 1 : 0) : fx === "off" ? 0.45 : 1;
   const k = t * pop * pulse;
-  const Draw = d.draw;
+  const Draw = (il && d.illus) || d.draw;
   return (
     <g transform={`translate(${x + shake} ${y}) scale(${(flip ? -1 : 1) * k} ${k}) translate(${-w / 2} ${-h})`} opacity={op * gone}>
       {fx === "glow" && <ellipse cx={w / 2} cy={h / 2} rx={w * 0.8} ry={h * 0.8} fill={style.glow} opacity={0.18 + 0.08 * Math.sin(frame / 10)} />}

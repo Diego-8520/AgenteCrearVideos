@@ -7,28 +7,136 @@ import type { NARRATIVA_NAMES } from "./names";
 type D = React.FC<ItemProps>;
 const def = (draw: D, aspect: number, height: number, layer: ItemDef["layer"] = "medio"): ItemDef => ({ draw, aspect, height, layer, tags: ["oficio"] });
 
-/** Nota de voz con ojos: cápsula, ojos cuadrados (cursor) y barras que "hablan". */
+/** Mezcla dos colores hex (t = 0 → a, 1 → b). */
+const mix = (a: string, b: string, t: number): string => {
+  const pa = parseInt(a.slice(1, 7), 16), pb = parseInt(b.slice(1, 7), 16);
+  const ch = [16, 8, 0].map((k) => Math.round(((pa >> k) & 255) * (1 - t) + ((pb >> k) & 255) * t));
+  return "#" + ch.map((c) => c.toString(16).padStart(2, "0")).join("");
+};
+const light = (hex: string, t: number) => mix(hex, "#FFFFFF", t);
+const dark = (hex: string, t: number) => mix(hex, "#000000", t);
+
+/**
+ * "Audio": la nota de voz protagonista. Globo de chat con volumen (degradado, sombra propia,
+ * brillo y luz de borde), cara expresiva (escleras, pupilas con brillos, cejas, boca que habla,
+ * rubor), bracitos, barra de reproducción con onda y cabezal, flota con sombra en el piso.
+ * "triste": color apagado, párpados caídos, cejas en ángulo, lágrima, onda quieta y brazos caídos.
+ */
 const notaVoz = (mood: "feliz" | "triste"): D => ({ style: s, w, h, frame, color }) => {
-  const c = accent(s, color);
+  const uid = React.useId().replace(/:/g, "");
   const sad = mood === "triste";
-  const bars = 7;
+  const il = s.illus;
+  const line = il?.line ?? s.ink;
+  const lw = s.lineWidth * 0.85;
+  const base = accent(s, color);
+  const c = sad ? mix(base, il?.haze ?? s.bgBottom, 0.5) : base;
+  const rim = il?.light ?? s.text;
+  const blush = il?.cloth?.terracota ?? s.warm;
+  const white = light(il?.celestial ?? "#F4F1EA", 0.4);
+  // flotación con estiramiento suave (la sombra se encoge cuando sube)
+  const bob = sad ? Math.sin(frame / 14) * 0.012 : Math.sin(frame / 8) * 0.035;
+  const sq = 1 + (sad ? 0 : Math.sin(frame / 8 + 1.2) * 0.025);
+  // cuerpo: globo con cola abajo a la izquierda
+  const x0 = w * 0.06, x1 = w * 0.94, y0 = h * 0.06, y1 = h * 0.8, r = (y1 - y0) / 2;
+  const body = `M${x0 + r},${y0} H${x1 - r} A${r},${r} 0 0 1 ${x1 - r},${y1} H${w * 0.3} L${w * 0.1},${h * 0.95} L${w * 0.16},${y1 - h * 0.06} A${r},${r} 0 0 1 ${x0 + r},${y0} Z`;
+  // habla: amplitud de la boca y de la onda
+  const talk = sad ? 0 : Math.max(0, Math.sin(frame / 2.6)) * (0.6 + 0.4 * Math.sin(frame / 7.3));
+  const blink = Math.floor(frame / 3) % 37 === 0 ? 0.12 : 1;
+  const look = Math.sin(frame / 23) * h * 0.012;
+  const eyes = [w * 0.39, w * 0.57], ey = h * 0.3, erx = h * 0.085, ery = h * 0.11;
+  // brazos: el delantero saluda al hablar; en triste cuelgan
+  const arm = (side: -1 | 1) => {
+    const sx = side < 0 ? x0 + h * 0.02 : x1 - h * 0.02, sy = h * 0.5;
+    const wave = side > 0 && !sad ? Math.sin(frame / 5) * 0.5 - 0.6 : 0;
+    const ang = sad ? (side < 0 ? 1.95 : 1.2) : side < 0 ? 2.5 : wave;
+    const len = h * 0.22;
+    const ex = sx + Math.cos(ang) * len, eyy = sy + Math.sin(ang) * len;
+    const d = `M${sx},${sy} Q${sx + side * len * 0.3},${sy + len * 0.25} ${ex},${eyy}`;
+    return (
+      <g key={side}>
+        <path d={d} fill="none" stroke={line} strokeWidth={h * 0.075 + lw} strokeLinecap="round" />
+        <path d={d} fill="none" stroke={dark(c, 0.12)} strokeWidth={h * 0.075} strokeLinecap="round" />
+        <circle cx={ex} cy={eyy} r={h * 0.06} fill={light(c, 0.15)} stroke={line} strokeWidth={lw * 0.8} />
+      </g>
+    );
+  };
+  // barra de reproducción: botón, onda (lo reproducido más claro) y cabezal
+  const px0 = w * 0.2, px1 = w * 0.86, py = h * 0.63, ph = h * 0.16;
+  const bars = 13;
+  const prog = sad ? 0.08 : (frame / 90) % 1;
   return (
-    <g>
-      <rect x={0} y={h * 0.1} width={w} height={h * 0.9} rx={h * 0.45} fill={s.bgBottom} stroke={c} strokeWidth={s.lineWidth * 0.9} />
+    <g transform={`translate(0 ${-bob * h}) translate(${w / 2} ${h}) scale(${1 / sq} ${sq}) translate(${-w / 2} ${-h})`}>
+      <defs>
+        <linearGradient id={`g${uid}`} x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stopColor={light(c, 0.32)} />
+          <stop offset="0.45" stopColor={c} />
+          <stop offset="1" stopColor={dark(c, 0.2)} />
+        </linearGradient>
+        <clipPath id={`k${uid}`}><path d={body} /></clipPath>
+      </defs>
+      {/* sombra en el piso (no sube con el cuerpo) */}
+      <ellipse cx={w * 0.5} cy={h * (1 + bob)} rx={w * (0.34 - bob * 1.5)} ry={h * 0.05} fill={il?.shadow ?? s.ground} opacity={0.45} />
+      {arm(-1)}
+      <path d={body} fill={`url(#g${uid})`} />
+      <g clipPath={`url(#k${uid})`}>
+        {/* sombra propia (abajo a la derecha) y luz de borde (arriba a la izquierda) */}
+        <ellipse cx={w * 0.78} cy={h * 0.95} rx={w * 0.55} ry={h * 0.42} fill={dark(c, 0.45)} opacity={0.38} />
+        <path d={body} fill="none" stroke={rim} strokeWidth={lw * 1.3} opacity={0.75} transform={`translate(${lw * 0.9} ${lw * 0.9})`} />
+      </g>
+      <path d={body} fill="none" stroke={line} strokeWidth={lw} strokeLinejoin="round" />
+      {/* brillo de "plástico" */}
+      <path d={`M${x0 + r * 0.55},${y0 + r * 0.75} Q${x0 + r * 0.75},${y0 + r * 0.25} ${x0 + r * 1.5},${y0 + r * 0.18}`} fill="none" stroke={light(c, 0.85)} strokeWidth={lw * 0.9} strokeLinecap="round" opacity={0.9} />
+      <circle cx={x0 + r * 1.9} cy={y0 + r * 0.18} r={lw * 0.5} fill={light(c, 0.85)} opacity={0.9} />
+      {/* rubor */}
+      {eyes.map((ex, i) => <ellipse key={`b${i}`} cx={ex + (i ? 1 : -1) * h * 0.07} cy={ey + h * 0.15} rx={h * 0.06} ry={h * 0.03} fill={blush} opacity={sad ? 0.2 : 0.45} />)}
       {/* ojos */}
-      {[0.32, 0.5].map((ex, i) => {
-        const blink = Math.floor(frame / 3) % 40 === 0 ? 0.2 : 1;
-        return <rect key={i} x={w * ex - h * 0.06} y={h * (sad ? 0.36 : 0.3) - h * 0.08 * blink} width={h * 0.12} height={h * 0.16 * blink} fill={c} />;
-      })}
-      {sad && <path d={`M${w * 0.27},${h * 0.24} l${h * 0.14},${h * 0.06} M${w * 0.55},${h * 0.24} l${-h * 0.14},${h * 0.06}`} stroke={c} strokeWidth={s.lineWidth * 0.5} strokeLinecap="round" />}
-      {/* barras: boca y onda a la vez */}
+      {eyes.map((ex, i) => (
+        <g key={`e${i}`}>
+          <ellipse cx={ex} cy={ey} rx={erx} ry={ery * blink} fill={white} stroke={line} strokeWidth={lw * 0.7} />
+          {blink > 0.5 && (
+            <g>
+              <circle cx={ex + look + (sad ? 0 : h * 0.01)} cy={ey + (sad ? h * 0.035 : h * 0.01)} r={h * 0.055} fill={line} />
+              <circle cx={ex + look + h * 0.03} cy={ey - h * 0.015 + (sad ? h * 0.03 : 0)} r={h * 0.02} fill={white} />
+              <circle cx={ex + look - h * 0.015} cy={ey + h * 0.035 + (sad ? h * 0.03 : 0)} r={h * 0.009} fill={white} />
+            </g>
+          )}
+          {/* párpado caído (triste) */}
+          {sad && <path d={`M${ex - erx * 1.08},${ey - ery * 0.05} A${erx * 1.08},${ery * 1.08} 0 0 1 ${ex + erx * 1.08},${ey - ery * 0.05} Z`} fill={dark(c, 0.05)} stroke={line} strokeWidth={lw * 0.7} />}
+          {/* cejas */}
+          <path
+            d={sad
+              ? (i ? `M${ex - erx * 0.9},${ey - ery * 1.75} Q${ex + erx * 0.1},${ey - ery * 1.55} ${ex + erx * 1.05},${ey - ery * 1.15}` : `M${ex + erx * 0.9},${ey - ery * 1.75} Q${ex - erx * 0.1},${ey - ery * 1.55} ${ex - erx * 1.05},${ey - ery * 1.15}`)
+              : `M${ex - erx},${ey - ery * 1.35 - talk * h * 0.02} Q${ex},${ey - ery * 1.75 - talk * h * 0.03} ${ex + erx},${ey - ery * 1.35 - talk * h * 0.02}`}
+            fill="none" stroke={line} strokeWidth={lw * 0.8} strokeLinecap="round" />
+        </g>
+      ))}
+      {/* boca */}
+      {sad ? (
+        <path d={`M${w * 0.42},${h * 0.53} Q${w * 0.48},${h * 0.44} ${w * 0.54},${h * 0.53}`} fill="none" stroke={line} strokeWidth={lw * 0.85} strokeLinecap="round" />
+      ) : (
+        <g>
+          <path d={`M${w * 0.415},${h * 0.43} Q${w * 0.48},${h * 0.455} ${w * 0.545},${h * 0.43} Q${w * 0.54},${h * (0.5 + 0.07 * talk)} ${w * 0.48},${h * (0.51 + 0.07 * talk)} Q${w * 0.42},${h * (0.5 + 0.07 * talk)} ${w * 0.415},${h * 0.43} Z`} fill={dark(blush, 0.55)} stroke={line} strokeWidth={lw * 0.75} strokeLinejoin="round" />
+          <ellipse cx={w * 0.48} cy={h * (0.49 + 0.055 * talk)} rx={w * 0.035} ry={h * (0.018 + 0.015 * talk)} fill={blush} />
+        </g>
+      )}
+      {/* lágrima */}
+      {sad && (() => {
+        const tY = ((frame / 40) % 1) * h * 0.18;
+        return <path d={`M${eyes[0] - erx * 0.6},${ey + ery + tY} q${-h * 0.045},${h * 0.07} 0,${h * 0.085} q${h * 0.045},${-h * 0.015} 0,${-h * 0.085} Z`} fill={light(il?.haze ?? s.cold, 0.5)} stroke={line} strokeWidth={lw * 0.4} opacity={1 - ((frame / 40) % 1) * 0.6} />;
+      })()}
+      {/* barra de reproducción */}
+      <rect x={px0} y={py} width={px1 - px0} height={ph} rx={ph / 2} fill={dark(c, 0.55)} stroke={line} strokeWidth={lw * 0.6} />
+      <path d={`M${px0 + ph * 0.38},${py + ph * 0.25} L${px0 + ph * 0.78},${py + ph * 0.5} L${px0 + ph * 0.38},${py + ph * 0.75} Z`} fill={light(c, 0.55)} strokeLinejoin="round" />
       {Array.from({ length: bars }).map((_, i) => {
-        const amp = sad ? 0.12 : 0.18 + 0.16 * Math.abs(Math.sin(frame / 3.2 + i * 1.3));
-        const bx = w * (0.3 + (i / (bars - 1)) * 0.5);
-        return <rect key={i} x={bx - w * 0.018} y={h * 0.68 - h * amp} width={w * 0.036} height={h * amp * 2} rx={w * 0.018} fill={c} opacity={sad ? 0.5 : 1} />;
+        const f = i / (bars - 1);
+        const bx = px0 + ph * 1.05 + f * (px1 - px0 - ph * 1.45);
+        const env = 0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + 0.4));
+        const amp = sad ? 0.18 + 0.12 * env : env * (0.45 + 0.55 * (f < prog ? Math.abs(Math.sin(frame / 3 + i)) : 0.6));
+        const bh = ph * 0.62 * amp;
+        return <rect key={i} x={bx - h * 0.012} y={py + ph / 2 - bh / 2} width={h * 0.024} height={bh} rx={h * 0.012} fill={f < prog ? light(c, 0.6) : c} opacity={f < prog ? 1 : 0.75} />;
       })}
-      {/* botón de reproducir */}
-      <path d={`M${w * 0.1},${h * 0.4} L${w * 0.19},${h * 0.55} L${w * 0.1},${h * 0.7} Z`} fill={c} opacity={0.9} />
+      <circle cx={px0 + ph * 1.05 + prog * (px1 - px0 - ph * 1.45)} cy={py + ph / 2} r={ph * 0.2} fill={rim} stroke={line} strokeWidth={lw * 0.4} />
+      {arm(1)}
     </g>
   );
 };
@@ -148,8 +256,8 @@ const FlashTatuajes: D = ({ style: s, w, h, color }) => (
 );
 
 export const NARRATIVA: Record<(typeof NARRATIVA_NAMES)[number], ItemDef> = {
-  "nota-voz": def(notaVoz("feliz"), 1.7, 0.12),
-  "nota-voz-triste": def(notaVoz("triste"), 1.7, 0.12),
+  "nota-voz": def(notaVoz("feliz"), 1.45, 0.14),
+  "nota-voz-triste": def(notaVoz("triste"), 1.45, 0.14),
   "calendario": def(Calendario, 1.1, 0.2, "fondo"),
   "carpeta": def(Carpeta, 1.25, 0.14),
   "cama": def(Cama, 2.4, 0.16),

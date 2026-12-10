@@ -11,7 +11,8 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 5. **Cada video, una historia propia** (políticas de contenido no auténtico de YouTube): sin guiones de plantilla en masa; dato verificado, ángulo propio y sello del creador.
 6. **Puntos de control con la persona (4):** brief + ángulo creativo, guion + look (muestras), preview y versión final.
 7. **El agente es un director que orquesta un equipo** que aprende: todo feedback de la persona se registra en la bitácora del rol afectado.
-8. **Cada video distinto al anterior, siempre dentro de la marca:** formato (`knowledge/formatos.md`), tono, punto de vista y variante visual (`marca-*`) cambian según `knowledge/registro-creativo.md`; críticos Gemini independientes juzgan guion y look.
+8. **Cada video distinto al anterior, siempre dentro de la marca:** formato (`knowledge/formatos.md`), tono, punto de vista, color script, personajes y mundo cambian según `knowledge/registro-creativo.md`; el look base es "cine" ilustrado (`marca-cine` / `marca-cine-dia`, Diego 2026-12-10); críticos Gemini independientes juzgan guion y look.
+9. **Héroes con diseño especial:** todo lo que se nombra en el guion o tiene la atención del plano (personajes, objetos-personaje, objetos principales) se dibuja con volumen, luz, materiales y detalles (`engine/src/sets/items/ilustrados.tsx`, bitácora del director de arte).
 
 ## Mapa
 - `skills/` flujo: director-video (orquesta) → guion → voz → storyboard → animacion-2d → qa-video → publicacion-metadatos; analizar-referencia aparte.

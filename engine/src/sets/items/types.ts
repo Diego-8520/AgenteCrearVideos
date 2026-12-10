@@ -15,6 +15,8 @@ export type ItemDef = {
   height: number;
   layer: Layer;
   tags: ("oficio" | "tecnologia")[];
+  /** versión detallada para las variantes ilustradas (marca-cine); si falta se usa `draw` */
+  illus?: React.FC<ItemProps>;
 };
 
 /** Atajos de trazo y relleno comunes a todas las piezas (solo tokens del estilo). */

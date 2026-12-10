@@ -3,6 +3,8 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Personajes ilustrados (look cine, 2026-12-10):** cada personaje define `skin`, `hair`, `hairColor`, `color` y `pants` de la paleta `illustration` del brand pack; cara con orejas, iris con brillos, nariz y rubor; sombreado y luz de borde los pone el rig.
+- **Objetos-personaje (Diego 2026-12-10, "mejora el diseño del personaje Audio"):** si un objeto habla o actúa, recibe el mismo cuidado que un personaje: volumen, ojos con escleras, pupilas y brillos, cejas que actúan, boca que habla con el audio, rubor, extremidades y estados de ánimo (feliz/triste con párpados, lágrima, postura). Referencia: `nota-voz` en `engine/src/sets/items/narrativa.tsx`.
 - **Volumen y actuación** (feedback 2026-12-05 "la animación es muy mala"): rig Toon con 12 principios y boca sincronizada.
 - **Identidad por video** (2026-12-06, juez visual): el protagonista nunca repite color + accesorio + vestuario del video anterior; siempre `outfit` y `hold` del oficio (tabla en `animacion-personajes.md`). El lint del storyboard lo comprueba.
 - **Un gesto cada 1,5–3 s** y planos variados (entero, medio, detalle).

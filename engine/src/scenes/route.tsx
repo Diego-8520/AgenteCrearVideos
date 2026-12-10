@@ -93,7 +93,7 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
             const blink = 0.55 + 0.45 * Math.abs(Math.sin(t * 5));
             return <text x={q.x} y={q.y - W * 0.055} textAnchor="middle" fontSize={W * 0.09} fontFamily="Archivo" fontWeight={800} fill={accent} opacity={fk * blink}>?</text>;
           })()}
-          <ItemNode name={p.traveler ?? "nota-voz"} x={tv.x - W * 0.13} y={tv.y + H * 0.03} hPx={H * 0.07} style={style} frame={frame} />
+          <ItemNode name={p.traveler ?? "nota-voz"} x={tv.x - W * 0.13} y={tv.y + H * 0.03} hPx={H * 0.095} style={style} frame={frame} />
         </g>
       </svg>
       {/* rótulos (fuera del SVG para la tipografía de marca), siguen a la cámara */}

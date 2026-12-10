@@ -3,9 +3,11 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Look base: "cine" ilustrado en TODOS los videos** (Diego 2026-12-10: "justo eso es lo que busco en todos los videos"). `meta.style` = `marca-cine` (noche: índigo, luz cálida de lámparas y borde de luz lima en los personajes) y `marca-cine-dia` en escenas de día; paleta de `brand.json → illustration`. La variedad entre videos ya no viene de cambiar de variante: viene del color script (noche/día/atardecer por acto), los personajes (piel, pelo, ropa), la locación, la composición y los motivos.
+- **Héroes con diseño especial** (Diego 2026-12-10): todo lo que tiene la atención del espectador o se nombra en el guion (personaje, objeto-personaje como "Audio", objeto principal, dato visual) se dibuja con volumen: degradado, sombra propia abajo-derecha, luz de borde arriba-izquierda, contorno de ilustración, sombra proyectada, materiales (metal, papel, plástico con brillo) y detalles que lo cuentan (texto, etiquetas, marcas). Si la pieza no tiene versión ilustrada, se crea en `engine/src/sets/items/ilustrados.tsx` (campo `illus` del registro) antes de renderizar. Revisar cada héroe de cerca en stills (scale 0.5) antes del borrador.
 - **Siempre desde la marca** (feedback de Diego 2026-12-05): colores del brand pack. Estilos ajenos (dusk, neon, storybook…) solo si Diego los pide.
-- **Marca no es un solo look** (2026-12-06): Diego pidió que "cada video se sienta diferente al anterior". Se varía dentro de la marca: variante (`marca-ui`, `marca-neon`, `marca-cabezon`, `marca-claro`, `marca`), mundo, color script, composición y motivo visual.
-- **Variedad visual:** nunca la misma variante ni el mismo mundo (`set.kind` principal) dos videos seguidos; la plantilla dominante no pasa del 40 % de las escenas; cada video tiene `look.md` con metáfora visual y color script (`grade`).
+- ~~**Marca no es un solo look** (2026-12-06)~~ reemplazada por el look base "cine" (2026-12-10); la variedad sigue siendo obligatoria pero dentro de cine: Diego pidió que "cada video se sienta diferente al anterior". Se varía dentro de la marca: variante (`marca-ui`, `marca-neon`, `marca-cabezon`, `marca-claro`, `marca`), mundo, color script, composición y motivo visual.
+- **Variedad visual:** nunca el mismo color script ni el mismo mundo (`set.kind` principal) dos videos seguidos; la plantilla dominante no pasa del 40 % de las escenas; cada video tiene `look.md` con metáfora visual y color script (`grade`).
 - **Muestras antes de decidir:** `scripts/muestras_estilo.py projects/X --brand <slug>` (3 variantes + juez, funciona antes del storyboard). Luego, juez visual sobre el borrador (aprobado: promedio ≥ 4, ningún criterio < 3).
 - **Locación por receta** (2026-12-06, `engine/src/sets/presets.ts`): cada video elige receta (oficio, fachada o conceptual) y cambia pared/piso/piezas respecto al video anterior aunque el oficio se repita; al menos una pieza en capa `frente` por locación (profundidad). Revisa recetas nuevas con `python scripts/catalogo_sets.py --brand <slug> [--presets a,b]` (hoja + juez). Nunca reciclar una receta de otro oficio (la barbería no usa la panadería).
 
@@ -24,6 +26,7 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - Error evitado: las muestras deben generarse con `--brand <slug>` del video. Sin él salen con `_plantilla` y además se sobrescribe `out/props.json` (regenéralo con `--only-props`).
 
 ## Actualizaciones
+- 2026-12-10, audio-de-medianoche: Diego pidió "mejor estilo, mayor colorimetría, más detallado". Se creó la dirección "cine" (skill design-superpowers:creative; tres direcciones: segura tinta / equilibrada cine / atrevida neón → cine). Paleta de ilustración en el brand pack (pieles, pelo, ropa, luz noche/día), cielo con estrellas/luna o sol, LightPass (luz cálida arriba-izquierda + sombra fría), personajes con sombreado y luz de borde. Diego: "me encanta". Luego pidió rediseñar el personaje "Audio" y extender el cuidado a todo objeto nombrado: nota de voz con volumen, cara expresiva, brazos y barra de reproducción; calendario, carpeta de Drive, reloj, lupa y candado con versión ilustrada.
 
 ## Puntos débiles que marca el juez visual
 | Criterio | Veces | Último ejemplo |

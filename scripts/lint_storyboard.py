@@ -176,10 +176,13 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> lis
     # frente al video anterior
     if prev:
         pm = prev.get("meta", {})
-        if pm.get("style", "marca") == meta.get("style", "marca"):
+        cine = str(meta.get("style", "")).startswith("marca-cine")  # look base de todos los videos (Diego 2026-12-10): la variedad va en grade/personajes/mundo
+        if pm.get("style", "marca") == meta.get("style", "marca") and not cine:
             warn.append(f"misma variante visual que el video anterior ({meta.get('style', 'marca')})")
         sets = lambda s: Counter((x.get("set") or {}).get("kind") for x in s.get("scenes", []) if x.get("set"))  # noqa: E731
         a_set, p_set = sets(sb).most_common(1), sets(prev).most_common(1)
+        if cine and json.dumps(sb.get("grade")) == json.dumps(prev.get("grade")):
+            warn.append("mismo color script (grade) que el video anterior: con el look cine, la variedad va en la luz por acto")
         if a_set and p_set and a_set[0][0] == p_set[0][0]:
             warn.append(f"mismo mundo principal que el video anterior (set {a_set[0][0]})")
         pa, pp = protagonista(sb), protagonista(prev)
