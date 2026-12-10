@@ -32,6 +32,8 @@ export type Brand = {
     signal: string;
     signalInk: string;
   };
+  /** Paleta de ilustración (variantes marca-cine): pieles, cabello, ropa, cielo y luz de noche y de día. */
+  illustration?: Illustration;
   font: { display: FontSpec; body: FontSpec; serif?: FontSpec | null; mono: FontSpec };
   motion?: { easeOut?: [number, number, number, number]; easeInOut?: [number, number, number, number]; forbidden?: string[] };
   shape?: { radius?: number; grain?: number; gradients?: boolean; shadows?: boolean };
@@ -52,4 +54,10 @@ export type Brand = {
   socials?: Record<string, string>;
   hashtags?: string[];
   rules?: string[];
+};
+
+export type IllusLight = { skyTop: string; skyBottom: string; haze: string; light: string; celestial: string; wall: string; floor: string; rim: string };
+export type Illustration = {
+  line: string; shadow: string; night: IllusLight; day: IllusLight;
+  skin: Record<string, string>; hair: Record<string, string>; cloth: Record<string, string>;
 };

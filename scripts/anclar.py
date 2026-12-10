@@ -139,6 +139,22 @@ def main() -> None:
         cam = sc.get("camera", {})
         if cam.get("punches"):
             cam["punches"] = [(lambda o: (at(o), o["at"])[1])(dict(p)) if isinstance(p, dict) else p for p in cam["punches"]]
+        # anclaje genérico: cualquier objeto restante con "word" → "at" y "untilWord" → "until"
+        # (piezas de set/objects, planos internos, paradas de `route`, popups con salida…)
+        def walk(o) -> None:
+            if isinstance(o, dict):
+                if "untilWord" in o:
+                    tmp = {"word": o.pop("untilWord"), "offset": o.pop("untilOffset", 0)}
+                    at(tmp)
+                    o["until"] = tmp["at"]
+                if "word" in o:
+                    at(o)
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk({k2: v for k2, v in sc.items() if k2 not in ("from",)})
         sc.pop("from", None)
         sc["start"] = s0
         sc["end"] = starts[k + 1] if k + 1 < len(scenes) else dur

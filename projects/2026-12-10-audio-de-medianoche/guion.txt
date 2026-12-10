@@ -1,30 +1,31 @@
-# GANCHO: el objeto + plazo + venta en riesgo + promesa de 5 paradas con bucle abierto
+# GANCHO
 Soy un audio de treinta y ocho segundos.
 Si nadie me responde antes de las nueve, Mateo se tatúa en *otro estudio*.
 Me grabaron a las *once y cuarenta y siete*, con el estudio cerrado.
 Pasé por *cinco paradas*.
-La tercera es la que separa contestar de *vender*.
-# CONTEXTO: qué pide y qué pasaba antes
-Mateo pregunta por un tatuaje pequeño y una cita.
-Otras noches me quedaba aquí.
-Y el cliente reservaba en otro lado.
+Y la tercera es la que separa responder de *vender*.
+# CONTEXTO
+Mateo pregunta por un tatuaje pequeño y quiere reservar una cita.
+Otras noches, audios como yo se quedaban esperando.
+Y el cliente terminaba reservando en otro lugar.
 [pausa]
 Esta vez no.
 # RECORRIDO
-Parada uno: me convierten en *texto*.
-Parada dos: entienden qué quiere.
-Parada tres: buscan en lo que el estudio ya usa.
-Precios en *Drive*. Horarios libres en el *calendario*.
-Sin esta parada, un bot solo dice: ya te atendemos.
-Parada cuatro: le responden con precio y dos horarios.
-Mateo toca el jueves a las cuatro.
-Parada cinco: verifican que siga libre, *apartan la cita* en el calendario y le envían la *confirmación*.
-Mateo lee "confirmada" y se duerme.
+Parada uno: convierten mi audio en *texto*.
+Parada dos: entienden qué quiere Mateo.
+Parada tres: consultan los precios reales en *Drive* y los horarios disponibles en el *calendario*.
+Aquí está la diferencia: no responden cualquier cosa. *Saben qué ofrecer*.
+Parada cuatro: le envían el precio y dos horarios disponibles.
+Mateo elige el jueves a las cuatro.
+Pero todavía no tiene una cita.
+Parada cinco: verifican que el horario siga libre, lo *apartan* en el calendario y le envían la *confirmación*.
+Mateo lee «confirmada» y se duerme.
 # MAÑANA SIGUIENTE
-A las nueve, el tatuador no tiene un audio pendiente.
-Tiene la cita en su agenda.
-# CALLBACK + CTA (problema: mensajes sin responder)
-Yo era un audio de treinta y ocho segundos. Ahora soy una *cita el jueves*.
-¿Cuántos audios esperan en tu WhatsApp hasta mañana?
-Conecto tu WhatsApp con tu agenda para que se respondan y se agenden de noche.
+A las nueve, el tatuador no encuentra un audio pendiente.
+Encuentra una *cita en su agenda*.
+# CALLBACK + CTA
+Yo era un audio de treinta y ocho segundos.
+Ahora soy una *cita el jueves*.
+¿Cuántos clientes te escriben de noche y terminan reservando en *otro estudio*?
+Conecto tu WhatsApp con tu agenda para que puedas responder y agendar incluso cuando estás *durmiendo*.
 Hablemos.

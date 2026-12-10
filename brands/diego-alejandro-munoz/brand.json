@@ -200,5 +200,53 @@
     "Proporción de color: 85-90 % paper, 8-12 % ink, 2-5 % signal.",
     "Las piezas de marca (títulos, subtítulos, CTA, cierre) no llevan degradados, sombras ni esquinas redondeadas; las ilustraciones del estilo de animación sí pueden.",
     "Datos y resultados deben ser comprobables en el sitio o GitHub."
-  ]
+  ],
+  "illustration": {
+    "_note": "Paleta solo para ilustración (personajes y escenarios de las variantes marca-cine). Las piezas de marca (títulos, subtítulos, CTA) siguen usando solo color + signal.",
+    "line": "#17141C",
+    "shadow": "#1B2147",
+    "night": {
+      "skyTop": "#080C1F",
+      "skyBottom": "#1A2350",
+      "haze": "#3A4A8C",
+      "light": "#FFB24A",
+      "celestial": "#EFE8D6",
+      "wall": "#1C2346",
+      "floor": "#121834",
+      "rim": "#D4FF3A"
+    },
+    "day": {
+      "skyTop": "#FFE9CC",
+      "skyBottom": "#F7C79C",
+      "haze": "#FFF4E0",
+      "light": "#FFCF7A",
+      "celestial": "#FFE08A",
+      "wall": "#EFDDC4",
+      "floor": "#D9BF9C",
+      "rim": "#FFF6E6"
+    },
+    "skin": {
+      "clara": "#F4D0B1",
+      "triguena": "#DEAA80",
+      "morena": "#B67A51",
+      "oscura": "#7A4B32"
+    },
+    "hair": {
+      "negro": "#1B1615",
+      "castano": "#4A2E1F",
+      "cobre": "#9B5533",
+      "rubio": "#D3AA67",
+      "canoso": "#AAAEB4"
+    },
+    "cloth": {
+      "petroleo": "#22646C",
+      "indigo": "#3D52A0",
+      "terracota": "#BA573C",
+      "mostaza": "#D9A33D",
+      "hueso": "#E7E0D1",
+      "carbon": "#2A2A30",
+      "vino": "#702C3C",
+      "oliva": "#5F6C3A"
+    }
+  }
 }

@@ -10,5 +10,8 @@ export const TECNOLOGIA_NAMES = [
   "cable-rollo", "chip", "base-datos", "candado", "llave", "paquete-datos", "sobre", "globo-tierra", "casa",
   "edificio", "engranaje", "bombilla", "bateria", "lupa", "persona",
 ] as const;
-export const ITEM_NAMES: readonly string[] = [...OFICIO_NAMES, ...TECNOLOGIA_NAMES];
-export type ItemName = (typeof OFICIO_NAMES)[number] | (typeof TECNOLOGIA_NAMES)[number];
+export const NARRATIVA_NAMES = [
+  "nota-voz", "nota-voz-triste", "calendario", "carpeta", "cama", "banco", "vagon", "persiana", "maquina-tatuaje", "flash-tatuajes",
+] as const;
+export const ITEM_NAMES: readonly string[] = [...OFICIO_NAMES, ...TECNOLOGIA_NAMES, ...NARRATIVA_NAMES];
+export type ItemName = (typeof OFICIO_NAMES)[number] | (typeof TECNOLOGIA_NAMES)[number] | (typeof NARRATIVA_NAMES)[number];

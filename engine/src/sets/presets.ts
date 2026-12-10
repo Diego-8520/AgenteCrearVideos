@@ -6,7 +6,7 @@
 import type { ItemFx, Layer } from "./items/types";
 import type { FloorKind, WallKind } from "./walls";
 
-export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; fx?: ItemFx; color?: string };
+export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; until?: number; fx?: ItemFx; color?: string };
 /** `hero`: pieza protagonista de la receta (detalle por defecto en catálogo y muestras). */
 export type Preset = { wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor?: boolean; horizon?: number; hero?: string };
 export type SetSpec = {
@@ -41,6 +41,11 @@ export const PRESETS: Record<string, Preset> = {
   "fachada-restaurante": fachada([i("mesa-cafe", 1.8, { y: 0.84 }), i("lampara", 0.6, { y: 0.5 })], "warm"),
   "fachada-salon-belleza": fachada([i("espejo", 0.6, { y: 0.68, scale: 0.7 }), i("planta", 1.8, { y: 0.84 })], "warm"),
   "fachada-tienda-ropa": fachada([i("maniqui", 0.6, { y: 0.72, scale: 0.8 })]),
+
+  "estudio-tatuajes": { hero: "maquina-tatuaje", wall: "ladrillo", floor: "liso", width: 2, items: [i("flash-tatuajes", 0.45, { y: 0.44 }), i("camilla", 0.55), i("lampara", 0.55, { y: 0.16 }), i("escritorio", 1.35), i("maquina-tatuaje", 1.25, { y: 0.62 }), i("calendario", 1.62, { y: 0.42, scale: 0.8 }), i("ventana", 1.0, { y: 0.44 }), i("planta", 1.92, { layer: "frente" })] },
+  "fachada-estudio-tatuajes": fachada([i("flash-tatuajes", 0.6, { y: 0.7, scale: 0.7 }), i("persiana", 1.45, { y: 0.8, scale: 0.95 })], "signal"),
+  "anden": { hero: "banco", wall: "azulejo", floor: "liso", width: 2, horizon: 0.66, items: [i("reloj", 1, { y: 0.26 }), i("letrero", 0.45, { y: 0.3, scale: 0.8 }), i("banco", 1), i("lampara", 0.5, { y: 0.14 }), i("lampara", 1.5, { y: 0.14 }), i("vagon", 1.75, { y: 0.66, scale: 0.9 })] },
+  "habitacion": { hero: "cama", wall: "liso", floor: "tablas", width: 2, items: [i("ventana", 0.55, { y: 0.44 }), i("cama", 1), i("cuadro", 1.45, { y: 0.4 }), i("lampara", 1.6, { y: 0.18 }), i("planta", 1.92, { layer: "frente" })] },
 
   "vacio": { wall: "ninguna", floor: "ninguno", width: 1, items: [] },
   "plano-tecnico": { wall: "reticula", floor: "ninguno", width: 2, items: [] },

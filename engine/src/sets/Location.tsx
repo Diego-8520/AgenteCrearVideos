@@ -46,7 +46,7 @@ export const Location: React.FC<{
     spec.items.map((it, k) => {
       const b = itemBox(it, spec, W, H);
       if (!b || b.layer !== l) return null;
-      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} />;
+      return <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} disappear={it.until !== undefined ? it.until * fps : undefined} />;
     });
   const top = H * 0.18;
   return (
@@ -66,7 +66,7 @@ export const Location: React.FC<{
             </g>
           )}
           {/* la pared sigue hacia arriba fuera de cuadro: en planos abiertos no queda un vacío negro arriba */}
-          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={-H} width={locW} height={horizon + H} fill={s.bgBottom} opacity={0.55} />}
+          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={-H} width={locW} height={horizon + H} fill={s.illus ? s.ground : s.bgBottom} opacity={s.illus ? 1 : 0.55} />}
           <g clipPath={spec.conceptual ? undefined : `url(#${cid})`}>
             {spec.outdoor ? (
               <Wall kind={spec.wall} style={s} W={locW} horizon={horizon} H={horizon} />
@@ -74,7 +74,7 @@ export const Location: React.FC<{
               <Wall kind={spec.wall} style={s} W={locW} horizon={horizon + H} H={spec.conceptual ? 2 * H : horizon + H} top={-H} />
             )}
           </g>
-          <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
+          <Floor kind={spec.floor} style={s.illus ? { ...s, ground: s.illus.floor } : s} W={locW} H={H * 2} horizon={horizon} />
           {draw("fondo")}
         </g>
       )}

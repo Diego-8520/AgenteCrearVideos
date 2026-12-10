@@ -10,6 +10,7 @@ import type { Scene } from "../storyboard";
 import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
 import { ObjectsScene } from "./objects";
+import { RouteScene } from "./route";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
@@ -172,9 +173,11 @@ const Versus: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
           <Side key={i} side={s} accent={colors[i]} delay={i * Math.min(20, frames / 4)} style={style} winner={p.winner === (i === 0 ? "left" : "right")} />
         ))}
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
-        <div style={{ ...displayCss(90, style.bgTop), background: style.palette[0], padding: "8px 26px", borderRadius: 999 }}>VS</div>
-      </AbsoluteFill>
+      {p.vs !== false && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
+          <div style={{ ...displayCss(90, style.bgTop), background: style.palette[0], padding: "8px 26px", borderRadius: 999 }}>VS</div>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
@@ -435,6 +438,7 @@ const ImageScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
 
 /* ---------- PHONE: pantalla de celular (búsqueda, resultados, mapa, chat) ----------
  * props: mode "search" | "map" | "chat"; shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
+ *        chat: header, clock; messages [{text, me, at, audio "0:38", pending, badge, lit {at}, buttons [..], pick {index, at}}];
  *        resultsAt (s); pins [{x, y, label, highlight}]; messages [{text, me, at}]; caption; tilt */
 const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
@@ -499,10 +503,42 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
             </div>
           )}
           {p.mode !== "chat" && (p.results ?? []).map(row)}
+          {p.mode === "chat" && p.header && (
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 6px 14px", borderBottom: `2px solid ${style.ink}22` }}>
+              <div style={{ ...bodyCss(40, style.text), fontWeight: 800 }}>{p.header}</div>
+              {p.clock && <div style={{ ...monoCss(30, accent) }}>{p.clock}</div>}
+            </div>
+          )}
           {p.mode === "chat" && (p.messages ?? []).map((m: any, i: number) => {
             const km = interpolate(t - (m.at ?? i * 0.8), [0, 0.2], [0, 1], clamp);
+            // m.lit {at}: una burbuja pendiente (gris) se vuelve atendida (acento) en ese instante
+            const lit = m.lit && t >= m.lit.at;
+            const pending = m.pending && !lit;
+            const bg = pending ? style.bgBottom : m.me || lit ? accent : style.bgBottom;
+            const fg = pending ? style.text : m.me || lit ? "#111" : style.text;
+            const picked = m.pick && t >= m.pick.at ? m.pick.index : -1;
             return (
-              <div key={i} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "82%", opacity: km, transform: `scale(${0.8 + km * 0.2})`, transformOrigin: m.me ? "100% 100%" : "0 100%", padding: "16px 22px", borderRadius: 26, background: m.me ? accent : style.bgBottom, ...bodyCss(42, m.me ? "#111" : style.text), fontWeight: 600 }}>{m.text}</div>
+              <div key={i} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "86%", opacity: km, transform: `scale(${0.8 + km * 0.2})`, transformOrigin: m.me ? "100% 100%" : "0 100%", display: "flex", flexDirection: "column", gap: 10 }}>
+                <div style={{ padding: "16px 22px", borderRadius: 26, background: bg, border: pending ? `2px dashed ${style.ink}44` : "none", ...bodyCss(42, fg), fontWeight: 600, display: "flex", alignItems: "center", gap: 14 }}>
+                  {m.audio && (
+                    <>
+                      <Icon name="play" size={44} color={fg} stroke={2.6} />
+                      <svg width={190} height={50}>
+                        {Array.from({ length: 14 }).map((_, j) => {
+                          const hh = 10 + 30 * Math.abs(Math.sin(j * 1.9 + (m.audio.length ?? 0)));
+                          return <rect key={j} x={j * 13.5} y={25 - hh / 2} width={7} height={hh} rx={3.5} fill={fg} opacity={pending ? 0.5 : 0.9} />;
+                        })}
+                      </svg>
+                      <span style={{ ...monoCss(28, fg) }}>{m.audio}</span>
+                    </>
+                  )}
+                  {m.text && <span>{m.text}</span>}
+                </div>
+                {pending && m.badge !== false && <div style={{ ...monoCss(24, style.text), opacity: 0.6, alignSelf: m.me ? "flex-end" : "flex-start" }}>{m.badge ?? "sin responder"}</div>}
+                {(m.buttons ?? []).map((b: string, j: number) => (
+                  <div key={j} style={{ padding: "14px 22px", borderRadius: 20, textAlign: "center", border: `3px solid ${j === picked ? accent : style.ink + "55"}`, background: j === picked ? accent : "transparent", ...bodyCss(38, j === picked ? "#111" : style.text), fontWeight: 700, transform: `scale(${j === picked ? 1.04 : 1})` }}>{b}</div>
+                ))}
+              </div>
             );
           })}
         </div>
@@ -529,4 +565,5 @@ export const TEMPLATES: Record<Scene["template"], React.FC<SceneProps>> = {
   image: ImageScene,
   phone: PhoneScene,
   objects: ObjectsScene,
+  route: RouteScene,
 };

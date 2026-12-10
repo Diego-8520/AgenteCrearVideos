@@ -1,8 +1,9 @@
 import React from "react";
 import type { VisualStyle } from "../../styles";
-import { resolveColor } from "../../styles";
+import { resolveColor, shade } from "../../styles";
 import { OFICIO } from "./oficio";
 import { TECNOLOGIA } from "./tecnologia";
+import { NARRATIVA } from "./narrativa";
 import type { ItemName } from "./names";
 import type { ItemDef, ItemFx } from "./types";
 
@@ -11,7 +12,7 @@ export { ITEM_NAMES } from "./names";
 export type { ItemName } from "./names";
 
 /** Registro único de piezas: el typecheck obliga a que cada nombre de names.ts tenga dibujo. */
-export const ITEMS: Record<ItemName, ItemDef> = { ...OFICIO, ...TECNOLOGIA };
+export const ITEMS: Record<ItemName, ItemDef> = { ...OFICIO, ...TECNOLOGIA, ...NARRATIVA };
 
 export const getItem = (name: string): ItemDef | undefined => (ITEMS as Record<string, ItemDef>)[name];
 
@@ -21,8 +22,14 @@ export const getItem = (name: string): ItemDef | undefined => (ITEMS as Record<s
  */
 export const ItemNode: React.FC<{
   name: string; x: number; y: number; hPx: number; style: VisualStyle; frame: number;
-  fx?: ItemFx; color?: string; flip?: boolean; appear?: number;
-}> = ({ name, x, y, hPx, style, frame, fx, color, flip, appear }) => {
+  fx?: ItemFx; color?: string; flip?: boolean; appear?: number; disappear?: number;
+}> = ({ name, x, y, hPx, style, frame, fx, color, flip, appear, disappear }) => {
+  // variantes ilustradas: las piezas toman tonos medios de la bruma (legibles sobre cielo y pared) con contorno oscuro
+  const il = style.illus;
+  if (il) {
+    const night = il.mode === "noche";
+    style = { ...style, bgTop: shade(il.haze, night ? -0.05 : -0.04), bgBottom: shade(il.haze, night ? -0.35 : -0.12), ground: shade(il.haze, night ? 0.22 : -0.22), groundLine: il.line, ink: il.line };
+  }
   const d = getItem(name);
   if (!d) {
     if (frame === 0) console.warn(`[sets] pieza desconocida: ${name}`);
@@ -32,6 +39,8 @@ export const ItemNode: React.FC<{
   const w = h * d.aspect;
   const t = appear === undefined ? 1 : Math.min(1, Math.max(0, (frame - appear) / 10));
   if (t <= 0) return null;
+  const gone = disappear === undefined ? 1 : Math.min(1, Math.max(0, 1 - (frame - disappear) / 8)); // salida suave
+  if (gone <= 0) return null;
   const pop = t < 1 ? 1 + Math.sin(t * Math.PI) * 0.15 : 1; // rebote de entrada
   const pulse = fx === "pulse" ? 1 + 0.05 * Math.sin(frame / 6) : 1;
   const shake = fx === "shake" ? Math.sin(frame * 1.7) * h * 0.02 : 0;
@@ -39,7 +48,7 @@ export const ItemNode: React.FC<{
   const k = t * pop * pulse;
   const Draw = d.draw;
   return (
-    <g transform={`translate(${x + shake} ${y}) scale(${(flip ? -1 : 1) * k} ${k}) translate(${-w / 2} ${-h})`} opacity={op}>
+    <g transform={`translate(${x + shake} ${y}) scale(${(flip ? -1 : 1) * k} ${k}) translate(${-w / 2} ${-h})`} opacity={op * gone}>
       {fx === "glow" && <ellipse cx={w / 2} cy={h / 2} rx={w * 0.8} ry={h * 0.8} fill={style.glow} opacity={0.18 + 0.08 * Math.sin(frame / 10)} />}
       {fx === "emit" &&
         [0, 1, 2].map((i) => {
