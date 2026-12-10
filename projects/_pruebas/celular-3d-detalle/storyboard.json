@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "title": "Celular 3D detalle",
+  "slug": "pruebas-celular-3d-detalle",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "durationSeconds": 4
+ },
+ "audio": {},
+ "captions": {
+  "style": "none"
+ },
+ "watermark": false,
+ "scenes": [
+  {
+   "id": "v0",
+   "start": 0,
+   "end": 1,
+   "template": "three",
+   "props": {
+    "idle": false,
+    "talk": false,
+    "faces": [
+     {
+      "at": 0,
+      "face": "happy"
+     }
+    ],
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "ry": -22,
+      "rx": 6
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 0.85,
+      "el": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "v1",
+   "start": 1,
+   "end": 2,
+   "template": "three",
+   "props": {
+    "idle": false,
+    "talk": false,
+    "faces": [
+     {
+      "at": 0,
+      "face": "happy"
+     }
+    ],
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "ry": 200,
+      "rx": -4
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 0.8,
+      "el": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2",
+   "start": 2,
+   "end": 3,
+   "template": "three",
+   "props": {
+    "idle": false,
+    "talk": false,
+    "faces": [
+     {
+      "at": 0,
+      "face": "happy"
+     }
+    ],
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "ry": -75,
+      "rx": 4
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 0.85,
+      "el": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "v3",
+   "start": 3,
+   "end": 4,
+   "template": "three",
+   "props": {
+    "idle": false,
+    "talk": false,
+    "faces": [
+     {
+      "at": 0,
+      "face": "proud"
+     }
+    ],
+    "keys": [
+     {
+      "at": 0,
+      "dur": 0,
+      "ry": -35,
+      "rx": -55
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "dur": 0,
+      "dist": 0.8,
+      "el": -20
+     }
+    ]
+   }
+  }
+ ]
+}

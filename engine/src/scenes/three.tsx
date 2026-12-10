@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CaptionBandContext } from "../captions/Captions";
 import { useCurrentFrame, useFormat } from "../kit/primitives";
+import { SITE } from "../kit/tokens";
 import { trackAt } from "../anim/track";
 import type { VisualStyle } from "../styles";
 import { resolveSet, Sky, Glow, Vignette } from "../sets";
@@ -50,7 +51,7 @@ const lastAt = <T extends { at?: number }>(arr: T[] | undefined, t: number, def:
 const TEX_W = 512;
 const TEX_H = Math.round(TEX_W * 1.86);
 
-function drawScreen(ctx: CanvasRenderingContext2D, o: { t: number; face: ObjFace; mouth: [number, number]; talk: boolean; on: boolean; glow: number; bg: string; ink: string; accent: string; clock: string }) {
+function drawScreen(ctx: CanvasRenderingContext2D, o: { t: number; face: ObjFace; mouth: [number, number]; talk: boolean; on: boolean; glow: number; bg: string; ink: string; accent: string; clock: string; gloss?: number }) {
   const w = TEX_W;
   const h = TEX_H;
   const r = w * 0.09;
@@ -76,7 +77,25 @@ function drawScreen(ctx: CanvasRenderingContext2D, o: { t: number; face: ObjFace
   ctx.font = `700 ${w * 0.055}px sans-serif`;
   ctx.textBaseline = "middle";
   ctx.fillText(o.clock, w * 0.09, w * 0.08);
-  ctx.fillRect(w * 0.78, w * 0.06, w * 0.12, w * 0.045);
+  // señal: 4 barras crecientes
+  for (let i = 0; i < 4; i++) {
+    const bh = w * (0.014 + i * 0.008);
+    ctx.globalAlpha = i < 3 ? 1 : 0.4;
+    ctx.fillRect(w * (0.665 + i * 0.02), w * 0.098 - bh, w * 0.012, bh);
+  }
+  ctx.globalAlpha = 1;
+  // batería: contorno redondeado, carga y polo
+  ctx.strokeStyle = o.ink;
+  ctx.lineWidth = w * 0.006;
+  ctx.beginPath();
+  ctx.roundRect(w * 0.78, w * 0.058, w * 0.095, w * 0.046, w * 0.012);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.roundRect(w * 0.787, w * 0.065, w * 0.06, w * 0.032, w * 0.007);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(w * 0.879, w * 0.072, w * 0.009, w * 0.018, w * 0.004);
+  ctx.fill();
   ctx.beginPath();
   ctx.roundRect(w * 0.36, w * 0.045, w * 0.28, w * 0.07, w * 0.035);
   ctx.fillStyle = "#000";
@@ -149,6 +168,18 @@ function drawScreen(ctx: CanvasRenderingContext2D, o: { t: number; face: ObjFace
     ctx.quadraticCurveTo(cx, my + curve, cx + mr, my);
     ctx.stroke();
   }
+  // reflejo del vidrio: franja diagonal suave que se desliza con el giro (o.gloss)
+  {
+    const gx = w * (0.5 + (o.gloss ?? 0) * 0.6);
+    const band = ctx.createLinearGradient(gx - w * 0.5, 0, gx + w * 0.5, h * 0.55);
+    band.addColorStop(0, "rgba(255,255,255,0)");
+    band.addColorStop(0.45, "rgba(255,255,255,0.07)");
+    band.addColorStop(0.5, "rgba(255,255,255,0.13)");
+    band.addColorStop(0.56, "rgba(255,255,255,0.06)");
+    band.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = band;
+    ctx.fillRect(0, 0, w, h);
+  }
   if (face === "sleepy") {
     ctx.font = `800 ${er * 1.4}px sans-serif`;
     for (let i = 0; i < 3; i++) {
@@ -191,16 +222,30 @@ const D = 0.11;
 
 const Phone3D: React.FC<{ pose: Pose; style: VisualStyle; screen: { t: number; face: ObjFace; mouth: [number, number]; talk: boolean; on: boolean; glow: number; clock: string } }> = ({ pose, style, screen }) => {
   const ramp = useToonRamp();
-  // cuerpo un punto más claro que la pantalla: sobre fondos oscuros la silueta debe leerse
+  // vidrio trasero un punto más claro que la pantalla: sobre fondos oscuros la silueta debe leerse
   const body = style.ink === style.text ? "#34343f" : style.ink;
+  // bisel de metal: neutro (material, no marca); separa frente, canto y espalda de un vistazo
+  const metal = "#9aa0ab";
+  const metalDark = "#5d626c";
   const accent = style.palette[0];
   const line = style.charLine ?? "#000";
   const geos = useMemo(() => ({
-    body: new RoundedBoxGeometry(W, H, D, 6, 0.1),
-    bump: new RoundedBoxGeometry(W * 0.36, W * 0.36, D * 0.35, 4, 0.06),
-    lens: new THREE.CylinderGeometry(W * 0.065, W * 0.065, D * 0.3, 32),
-    button: new RoundedBoxGeometry(D * 0.35, H * 0.12, D * 0.5, 2, 0.015),
+    rim: new RoundedBoxGeometry(W, H, D, 8, 0.1),
+    back: new RoundedBoxGeometry(W * 0.955, H * 0.976, D * 0.16, 6, 0.085),
+    front: new RoundedBoxGeometry(W * 0.972, H * 0.986, D * 0.08, 6, 0.09),
     screen: new THREE.PlaneGeometry(W * 0.93, H * 0.95),
+    bump: new RoundedBoxGeometry(W * 0.4, W * 0.4, D * 0.32, 5, 0.07),
+    ring: new THREE.CylinderGeometry(W * 0.075, W * 0.075, D * 0.34, 40),
+    glass: new THREE.CylinderGeometry(W * 0.058, W * 0.058, D * 0.36, 40),
+    iris: new THREE.CircleGeometry(W * 0.03, 32),
+    glint: new THREE.CircleGeometry(W * 0.011, 16),
+    flash: new THREE.CircleGeometry(W * 0.026, 24),
+    mic: new THREE.CircleGeometry(W * 0.008, 12),
+    power: new RoundedBoxGeometry(D * 0.3, H * 0.13, D * 0.42, 2, 0.012),
+    volume: new RoundedBoxGeometry(D * 0.3, H * 0.075, D * 0.42, 2, 0.012),
+    action: new RoundedBoxGeometry(D * 0.3, H * 0.035, D * 0.42, 2, 0.01),
+    port: new RoundedBoxGeometry(W * 0.13, D * 0.06, D * 0.34, 3, 0.012),
+    hole: new THREE.CylinderGeometry(D * 0.07, D * 0.07, D * 0.06, 12),
     shadow: new THREE.CircleGeometry(0.5, 48),
   }), []);
   const { canvas, tex } = useMemo(() => {
@@ -212,11 +257,50 @@ const Phone3D: React.FC<{ pose: Pose; style: VisualStyle; screen: { t: number; f
     tx.anisotropy = 8;
     return { canvas: c, tex: tx };
   }, []);
+  const d2r = Math.PI / 180;
+  // reflejo del vidrio: la franja se desliza con el giro del celular (sale de la pose, no de un reloj)
+  const gloss = Math.sin(pose.ry * d2r) * 0.9 + pose.rx * 0.012 + pose.rz * 0.01;
   // se dibuja en el render (síncrono, determinista): el canvas sale ya pintado en este cuadro
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    drawScreen(ctx, { ...screen, bg: style.bgTop, ink: style.text, accent });
+    drawScreen(ctx, { ...screen, bg: style.bgTop, ink: style.text, accent, gloss });
     tex.needsUpdate = true;
+  }
+  // espalda: brillo del vidrio (se desliza con el giro) + logo con el handle del brand pack, dibujados en cada cuadro
+  const back = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 384;
+    c.height = Math.round(384 * (H * 0.95) / (W * 0.93));
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    return { c, tx };
+  }, []);
+  const bctx = back.c.getContext("2d");
+  if (bctx) {
+    const bw = back.c.width;
+    const bh = back.c.height;
+    bctx.clearRect(0, 0, bw, bh);
+    const gx = bw * (0.5 - gloss * 0.6);
+    const band = bctx.createLinearGradient(gx - bw * 0.6, 0, gx + bw * 0.6, bh * 0.5);
+    band.addColorStop(0, "rgba(255,255,255,0)");
+    band.addColorStop(0.44, "rgba(255,255,255,0.06)");
+    band.addColorStop(0.5, "rgba(255,255,255,0.16)");
+    band.addColorStop(0.57, "rgba(255,255,255,0.05)");
+    band.addColorStop(1, "rgba(255,255,255,0)");
+    bctx.fillStyle = band;
+    bctx.fillRect(0, 0, bw, bh);
+    if (SITE.handle) {
+      bctx.fillStyle = accent;
+      bctx.beginPath();
+      bctx.arc(bw / 2, bh * 0.5, bw * 0.06, 0, Math.PI * 2);
+      bctx.fill();
+      bctx.fillStyle = "rgba(255,255,255,0.8)";
+      bctx.font = `700 ${bw * 0.07}px sans-serif`;
+      bctx.textAlign = "center";
+      bctx.textBaseline = "middle";
+      bctx.fillText(SITE.handle, bw / 2, bh * 0.5 + bw * 0.13, bw * 0.9);
+    }
+    back.tx.needsUpdate = true;
   }
   const shadowTex = useMemo(() => {
     const c = document.createElement("canvas");
@@ -229,26 +313,74 @@ const Phone3D: React.FC<{ pose: Pose; style: VisualStyle; screen: { t: number; f
     g.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   }, []);
-  const d2r = Math.PI / 180;
   const shadowK = Math.max(0.25, 1 - Math.max(0, pose.y) * 0.5); // la sombra se achica al subir
+  const zb = -D / 2; // cara trasera
+  const cam = { x: W * 0.2, y: H * 0.34 }; // vista desde atrás queda arriba a la izquierda, como un celular real
+  const lenses: [number, number][] = [[-0.085, 0.085], [-0.085, -0.085], [0.085, 0]];
   return (
     <>
       <mesh geometry={geos.shadow} position={[pose.x, -H * 0.62, -0.3]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.5 * shadowK * pose.s, 0.9 * shadowK * pose.s, 1]}>
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>
       <group position={[pose.x, pose.y, pose.z]} rotation={[pose.rx * d2r, pose.ry * d2r, pose.rz * d2r]} scale={pose.s}>
-        <Outlined geo={geos.body} color={body} line={line} ramp={ramp} width={0.022} />
-        <mesh geometry={geos.screen} position={[0, 0, D / 2 + 0.002]}>
+        {/* canto de metal (silueta con contorno) */}
+        <Outlined geo={geos.rim} color={metal} line={line} ramp={ramp} width={0.022} />
+        {/* frente: vidrio negro con borde fino y pantalla encima */}
+        <mesh geometry={geos.front} position={[0, 0, D / 2 - D * 0.03]}>
+          <meshToonMaterial color="#0b0b0f" gradientMap={ramp} />
+        </mesh>
+        <mesh geometry={geos.screen} position={[0, 0, D / 2 + 0.012]}>
           <meshBasicMaterial map={tex} transparent toneMapped={false} />
         </mesh>
-        {/* espalda: módulo de cámara con el acento de la marca */}
-        <Outlined geo={geos.bump} color={accent} line={line} ramp={ramp} width={0.05} position={[-W * 0.22, H * 0.34, -D / 2 - D * 0.1]} />
-        {[[-0.08, 0.08], [0.08, -0.08], [-0.08, -0.08]].map(([dx, dy], i) => (
-          <mesh key={i} geometry={geos.lens} position={[-W * 0.22 + dx * W, H * 0.34 + dy * W, -D / 2 - D * 0.3]} rotation={[Math.PI / 2, 0, 0]}>
-            <meshToonMaterial color="#111" gradientMap={ramp} />
+        {/* espalda: vidrio del color del cuerpo, inserto dentro del canto */}
+        <mesh geometry={geos.back} position={[0, 0, zb + D * 0.05]}>
+          <meshToonMaterial color={body} gradientMap={ramp} />
+        </mesh>
+        <mesh geometry={geos.screen} position={[0, 0, zb - 0.006]} rotation={[0, Math.PI, 0]}>
+          <meshBasicMaterial map={back.tx} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+        {/* módulo de cámara: placa de acento con 3 lentes (anillo de metal, vidrio, iris y brillo), flash y micrófono */}
+        <Outlined geo={geos.bump} color={accent} line={line} ramp={ramp} width={0.045} position={[cam.x, cam.y, zb - D * 0.12]} />
+        {lenses.map(([dx, dy], i) => {
+          const lx = cam.x + dx * W;
+          const ly = cam.y + dy * W;
+          return (
+            <group key={i}>
+              <mesh geometry={geos.ring} position={[lx, ly, zb - D * 0.3]} rotation={[Math.PI / 2, 0, 0]}>
+                <meshToonMaterial color={metalDark} gradientMap={ramp} />
+              </mesh>
+              <mesh geometry={geos.glass} position={[lx, ly, zb - D * 0.33]} rotation={[Math.PI / 2, 0, 0]}>
+                <meshToonMaterial color="#0e0f16" gradientMap={ramp} />
+              </mesh>
+              <mesh geometry={geos.iris} position={[lx, ly, zb - D * 0.52]} rotation={[0, Math.PI, 0]}>
+                <meshBasicMaterial color="#26355a" toneMapped={false} />
+              </mesh>
+              <mesh geometry={geos.glint} position={[lx + W * 0.02, ly + W * 0.022, zb - D * 0.53]} rotation={[0, Math.PI, 0]}>
+                <meshBasicMaterial color="#ffffff" transparent opacity={0.85} toneMapped={false} />
+              </mesh>
+            </group>
+          );
+        })}
+        <mesh geometry={geos.flash} position={[cam.x + 0.085 * W, cam.y + 0.105 * W, zb - D * 0.29]} rotation={[0, Math.PI, 0]}>
+          <meshBasicMaterial color="#fff2c4" toneMapped={false} />
+        </mesh>
+        <mesh geometry={geos.mic} position={[cam.x + 0.085 * W, cam.y - 0.105 * W, zb - D * 0.29]} rotation={[0, Math.PI, 0]}>
+          <meshBasicMaterial color="#111" toneMapped={false} />
+        </mesh>
+        {/* botones: encendido a la derecha; volumen y acción a la izquierda (vista de frente) */}
+        <Outlined geo={geos.power} color={metal} line={line} ramp={ramp} width={0.06} position={[W / 2 + D * 0.04, H * 0.16, 0]} />
+        <Outlined geo={geos.action} color={metal} line={line} ramp={ramp} width={0.08} position={[-W / 2 - D * 0.04, H * 0.3, 0]} />
+        <Outlined geo={geos.volume} color={metal} line={line} ramp={ramp} width={0.06} position={[-W / 2 - D * 0.04, H * 0.2, 0]} />
+        <Outlined geo={geos.volume} color={metal} line={line} ramp={ramp} width={0.06} position={[-W / 2 - D * 0.04, H * 0.11, 0]} />
+        {/* canto inferior: puerto de carga y rejillas de parlante/micrófono */}
+        <mesh geometry={geos.port} position={[0, -H / 2 + D * 0.015, 0]}>
+          <meshToonMaterial color="#08080b" gradientMap={ramp} />
+        </mesh>
+        {[-1, 1].flatMap((side) => [0, 1, 2, 3, 4].map((k) => (
+          <mesh key={`${side}-${k}`} geometry={geos.hole} position={[side * (W * 0.13 + k * D * 0.22), -H / 2 + D * 0.012, 0]}>
+            <meshBasicMaterial color="#0a0a0d" toneMapped={false} />
           </mesh>
-        ))}
-        <Outlined geo={geos.button} color={body} line={line} ramp={ramp} width={0.08} position={[W / 2 + D * 0.05, H * 0.18, 0]} />
+        )))}
       </group>
     </>
   );
