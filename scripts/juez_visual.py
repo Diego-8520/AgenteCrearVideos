@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from gemini import MODELO, preguntar  # noqa: E402
-CRITERIOS = ["marca", "equilibrio_marca", "distincion", "variedad_interna", "legibilidad", "composicion", "coherencia_look"]
+CRITERIOS = ["marca", "equilibrio_marca", "distincion", "variedad_interna", "legibilidad", "composicion", "coherencia_look", "detalle_objeto"]
 
 SCHEMA = {
     "type": "object",
@@ -70,6 +70,9 @@ Puntúa de 1 a 5 con una razón concreta (cita imagen y posición o tiempo):
 - legibilidad: jerarquía, contraste y lectura en pantalla de celular.
 - composicion: encuadres variados, uso del espacio, foco claro en cada cuadro.
 - coherencia_look: ¿cumple el look.md (metáfora, color por acto, mundo)? Si no hay look.md, pon 3 y dilo.
+- detalle_objeto: el objeto principal de cada cuadro (personaje, celular, fachada, pieza héroe, diagrama) ¿tiene alto nivel
+  de detalle y acabado de calidad? 5 = volumen, materiales, partes secundarias (botones, bordes, texturas, sombras de contacto,
+  brillos), contorno limpio; 1 = bloque plano, caja lisa o forma genérica sin partes. Nombra el objeto más pobre.
 - lo_repetido: qué se ve igual que en los anteriores o repetido dentro del video (poses, placas, encuadres, color).
 - mejoras: 3 cambios concretos (dónde, problema, propuesta) realizables en animación 2D vectorial.
 - mejor_muestra: si las imágenes actuales son muestras de varios estilos, cuál conviene y por qué; si no, "-".
@@ -111,7 +114,7 @@ def main() -> None:
 
     notas = {k: j["puntajes"][k]["nota"] for k in CRITERIOS}
     prom = round(sum(notas.values()) / len(notas), 2)
-    j.update(promedio=prom, aprobado=prom >= 4 and min(notas.values()) >= 3, modelo=a.model, uso_gemini=uso,
+    j.update(promedio=prom, aprobado=prom >= 4 and min(notas.values()) >= 3 and notas["detalle_objeto"] >= 4,  # Diego 2026-12-09: objeto principal siempre con detalle modelo=a.model, uso_gemini=uso,
              imagenes=[p.relative_to(ROOT).as_posix() for p in actual], anteriores=[p.relative_to(ROOT).as_posix() for p in previos])
     out = proj / "out" / "qa"
     out.mkdir(parents=True, exist_ok=True)
