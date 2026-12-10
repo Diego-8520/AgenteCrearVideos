@@ -128,7 +128,8 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const front = cur.facing === "front";
 
   // ---- geometría ----
-  const lw = Math.max(5, style.lineWidth * 0.75);
+  // trazo fino (Diego, 2026-12-09: "las líneas negras de cada personaje son muy gruesas"): 3,5–5,5 px a escala 1
+  const lw = Math.max(3.5, Math.min(5.5, style.lineWidth * 0.45));
   const line = style.charLine;
   const skin = style.skin;
   const cloth = resolveColor(spec.color) ?? style.palette[0];
@@ -190,7 +191,14 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
     <g>
     {chair}
     <g transform={`translate(${px} ${py}) scale(${scale * facing} ${scale})`}>
-      {seatIdx < 0 && <ellipse cx={0} cy={4} rx={62 - j.crouch * 10} ry={11} fill="#1B2440" opacity={0.25} />}
+      {/* sombra de contacto (Diego: "parece que estuvieran en el aire"): penumbra ancha y difusa + núcleo oscuro bajo los pies */}
+      {seatIdx < 0 && (
+        <g>
+          <defs><filter id={`toon-sh-${seed}`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={7} /></filter></defs>
+          <ellipse cx={10} cy={5} rx={92 - j.crouch * 10} ry={17} fill="#000" opacity={0.2} filter={`url(#toon-sh-${seed})`} />
+          <ellipse cx={0} cy={3} rx={50 - j.crouch * 8} ry={8} fill="#000" opacity={0.42} />
+        </g>
+      )}
       {/* brazo y pierna traseros */}
       <Limb d={legB.d} w={20} color={pants} />
       <Shoe p={legB.end} />
@@ -466,26 +474,24 @@ const Head: React.FC<{
       ) : (
         [-1, 1].map((s) => (
           <g key={s} transform={`translate(${fx + s * ex} ${eyeY}) scale(1 ${blink * eyeR}) translate(${-(fx + s * ex)} ${-eyeY})`}>
-            <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="#fff" stroke={line} strokeWidth={lw * 0.7} />
-            <circle cx={fx + s * ex + look} cy={eyeY + 2 + pupil} r={6.5} fill={line} />
-            <circle cx={fx + s * ex + look + 2} cy={eyeY - 1 + pupil} r={2} fill="#fff" />
+            {/* ojo "frijol" (Diego, 2026-12-09: "los ojos se ven muy raros"): óvalo oscuro con brillo, sin esclerótica con contorno */}
+            <ellipse cx={fx + s * ex + look * 0.4} cy={eyeY + pupil * 0.5} rx={7.5 * eyeR} ry={10.5 * eyeR} fill={line} />
+            <circle cx={fx + s * ex + look * 0.4 + 2.6 * eyeR} cy={eyeY + pupil * 0.5 - 3.8 * eyeR} r={2.9 * eyeR} fill="#fff" />
+            <circle cx={fx + s * ex + look * 0.4 - 2.4 * eyeR} cy={eyeY + pupil * 0.5 + 4.2 * eyeR} r={1.2 * eyeR} fill="#fff" opacity={0.75} />
             {/* párpado superior: cae por fuera en tristeza/preocupación, por dentro en enojo (sigue a la ceja) */}
             {(() => {
               const drop = ({ sad: [11, 3], worried: [7, 1], angry: [2, 11], smirk: s === 1 ? [6, 6] : [0, 0] } as Record<string, [number, number]>)[face as string];
               if (!drop) return null;
               const [outer, inner] = drop;
               const cxE = fx + s * ex;
-              const top = eyeY - 15 * eyeR - 2;
-              const xo = cxE - s * 14 * eyeR; // borde exterior
-              const xi = cxE + s * 14 * eyeR; // borde interior
+              const top = eyeY - 11 * eyeR - 2;
+              const xo = cxE - s * 10 * eyeR; // borde exterior
+              const xi = cxE + s * 10 * eyeR; // borde interior
               return (
-                <path d={`M${xo},${top} L${xi},${top} L${xi},${top + 2 + inner} L${xo},${top + 2 + outer} Z`} fill={style.skin} stroke="none" clipPath={`url(#ojo-${seed}-${s})`} />
+                <path d={`M${xo},${top} L${xi},${top} L${xi},${top + 2 + inner * 0.42} L${xo},${top + 2 + outer * 0.42} Z`} fill={style.skin} stroke="none" clipPath={`url(#ojo-${seed}-${s})`} />
               );
             })()}
-            <clipPath id={`ojo-${seed}-${s}`}><ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} /></clipPath>
-            {({ sad: 1, worried: 1, angry: 1 } as Record<string, number>)[face as string] ? (
-              <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="none" stroke={line} strokeWidth={lw * 0.7} />
-            ) : null}
+            <clipPath id={`ojo-${seed}-${s}`}><ellipse cx={fx + s * ex + look * 0.4} cy={eyeY + pupil * 0.5} rx={7.5 * eyeR + 1} ry={10.5 * eyeR + 1} /></clipPath>
           </g>
         ))
       )}
@@ -493,7 +499,8 @@ const Head: React.FC<{
       {/* barba café (no del color de línea: se fundía con la boca y parecía una boca gigante) */}
       {acc === "beard" && <path d={`M${cx - r + 2},${cy + 12} Q${cx - r + 6},${cy + r + 14} ${cx},${cy + r + 16} Q${cx + r - 6},${cy + r + 14} ${cx + r - 2},${cy + 12} Q${cx + 24},${cy + 26} ${cx},${cy + 22} Q${cx - 24},${cy + 26} ${cx - r + 2},${cy + 12} Z`} fill="#6b4a33" stroke={line} strokeWidth={lw * 0.6} strokeLinejoin="round" />}
       {mouthEl}
-      {acc === "mustache" && <path d={`M${fx - 18},${my - 8} Q${fx - 8},${my - 16} ${fx},${my - 9} Q${fx + 8},${my - 16} ${fx + 18},${my - 8} Q${fx},${my - 2} ${fx - 18},${my - 8} Z`} fill={line} />}
+      {/* bigote café y delgado sobre la boca (negro y grueso se leía como labios) */}
+      {acc === "mustache" && <path d={`M${fx - 20},${my - 6} Q${fx - 10},${my - 14} ${fx},${my - 10} Q${fx + 10},${my - 14} ${fx + 20},${my - 6} Q${fx + 9},${my - 9} ${fx},${my - 7} Q${fx - 9},${my - 9} ${fx - 20},${my - 6} Z`} fill="#5a3b28" stroke={line} strokeWidth={lw * 0.35} strokeLinejoin="round" />}
       {acc === "glasses" && (
         <g stroke={line} strokeWidth={lw * 0.6} fill="none">
           <circle cx={fx - ex} cy={eyeY} r={18} />

@@ -139,7 +139,7 @@
     },
     {
      "word": "fade",
-     "type": "medio",
+     "type": "entero",
      "subject": "hugo"
     },
     {
@@ -249,7 +249,7 @@
       {
        "word": "barbería",
        "pose": "walk",
-       "face": "worried",
+       "face": "neutral",
        "facing": "right",
        "toX": 1.15
       }
@@ -704,7 +704,7 @@
       "label": "Vuelve",
       "sub": "A tu silla",
       "icon": "armchair",
-      "word": "justo"
+      "word": "convierte"
      }
     ],
     "edges": [
@@ -731,7 +731,7 @@
    ]
   },
   {
-   "from": "que convierte",
+   "from": "olvidarte en",
    "template": "character",
    "transitionIn": "match",
    "focus": {
@@ -798,7 +798,7 @@
     },
     {
      "id": "hugo",
-     "x": 1.4,
+     "x": 1.0,
      "color": "cold",
      "accessory": "mustache",
      "outfit": "hoodie",
@@ -838,14 +838,6 @@
     }
    ],
    "popups": [
-    {
-     "word": "olvidarte",
-     "text": "Podía olvidarte",
-     "role": "contexto",
-     "x": 0.5,
-     "y": 0.22,
-     "until": 1.0
-    },
     {
      "word": "sentarse",
      "text": "Vuelve a tu silla",

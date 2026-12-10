@@ -114,6 +114,25 @@ export const Location: React.FC<{
             </g>
           )}
           <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
+          {/* profundidad (Diego, 2026-12-09: "agrega efectos de profundidad a cada escena"): el piso se oscurece hacia
+              la cámara y una oclusión ambiental marca el encuentro pared-piso (sin ella todo parece flotar) */}
+          {!spec.conceptual && spec.floor !== "ninguno" && (
+            <g>
+              <defs>
+                <linearGradient id={`${cid}-piso`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#000" stopOpacity={0} />
+                  <stop offset="1" stopColor="#000" stopOpacity={0.32} />
+                </linearGradient>
+                <linearGradient id={`${cid}-ao`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#000" stopOpacity={0} />
+                  <stop offset="0.55" stopColor="#000" stopOpacity={0.3} />
+                  <stop offset="1" stopColor="#000" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <rect x={0} y={horizon} width={locW} height={H * 1.2 - horizon} fill={`url(#${cid}-piso)`} />
+              <rect x={0} y={horizon - H * 0.035} width={locW} height={H * 0.06} fill={`url(#${cid}-ao)`} />
+            </g>
+          )}
           {draw("fondo")}
           {/* perspectiva atmosférica: lo lejano (pared y fondo) más pálido y con menos contraste; el primer plano queda nítido */}
           {!spec.conceptual && (

@@ -141,7 +141,7 @@
      "type": "general"
     },
     {
-     "type": "medio",
+     "type": "entero",
      "subject": "hugo",
      "at": 0.64
     },
@@ -276,7 +276,7 @@
       },
       {
        "pose": "walk",
-       "face": "worried",
+       "face": "neutral",
        "facing": "right",
        "toX": 1.15,
        "at": 2.02
@@ -770,7 +770,7 @@
   {
    "id": "s11",
    "start": 35.02,
-   "end": 36.95,
+   "end": 38.54,
    "template": "diagram",
    "transitionIn": "slide",
    "style": "marca-ui",
@@ -797,7 +797,7 @@
       "label": "Vuelve",
       "sub": "A tu silla",
       "icon": "armchair",
-      "at": 1.39
+      "at": 2.13
      }
     ],
     "edges": [
@@ -832,15 +832,20 @@
      "src": "audio/sfx/notificacion.wav"
     },
     {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 1.78,
+     "volume": 0.24
+    },
+    {
      "src": "audio/sfx/pop.wav",
-     "at": 1.39,
+     "at": 2.13,
      "volume": 0.5
     }
    ]
   },
   {
    "id": "s12",
-   "start": 36.95,
+   "start": 38.54,
    "end": 41.17,
    "template": "character",
    "transitionIn": "match",
@@ -895,20 +900,20 @@
        "face": "happy",
        "facing": "right",
        "hold": "none",
-       "at": 2.26
+       "at": 0.67
       },
       {
        "pose": "cut",
        "face": "happy",
        "facing": "right",
        "hold": "clipper",
-       "at": 3.66
+       "at": 2.07
       }
      ]
     },
     {
      "id": "hugo",
-     "x": 1.4,
+     "x": 1.0,
      "color": "cold",
      "accessory": "mustache",
      "outfit": "hoodie",
@@ -925,7 +930,7 @@
        "pose": "sit",
        "face": "happy",
        "facing": "right",
-       "at": 2.98
+       "at": 1.39
       }
      ]
     }
@@ -938,30 +943,22 @@
     {
      "type": "entero",
      "subject": "hugo",
-     "at": 2.69
+     "at": 1.1
     },
     {
      "type": "entero",
      "subject": "tu",
      "angle": "contrapicado",
-     "at": 3.66
+     "at": 2.07
     }
    ],
    "popups": [
-    {
-     "text": "Podía olvidarte",
-     "role": "contexto",
-     "x": 0.5,
-     "y": 0.22,
-     "until": 1.0,
-     "at": 1.67
-    },
     {
      "text": "Vuelve a tu silla",
      "role": "enfasis",
      "x": 0.5,
      "y": 0.22,
-     "at": 2.98
+     "at": 1.39
     }
    ],
    "sfx": [
@@ -972,17 +969,12 @@
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 1.67,
-     "volume": 0.44
-    },
-    {
-     "src": "audio/sfx/pop.wav",
-     "at": 2.98,
+     "at": 1.39,
      "volume": 0.44
     },
     {
      "volume": 0.6,
-     "at": 3.66,
+     "at": 2.07,
      "src": "audio/sfx/maquina.wav"
     }
    ]
