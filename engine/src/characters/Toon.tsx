@@ -138,8 +138,9 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const top = hipY - torsoH;
   const headR = 62;
   const neck = [0, top + 4] as const;
-  const shF = [front ? 27 : 12, top + 14] as const;
-  const shB = [front ? -27 : -12, top + 14] as const;
+  // hombros bajo la barbilla (Diego, 2026-12-09: "los hombros están por delante de la cabeza")
+  const shF = [front ? 27 : 12, top + 20] as const;
+  const shB = [front ? -27 : -12, top + 20] as const;
   const hipF = [front ? 15 : 7, hipY] as const;
   const hipB = [front ? -15 : -7, hipY] as const;
 
@@ -220,8 +221,11 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
             : `M-22,${top + 6} Q4,${top + 14} 26,${top + 4} C70,${top + 40} 110,${hipY - 6} 118,${hipY + 44} L-62,${hipY + 40} C-56,${hipY - 20} -44,${top + 30} -22,${top + 6} Z`}
             fill={style.text} opacity={0.94} stroke={line} strokeWidth={lw} strokeLinejoin="round" />
         )}
+        {/* cuello visible: la cabeza se apoya sobre él y no se hunde en los hombros */}
+        <path d={`M-13,${top - 14} L-13,${top + 6} Q0,${top + 11} 13,${top + 6} L13,${top - 14} Z`} fill={skin} stroke={line} strokeWidth={lw * 0.8} strokeLinejoin="round" />
+        <path d={`M-13,${top + 1} Q0,${top + 6} 13,${top + 1}`} stroke="#000" strokeOpacity={0.14} strokeWidth={5} fill="none" />
         <g transform={`rotate(${j.head} ${neck[0]} ${neck[1]})`}>
-          <Head cx={0} cy={top - headR + 18} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
+          <Head cx={0} cy={top - headR + 2} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
         </g>
         {!spec.cape && <Limb d={armF.d} w={17} color={cloth} />}
         <HeldProp kind={cur.hold ?? spec.hold ?? "none"} p={armF.end} angle={armF.angle} line={line} lw={lw} accent={style.palette[0]} light={skin} dark={style.palette[3] ?? line} />
@@ -474,24 +478,28 @@ const Head: React.FC<{
       ) : (
         [-1, 1].map((s) => (
           <g key={s} transform={`translate(${fx + s * ex} ${eyeY}) scale(1 ${blink * eyeR}) translate(${-(fx + s * ex)} ${-eyeY})`}>
-            {/* ojo "frijol" (Diego, 2026-12-09: "los ojos se ven muy raros"): óvalo oscuro con brillo, sin esclerótica con contorno */}
-            <ellipse cx={fx + s * ex + look * 0.4} cy={eyeY + pupil * 0.5} rx={7.5 * eyeR} ry={10.5 * eyeR} fill={line} />
-            <circle cx={fx + s * ex + look * 0.4 + 2.6 * eyeR} cy={eyeY + pupil * 0.5 - 3.8 * eyeR} r={2.9 * eyeR} fill="#fff" />
-            <circle cx={fx + s * ex + look * 0.4 - 2.4 * eyeR} cy={eyeY + pupil * 0.5 + 4.2 * eyeR} r={1.2 * eyeR} fill="#fff" opacity={0.75} />
-            {/* párpado superior: cae por fuera en tristeza/preocupación, por dentro en enojo (sigue a la ceja) */}
+            <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="#fff" stroke={line} strokeWidth={lw * 0.7} />
+            <circle cx={fx + s * ex + look} cy={eyeY + 2 + pupil} r={6.5} fill={line} />
+            <circle cx={fx + s * ex + look + 2} cy={eyeY - 1 + pupil} r={2} fill="#fff" />
+            {/* párpado superior HORIZONTAL (Diego, 2026-12-09: los párpados iban en diagonal "de arriba a abajo"; deben ir
+                horizontales): corta el ojo con un borde recto; la emoción la lleva la ceja */}
             {(() => {
-              const drop = ({ sad: [11, 3], worried: [7, 1], angry: [2, 11], smirk: s === 1 ? [6, 6] : [0, 0] } as Record<string, [number, number]>)[face as string];
+              const drop = ({ sad: 9, worried: 6, angry: 8, sleep: 0, smirk: s === 1 ? 7 : 0 } as Record<string, number>)[face as string];
               if (!drop) return null;
-              const [outer, inner] = drop;
               const cxE = fx + s * ex;
-              const top = eyeY - 11 * eyeR - 2;
-              const xo = cxE - s * 10 * eyeR; // borde exterior
-              const xi = cxE + s * 10 * eyeR; // borde interior
+              const top = eyeY - 15 * eyeR - 2;
+              const yl = top + 2 + drop;
               return (
-                <path d={`M${xo},${top} L${xi},${top} L${xi},${top + 2 + inner * 0.42} L${xo},${top + 2 + outer * 0.42} Z`} fill={style.skin} stroke="none" clipPath={`url(#ojo-${seed}-${s})`} />
+                <g clipPath={`url(#ojo-${seed}-${s})`}>
+                  <rect x={cxE - 14 * eyeR} y={top} width={28 * eyeR} height={yl - top} fill={style.skin} />
+                  <path d={`M${cxE - 14 * eyeR},${yl} H${cxE + 14 * eyeR}`} stroke={line} strokeWidth={lw * 0.7} />
+                </g>
               );
             })()}
-            <clipPath id={`ojo-${seed}-${s}`}><ellipse cx={fx + s * ex + look * 0.4} cy={eyeY + pupil * 0.5} rx={7.5 * eyeR + 1} ry={10.5 * eyeR + 1} /></clipPath>
+            <clipPath id={`ojo-${seed}-${s}`}><ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} /></clipPath>
+            {({ sad: 1, worried: 1, angry: 1, smirk: s === 1 ? 1 : 0 } as Record<string, number>)[face as string] ? (
+              <ellipse cx={fx + s * ex} cy={eyeY} rx={12 * eyeR} ry={15 * eyeR} fill="none" stroke={line} strokeWidth={lw * 0.7} />
+            ) : null}
           </g>
         ))
       )}

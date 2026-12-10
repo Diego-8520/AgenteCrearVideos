@@ -1,6 +1,6 @@
 import React from "react";
 import { accent, pen, type ItemDef, type ItemProps, signal } from "./types";
-import { font } from "../../kit/tokens";
+import { brand, color as brandColor, font, SITE } from "../../kit/tokens";
 import type { OFICIO_NAMES } from "./names";
 import { QrGlyph } from "./qr";
 
@@ -452,6 +452,28 @@ const CodigoQr: D = ({ style: s, w, h, frame, fx, color, text }) => {
   );
 };
 
+/** Sticker de la marca (logo + handle desde brand.json) pegado en una superficie del mundo: firma, no cobertura. */
+const StickerMarca: D = ({ style: s, w, h, text }) => {
+  const pad = w * 0.12;
+  const side = w - pad * 2;
+  const [vx, vy, vw] = (brand.logo.symbolViewBox ?? "24 24 208 208").split(" ").map(Number);
+  const k = side / vw;
+  const label = text ?? SITE.handle;
+  return (
+    <g transform={`rotate(-6 ${w / 2} ${h / 2})`}>
+      <rect x={w * 0.04} y={h * 0.04} width={w} height={h} fill="#000" opacity={0.18} />
+      <rect x={0} y={0} width={w} height={h} fill={brandColor.paper} stroke={brandColor.ink} strokeWidth={Math.max(2, s.lineWidth * 0.35)} />
+      {brand.logo.symbolPath && (
+        <g transform={`translate(${pad - vx * k},${pad - vy * k}) scale(${k})`}>
+          <path d={brand.logo.symbolPath} fill={brandColor.ink} fillRule="evenodd" />
+          <rect x={200} y={200} width={32} height={32} fill={brandColor.signal} />
+        </g>
+      )}
+      {label && <text x={w / 2} y={pad + side + (h - pad - side) / 2} textAnchor="middle" dominantBaseline="central" fontFamily={font.mono} fontWeight={600} fontSize={Math.min(w * 0.1, (w * 1.6) / Math.max(8, label.length))} fill={brandColor.ink}>{label}</text>}
+    </g>
+  );
+};
+
 export const OFICIO = {
   espejo: def(Espejo, 0.75, 0.3, "fondo"),
   "sillon-barbero": def(SillonBarbero, 0.85, 0.24),
@@ -489,4 +511,5 @@ export const OFICIO = {
   "mesa-sillas": def(MesaSillas, 1.1, 0.26),
   "pin-mapa": def(PinMapa, 0.7, 0.1),
   "codigo-qr": def(CodigoQr, 0.78, 0.075, "fondo"),
+  "sticker-marca": def(StickerMarca, 0.8, 0.05, "fondo"),
 } satisfies Record<(typeof OFICIO_NAMES)[number], ItemDef>;

@@ -424,6 +424,13 @@
       "x": 0.74,
       "y": 0.42,
       "fx": "pulse"
+     },
+     {
+      "id": "marca",
+      "item": "sticker-marca",
+      "x": 0.88,
+      "y": 0.44,
+      "scale": 1.3
      }
     ]
    },
@@ -750,6 +757,13 @@
       "item": "codigo-qr",
       "x": 0.74,
       "y": 0.42
+     },
+     {
+      "id": "marca",
+      "item": "sticker-marca",
+      "x": 0.88,
+      "y": 0.44,
+      "scale": 1.3
      }
     ]
    },
@@ -867,6 +881,14 @@
     "keyword": "SILLA",
     "label": "Comenta",
     "sub": "y te muestro cómo hacerlo en tu barbería"
+   },
+   "signature": {
+    "at": 0.6,
+    "x": 0.5,
+    "y": 0.7,
+    "size": 1.1,
+    "kind": "firma",
+    "rotate": 0
    }
   }
  ]
