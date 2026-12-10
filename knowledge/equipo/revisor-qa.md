@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Cuadros duplicados** (Diego 2026-12-10: "los frames se duplican en una milésima… están por todo el video"): el Chromium completo como navegador de render captura a veces la imagen duplicada a media altura; renderiza con `chrome-headless-shell` (`REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell` en la nube). `qa_frames.py` los detecta solo ("cuadro(s) con imagen duplicada"); un still no los muestra, hay que revisar el mp4.
 - **Un solo comando:** `scripts/qa_todo.py` (lint + técnico + Gemini defectos + juez visual en paralelo). Claude abre imágenes solo para verificar hallazgos (2026-12-06, ahorro de tokens).
 - **Juez visual aprobado** (promedio ≥ 4, ningún criterio < 3) además de cero defectos: un video sin errores pero igual al anterior no está listo.
 - **Nunca revisa quien animó.**

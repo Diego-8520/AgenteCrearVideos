@@ -9,8 +9,14 @@ Config.setCrf(20);
 Config.setColorSpace("bt709");
 Config.setOverwriteOutput(true);
 
-// Entornos sin acceso a remotion.media (p. ej. sesiones en la nube): usa un Chrome ya instalado.
-// Ej.: REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium
-if (process.env.REMOTION_BROWSER_EXECUTABLE) {
-  Config.setBrowserExecutable(process.env.REMOTION_BROWSER_EXECUTABLE);
+// Entornos sin acceso a remotion.media (p. ej. sesiones en la nube): usa un navegador ya instalado.
+// Debe ser chrome-headless-shell, NO el Chromium completo: el completo captura a veces cuadros a medio
+// dibujar (imagen duplicada a media altura; 5 de 100 cuadros en la prueba del 2026-12-10, 0 con el shell).
+// Ej.: REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell
+const exe = process.env.REMOTION_BROWSER_EXECUTABLE;
+if (exe) {
+  if (/(^|\/)(chromium|chrome)$/.test(exe)) {
+    console.warn(`[remotion.config] ${exe} parece el Chromium completo: usa chrome-headless-shell para evitar cuadros duplicados`);
+  }
+  Config.setBrowserExecutable(exe);
 }
