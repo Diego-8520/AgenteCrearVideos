@@ -14,6 +14,7 @@ import { TEMPLATES } from "./scenes";
 import { buzz, displayCss, Icon, monoCss } from "./scenes/common";
 import { VoiceContext, type VoiceWord } from "./voice-context";
 import { KEY_MARK } from "./captions/Captions";
+import { RouteHud } from "./RouteHud";
 
 export type VideoProps = {
   storyboard: Storyboard;
@@ -215,6 +216,7 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
         );
       })}
       {sb.grade && sb.grade.length > 0 && <Grade keys={sb.grade} />}
+      <RouteHud scenes={sb.scenes} style={style} />
       {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={capStyle.captionInk} paper={capStyle.captionPaper} />}
       {sb.watermark && <Watermark />}
       {sb.progressBar && <ProgressBar />}

@@ -67,7 +67,7 @@
     {
      "text": "0:38",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.68,
      "kind": "chip",
      "at": 0.82
     }
@@ -100,7 +100,7 @@
       "id": "onda",
       "item": "nota-voz",
       "x": 0.5,
-      "y": 0.84,
+      "y": 0.72,
       "scale": 1.3,
       "fx": "shake"
      },
@@ -108,7 +108,7 @@
       "id": "reloj",
       "item": "reloj",
       "x": 0.5,
-      "y": 0.6,
+      "y": 0.46,
       "scale": 2.0
      }
     ]
@@ -120,7 +120,7 @@
     {
      "text": "Antes de las 9:00",
      "x": 0.5,
-     "y": 0.92,
+     "y": 0.77,
      "kind": "stamp",
      "color": "warn",
      "at": 1.66
@@ -222,7 +222,7 @@
    "start": 6.24,
    "end": 9.74,
    "template": "objects",
-   "transitionIn": "crossfade",
+   "transitionIn": "match",
    "set": {
     "preset": "fachada-estudio-tatuajes"
    },
@@ -439,16 +439,16 @@
    "popups": [
     {
      "text": "Tatuaje pequeño",
-     "x": 0.5,
-     "y": 0.44,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip",
      "until": 1.4,
      "at": 1.11
     },
     {
      "text": "¿Cita?",
-     "x": 0.5,
-     "y": 0.44,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip",
      "at": 2.96
     }
@@ -476,7 +476,7 @@
    "start": 17.48,
    "end": 20.52,
    "template": "objects",
-   "transitionIn": "crossfade",
+   "transitionIn": "iris",
    "set": {
     "preset": "anden"
    },
@@ -647,7 +647,11 @@
       "y": 0.66,
       "scale": 1.6
      }
-    ]
+    ],
+    "journey": {
+     "station": 0,
+     "at": 0.42
+    }
    },
    "shot": {
     "type": "medio",
@@ -665,14 +669,14 @@
     {
      "text": "“Quiero un tatuaje",
      "x": 0.5,
-     "y": 0.74,
+     "y": 0.7,
      "kind": "chip",
      "at": 1.61
     },
     {
      "text": "pequeño. ¿Hay cita?”",
      "x": 0.5,
-     "y": 0.81,
+     "y": 0.76,
      "kind": "chip",
      "at": 1.86
     }
@@ -719,7 +723,11 @@
       "scale": 1.5,
       "fx": "pulse"
      }
-    ]
+    ],
+    "journey": {
+     "station": 1,
+     "at": 0.4
+    }
    },
    "shot": {
     "type": "primer-plano",
@@ -816,7 +824,9 @@
     "focus": {
      "station": 2,
      "at": 0.72
-    }
+    },
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -831,7 +841,7 @@
    "start": 31.74,
    "end": 34.45,
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "match",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -841,22 +851,22 @@
       "id": "onda",
       "item": "nota-voz",
       "x": 1.0,
-      "y": 0.86,
-      "scale": 1.0
+      "y": 0.47,
+      "scale": 0.8
      },
      {
       "id": "carpeta",
       "item": "carpeta",
       "x": 0.62,
       "y": 0.6,
-      "scale": 1.3
+      "scale": 1.5
      },
      {
       "id": "calendario",
       "item": "calendario",
       "x": 1.38,
       "y": 0.62,
-      "scale": 0.9
+      "scale": 1.1
      }
     ],
     "links": [
@@ -874,26 +884,11 @@
       "flow": "pulso",
       "at": 1.95
      }
-    ]
-   },
-   "shots": [
-    {
-     "at": 0,
-     "type": "general"
-    },
-    {
-     "type": "medio",
-     "subject": "carpeta",
-     "change": "barrido",
-     "at": 0.21
-    },
-    {
-     "type": "medio",
-     "subject": "calendario",
-     "change": "barrido",
-     "at": 0.77
+    ],
+    "journey": {
+     "station": 2
     }
-   ],
+   },
    "popups": [
     {
      "text": "Precios reales",
@@ -927,7 +922,10 @@
      "at": 1.95,
      "src": "audio/sfx/pop.wav"
     }
-   ]
+   ],
+   "shot": {
+    "type": "general"
+   }
   },
   {
    "id": "s15",
@@ -953,7 +951,10 @@
      ]
     },
     "winner": "right",
-    "vs": false
+    "vs": false,
+    "journey": {
+     "station": 2
+    }
    },
    "sfx": [
     {
@@ -972,15 +973,7 @@
      "src": "audio/sfx/exito.wav"
     }
    ],
-   "popups": [
-    {
-     "text": "Sabe qué ofrecer",
-     "x": 0.5,
-     "y": 0.92,
-     "kind": "stamp",
-     "at": 3.08
-    }
-   ]
+   "popups": []
   },
   {
    "id": "s16",
@@ -1020,7 +1013,9 @@
       "station": 3,
       "at": 0.42
      }
-    ]
+    ],
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -1035,7 +1030,7 @@
    "start": 40.53,
    "end": 44.19,
    "template": "phone",
-   "transitionIn": "slide",
+   "transitionIn": "match",
    "props": {
     "mode": "chat",
     "header": "Estudio de tatuajes",
@@ -1062,11 +1057,14 @@
       },
       "at": 0.38
      }
-    ]
+    ],
+    "journey": {
+     "station": 3
+    }
    },
    "sfx": [
     {
-     "src": "audio/sfx/whoosh.wav",
+     "src": "audio/sfx/mensaje.wav",
      "at": 0,
      "volume": 0.6
     },
@@ -1101,7 +1099,10 @@
       "scale": 1.6,
       "fx": "blink"
      }
-    ]
+    ],
+    "journey": {
+     "station": 3
+    }
    },
    "shot": {
     "type": "detalle",
@@ -1163,7 +1164,9 @@
       "station": 4,
       "at": 0.39
      }
-    ]
+    ],
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -1178,7 +1181,7 @@
    "start": 48.02,
    "end": 50.23,
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "match",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -1207,7 +1210,10 @@
       "scale": 0.7,
       "at": 1.02
      }
-    ]
+    ],
+    "journey": {
+     "station": 4
+    }
    },
    "shots": [
     {
@@ -1273,7 +1279,10 @@
       "text": "✓ Cita confirmada",
       "at": 0.71
      }
-    ]
+    ],
+    "journey": {
+     "station": 4
+    }
    },
    "sfx": [
     {
@@ -1293,7 +1302,7 @@
    "start": 51.84,
    "end": 54.47,
    "template": "character",
-   "transitionIn": "crossfade",
+   "transitionIn": "iris",
    "set": {
     "preset": "habitacion"
    },
@@ -1334,8 +1343,8 @@
    "popups": [
     {
      "text": "Confirmada",
-     "x": 0.5,
-     "y": 0.9,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip",
      "color": "ok",
      "at": 1.02
@@ -1407,8 +1416,8 @@
    "popups": [
     {
      "text": "0 pendientes",
-     "x": 0.5,
-     "y": 0.84,
+     "x": 0.7,
+     "y": 0.34,
      "kind": "chip",
      "color": "ok",
      "at": 2.52
@@ -1443,7 +1452,7 @@
       "id": "calendario",
       "item": "calendario",
       "x": 1.0,
-      "y": 0.88,
+      "y": 0.76,
       "scale": 1.7
      }
     ]
@@ -1510,7 +1519,7 @@
     {
      "text": "0:38",
      "x": 0.5,
-     "y": 0.82,
+     "y": 0.68,
      "kind": "chip",
      "at": 1.01,
      "until": 2.48
@@ -1518,7 +1527,7 @@
     {
      "text": "Jue 4:00",
      "x": 0.5,
-     "y": 0.82,
+     "y": 0.68,
      "kind": "stamp",
      "at": 3.53
     }
@@ -1636,12 +1645,19 @@
    "start": 72.12,
    "end": 73.56,
    "template": "cta",
-   "transitionIn": "fade",
+   "transitionIn": "zoom",
    "props": {
     "text": "Hablemos: *WhatsApp + agenda*",
     "button": "Escríbeme",
     "sub": "Integraciones y automatización para negocios"
-   }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    }
+   ]
   }
  ]
 }

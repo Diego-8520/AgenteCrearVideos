@@ -165,6 +165,15 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None) -> lis
     if len(tr) == 1:
         warn.append(f"todas las transiciones son '{next(iter(tr))}'")
 
+    # foco cerca del texto (Diego 2026-12-10): nada que capte la atención junto a los bordes; usa la cámara
+    for i, x in enumerate(sc):
+        for q in x.get("popups", []) or []:
+            if q.get("y", 0.5) > 0.8 or not 0.12 <= q.get("x", 0.5) <= 0.88:
+                warn.append(f"s{i}: rótulo '{q.get('text', '')}' pegado al borde (x={q.get('x', 0.5)}, y={q.get('y', 0.5)}): acércalo al texto o mueve la cámara")
+        for it in ((x.get("props") or {}).get("items") or []):
+            if it.get("y", 0.6) > 0.82:
+                warn.append(f"s{i}: pieza '{it.get('item')}' muy abajo (y={it.get('y')}): el foco se aleja del texto")
+
     # look
     if not sb.get("grade"):
         warn.append("sin color script (grade): el look.md debe definir el tinte por acto")

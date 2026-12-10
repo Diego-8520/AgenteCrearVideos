@@ -22,12 +22,13 @@ type Focus = { at: number; station: number; mystery?: boolean; until?: number };
  * props: stations [{label, sub, icon}], steps [{at, station}] (−1 = antes de la primera),
  *        focus {at, station, mystery?, until?}, traveler, lit (la vía se pinta con el acento), reveal (entrada una a una).
  */
-export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: number; flat: boolean }> = ({ scene, style, flat }) => {
+export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: number; flat: boolean }> = ({ scene, style, frames, flat }) => {
   const { width: W, height: H, fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const f = useFormat();
   const t = frame / fps;
-  const p = scene.props as { stations?: Station[]; steps?: Step[]; focus?: Focus; traveler?: string; lit?: boolean; reveal?: boolean };
+  const p = scene.props as { stations?: Station[]; steps?: Step[]; focus?: Focus; traveler?: string; lit?: boolean; reveal?: boolean; pull?: boolean; dive?: boolean };
+  const dur = frames / fps;
   const stations = p.stations ?? [];
   const n = Math.max(1, stations.length);
   const land = f.name === "landscape";
@@ -39,7 +40,7 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
 
   // ── geometría: estaciones en zigzag y vía con curvas S ──
   const yTop = land ? H * 0.3 : H * 0.47, yBot = land ? H * 0.82 : H * 0.88;
-  const xL = land ? W * 0.3 : W * 0.27, xR = land ? W * 0.7 : W * 0.73;
+  const xL = land ? W * 0.3 : W * 0.32, xR = land ? W * 0.7 : W * 0.68;
   const pos = (i: number) => ({ x: i % 2 === 0 ? xL : xR, y: n === 1 ? (yTop + yBot) / 2 : yTop + ((yBot - yTop) * i) / (n - 1) });
   const gap = n === 1 ? H * 0.1 : (yBot - yTop) / (n - 1);
   const start = { x: xL, y: yTop - gap * 0.9 };
@@ -62,7 +63,7 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
   const ease = Easing.bezier(0.7, -0.15, 0.25, 1.15); // arranque con anticipación y frenado con leve rebase
   const travel = (tt: number) => {
     let from = -1, to = -1, k = 1, at = -99;
-    for (const s of steps) if (tt >= s.at) { from = to; to = s.station; at = s.at; }
+    for (const s of steps) if (tt >= s.at) { if (s.at <= 0) { from = to = s.station; at = -99; } else { from = to; to = s.station; at = s.at; } }
     const dur = 0.75;
     k = interpolate(tt, [at, at + dur], [0, 1], { ...clamp, easing: ease });
     return { len: lenOf(from) + (lenOf(to) - lenOf(from)) * k, to, from, at, k, dur };
@@ -74,7 +75,7 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
   const pt = getPointAtLength(d, len) ?? start;
   const tan = getTangentAtLength(d, Math.min(total - 0.01, Math.max(0.01, len))) ?? { x: 0, y: 1 };
   const side = Math.max(-1, Math.min(1, (pt.x - W / 2) / (xR - W / 2))); // −1 izquierda … 1 derecha
-  const off = side * W * 0.125;
+  const off = side * W * 0.09;
   const arrive = tr.at > -99 ? (t - (tr.at + tr.dur)) * fps : -1;
   const landBounce = arrive >= 0 && arrive < 18 ? Math.sin((arrive / 18) * Math.PI * 2) * Math.exp(-arrive / 8) : 0;
   const lean = (tan.x * (len >= lenPrev ? 1 : -1)) * speed * 18;
@@ -83,19 +84,32 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
   const fo = p.focus;
   const fk = fo ? interpolate(t, [fo.at, fo.at + 0.5], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) }) * (fo.until !== undefined ? interpolate(t, [fo.until, fo.until + 0.4], [1, 0], clamp) : 1) : 0;
   const intro = p.reveal ? interpolate(t, [0, 0.9], [0, 1], { ...clamp, easing: Easing.bezier(0.33, 1, 0.68, 1) }) : 1;
-  const follow = 0.22 * intro;
+  // Regla de foco (Diego 2026-12-10): lo que capta la atención no se va a los bordes ni se aleja del texto.
+  // Con pasos, la cámara sigue a la estación activa y la deja bajo los subtítulos (~0,5 H), centrando estación + cartel;
+  // sin pasos (presentación de la línea) muestra la línea entera, compacta.
+  const followK = steps.length > 0 ? intro : 0;
   const midY = (start.y + yBot) / 2;
   const fpos = fo ? pos(fo.station) : pt;
-  const zoom = 1 + 0.04 * intro + 0.05 * speed + 0.22 * fk;
-  const fcx = fo ? (fo.station % 2 === 0 ? fpos.x + W * 0.21 : fpos.x - W * 0.21) : W / 2; // estación + cartel al centro
-  const tx = W / 2 + (fcx - W / 2) * fk;
-  const ty = midY + (pt.y - midY) * follow * (1 - fk) + (fpos.y - midY) * fk;
-  const anchorY = H * 0.64;
+  const ox = W / 2, oy = midY; // encuadre general
+  const fx = pt.x - side * W * 0.16, fy = pt.y; // grupo viajero + estación + cartel, centrado
+  const fcx = fo ? (fo.station % 2 === 0 ? fpos.x + W * 0.16 : fpos.x - W * 0.16) : W / 2;
+  const zoom = (0.88 + (1.0 - 0.88) * followK) * (1 + 0.03 * speed) + 0.1 * fk;
+  const tx = (ox + (fx - ox) * followK) * (1 - fk) + fcx * fk;
+  const ty = (oy + (fy - oy) * followK) * (1 - fk) + fpos.y * fk;
+  const anchorY = H * (0.6 - 0.04 * Math.max(followK, fk));
   const sway = noise2D("ruta", t * 0.35, 0) * 0.8;
-  const camera = `translate(${W / 2} ${anchorY}) rotate(${sway}) scale(${zoom}) translate(${-tx} ${-ty})`;
+  // pull: la escena empieza metida en la estación donde está el viajero y se aleja (viene de la escena de detalle)
+  // dive: al final la cámara se zambulle en la estación alcanzada (la escena siguiente entra con "match")
+  const pullK = p.pull ? 1 - interpolate(t, [0, 0.5], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }) : 0;
+  const diveK = p.dive ? interpolate(t, [dur - 0.4, dur], [0, 1], { ...clamp, easing: Easing.bezier(0.64, 0, 0.78, 0) }) : 0;
+  const hot = tr.to >= 0 ? pos(Math.min(tr.to, n - 1)) : pt;
+  const mk = Math.max(pullK, diveK);
+  const zoomF = zoom * (1 + 1.8 * pullK + 4 * diveK);
+  const txF = tx + (hot.x - tx) * mk, tyF = ty + (hot.y - ty) * mk;
+  const camera = `translate(${W / 2} ${anchorY}) rotate(${sway}) scale(${zoomF}) translate(${-txF} ${-tyF})`;
   const toScreen = (q: { x: number; y: number }) => {
     const a = (sway * Math.PI) / 180;
-    const x = (q.x - tx) * zoom, y = (q.y - ty) * zoom;
+    const x = (q.x - txF) * zoomF, y = (q.y - tyF) * zoomF;
     return { x: W / 2 + x * Math.cos(a) - y * Math.sin(a), y: anchorY + x * Math.sin(a) + y * Math.cos(a) };
   };
 
@@ -115,6 +129,7 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
     <AbsoluteFill>
       <Sky style={style} flat={flat} />
       <Glow style={style} y={0.62} r={0.75} />
+      <AbsoluteFill style={{ maskImage: "linear-gradient(to bottom, transparent 0%, transparent 27%, black 37%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, transparent 27%, black 37%)" }}>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         {/* estelas de velocidad (fondo, paralaje) */}
         {Array.from({ length: 14 }).map((_, i) => {
@@ -196,10 +211,10 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
         const ap = appear(i);
         const slide = (1 - ap) * W * 0.25 * (left ? -1 : 1);
         const hl = reached && ra !== null ? spring({ frame: (t - ra) * fps, fps, config: { damping: 12 } }) : 0;
-        const gapX = W * 0.075 * zoom;
+        const gapX = W * 0.06 * zoomF;
         return (
           <div key={i} style={{
-            position: "absolute", top: sc.y - 58 * zoom, opacity: ap * dim * (reached || isNext ? 1 : 0.6),
+            position: "absolute", top: sc.y - 58 * zoomF, opacity: ap * dim * (reached || isNext ? 1 : 0.6) * (1 - mk),
             ...(left ? { right: W - sc.x + gapX } : { left: sc.x + gapX }),
             transform: `translateX(${slide}px) scale(${(0.92 + 0.08 * hl) * Math.min(1, zoom)})`, transformOrigin: left ? "right center" : "left center",
             padding: "10px 22px 12px", borderRadius: 18, background: reached ? "rgba(0,0,0,0.35)" : "rgba(0,0,0,0.18)",
@@ -211,13 +226,14 @@ export const RouteScene: React.FC<{ scene: Scene; style: VisualStyle; frames: nu
           </div>
         );
       })}
+      </AbsoluteFill>
       <Vignette strength={style.vignette} />
     </AbsoluteFill>
   );
 };
 
 /** Íconos de estación dibujados (sin fuentes de íconos): uno por tipo de paso. */
-const StationIcon: React.FC<{ name?: string; i: number; cx: number; cy: number; r: number; color: string; accent: string; lw: number }> = ({ name, i, cx, cy, r, color, accent, lw }) => {
+export const StationIcon: React.FC<{ name?: string; i: number; cx: number; cy: number; r: number; color: string; accent: string; lw: number }> = ({ name, i, cx, cy, r, color, accent, lw }) => {
   const st = { fill: "none", stroke: color, strokeWidth: lw * 0.55, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (name) {
     case "texto": // globo con renglones

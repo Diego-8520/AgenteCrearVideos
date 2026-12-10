@@ -65,7 +65,7 @@
      "word": "treinta",
      "text": "0:38",
      "x": 0.5,
-     "y": 0.8,
+     "y": 0.68,
      "kind": "chip"
     }
    ],
@@ -90,7 +90,7 @@
       "id": "onda",
       "item": "nota-voz",
       "x": 0.5,
-      "y": 0.84,
+      "y": 0.72,
       "scale": 1.3,
       "fx": "shake"
      },
@@ -98,7 +98,7 @@
       "id": "reloj",
       "item": "reloj",
       "x": 0.5,
-      "y": 0.6,
+      "y": 0.46,
       "scale": 2.0
      }
     ]
@@ -111,7 +111,7 @@
      "word": "nueve",
      "text": "Antes de las 9:00",
      "x": 0.5,
-     "y": 0.92,
+     "y": 0.77,
      "kind": "stamp",
      "color": "warn"
     }
@@ -198,7 +198,7 @@
   {
    "from": "Me grabaron",
    "template": "objects",
-   "transitionIn": "crossfade",
+   "transitionIn": "match",
    "set": {
     "preset": "fachada-estudio-tatuajes"
    },
@@ -393,16 +393,16 @@
     {
      "word": "tatuaje",
      "text": "Tatuaje pequeño",
-     "x": 0.5,
-     "y": 0.44,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip",
      "until": 1.4
     },
     {
      "word": "cita",
      "text": "¿Cita?",
-     "x": 0.5,
-     "y": 0.44,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip"
     }
    ],
@@ -417,7 +417,7 @@
   {
    "from": "Otras noches",
    "template": "objects",
-   "transitionIn": "crossfade",
+   "transitionIn": "iris",
    "set": {
     "preset": "anden"
    },
@@ -570,7 +570,11 @@
       "y": 0.66,
       "scale": 1.6
      }
-    ]
+    ],
+    "journey": {
+     "station": 0,
+     "word": "uno"
+    }
    },
    "shot": {
     "type": "medio",
@@ -589,7 +593,7 @@
      "word": "audio",
      "text": "“Quiero un tatuaje",
      "x": 0.5,
-     "y": 0.74,
+     "y": 0.7,
      "kind": "chip"
     },
     {
@@ -597,7 +601,7 @@
      "offset": 0.25,
      "text": "pequeño. ¿Hay cita?”",
      "x": 0.5,
-     "y": 0.81,
+     "y": 0.76,
      "kind": "chip"
     }
    ],
@@ -641,7 +645,11 @@
       "scale": 1.5,
       "fx": "pulse"
      }
-    ]
+    ],
+    "journey": {
+     "station": 1,
+     "word": "dos"
+    }
    },
    "shot": {
     "type": "primer-plano",
@@ -727,7 +735,9 @@
      "word": "tres",
      "offset": 0.3,
      "station": 2
-    }
+    },
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -740,7 +750,7 @@
   {
    "from": "en Drive",
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "match",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -750,22 +760,22 @@
       "id": "onda",
       "item": "nota-voz",
       "x": 1.0,
-      "y": 0.86,
-      "scale": 1.0
+      "y": 0.47,
+      "scale": 0.8
      },
      {
       "id": "carpeta",
       "item": "carpeta",
       "x": 0.62,
       "y": 0.6,
-      "scale": 1.3
+      "scale": 1.5
      },
      {
       "id": "calendario",
       "item": "calendario",
       "x": 1.38,
       "y": 0.62,
-      "scale": 0.9
+      "scale": 1.1
      }
     ],
     "links": [
@@ -783,26 +793,11 @@
       "flow": "pulso",
       "word": "calendario"
      }
-    ]
-   },
-   "shots": [
-    {
-     "at": 0,
-     "type": "general"
-    },
-    {
-     "word": "Drive",
-     "type": "medio",
-     "subject": "carpeta",
-     "change": "barrido"
-    },
-    {
-     "word": "horarios",
-     "type": "medio",
-     "subject": "calendario",
-     "change": "barrido"
+    ],
+    "journey": {
+     "station": 2
     }
-   ],
+   },
    "popups": [
     {
      "word": "Drive",
@@ -831,7 +826,10 @@
      "word": "calendario",
      "volume": 0.3
     }
-   ]
+   ],
+   "shot": {
+    "type": "general"
+   }
   },
   {
    "from": "Aquí está la diferencia",
@@ -855,7 +853,10 @@
      ]
     },
     "winner": "right",
-    "vs": false
+    "vs": false,
+    "journey": {
+     "station": 2
+    }
    },
    "sfx": [
     {
@@ -869,15 +870,7 @@
      "volume": 0.35
     }
    ],
-   "popups": [
-    {
-     "word": "Saben",
-     "text": "Sabe qué ofrecer",
-     "x": 0.5,
-     "y": 0.92,
-     "kind": "stamp"
-    }
-   ]
+   "popups": []
   },
   {
    "from": "Parada cuatro",
@@ -915,7 +908,9 @@
       "word": "cuatro",
       "station": 3
      }
-    ]
+    ],
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -928,7 +923,7 @@
   {
    "from": "y dos horarios",
    "template": "phone",
-   "transitionIn": "slide",
+   "transitionIn": "match",
    "props": {
     "mode": "chat",
     "header": "Estudio de tatuajes",
@@ -955,7 +950,10 @@
        "word": "jueves"
       }
      }
-    ]
+    ],
+    "journey": {
+     "station": 3
+    }
    },
    "sfx": [
     {
@@ -982,7 +980,10 @@
       "scale": 1.6,
       "fx": "blink"
      }
-    ]
+    ],
+    "journey": {
+     "station": 3
+    }
    },
    "shot": {
     "type": "detalle",
@@ -1035,7 +1036,9 @@
       "word": "cinco",
       "station": 4
      }
-    ]
+    ],
+    "pull": true,
+    "dive": true
    },
    "sfx": [
     {
@@ -1048,7 +1051,7 @@
   {
    "from": "siga libre",
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "match",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -1077,7 +1080,10 @@
       "scale": 0.7,
       "word": "apartan"
      }
-    ]
+    ],
+    "journey": {
+     "station": 4
+    }
    },
    "shots": [
     {
@@ -1141,7 +1147,10 @@
       "text": "✓ Cita confirmada",
       "word": "confirmación"
      }
-    ]
+    ],
+    "journey": {
+     "station": 4
+    }
    },
    "sfx": [
     {
@@ -1154,7 +1163,7 @@
   {
    "from": "Mateo lee",
    "template": "character",
-   "transitionIn": "crossfade",
+   "transitionIn": "iris",
    "set": {
     "preset": "habitacion"
    },
@@ -1196,8 +1205,8 @@
     {
      "word": "confirmada",
      "text": "Confirmada",
-     "x": 0.5,
-     "y": 0.9,
+     "x": 0.72,
+     "y": 0.36,
      "kind": "chip",
      "color": "ok"
     }
@@ -1260,8 +1269,8 @@
     {
      "word": "pendiente",
      "text": "0 pendientes",
-     "x": 0.5,
-     "y": 0.84,
+     "x": 0.7,
+     "y": 0.34,
      "kind": "chip",
      "color": "ok"
     }
@@ -1288,7 +1297,7 @@
       "id": "calendario",
       "item": "calendario",
       "x": 1.0,
-      "y": 0.88,
+      "y": 0.76,
       "scale": 1.7
      }
     ]
@@ -1347,7 +1356,7 @@
      "word": "treinta",
      "text": "0:38",
      "x": 0.5,
-     "y": 0.82,
+     "y": 0.68,
      "kind": "chip",
      "untilWord": "Ahora"
     },
@@ -1355,7 +1364,7 @@
      "word": "jueves",
      "text": "Jue 4:00",
      "x": 0.5,
-     "y": 0.82,
+     "y": 0.68,
      "kind": "stamp"
     }
    ],
@@ -1426,7 +1435,7 @@
   {
    "from": "Hablemos",
    "template": "cta",
-   "transitionIn": "fade",
+   "transitionIn": "zoom",
    "props": {
     "text": "Hablemos: *WhatsApp + agenda*",
     "button": "Escríbeme",

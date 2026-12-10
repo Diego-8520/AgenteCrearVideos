@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Sin fundido cruzado entre escenas distintas** (Diego 2026-12-10: "los frames se duplican en una milésima"): el crossfade superpone dos imágenes y dos subtítulos y se lee como fallo. Usa `iris`, `match`, `cut`, `wipe` o `zoom`. Tras una escena `route` con `dive`, la siguiente entra con `match`; antes, `pull` en la ruta.
 - **Ninguna escena de información dura menos de 1,8 s** (Diego 2026-12-10: "entre el segundo 25 y 28 hay saltos… no se alcanza a ver qué muestra"). Una palabra-ancla como "Parada dos" no justifica una escena propia: se une a la escena siguiente con un rótulo (chip) o la escena se alarga hasta la frase siguiente. Solo un golpe tipográfico (kinetic) puede durar ~1 s. Lo que aparece en pantalla (chips, textos) debe quedar visible al menos 1 s antes del corte.
 - **Duración y densidad** (feedback 2026-12-05): shorts de 45–70 s, 12–20 tomas, algo cambia cada ≤ 3 s, escenas con capas.
 - **Lint antes de renderizar** (2026-12-06): `scripts/lint_storyboard.py` sin errores. En los videos ya hechos marcó `character` al 47-48 % (tope 40 %), tomas de hasta 6,5 s sin cambios, mismo set y variante que el anterior y colores hex.

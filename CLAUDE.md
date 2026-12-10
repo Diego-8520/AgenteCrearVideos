@@ -13,6 +13,7 @@ Entrega: `projects/<fecha-slug>/out/{video.mp4, miniatura.png, metadatos.md}`. L
 7. **El agente es un director que orquesta un equipo** que aprende: todo feedback de la persona se registra en la bitácora del rol afectado.
 8. **Cada video distinto al anterior, siempre dentro de la marca:** formato (`knowledge/formatos.md`), tono, punto de vista, color script, personajes y mundo cambian según `knowledge/registro-creativo.md`; el look base es "cine" ilustrado (`marca-cine` / `marca-cine-dia`, Diego 2026-12-10); críticos Gemini independientes juzgan guion y look.
 9. **Héroes con diseño especial:** todo lo que se nombra en el guion o tiene la atención del plano (personajes, objetos-personaje, objetos principales) se dibuja con volumen, luz, materiales y detalles (`engine/src/sets/items/ilustrados.tsx`, bitácora del director de arte).
+10. **El foco vive cerca del texto:** nada que capte la atención (personaje, objeto, rótulo, estación activa) se va a los bordes ni se aleja de los subtítulos; se resuelve con la cámara (seguir, encuadrar, acercar), no encogiendo. El lint avisa rótulos con y > 0,8 o x fuera de 0,12–0,88 y piezas con y > 0,82.
 
 ## Mapa
 - `skills/` flujo: director-video (orquesta) → guion → voz → storyboard → animacion-2d → qa-video → publicacion-metadatos; analizar-referencia aparte.
