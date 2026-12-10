@@ -251,19 +251,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "lit": false,
@@ -287,19 +292,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "lit": false,
@@ -546,45 +556,8 @@
   },
   {
    "from": "Parada uno",
-   "template": "route",
-   "transitionIn": "wipe",
-   "props": {
-    "stations": [
-     {
-      "label": "Texto"
-     },
-     {
-      "label": "Intención"
-     },
-     {
-      "label": "Precios y agenda"
-     },
-     {
-      "label": "Respuesta"
-     },
-     {
-      "label": "Reserva"
-     }
-    ],
-    "steps": [
-     {
-      "word": "uno",
-      "station": 0
-     }
-    ]
-   },
-   "sfx": [
-    {
-     "name": "campanita",
-     "word": "uno",
-     "volume": 0.35
-    }
-   ]
-  },
-  {
-   "from": "convierten mi audio",
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "wipe",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -595,8 +568,7 @@
       "item": "nota-voz",
       "x": 1.0,
       "y": 0.66,
-      "scale": 1.6,
-      "untilWord": "texto"
+      "scale": 1.6
      }
     ]
    },
@@ -606,22 +578,35 @@
    },
    "popups": [
     {
-     "word": "texto",
+     "word": "uno",
+     "text": "Parada 1 · Texto",
+     "x": 0.5,
+     "y": 0.42,
+     "kind": "chip",
+     "color": "signal"
+    },
+    {
+     "word": "audio",
      "text": "“Quiero un tatuaje",
      "x": 0.5,
-     "y": 0.56,
+     "y": 0.74,
      "kind": "chip"
     },
     {
-     "word": "texto",
+     "word": "audio",
      "offset": 0.25,
      "text": "pequeño. ¿Hay cita?”",
      "x": 0.5,
-     "y": 0.64,
+     "y": 0.81,
      "kind": "chip"
     }
    ],
    "sfx": [
+    {
+     "name": "campanita",
+     "word": "uno",
+     "volume": 0.35
+    },
     {
      "name": "tic",
      "word": "convierten",
@@ -641,47 +626,6 @@
   },
   {
    "from": "Parada dos",
-   "template": "route",
-   "transitionIn": "cut",
-   "props": {
-    "stations": [
-     {
-      "label": "Texto"
-     },
-     {
-      "label": "Intención"
-     },
-     {
-      "label": "Precios y agenda"
-     },
-     {
-      "label": "Respuesta"
-     },
-     {
-      "label": "Reserva"
-     }
-    ],
-    "steps": [
-     {
-      "at": 0,
-      "station": 0
-     },
-     {
-      "word": "dos",
-      "station": 1
-     }
-    ]
-   },
-   "sfx": [
-    {
-     "name": "campanita",
-     "word": "dos",
-     "volume": 0.35
-    }
-   ]
-  },
-  {
-   "from": "entienden qué quiere",
    "template": "objects",
    "transitionIn": "cut",
    "set": {
@@ -705,6 +649,14 @@
    },
    "popups": [
     {
+     "word": "dos",
+     "text": "Parada 2 · Intención",
+     "x": 0.5,
+     "y": 0.4,
+     "kind": "chip",
+     "color": "signal"
+    },
+    {
      "word": "qué",
      "text": "Tatuaje pequeño",
      "x": 0.5,
@@ -725,6 +677,13 @@
      "y": 0.7,
      "kind": "stamp"
     }
+   ],
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "dos",
+     "volume": 0.35
+    }
    ]
   },
   {
@@ -734,19 +693,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -774,7 +738,7 @@
    ]
   },
   {
-   "from": "consultan los precios",
+   "from": "en Drive",
    "template": "objects",
    "transitionIn": "cut",
    "set": {
@@ -827,7 +791,7 @@
      "type": "general"
     },
     {
-     "word": "precios",
+     "word": "Drive",
      "type": "medio",
      "subject": "carpeta",
      "change": "barrido"
@@ -841,7 +805,7 @@
    ],
    "popups": [
     {
-     "word": "precios",
+     "word": "Drive",
      "text": "Precios reales",
      "x": 0.5,
      "y": 0.44,
@@ -922,19 +886,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -957,7 +926,7 @@
    ]
   },
   {
-   "from": "le envían el precio",
+   "from": "y dos horarios",
    "template": "phone",
    "transitionIn": "slide",
    "props": {
@@ -972,7 +941,7 @@
      },
      {
       "text": "Tatuaje pequeño: $180.000",
-      "word": "precio"
+      "at": 0.3
      },
      {
       "text": "Horarios libres:",
@@ -1037,19 +1006,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -1072,7 +1046,7 @@
    ]
   },
   {
-   "from": "verifican que el horario",
+   "from": "siga libre",
    "template": "objects",
    "transitionIn": "cut",
    "set": {

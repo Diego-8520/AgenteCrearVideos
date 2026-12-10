@@ -289,19 +289,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "lit": false,
@@ -332,19 +337,24 @@
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "lit": false,
@@ -622,48 +632,9 @@
   {
    "id": "s11",
    "start": 24.51,
-   "end": 25.36,
-   "template": "route",
-   "transitionIn": "wipe",
-   "props": {
-    "stations": [
-     {
-      "label": "Texto"
-     },
-     {
-      "label": "Intención"
-     },
-     {
-      "label": "Precios y agenda"
-     },
-     {
-      "label": "Respuesta"
-     },
-     {
-      "label": "Reserva"
-     }
-    ],
-    "steps": [
-     {
-      "station": 0,
-      "at": 0.42
-     }
-    ]
-   },
-   "sfx": [
-    {
-     "volume": 0.7,
-     "at": 0.42,
-     "src": "audio/sfx/campanita.wav"
-    }
-   ]
-  },
-  {
-   "id": "s12",
-   "start": 25.36,
    "end": 27.08,
    "template": "objects",
-   "transitionIn": "cut",
+   "transitionIn": "wipe",
    "set": {
     "preset": "plano-tecnico"
    },
@@ -674,8 +645,7 @@
       "item": "nota-voz",
       "x": 1.0,
       "y": 0.66,
-      "scale": 1.6,
-      "until": 1.12
+      "scale": 1.6
      }
     ]
    },
@@ -685,89 +655,54 @@
    },
    "popups": [
     {
+     "text": "Parada 1 · Texto",
+     "x": 0.5,
+     "y": 0.42,
+     "kind": "chip",
+     "color": "signal",
+     "at": 0.42
+    },
+    {
      "text": "“Quiero un tatuaje",
      "x": 0.5,
-     "y": 0.56,
+     "y": 0.74,
      "kind": "chip",
-     "at": 1.12
+     "at": 1.61
     },
     {
      "text": "pequeño. ¿Hay cita?”",
      "x": 0.5,
-     "y": 0.64,
+     "y": 0.81,
      "kind": "chip",
-     "at": 1.37
+     "at": 1.86
     }
    ],
    "sfx": [
     {
-     "volume": 0.6,
-     "at": 0.08,
-     "src": "audio/sfx/tic.wav"
-    },
-    {
-     "volume": 0.6,
-     "at": 0.76,
-     "src": "audio/sfx/tic.wav"
-    },
-    {
-     "volume": 0.6,
-     "at": 1.12,
-     "src": "audio/sfx/tic.wav"
-    },
-    {
-     "src": "audio/sfx/pop.wav",
-     "at": 1.37,
-     "volume": 0.44
-    }
-   ]
-  },
-  {
-   "id": "s13",
-   "start": 27.08,
-   "end": 27.92,
-   "template": "route",
-   "transitionIn": "cut",
-   "props": {
-    "stations": [
-     {
-      "label": "Texto"
-     },
-     {
-      "label": "Intención"
-     },
-     {
-      "label": "Precios y agenda"
-     },
-     {
-      "label": "Respuesta"
-     },
-     {
-      "label": "Reserva"
-     }
-    ],
-    "steps": [
-     {
-      "at": 0,
-      "station": 0
-     },
-     {
-      "station": 1,
-      "at": 0.4
-     }
-    ]
-   },
-   "sfx": [
-    {
      "volume": 0.7,
-     "at": 0.4,
+     "at": 0.42,
      "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 0.93,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 1.61,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 1.97,
+     "src": "audio/sfx/tic.wav"
     }
    ]
   },
   {
-   "id": "s14",
-   "start": 27.92,
+   "id": "s12",
+   "start": 27.08,
    "end": 29.5,
    "template": "objects",
    "transitionIn": "cut",
@@ -792,62 +727,80 @@
    },
    "popups": [
     {
+     "text": "Parada 2 · Intención",
+     "x": 0.5,
+     "y": 0.4,
+     "kind": "chip",
+     "color": "signal",
+     "at": 0.4
+    },
+    {
      "text": "Tatuaje pequeño",
      "x": 0.5,
      "y": 0.5,
      "kind": "stamp",
-     "at": 0.59
+     "at": 1.43
     },
     {
      "text": "Quiere cita",
      "x": 0.5,
      "y": 0.6,
      "kind": "stamp",
-     "at": 0.73
+     "at": 1.57
     },
     {
      "text": "Esta semana",
      "x": 0.5,
      "y": 0.7,
      "kind": "stamp",
-     "at": 0.97
+     "at": 1.81
     }
    ],
    "sfx": [
     {
+     "volume": 0.7,
+     "at": 0.4,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
      "src": "audio/sfx/golpe.wav",
-     "at": 0.59,
+     "at": 1.43,
      "volume": 0.9
     },
     {
      "src": "audio/sfx/golpe.wav",
-     "at": 0.97,
+     "at": 1.81,
      "volume": 0.9
     }
    ]
   },
   {
-   "id": "s15",
+   "id": "s13",
    "start": 29.5,
-   "end": 30.39,
+   "end": 31.74,
    "template": "route",
    "transitionIn": "cut",
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -874,8 +827,8 @@
    ]
   },
   {
-   "id": "s16",
-   "start": 30.39,
+   "id": "s14",
+   "start": 31.74,
    "end": 34.45,
    "template": "objects",
    "transitionIn": "cut",
@@ -912,14 +865,14 @@
       "to": "carpeta",
       "kind": "cable",
       "flow": "pulso",
-      "at": 1.56
+      "at": 0.21
      },
      {
       "from": "onda",
       "to": "calendario",
       "kind": "cable",
       "flow": "pulso",
-      "at": 3.3
+      "at": 1.95
      }
     ]
    },
@@ -932,13 +885,13 @@
      "type": "medio",
      "subject": "carpeta",
      "change": "barrido",
-     "at": 0.74
+     "at": 0.21
     },
     {
      "type": "medio",
      "subject": "calendario",
      "change": "barrido",
-     "at": 2.12
+     "at": 0.77
     }
    ],
    "popups": [
@@ -948,41 +901,36 @@
      "y": 0.44,
      "kind": "chip",
      "until": 1.3,
-     "at": 0.74
+     "at": 0.21
     },
     {
      "text": "Horarios libres",
      "x": 0.5,
      "y": 0.44,
      "kind": "chip",
-     "at": 2.12
+     "at": 0.77
     }
    ],
    "sfx": [
     {
-     "src": "audio/sfx/pop.wav",
-     "at": 0.74,
-     "volume": 0.44
-    },
-    {
      "volume": 0.6,
-     "at": 1.56,
+     "at": 0.21,
      "src": "audio/sfx/pop.wav"
     },
     {
      "src": "audio/sfx/pop.wav",
-     "at": 2.12,
+     "at": 0.77,
      "volume": 0.44
     },
     {
      "volume": 0.6,
-     "at": 3.3,
+     "at": 1.95,
      "src": "audio/sfx/pop.wav"
     }
    ]
   },
   {
-   "id": "s17",
+   "id": "s15",
    "start": 34.45,
    "end": 38.65,
    "template": "versus",
@@ -1035,27 +983,32 @@
    ]
   },
   {
-   "id": "s18",
+   "id": "s16",
    "start": 38.65,
-   "end": 39.64,
+   "end": 40.53,
    "template": "route",
    "transitionIn": "cut",
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -1078,8 +1031,8 @@
    ]
   },
   {
-   "id": "s19",
-   "start": 39.64,
+   "id": "s17",
+   "start": 40.53,
    "end": 44.19,
    "template": "phone",
    "transitionIn": "slide",
@@ -1095,7 +1048,7 @@
      },
      {
       "text": "Tatuaje pequeño: $180.000",
-      "at": 0.62
+      "at": 0.3
      },
      {
       "text": "Horarios libres:",
@@ -1105,9 +1058,9 @@
       ],
       "pick": {
        "index": 0,
-       "at": 3.4
+       "at": 2.51
       },
-      "at": 1.27
+      "at": 0.38
      }
     ]
    },
@@ -1119,23 +1072,18 @@
     },
     {
      "src": "audio/sfx/mensaje.wav",
-     "at": 0.62,
-     "volume": 0.6
-    },
-    {
-     "src": "audio/sfx/mensaje.wav",
-     "at": 1.27,
+     "at": 0.3,
      "volume": 0.6
     },
     {
      "volume": 0.8,
-     "at": 3.4,
+     "at": 2.51,
      "src": "audio/sfx/tic.wav"
     }
    ]
   },
   {
-   "id": "s20",
+   "id": "s18",
    "start": 44.19,
    "end": 46.02,
    "template": "objects",
@@ -1178,27 +1126,32 @@
    ]
   },
   {
-   "id": "s21",
+   "id": "s19",
    "start": 46.02,
-   "end": 46.98,
+   "end": 48.02,
    "template": "route",
    "transitionIn": "cut",
    "props": {
     "stations": [
      {
-      "label": "Texto"
+      "label": "Texto",
+      "icon": "texto"
      },
      {
-      "label": "Intención"
+      "label": "Intención",
+      "icon": "intencion"
      },
      {
-      "label": "Precios y agenda"
+      "label": "Precios y agenda",
+      "icon": "precios"
      },
      {
-      "label": "Respuesta"
+      "label": "Respuesta",
+      "icon": "respuesta"
      },
      {
-      "label": "Reserva"
+      "label": "Reserva",
+      "icon": "reserva"
      }
     ],
     "steps": [
@@ -1221,8 +1174,8 @@
    ]
   },
   {
-   "id": "s22",
-   "start": 46.98,
+   "id": "s20",
+   "start": 48.02,
    "end": 50.23,
    "template": "objects",
    "transitionIn": "cut",
@@ -1244,7 +1197,7 @@
       "x": 1.25,
       "y": 0.6,
       "scale": 0.8,
-      "until": 2.07
+      "until": 1.02
      },
      {
       "id": "candado",
@@ -1252,7 +1205,7 @@
       "x": 1.18,
       "y": 0.66,
       "scale": 0.7,
-      "at": 2.07
+      "at": 1.02
      }
     ]
    },
@@ -1266,7 +1219,7 @@
      "type": "detalle",
      "subject": "candado",
      "change": "zoom",
-     "at": 2.07
+     "at": 1.02
     }
    ],
    "popups": [
@@ -1277,31 +1230,31 @@
      "kind": "chip",
      "color": "ok",
      "until": 0.9,
-     "at": 1.4
+     "at": 0.36
     },
     {
      "text": "Apartada · Mateo",
      "x": 0.5,
      "y": 0.44,
      "kind": "stamp",
-     "at": 2.07
+     "at": 1.02
     }
    ],
    "sfx": [
     {
      "volume": 0.6,
-     "at": 1.4,
+     "at": 0.36,
      "src": "audio/sfx/exito.wav"
     },
     {
      "volume": 0.9,
-     "at": 2.07,
+     "at": 1.02,
      "src": "audio/sfx/golpe.wav"
     }
    ]
   },
   {
-   "id": "s23",
+   "id": "s21",
    "start": 50.23,
    "end": 51.84,
    "template": "phone",
@@ -1336,7 +1289,7 @@
    ]
   },
   {
-   "id": "s24",
+   "id": "s22",
    "start": 51.84,
    "end": 54.47,
    "template": "character",
@@ -1397,7 +1350,7 @@
    ]
   },
   {
-   "id": "s25",
+   "id": "s23",
    "start": 54.47,
    "end": 57.72,
    "template": "character",
@@ -1475,7 +1428,7 @@
    ]
   },
   {
-   "id": "s26",
+   "id": "s24",
    "start": 57.72,
    "end": 59.48,
    "template": "objects",
@@ -1517,7 +1470,7 @@
    ]
   },
   {
-   "id": "s27",
+   "id": "s25",
    "start": 59.48,
    "end": 63.68,
    "template": "objects",
@@ -1589,7 +1542,7 @@
    ]
   },
   {
-   "id": "s28",
+   "id": "s26",
    "start": 63.68,
    "end": 72.12,
    "template": "phone",
@@ -1679,7 +1632,7 @@
    ]
   },
   {
-   "id": "s29",
+   "id": "s27",
    "start": 72.12,
    "end": 73.56,
    "template": "cta",
