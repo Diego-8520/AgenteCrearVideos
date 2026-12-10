@@ -9,6 +9,7 @@ Mirar un video y "opinar" produce copias flojas. Medir produce reglas que el mot
 
 ## 1. Conseguir el video
 - Local: úsalo directo.
+- En la nube Instagram/TikTok y yt-dlp suelen estar bloqueados por el proxy: pide a la persona que suba el mp4 al chat.
 - URL: `yt-dlp -o "research/descargas/%(id)s.%(ext)s" -f "mp4/best" <url>`. Solo para estudio interno; nunca republiques material ajeno.
 
 ## 2. Medir

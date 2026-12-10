@@ -14,6 +14,13 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Lecciones
 
+### 2026-12-10 · audio-de-medianoche: nace el look "cine"
+- Diego: "quiero un mejor estilo, mayor colorimetría, más detallado y trabajado". Proceso: skill design-superpowers:creative con 3 direcciones (segura: tinta/cel-shading; equilibrada: noche cinematográfica índigo + luz cálida + borde lima; atrevida: neón pop) → equilibrada. Implementado: bloque `illustration` en el brand pack, variantes `marca-cine`/`marca-cine-dia`, cielo ilustrado, `LightPass`, sombreado y luz de borde en el rig, ítems con tonos ilustrados. Resultado: "me encanta… justo eso es lo que busco en todos los videos".
+- De día, los subtítulos claros se pierden sobre paredes crema: `IllusSky` oscurece la franja superior (sombra 0–46 % H) en `cine-dia`.
+- En interiores, la pared debe ser opaca (si no, la luna del cielo se ve dentro del cuarto).
+- Herramientas que no sirven en la nube: Figma MCP (proxy), remotion-elements (remotion.dev bloqueado), juez visual Gemini (sin `agy`). Sin juez, el director de arte revisa hojas de stills él mismo (3–4 rondas fueron suficientes).
+- Errores corregidos en las rondas: cabeza partida por sombra demasiado dura, ítems y línea de ruta invisibles sobre índigo, celular tapando la cara, chip sobre los ojos, estación final pegada al borde inferior.
+
 ### 2026-12-06 · Locaciones + planos frente a la línea base del juez
 - Línea base (barbería con `shop`): promedio 2.6, distinción 1. Con recetas + planos (validación con 4 escenas de la barbería + 1 explicativa): distinción 2 y luego 1 (dos rondas), promedio 2,8 y 2,6 — sin mejora estable. Planos de prueba aislados: 3.0; explicativo wifi: 3.2 (marca 5).
 - Lo que el juez sigue marcando ya no es el escenario sino **los mismos personajes** (barbero con barba café, cliente con gorra lima) y el **fondo oscuro con halo**: la distinción ≥ 3 exige personajes nuevos (color, vestuario, accesorio) y variar la variante/luz, no solo la locación.

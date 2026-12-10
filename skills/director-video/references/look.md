@@ -4,7 +4,7 @@ Lo entrega el **director de arte** una vez que Diego aprobó el ángulo y el gui
 
 Antes de escribirlo:
 1. Lee las columnas visuales de las últimas 3 filas de `knowledge/registro-creativo.md`.
-2. Revisa el mapa formato → variante de `knowledge/estilos-visuales.md`.
+2. Base: `marca-cine` (noche) / `marca-cine-dia` (día). Lo que cambia entre videos es el color script (`grade`, día/noche por acto), el mundo, los personajes y la metáfora; otra variante solo en escenas puntuales (mapa en `knowledge/estilos-visuales.md`).
 
 Reglas de variedad visual: `knowledge/equipo/director-arte.md`.
 
@@ -42,5 +42,5 @@ Plantilla dominante (máx. 40 % de las escenas), encuadres y gramática de cáma
 Objeto, forma o color que conecta inicio, punto bajo y final.
 
 ## Muestras
-`python scripts/muestras_estilo.py projects/X --brand <slug>`: 3 variantes distintas a la del video anterior en `out/muestras-estilos.jpg` + veredicto del juez visual. Funciona antes del storyboard.
+`python scripts/muestras_estilo.py projects/X --brand <slug>`: 3 variantes en `out/muestras-estilos.jpg` + veredicto del juez visual. Funciona antes del storyboard.
 ```

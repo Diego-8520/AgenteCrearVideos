@@ -26,6 +26,9 @@ description: "Convierte un guion con voz ya generada en storyboard.json (escenas
 8. Subtítulos: activos por defecto; el motor los oculta en `hook`, `kinetic`, `cta`, `title-card`, `quote` (el texto ya está en pantalla). Fuerza con `props.captions: true/false`.
 
 ## Variedad y look (2026-12-06)
+- **Montaje:** escenas de ≥ 1,8 s (salvo un golpe cinético de ~1 s); sin `crossfade` entre escenas distintas (usa `match`, `iris`, `zoom`); si una escena queda corta, únela a la siguiente con un rótulo o alárgala hasta la frase que sigue.
+- **Foco cerca del texto:** rótulos en x 0,12–0,88 e y ≤ 0,8, piezas con y ≤ 0,82, chips junto a la cabeza y nunca sobre la cara; si algo debe ir lejos, mueve la cámara (`shot`/`shots`), no lo encojas.
+- **Pasos o procesos numerados:** plantilla `route` (vía con estaciones e ícono; `steps` anclados a palabras, `pull` al entrar, `dive` al salir) y `props.journey: {station, word}` en las escenas intermedias para el mini mapa `RouteHud`; no partas cada paso en una escena aparte.
 - Sigue el `look.md` del director de arte: `meta.style`, `grade` (color script por acto) y `style` por escena si cambia de variante.
 - Colores solo con tokens (`signal`, `muted`, `danger`, `ok`, `warn`…), nunca hex.
 - Ninguna plantilla > 40 % de las escenas; ≥ 4 plantillas; algo cambia cada ≤ 3 s (pose, popup, cámara o corte); alterna transiciones.

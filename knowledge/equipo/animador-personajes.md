@@ -3,6 +3,9 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Nada tapa la cara** (2026-12-10): ni el celular (pose `phone` lo sostiene frente al pecho) ni los rótulos (chips junto a la cabeza, x≈0,7, y≈0,34–0,36, nunca sobre los ojos).
+- **Sentarse donde la historia lo pide** (Mateo en la cama): `chair: false` y el personaje de pie en el piso frente al mueble, para que quede sentado en su borde; poses `sit-phone` (lee el celular frente a la cara) y `sit-sleep` (cabeza caída, manos en el regazo). Nunca subir `y` para "ponerlo encima" del mueble: flota.
+- **La cámara sigue a quien camina:** en planos cerrados el sujeto usa la posición destino del último `toX` ya iniciado (motor); verifica con un still después del paseo.
 - **Personajes ilustrados (look cine, 2026-12-10):** cada personaje define `skin`, `hair`, `hairColor`, `color` y `pants` de la paleta `illustration` del brand pack; cara con orejas, iris con brillos, nariz y rubor; sombreado y luz de borde los pone el rig.
 - **Objetos-personaje (Diego 2026-12-10, "mejora el diseño del personaje Audio"):** si un objeto habla o actúa, recibe el mismo cuidado que un personaje: volumen, ojos con escleras, pupilas y brillos, cejas que actúan, boca que habla con el audio, rubor, extremidades y estados de ánimo (feliz/triste con párpados, lágrima, postura). Referencia: `nota-voz` en `engine/src/sets/items/narrativa.tsx`.
 - **Volumen y actuación** (feedback 2026-12-05 "la animación es muy mala"): rig Toon con 12 principios y boca sincronizada.

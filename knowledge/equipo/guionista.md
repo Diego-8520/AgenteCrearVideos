@@ -3,6 +3,11 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Adaptar una referencia ajena** (Diego 2026-12-10, reel de Instagram): se conserva la estructura y el tipo de gancho, nunca las palabras ni las escenas. Valor desde la primera frase y curiosidad abierta hasta el final (p. ej. "la tercera parada es la que separa responder de vender": se promete al inicio y se paga a mitad).
+- **Tensión de pérdida concreta en el gancho** (feedback v1): plazo + consecuencia ("si nadie me responde antes de las nueve, Mateo se tatúa en otro estudio"). El espectador debe sentir que eso es una venta perdida.
+- **Mostrar el cierre real del proceso** (feedback v1: "el salto entre elegir y reservar"): si el guion promete un sistema, se ve la verificación, el apartado en el calendario y la confirmación; no saltar de "elige" a "tiene cita".
+- **CTA estrecho y conectado al dolor del video** (feedback v1: "el CTA es demasiado amplio"): pregunta que nombra la pérdida ("¿cuántos clientes te escriben de noche y terminan reservando en otro estudio?") + oferta concreta + "Hablemos".
+- **Estructura que Diego escribió y aprobó** (2026-12-10): GANCHO (objeto en 1.ª persona + plazo) → CONTEXTO (otras noches se perdía) → "Esta vez no." → RECORRIDO por pasos numerados → MAÑANA SIGUIENTE (resultado visto por el dueño) → CALLBACK de la frase del gancho → CTA. 225 palabras = 73 s: Diego aceptó pasar el tope de 70 s por esta historia; no recortar su texto sin preguntar.
 - **Nunca la primera idea:** proceso divergente + crítico Gemini (`skills/guion`). Diego, 2026-12-06: "siguen siendo planos… quiero más ganchos, más creatividad, diferentes formatos, que cada video se sienta diferente al anterior".
 - **F01 no es ley:** la historia de protagonista es un formato más. 3 de los 4 primeros videos la usaron y por eso se sienten iguales.
 - **Gancho con pérdida o amenaza + pregunta abierta** (confirmado en Carlos v2 y Andrés): "casi nadie lo sabe" solo da curiosidad débil.
@@ -16,6 +21,10 @@ Conteo del criterio más bajo en cada crítica (`critica.json`). Antes de escrib
 | novedad | 1 | 2026-12-06, crítica base de barbería (video ya hecho): "repite F01, 3.ª persona, tono emotivo y motivo objetual; solo cambia oficio y ciudad". También: 3 golpes con la misma forma y la solución contada como folleto. |
 
 ## Lecciones
+
+### 2026-12-10 · audio-de-medianoche (objeto narrador)
+- PdV en 1.ª persona de un objeto ("Soy un audio de treinta y ocho segundos") rompió el patrón dueño + problema en 3.ª persona. Diego reescribió el guion final él mismo a partir de la v2: cuando la persona entrega su texto, se toma como aprobado y se temporiza tal cual.
+- v1 → feedback: más tensión al inicio, mostrar que el sistema confirma y actualiza el calendario, CTA ligado a los mensajes sin responder. Los tres quedaron como reglas.
 - 2026-12-05, prueba-plantilla (feedback de Diego): "la historia es buena pero le falta algo más, más conexión o más historia". El guion era una secuencia de hechos sin protagonista ni momento emocional. Se creó `narrativa.md` (6 ingredientes).
 - 2026-12-05, Piloto 2 v2 (Carlos el panadero). Feedback v1: "demasiado corto, le falta conexión/historia". Reescrito con narrativa.md: rutina sensorial (4 a.m., horno de la abuela), motivo recurrente (campanita), deseo concreto, 3 golpes, punto bajo con [pausa], decisión, callback. 211 palabras → 58,7 s a +10 %.
 - 2026-12-06, feedback "mejora el gancho": v2 "Este panadero hace el mejor pan de Cali… y casi pierde la panadería de su abuela por algo que no tiene nada que ver con el pan." Amenaza concreta + misterio en 6 s; el nombre pasa al 2.º gancho.

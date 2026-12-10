@@ -3,6 +3,7 @@
 Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 
 ## Reglas vigentes
+- **Música `misterio` (72 BPM) funcionó para el objeto narrador nocturno** (audio-de-medianoche, aprobado). Campanita en cada "parada", golpe en "Esta vez no", tic en cada paso de chat.
 - **Voz de la marca fija:** es-US-AlonsoNeural, +20 %, fx natural, sin recorte de comas. No cambiar la cadena de voz sin muestra A/B aprobada por Diego.
 - **Sonoridad:** medir LUFS del MP4 final (no solo de voz.mp3): −14 ±1 LUFS, pico < −1 dBTP. La música va a −20 LUFS con `duckTo` 0,2 (no volver a 0,06).
 - **Efectos:** todo sonido que la voz nombra se ancla a su palabra; los efectos de historia quedan 3–6 dB bajo la voz (`sfxGain` 2,0).
