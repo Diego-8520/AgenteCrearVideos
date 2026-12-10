@@ -228,3 +228,24 @@ export const CandadoIl: D = ({ style: s, w, h, color }) => {
     </g>
   );
 };
+
+/** Máquina de tatuar rotativa: cuerpo metálico con volumen, motor con el acento, grip y cable; vibra. */
+export const MaquinaTatuajeIl: D = ({ style: s, w, h, color, frame }) => {
+  const t = ilTokens(s);
+  const c = accent(s, color);
+  const buzz = Math.sin(frame * 2.2) * h * 0.012;
+  return (
+    <g>
+      <Cast s={s} cx={w * 0.5} cy={h * 0.98} rx={w * 0.4} ry={h * 0.03} />
+      <path d={`M${w * 0.12},${h * 0.5} C${w * 0.02},${h * 0.75} ${w * 0.2},${h * 0.95} ${w * 0.4},${h * 0.96}`} fill="none" stroke={t.line} strokeWidth={t.lw * 0.9} strokeLinecap="round" />
+      <g transform={`translate(0 ${buzz}) rotate(-12 ${w * 0.5} ${h * 0.5})`}>
+        <Solid s={s} d={rr(w * 0.08, h * 0.3, w * 0.42, h * 0.36, h * 0.12)} fill={lighten(t.metal, 0.3)} k={0.8} />
+        <Solid s={s} d={rr(w * 0.14, h * 0.2, w * 0.2, h * 0.2, h * 0.06)} fill={c} k={0.7} shade={0.3} />
+        <Solid s={s} d={`M${w * 0.48},${h * 0.38} L${w * 0.82},${h * 0.43} Q${w * 0.86},${h * 0.48} ${w * 0.82},${h * 0.53} L${w * 0.48},${h * 0.58} Z`} fill={t.cloth("carbon", s.ground)} k={0.8} />
+        {[0.56, 0.63, 0.7].map((x) => <path key={x} d={`M${w * x},${h * 0.42} V${h * 0.54}`} stroke={lighten(t.metal, 0.5)} strokeWidth={t.lw * 0.35} />)}
+        <path d={`M${w * 0.84},${h * 0.48} L${w * 0.97},${h * 0.5}`} stroke={t.line} strokeWidth={t.lw * 0.6} strokeLinecap="round" />
+        <path d={`M${w * 0.14},${h * 0.36} Q${w * 0.25},${h * 0.32} ${w * 0.4},${h * 0.34}`} fill="none" stroke="#FFFFFF" strokeWidth={t.lw * 0.5} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </g>
+  );
+};

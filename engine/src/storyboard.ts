@@ -64,7 +64,7 @@ export const CharacterSchema = z.object({
     .array(
       z.object({
         at: z.number().default(0),
-        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried", "cut"]).default("idle"),
+        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "sit-phone", "sit-sleep", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried", "cut"]).default("idle"),
         face: z.enum(["neutral", "happy", "sad", "angry", "surprised", "worried", "smirk", "dead", "sleep"]).default("neutral"),
         facing: z.enum(["left", "right", "front"]).default("front"),
         /** Desplazamiento hasta x destino durante la pose (para walk/run). */

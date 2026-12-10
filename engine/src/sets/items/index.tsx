@@ -6,14 +6,14 @@ import { TECNOLOGIA } from "./tecnologia";
 import { NARRATIVA } from "./narrativa";
 import type { ItemName } from "./names";
 import type { ItemDef, ItemFx, ItemProps } from "./types";
-import { CalendarioIl, CarpetaIl, CandadoIl, LupaIl, RelojIl } from "./ilustrados";
+import { CalendarioIl, CarpetaIl, CandadoIl, LupaIl, MaquinaTatuajeIl, RelojIl } from "./ilustrados";
 
 export type { ItemDef, ItemFx, ItemProps, Layer } from "./types";
 export { ITEM_NAMES } from "./names";
 export type { ItemName } from "./names";
 
 /** Registro único de piezas: el typecheck obliga a que cada nombre de names.ts tenga dibujo. */
-const ILLUS: Partial<Record<ItemName, React.FC<ItemProps>>> = { calendario: CalendarioIl, carpeta: CarpetaIl, reloj: RelojIl, lupa: LupaIl, candado: CandadoIl };
+const ILLUS: Partial<Record<ItemName, React.FC<ItemProps>>> = { calendario: CalendarioIl, carpeta: CarpetaIl, reloj: RelojIl, lupa: LupaIl, candado: CandadoIl, "maquina-tatuaje": MaquinaTatuajeIl };
 const withIllus = (all: Record<ItemName, ItemDef>) =>
   Object.fromEntries(Object.entries(all).map(([k, v]) => [k, ILLUS[k as ItemName] ? { ...v, illus: ILLUS[k as ItemName] } : v])) as Record<ItemName, ItemDef>;
 export const ITEMS: Record<ItemName, ItemDef> = withIllus({ ...OFICIO, ...TECNOLOGIA, ...NARRATIVA } as Record<ItemName, ItemDef>);

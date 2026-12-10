@@ -102,7 +102,9 @@ const CharacterScene: React.FC<SceneProps> = ({ scene, style, frames, flat }) =>
   // cajas de personajes en px de locación (para encuadrar planos)
   const boxes: Record<string, Box> = Object.fromEntries(chars.map((c) => {
     const h = size * 1.15 * (c.scale ?? 1);
-    return [c.id, { x: c.x * width - h * 0.3, y: c.y * height - h, w: h * 0.6, h }];
+    // x del personaje en este momento: el destino del último `toX` ya iniciado (la cámara sigue a quien camina)
+    const cx = c.poses.reduce((x, p) => (p.at <= t && p.toX !== undefined ? p.toX : x), c.x);
+    return [c.id, { x: cx * width - h * 0.3, y: c.y * height - h, w: h * 0.6, h }];
   }));
   const st = useStage(scene, boxes);
   const staged = !!resolveSet(scene.set ?? { kind: "ground" }) || shotsOf(scene).length > 0;

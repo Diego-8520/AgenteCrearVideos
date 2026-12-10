@@ -388,8 +388,7 @@
    "characters": [
     {
      "id": "mateo",
-     "x": 0.85,
-     "y": 0.72,
+     "x": 0.78,
      "outfit": "hoodie",
      "accessory": "none",
      "hold": "phone",
@@ -397,12 +396,12 @@
      "poses": [
       {
        "at": 0,
-       "pose": "sit",
+       "pose": "sit-phone",
        "face": "neutral",
        "facing": "right"
       },
       {
-       "pose": "sit",
+       "pose": "sit-phone",
        "face": "happy",
        "facing": "right",
        "at": 1.11
@@ -1348,8 +1347,7 @@
    "characters": [
     {
      "id": "mateo",
-     "x": 0.85,
-     "y": 0.72,
+     "x": 0.78,
      "outfit": "hoodie",
      "accessory": "none",
      "hold": "phone",
@@ -1357,12 +1355,12 @@
      "poses": [
       {
        "at": 0,
-       "pose": "sit",
+       "pose": "sit-phone",
        "face": "happy",
        "facing": "right"
       },
       {
-       "pose": "sit",
+       "pose": "sit-sleep",
        "face": "sleep",
        "facing": "front",
        "hold": "none",
@@ -1415,7 +1413,7 @@
    "characters": [
     {
      "id": "tatuador",
-     "x": 0.2,
+     "x": 0.35,
      "outfit": "vest",
      "hold": "cup",
      "poses": [
@@ -1424,7 +1422,7 @@
        "pose": "walk",
        "face": "neutral",
        "facing": "right",
-       "toX": 0.85
+       "toX": 1.15
       },
       {
        "pose": "phone",
@@ -1447,7 +1445,7 @@
      "type": "general"
     },
     {
-     "type": "medio",
+     "type": "americano",
      "subject": "tatuador",
      "change": "zoom",
      "at": 1.64
@@ -1457,7 +1455,7 @@
     {
      "text": "0 pendientes",
      "x": 0.5,
-     "y": 0.44,
+     "y": 0.84,
      "kind": "chip",
      "color": "ok",
      "at": 2.52

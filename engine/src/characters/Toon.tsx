@@ -34,13 +34,17 @@ export const TOON_POSES: Record<string, J> = {
   sit: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, fU: 40, fL: 85, bU: 30, bL: 80 }),
   fall: P({ lean: 70, head: 20, fU: 140, fL: 160, bU: -120, bL: -100, flU: 40, flL: 70, blU: -10, blL: 20, crouch: 0.3 }),
   surprised: P({ lean: -8, head: -6, fU: 140, fL: 168, bU: -140, bL: -168 }),
+  /** Sentado mirando el celular frente a la cara (leer, escribir de noche). */
+  "sit-phone": P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, head: 12, lean: 4, fU: 52, fL: 128, bU: 30, bL: 110 }),
+  /** Sentado dormido: cabeza caída, manos en el regazo. */
+  "sit-sleep": P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, head: 16, lean: 5, fU: 22, fL: 70, bU: 18, bL: 70 }),
   type: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, lean: 8, head: 8, fU: 70, fL: 100, bU: 62, bL: 96 }),
   facepalm: P({ lean: 6, head: 14, fU: 38, fL: 172 }),
   "arms-crossed": P({ lean: -3, fU: 22, fL: -78, bU: -22, bL: 78 }),
   sad: P({ lean: 9, head: 20, fU: 3, fL: 0, bU: -3, bL: 0, crouch: 0.04 }),
   proud: P({ lean: -6, head: -9, fU: 42, fL: -28, bU: -42, bL: 28 }),
   decide: P({ lean: 6, head: 2, fU: 62, fL: 150, bU: -14, bL: -4, flU: 14, blU: -10, crouch: 0.03 }),
-  phone: P({ head: 8, fU: 30, fL: 176, bU: -10, bL: -4 }),
+  phone: P({ head: 8, fU: 48, fL: 138, bU: -10, bL: -4 }), // celular frente al pecho: no tapa la cara
   worried: P({ head: 4, fU: 16, fL: 72, bU: 24, bL: 76, crouch: 0.02 }),
   /** De pie cortando pelo: brazo delantero a la altura de la cabeza del cliente sentado, el otro sujeta (peine). */
   cut: P({ lean: 10, head: 8, fU: 145, fL: 160, bU: 120, bL: 150 }),
@@ -232,7 +236,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   );
 };
 
-const SEATED = new Set(["sit", "type"]);
+const SEATED = new Set(["sit", "sit-phone", "sit-sleep", "type"]);
 
 /** Vestuario sobre el torso: delantal, bata, chaleco, buzo con capucha, uniforme con bolsillo. */
 const Outfit: React.FC<{ kind: string; top: number; hipY: number; torsoH: number; skin: string; line: string; lw: number; cloth: string; dark: string }> = ({ kind, top, hipY, torsoH, skin, line, lw, cloth, dark }) => {
