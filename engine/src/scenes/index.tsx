@@ -13,6 +13,7 @@ import type { VisualStyle } from "../styles";
 import { SetBackground, Sky, Glow, Vignette, resolveSet, ItemNode, getItem } from "../sets";
 import { ObjectsScene } from "./objects";
 import { ThreeScene } from "./three";
+import { CommentCta } from "./cta";
 import { PhoneFace, type ObjFace } from "./phoneFace";
 import { DiagramPro } from "./diagram";
 import { ChatScreen, NotifStack, ScanScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
@@ -373,6 +374,8 @@ const Cta: React.FC<SceneProps> = ({ scene, style }) => {
       </AbsoluteFill>
     );
   }
+  // objeto principal del cierre con detalle: hilo de comentarios (classic: true vuelve al texto simple)
+  if (p.keyword && !p.classic) return <CommentCta keyword={p.keyword} label={p.label ?? "Comenta"} sub={p.sub} typeAt={p.typeAt} count={p.count} style={style} />;
   return (
     <AbsoluteFill style={{ background: brandColor.paper, justifyContent: "center", padding: stagePad(f) }}>
       {/* cierre = ancla de marca: halo del acento + luz fría de contexto para que no quede plano */}
@@ -499,7 +502,16 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
         <Backdrop style={style} flat={flat} />
       )}
       {glowK > 0 && !isDown && <div style={{ position: "absolute", left: width / 2 - pw, top: top - pw * 0.3, width: pw * 2, height: ph + pw * 0.6, borderRadius: "50%", background: `radial-gradient(closest-side, ${accent}66, transparent)`, opacity: glowK }} />}
-      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translate(${shake[0]}px, ${(1 - k) * 120}px) rotate(${tilt}deg) scaleX(${flipScale})`, borderRadius: pw * 0.12, background: style.ink === style.text ? "#111" : style.ink, padding: pw * 0.035, boxShadow: `0 30px 80px #0008, 0 0 0 4px ${style.ink}33` }}>
+      {/* sombra de contacto: el celular flota sobre algo, no sobre la nada */}
+      <div style={{ position: "absolute", left: width / 2 - pw * 0.55, top: top + ph + pw * 0.06, width: pw * 1.1, height: pw * 0.16, borderRadius: "50%", background: "radial-gradient(closest-side, #000a, transparent)", opacity: k * 0.8 }} />
+      <div style={{ position: "absolute", left: (width - pw) / 2, top, width: pw, height: ph, transform: `translate(${shake[0]}px, ${(1 - k) * 120}px) rotate(${tilt}deg) scaleX(${flipScale})`, borderRadius: pw * 0.12, padding: pw * 0.028,
+        // canto de metal (borde con degradado) y bisel negro por dentro: el objeto principal con material, no un bloque
+        border: `${pw * 0.013}px solid transparent`, background: `linear-gradient(#0b0b0f, #0b0b0f) padding-box, linear-gradient(135deg, #d4d8df, #7e848f 38%, #c3c8d0 55%, #666c77) border-box`,
+        boxShadow: `0 30px 80px #0008, 0 0 0 ${pw * 0.004}px #000` }}>
+        {/* botones laterales (metal): volumen y acción a la izquierda, encendido a la derecha */}
+        {([[-1, 0.2, 0.05], [-1, 0.28, 0.075], [-1, 0.37, 0.075], [1, 0.25, 0.11]] as const).map(([side, y, hh], i) => (
+          <div key={i} style={{ position: "absolute", top: ph * y, [side < 0 ? "left" : "right"]: -pw * 0.03, width: pw * 0.022, height: ph * hh, borderRadius: pw * 0.01, background: "linear-gradient(90deg, #6b717b, #c9ced6, #7d838e)", boxShadow: "0 0 0 2px #0006" }} />
+        ))}
         {isFace && countK.n ? (
           <div style={{ position: "absolute", right: -pw * 0.08, top: -pw * 0.08, zIndex: 3, minWidth: pw * 0.2, height: pw * 0.2, borderRadius: pw * 0.1, background: accent, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${countPop})`, ...displayCss(pw * 0.11, "#111"), padding: "0 12px" }}>{countK.n}</div>
         ) : null}
@@ -548,6 +560,11 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
             </div>
           )}
           {p.mode !== "chat" && p.mode !== "scan" && !isFace && (p.results ?? []).map(row)}
+          {/* isla de la cámara frontal y reflejo del vidrio (se desliza con la inclinación) */}
+          <div style={{ position: "absolute", left: "50%", top: pw * 0.022, width: pw * 0.26, height: pw * 0.07, transform: "translateX(-50%)", borderRadius: pw * 0.035, background: "#000", zIndex: 5, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: pw * 0.03 }}>
+            <div style={{ width: pw * 0.03, height: pw * 0.03, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #4a5a80, #0d1220 70%)" }} />
+          </div>
+          <div style={{ position: "absolute", inset: 0, zIndex: 6, background: `linear-gradient(115deg, transparent ${30 + tilt * 3}%, #ffffff14 ${40 + tilt * 3}%, #ffffff22 ${44 + tilt * 3}%, transparent ${54 + tilt * 3}%)` }} />
         </div>
         )}
       </div>

@@ -16,3 +16,4 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Fuentes que sigue
 - YouTube Help (títulos, capítulos, políticas)
 - TikTok/Instagram creators
+- 2026-12-09 · el cierre con palabra clave muestra el gesto completo (escribir la palabra, enviar, publicarse): enseña la acción, no solo la pide. Una sola acción, sin "sígueme".
