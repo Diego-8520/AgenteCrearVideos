@@ -1,0 +1,21 @@
+[00:00.00] Son las 11 y 47 de la noche.
+[00:02.46] El consultorio está cerrado, pero Laura está buscando una cita.
+[00:05.64] Abre WhatsApp y manda un audio.
+[00:07.46] Quiere información sobre una limpieza y saber cuándo pueden atenderla.
+[00:10.62] Esta vez, su consulta no tiene que esperar hasta mañana.
+[00:13.42] Easy Chat recibe el audio y entiende lo que necesita.
+[00:16.50] Consulta la información del consultorio en Google Drive
+[00:18.82] y la disponibilidad en Google Calendar.
+[00:21.06] Le explica el servicio, le indica el precio
+[00:23.26] y le muestra los horarios disponibles.
+[00:25.42] Después, le comparte el enlace para reservar.
+[00:27.82] Laura elige una hora y confirma su cita.
+[00:30.66] A la mañana siguiente, el equipo encuentra la conversación atendida
+[00:33.74] y la cita en la agenda.
+[00:35.20] No un audio pendiente por responder.
+[00:37.22] Eso es lo que cambia.
+[00:38.30] No solo contestar un mensaje,
+[00:39.88] sino ayudar al cliente a dar el siguiente paso.
+[00:42.18] Easy Chat, tu consultorio cierra.
+[00:44.26] La atención puede continuar.
+[00:45.82] Pruebalo gratis por 15 días.

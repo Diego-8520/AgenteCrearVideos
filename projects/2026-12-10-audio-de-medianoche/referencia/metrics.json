@@ -1,0 +1,75 @@
+{
+ "file": "ref.mp4",
+ "width": 720,
+ "height": 1280,
+ "fps": 30.0,
+ "duration_s": 48.51,
+ "aspect": "vertical",
+ "cuts": 0,
+ "cuts_per_min": 0.0,
+ "shot_len_mean_s": 48.51,
+ "shot_len_median_s": 48.51,
+ "shot_len_min_s": 48.51,
+ "shot_len_max_s": 48.51,
+ "brightness": 0.064,
+ "contrast": 0.114,
+ "saturation": 0.64,
+ "warmth_r_minus_b": -0.041,
+ "palette": [
+  {
+   "hex": "#04070e",
+   "pct": 0.76
+  },
+  {
+   "hex": "#0e1419",
+   "pct": 0.155
+  },
+  {
+   "hex": "#223531",
+   "pct": 0.04
+  },
+  {
+   "hex": "#4e5e59",
+   "pct": 0.022
+  },
+  {
+   "hex": "#85a395",
+   "pct": 0.014
+  },
+  {
+   "hex": "#cddadd",
+   "pct": 0.009
+  }
+ ],
+ "motion": {
+  "camera_moving_pct": 0.0,
+  "move_runs": 0,
+  "move_run_mean_s": 0,
+  "move_runs_over_2s_pct": 0,
+  "zoom_in_pct": 0.0,
+  "zoom_out_pct": 0.0,
+  "pan_pct": 0.0,
+  "zoom_rate_median_pct_per_s": 0,
+  "pan_speed_median_frac_per_s": 0,
+  "mean_frame_diff": 0.0028
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 48.51,
+   "len": 48.51,
+   "bright": 0.064,
+   "sat": 0.64,
+   "warm": -0.041
+  }
+ ],
+ "audio": {
+  "language": "es",
+  "words": 152,
+  "words_per_s": 3.23,
+  "speech_pct": 82.3,
+  "pauses_over_0_5s": 0,
+  "first_speech_s": 0.0,
+  "hook": "Son las 11 y 47 de la noche."
+ }
+}
