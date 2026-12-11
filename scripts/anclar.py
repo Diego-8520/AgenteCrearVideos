@@ -78,6 +78,10 @@ def main() -> None:
                 at(c["say"])
         for p in sc.get("popups", []):
             at(p)
+            if "flipWord" in p:  # etiqueta (kind "tag") que se voltea en una palabra
+                o = {"word": p.pop("flipWord"), "offset": p.pop("flipOffset", 0)}
+                at(o)
+                p["flip"] = o["at"]
         if isinstance(sc.get("signature"), dict):
             at(sc["signature"])
         pr = sc.get("props", {})
@@ -88,6 +92,8 @@ def main() -> None:
                 o = pr[key]
                 at(o)
                 pr[key] = o["at"]
+        if isinstance((pr.get("shop") or {}).get("pick"), dict):  # catálogo: talla elegida en una palabra
+            at(pr["shop"]["pick"])
         for it in pr.get("items", []) + pr.get("nodes", []):
             if isinstance(it, dict):
                 at(it)

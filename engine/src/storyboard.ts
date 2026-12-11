@@ -32,7 +32,10 @@ export const PopupSchema = z.object({
   y: z.number().default(0.5),
   color: z.string().optional(),
   size: z.number().default(1),
-  kind: z.enum(["chip", "icon", "stamp"]).default("chip"),
+  kind: z.enum(["chip", "icon", "stamp", "tag"]).default("chip"),
+  /** kind "tag": etiqueta de precio colgada de un hilo. `back`: texto del reverso; `flip`: segundo (en la escena) en que se voltea. */
+  back: z.string().optional(),
+  flip: z.number().optional(),
   /** Vibra al aparecer (2 pulsos, como el sonido "vibracion"): celulares, campanas, avisos. */
   shake: z.boolean().optional(),
   /**

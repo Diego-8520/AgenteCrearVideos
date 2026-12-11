@@ -1,0 +1,1129 @@
+{
+ "durationSeconds": 57.201,
+ "voice": "es-US-AlonsoNeural",
+ "rate": "+20%",
+ "words": [
+  {
+   "text": "Si",
+   "startMs": 30,
+   "endMs": 249,
+   "key": false
+  },
+  {
+   "text": "tú",
+   "startMs": 260,
+   "endMs": 348,
+   "key": false
+  },
+  {
+   "text": "vendes",
+   "startMs": 359,
+   "endMs": 677,
+   "key": false
+  },
+  {
+   "text": "ropa",
+   "startMs": 688,
+   "endMs": 962,
+   "key": false
+  },
+  {
+   "text": "nunca",
+   "startMs": 1236,
+   "endMs": 1466,
+   "key": false
+  },
+  {
+   "text": "escribas",
+   "startMs": 1477,
+   "endMs": 1905,
+   "key": false
+  },
+  {
+   "text": "precio",
+   "startMs": 1916,
+   "endMs": 2223,
+   "key": true
+  },
+  {
+   "text": "por",
+   "startMs": 2234,
+   "endMs": 2376,
+   "key": true
+  },
+  {
+   "text": "interno",
+   "startMs": 2387,
+   "endMs": 2859,
+   "key": true
+  },
+  {
+   "text": "Ni",
+   "startMs": 3119,
+   "endMs": 3283,
+   "key": false
+  },
+  {
+   "text": "ya",
+   "startMs": 3294,
+   "endMs": 3426,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 3437,
+   "endMs": 3558,
+   "key": false
+  },
+  {
+   "text": "hay",
+   "startMs": 3568,
+   "endMs": 3711,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 3722,
+   "endMs": 3821,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 3832,
+   "endMs": 3930,
+   "key": false
+  },
+  {
+   "text": "talla",
+   "startMs": 3941,
+   "endMs": 4292,
+   "key": false
+  },
+  {
+   "text": "Ni",
+   "startMs": 4552,
+   "endMs": 4717,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 4728,
+   "endMs": 4815,
+   "key": false
+  },
+  {
+   "text": "mando",
+   "startMs": 4826,
+   "endMs": 5089,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 5100,
+   "endMs": 5451,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 5462,
+   "endMs": 5616,
+   "key": false
+  },
+  {
+   "text": "WhatsApp",
+   "startMs": 5627,
+   "endMs": 6065,
+   "key": false
+  },
+  {
+   "text": "Las",
+   "startMs": 6325,
+   "endMs": 6545,
+   "key": false
+  },
+  {
+   "text": "tres",
+   "startMs": 6556,
+   "endMs": 6786,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 6797,
+   "endMs": 6895,
+   "key": false
+  },
+  {
+   "text": "quitan",
+   "startMs": 6906,
+   "endMs": 7235,
+   "key": false
+  },
+  {
+   "text": "ventas",
+   "startMs": 7246,
+   "endMs": 7751,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 8011,
+   "endMs": 8131,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 8142,
+   "endMs": 8263,
+   "key": false
+  },
+  {
+   "text": "última",
+   "startMs": 8274,
+   "endMs": 8625,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 8636,
+   "endMs": 8756,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 8767,
+   "endMs": 8844,
+   "key": false
+  },
+  {
+   "text": "peor",
+   "startMs": 8855,
+   "endMs": 9239,
+   "key": false
+  },
+  {
+   "text": "Precio",
+   "startMs": 9499,
+   "endMs": 9828,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 9839,
+   "endMs": 9959,
+   "key": false
+  },
+  {
+   "text": "interno",
+   "startMs": 9970,
+   "endMs": 10420,
+   "key": false
+  },
+  {
+   "text": "Para",
+   "startMs": 10680,
+   "endMs": 10899,
+   "key": false
+  },
+  {
+   "text": "ti",
+   "startMs": 10910,
+   "endMs": 11096,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 11107,
+   "endMs": 11239,
+   "key": false
+  },
+  {
+   "text": "estrategia",
+   "startMs": 11250,
+   "endMs": 11842,
+   "key": false
+  },
+  {
+   "text": "Para",
+   "startMs": 12102,
+   "endMs": 12387,
+   "key": false
+  },
+  {
+   "text": "ella",
+   "startMs": 12398,
+   "endMs": 12617,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 12628,
+   "endMs": 12749,
+   "key": false
+  },
+  {
+   "text": "tarea",
+   "startMs": 12760,
+   "endMs": 13144,
+   "key": true
+  },
+  {
+   "text": "Tiene",
+   "startMs": 13404,
+   "endMs": 13656,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 13667,
+   "endMs": 13766,
+   "key": false
+  },
+  {
+   "text": "escribirte",
+   "startMs": 13777,
+   "endMs": 14347,
+   "key": false
+  },
+  {
+   "text": "esperar",
+   "startMs": 14566,
+   "endMs": 14972,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 15235,
+   "endMs": 15268,
+   "key": false
+  },
+  {
+   "text": "si",
+   "startMs": 15279,
+   "endMs": 15421,
+   "key": false
+  },
+  {
+   "text": "contestas",
+   "startMs": 15432,
+   "endMs": 15991,
+   "key": false
+  },
+  {
+   "text": "a",
+   "startMs": 16002,
+   "endMs": 16046,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 16057,
+   "endMs": 16211,
+   "key": false
+  },
+  {
+   "text": "diez",
+   "startMs": 16222,
+   "endMs": 16419,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 16430,
+   "endMs": 16496,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 16507,
+   "endMs": 16573,
+   "key": false
+  },
+  {
+   "text": "noche",
+   "startMs": 16584,
+   "endMs": 16912,
+   "key": false
+  },
+  {
+   "text": "ya",
+   "startMs": 17176,
+   "endMs": 17296,
+   "key": false
+  },
+  {
+   "text": "compró",
+   "startMs": 17307,
+   "endMs": 17647,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 17658,
+   "endMs": 17757,
+   "key": false
+  },
+  {
+   "text": "blusa",
+   "startMs": 17768,
+   "endMs": 18086,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 18097,
+   "endMs": 18195,
+   "key": false
+  },
+  {
+   "text": "otro",
+   "startMs": 18206,
+   "endMs": 18426,
+   "key": false
+  },
+  {
+   "text": "lado",
+   "startMs": 18437,
+   "endMs": 18766,
+   "key": false
+  },
+  {
+   "text": "Qué",
+   "startMs": 19026,
+   "endMs": 19157,
+   "key": false
+  },
+  {
+   "text": "talla",
+   "startMs": 19168,
+   "endMs": 19486,
+   "key": false
+  },
+  {
+   "text": "eres",
+   "startMs": 19497,
+   "endMs": 19903,
+   "key": false
+  },
+  {
+   "text": "Ella",
+   "startMs": 20163,
+   "endMs": 20415,
+   "key": false
+  },
+  {
+   "text": "dice",
+   "startMs": 20426,
+   "endMs": 20755,
+   "key": false
+  },
+  {
+   "text": "eme",
+   "startMs": 20766,
+   "endMs": 21051,
+   "key": false
+  },
+  {
+   "text": "Tú",
+   "startMs": 21311,
+   "endMs": 21421,
+   "key": false
+  },
+  {
+   "text": "buscas",
+   "startMs": 21431,
+   "endMs": 21804,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 21815,
+   "endMs": 21892,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 21903,
+   "endMs": 21958,
+   "key": false
+  },
+  {
+   "text": "bodega",
+   "startMs": 21969,
+   "endMs": 22407,
+   "key": false
+  },
+  {
+   "text": "Ya",
+   "startMs": 22667,
+   "endMs": 22854,
+   "key": true
+  },
+  {
+   "text": "no",
+   "startMs": 22865,
+   "endMs": 23007,
+   "key": true
+  },
+  {
+   "text": "hay",
+   "startMs": 23018,
+   "endMs": 23237,
+   "key": true
+  },
+  {
+   "text": "Acabas",
+   "startMs": 23497,
+   "endMs": 23914,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 23925,
+   "endMs": 23991,
+   "key": false
+  },
+  {
+   "text": "ilusionarla",
+   "startMs": 24002,
+   "endMs": 24572,
+   "key": false
+  },
+  {
+   "text": "solo",
+   "startMs": 24583,
+   "endMs": 24879,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 24890,
+   "endMs": 25054,
+   "key": false
+  },
+  {
+   "text": "decirle",
+   "startMs": 25065,
+   "endMs": 25504,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 25515,
+   "endMs": 25614,
+   "key": false
+  },
+  {
+   "text": "no.",
+   "startMs": 25625,
+   "endMs": 25866,
+   "key": false
+  },
+  {
+   "text": "Pero",
+   "startMs": 26126,
+   "endMs": 26301,
+   "key": false
+  },
+  {
+   "text": "ninguna",
+   "startMs": 26312,
+   "endMs": 26652,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 26663,
+   "endMs": 26762,
+   "key": false
+  },
+  {
+   "text": "cuesta",
+   "startMs": 26773,
+   "endMs": 27080,
+   "key": false
+  },
+  {
+   "text": "tanto",
+   "startMs": 27091,
+   "endMs": 27409,
+   "key": false
+  },
+  {
+   "text": "como",
+   "startMs": 27420,
+   "endMs": 27617,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 27628,
+   "endMs": 27727,
+   "key": false
+  },
+  {
+   "text": "tercera",
+   "startMs": 27738,
+   "endMs": 28209,
+   "key": false
+  },
+  {
+   "text": "Te",
+   "startMs": 28469,
+   "endMs": 28568,
+   "key": false
+  },
+  {
+   "text": "mando",
+   "startMs": 28579,
+   "endMs": 28853,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 28864,
+   "endMs": 29215,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 29226,
+   "endMs": 29379,
+   "key": false
+  },
+  {
+   "text": "WhatsApp",
+   "startMs": 29390,
+   "endMs": 29829,
+   "key": false
+  },
+  {
+   "text": "Quince",
+   "startMs": 30089,
+   "endMs": 30396,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 30407,
+   "endMs": 30714,
+   "key": false
+  },
+  {
+   "text": "oscuras",
+   "startMs": 30725,
+   "endMs": 31174,
+   "key": false
+  },
+  {
+   "text": "sin",
+   "startMs": 31372,
+   "endMs": 31602,
+   "key": false
+  },
+  {
+   "text": "precio",
+   "startMs": 31613,
+   "endMs": 31986,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 32194,
+   "endMs": 32326,
+   "key": false
+  },
+  {
+   "text": "un",
+   "startMs": 32337,
+   "endMs": 32457,
+   "key": false
+  },
+  {
+   "text": "chat",
+   "startMs": 32468,
+   "endMs": 32709,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 32720,
+   "endMs": 32907,
+   "key": false
+  },
+  {
+   "text": "otros",
+   "startMs": 32918,
+   "endMs": 33170,
+   "key": false
+  },
+  {
+   "text": "cuarenta",
+   "startMs": 33181,
+   "endMs": 33652,
+   "key": false
+  },
+  {
+   "text": "Ella",
+   "startMs": 33912,
+   "endMs": 34165,
+   "key": false
+  },
+  {
+   "text": "no",
+   "startMs": 34176,
+   "endMs": 34274,
+   "key": false
+  },
+  {
+   "text": "está",
+   "startMs": 34285,
+   "endMs": 34483,
+   "key": false
+  },
+  {
+   "text": "comprando",
+   "startMs": 34494,
+   "endMs": 35020,
+   "key": false
+  },
+  {
+   "text": "Está",
+   "startMs": 35280,
+   "endMs": 35565,
+   "key": true
+  },
+  {
+   "text": "trabajando",
+   "startMs": 35576,
+   "endMs": 36047,
+   "key": true
+  },
+  {
+   "text": "para",
+   "startMs": 36058,
+   "endMs": 36245,
+   "key": true
+  },
+  {
+   "text": "ti",
+   "startMs": 36256,
+   "endMs": 36486,
+   "key": true
+  },
+  {
+   "text": "Más",
+   "startMs": 36746,
+   "endMs": 36998,
+   "key": false
+  },
+  {
+   "text": "del",
+   "startMs": 37009,
+   "endMs": 37130,
+   "key": false
+  },
+  {
+   "text": "setenta",
+   "startMs": 37141,
+   "endMs": 37546,
+   "key": false
+  },
+  {
+   "text": "por",
+   "startMs": 37557,
+   "endMs": 37711,
+   "key": false
+  },
+  {
+   "text": "ciento",
+   "startMs": 37722,
+   "endMs": 38007,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 38018,
+   "endMs": 38106,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 38117,
+   "endMs": 38248,
+   "key": false
+  },
+  {
+   "text": "compradoras",
+   "startMs": 38259,
+   "endMs": 38796,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 38807,
+   "endMs": 38873,
+   "key": false
+  },
+  {
+   "text": "ropa",
+   "startMs": 38884,
+   "endMs": 39158,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 39169,
+   "endMs": 39235,
+   "key": false
+  },
+  {
+   "text": "Suramérica",
+   "startMs": 39246,
+   "endMs": 39794,
+   "key": false
+  },
+  {
+   "text": "consulta",
+   "startMs": 39805,
+   "endMs": 40255,
+   "key": false
+  },
+  {
+   "text": "en",
+   "startMs": 40266,
+   "endMs": 40342,
+   "key": false
+  },
+  {
+   "text": "internet",
+   "startMs": 40353,
+   "endMs": 40836,
+   "key": false
+  },
+  {
+   "text": "antes",
+   "startMs": 40847,
+   "endMs": 41154,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 41165,
+   "endMs": 41231,
+   "key": false
+  },
+  {
+   "text": "decidir",
+   "startMs": 41242,
+   "endMs": 41746,
+   "key": false
+  },
+  {
+   "text": "O",
+   "startMs": 42006,
+   "endMs": 42105,
+   "key": false
+  },
+  {
+   "text": "sea",
+   "startMs": 42116,
+   "endMs": 42434,
+   "key": false
+  },
+  {
+   "text": "ya",
+   "startMs": 42686,
+   "endMs": 42806,
+   "key": false
+  },
+  {
+   "text": "escogió",
+   "startMs": 42817,
+   "endMs": 43256,
+   "key": false
+  },
+  {
+   "text": "antes",
+   "startMs": 43267,
+   "endMs": 43552,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 43563,
+   "endMs": 43640,
+   "key": false
+  },
+  {
+   "text": "escribirte",
+   "startMs": 43651,
+   "endMs": 44254,
+   "key": false
+  },
+  {
+   "text": "La",
+   "startMs": 44744,
+   "endMs": 44897,
+   "key": false
+  },
+  {
+   "text": "pregunta",
+   "startMs": 44908,
+   "endMs": 45347,
+   "key": false
+  },
+  {
+   "text": "es",
+   "startMs": 45358,
+   "endMs": 45489,
+   "key": false
+  },
+  {
+   "text": "dónde",
+   "startMs": 45500,
+   "endMs": 45698,
+   "key": true
+  },
+  {
+   "text": "escogió",
+   "startMs": 45709,
+   "endMs": 46213,
+   "key": false
+  },
+  {
+   "text": "Una",
+   "startMs": 46473,
+   "endMs": 46670,
+   "key": false
+  },
+  {
+   "text": "página",
+   "startMs": 46681,
+   "endMs": 47054,
+   "key": false
+  },
+  {
+   "text": "con",
+   "startMs": 47065,
+   "endMs": 47230,
+   "key": false
+  },
+  {
+   "text": "precios",
+   "startMs": 47241,
+   "endMs": 47668,
+   "key": false
+  },
+  {
+   "text": "tallas",
+   "startMs": 47909,
+   "endMs": 48184,
+   "key": false
+  },
+  {
+   "text": "disponibles",
+   "startMs": 48194,
+   "endMs": 48765,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 48776,
+   "endMs": 48820,
+   "key": false
+  },
+  {
+   "text": "fotos",
+   "startMs": 48830,
+   "endMs": 49148,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 49159,
+   "endMs": 49225,
+   "key": false
+  },
+  {
+   "text": "verdad",
+   "startMs": 49236,
+   "endMs": 49554,
+   "key": false
+  },
+  {
+   "text": "responde",
+   "startMs": 49565,
+   "endMs": 50015,
+   "key": false
+  },
+  {
+   "text": "las",
+   "startMs": 50026,
+   "endMs": 50179,
+   "key": false
+  },
+  {
+   "text": "tres",
+   "startMs": 50190,
+   "endMs": 50453,
+   "key": false
+  },
+  {
+   "text": "antes",
+   "startMs": 50464,
+   "endMs": 50771,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 50782,
+   "endMs": 50859,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 50870,
+   "endMs": 50980,
+   "key": false
+  },
+  {
+   "text": "pregunten",
+   "startMs": 50991,
+   "endMs": 51528,
+   "key": false
+  },
+  {
+   "text": "Y",
+   "startMs": 51788,
+   "endMs": 51919,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 51930,
+   "endMs": 52040,
+   "key": false
+  },
+  {
+   "text": "WhatsApp",
+   "startMs": 52051,
+   "endMs": 52479,
+   "key": false
+  },
+  {
+   "text": "queda",
+   "startMs": 52490,
+   "endMs": 52731,
+   "key": false
+  },
+  {
+   "text": "para",
+   "startMs": 52742,
+   "endMs": 52928,
+   "key": false
+  },
+  {
+   "text": "lo",
+   "startMs": 52939,
+   "endMs": 53038,
+   "key": false
+  },
+  {
+   "text": "que",
+   "startMs": 53049,
+   "endMs": 53137,
+   "key": false
+  },
+  {
+   "text": "sí",
+   "startMs": 53147,
+   "endMs": 53301,
+   "key": false
+  },
+  {
+   "text": "vende",
+   "startMs": 53312,
+   "endMs": 53630,
+   "key": false
+  },
+  {
+   "text": "cerrar",
+   "startMs": 53838,
+   "endMs": 54277,
+   "key": true
+  },
+  {
+   "text": "Comenta",
+   "startMs": 54537,
+   "endMs": 54932,
+   "key": false
+  },
+  {
+   "text": "TALLA",
+   "startMs": 54943,
+   "endMs": 55195,
+   "key": false
+  },
+  {
+   "text": "y",
+   "startMs": 55206,
+   "endMs": 55271,
+   "key": false
+  },
+  {
+   "text": "te",
+   "startMs": 55282,
+   "endMs": 55370,
+   "key": false
+  },
+  {
+   "text": "muestro",
+   "startMs": 55381,
+   "endMs": 55732,
+   "key": false
+  },
+  {
+   "text": "cómo",
+   "startMs": 55743,
+   "endMs": 55940,
+   "key": false
+  },
+  {
+   "text": "se",
+   "startMs": 55951,
+   "endMs": 56072,
+   "key": false
+  },
+  {
+   "text": "vería",
+   "startMs": 56083,
+   "endMs": 56368,
+   "key": false
+  },
+  {
+   "text": "la",
+   "startMs": 56379,
+   "endMs": 56456,
+   "key": false
+  },
+  {
+   "text": "de",
+   "startMs": 56467,
+   "endMs": 56576,
+   "key": false
+  },
+  {
+   "text": "tu",
+   "startMs": 56587,
+   "endMs": 56697,
+   "key": false
+  },
+  {
+   "text": "tienda",
+   "startMs": 56708,
+   "endMs": 57092,
+   "key": false
+  }
+ ]
+}

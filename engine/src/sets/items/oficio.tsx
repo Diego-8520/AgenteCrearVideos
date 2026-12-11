@@ -3,6 +3,8 @@ import { accent, pen, type ItemDef, type ItemProps, signal } from "./types";
 import { brand, color as brandColor, font, SITE } from "../../kit/tokens";
 import type { OFICIO_NAMES } from "./names";
 import { QrGlyph } from "./qr";
+import { EtiquetaMini, Prenda, type PrendaKind } from "./prenda";
+import { shade } from "../../styles";
 
 /* Piezas de oficio: formas planas con el trazo del estilo, base apoyada en y = h. */
 type D = React.FC<ItemProps>;
@@ -215,22 +217,60 @@ const GatoHidraulico: D = ({ style: s, w, h }) => (
   </g>
 );
 
-const Perchero: D = ({ style: s, w, h }) => (
-  <g>
-    <path d={`M${w * 0.05},${h * 0.05} H${w * 0.95} M${w * 0.1},${h * 0.05} V${h} M${w * 0.9},${h * 0.05} V${h}`} {...pen(s, 1.1)} />
-    {Array.from({ length: 4 }).map((_, k) => (
-      <path key={k} d={`M${w * (0.22 + k * 0.19)},${h * 0.05} v${h * 0.06} l${-w * 0.08},${h * 0.08} v${h * 0.45} h${w * 0.16} v${-h * 0.45} z`} fill={[s.palette[0], s.warm, s.cold, s.bgTop][k]} {...pen(s, 0.6)} />
-    ))}
-  </g>
-);
+/** Colores de tela del ambiente (utilería) o, sin ambiente, tokens de contexto: color local por prenda. */
+const telas = (s: ItemProps["style"]): string[] => s.utileria ?? [s.warm, s.cold, shade(s.ground, 0.25), shade(s.warm, -0.25)];
 
-const Maniqui: D = ({ style: s, w, h, color }) => (
-  <g>
-    <circle cx={w / 2} cy={h * 0.07} r={w * 0.13} fill={s.bgTop} {...pen(s)} />
-    <path d={`M${w * 0.15},${h * 0.2} H${w * 0.85} L${w * 0.72},${h * 0.62} H${w * 0.28} Z`} fill={accent(s, color)} {...pen(s)} />
-    <path d={`M${w / 2},${h * 0.62} V${h * 0.95} M${w * 0.28},${h} L${w / 2},${h * 0.93} L${w * 0.72},${h}`} fill="none" {...pen(s)} />
-  </g>
-);
+const Perchero: D = ({ style: s, w, h, frame }) => {
+  const lw = s.lineWidth * 0.6;
+  const kinds: PrendaKind[] = ["camisa", "blusa", "vestido", "chaqueta", "blusa"];
+  const tela = telas(s);
+  const metal = shade(s.groundLine, 0.35);
+  return (
+    <g>
+      {/* riel metálico con remates, parales y patas con ruedas */}
+      <path d={`M${w * 0.04},${h * 0.06} H${w * 0.96}`} stroke={s.groundLine} strokeWidth={lw * 2.6} strokeLinecap="round" />
+      <path d={`M${w * 0.04},${h * 0.06} H${w * 0.96}`} stroke={metal} strokeWidth={lw * 1.1} strokeLinecap="round" />
+      {[0.08, 0.92].map((x) => (
+        <g key={x}>
+          <path d={`M${w * x},${h * 0.06} V${h * 0.95}`} stroke={s.groundLine} strokeWidth={lw * 2} />
+          <path d={`M${w * (x - 0.07)},${h * 0.95} H${w * (x + 0.07)}`} stroke={s.groundLine} strokeWidth={lw * 2.2} strokeLinecap="round" />
+          {[-0.06, 0.06].map((dx) => <circle key={dx} cx={w * (x + dx)} cy={h * 0.975} r={h * 0.022} fill={s.groundLine} />)}
+        </g>
+      ))}
+      {kinds.map((k, i) => {
+        const gw = w * 0.2;
+        const x = w * (0.13 + i * 0.155);
+        const sway = Math.sin(frame / 40 + i * 1.7) * 1.2;
+        return (
+          <g key={i} transform={`translate(${x} ${h * 0.045})`}>
+            <Prenda kind={k} w={gw} h={h * (k === "vestido" ? 0.7 : 0.55)} fill={tela[i % tela.length]} line={s.groundLine} lw={lw} hanger sway={sway} />
+          </g>
+        );
+      })}
+      <EtiquetaMini x={w * 0.36} y={h * 0.2} s={h * 0.09} paper={s.ink} line={s.groundLine} lw={lw} />
+    </g>
+  );
+};
+
+const Maniqui: D = ({ style: s, w, h, color, frame }) => {
+  const lw = s.lineWidth * 0.6;
+  const piel = shade(s.ground, 0.35);
+  const tela = color ? accent(s, color) : telas(s)[1];
+  return (
+    <g>
+      {/* busto de modista: cuello con remate, hombros, cintura y soporte de madera con trípode */}
+      <circle cx={w / 2} cy={h * 0.035} r={w * 0.06} fill={shade(s.prop ?? s.warm, -0.1)} stroke={s.groundLine} strokeWidth={lw} />
+      <rect x={w * 0.44} y={h * 0.05} width={w * 0.12} height={h * 0.06} fill={piel} stroke={s.groundLine} strokeWidth={lw} />
+      <path d={`M${w * 0.16},${h * 0.16} Q${w * 0.5},${h * 0.09} ${w * 0.84},${h * 0.16} Q${w * 0.88},${h * 0.32} ${w * 0.74},${h * 0.42} Q${w * 0.8},${h * 0.56} ${w * 0.78},${h * 0.62} H${w * 0.22} Q${w * 0.2},${h * 0.56} ${w * 0.26},${h * 0.42} Q${w * 0.12},${h * 0.32} ${w * 0.16},${h * 0.16} Z`} fill={piel} stroke={s.groundLine} strokeWidth={lw} />
+      <g transform={`translate(${w * 0.04} ${h * 0.1})`}>
+        <Prenda kind="blusa" w={w * 0.92} h={h * 0.5} fill={tela} line={s.groundLine} lw={lw} sway={Math.sin(frame / 50) * 0.5} />
+      </g>
+      <path d={`M${w / 2},${h * 0.62} V${h * 0.93}`} stroke={shade(s.prop ?? s.warm, -0.2)} strokeWidth={lw * 2.4} />
+      <path d={`M${w * 0.22},${h} L${w / 2},${h * 0.92} L${w * 0.78},${h} M${w / 2},${h * 0.92} V${h}`} fill="none" stroke={s.groundLine} strokeWidth={lw * 1.6} strokeLinecap="round" />
+      <EtiquetaMini x={w * 0.72} y={h * 0.3} s={h * 0.07} paper={s.ink} line={s.groundLine} lw={lw} />
+    </g>
+  );
+};
 
 const Planta: D = ({ style: s, w, h, frame }) => {
   const sway = Math.sin(frame / 25) * 2;

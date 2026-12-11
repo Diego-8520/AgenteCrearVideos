@@ -110,6 +110,37 @@ const Popup: React.FC<{ p: NonNullable<Scene["popups"]>[number]; style: VisualSt
     y = below <= 0.9 ? below : above;
   }
   const box = { position: "absolute" as const, left: p.x * width, top: y * height, transform: `translate(calc(-50% + ${bx}px), -50%) scale(${s * out}) rotate(${rot}deg)`, display: "flex", alignItems: "center", gap: 14 };
+  if (p.kind === "tag" && p.text) {
+    // etiqueta de precio: cuelga de un hilo que viene de arriba, se mece y se voltea en `flip` (frente → reverso)
+    const paper = style.ink === darker(style.bgTop, style.ink) ? style.bgTop : style.ink;
+    const inkT = darker(style.bgTop, style.ink);
+    const tw = width * 0.62 * p.size;
+    const th = tw * 0.62;
+    const ft = p.flip !== undefined ? (frame - t0) / fps - (p.flip - p.at) : -1;
+    const fk = interpolate(ft, [0, 0.4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const backSide = fk > 0.5;
+    const sx = Math.abs(Math.cos(fk * Math.PI));
+    const swing = Math.sin((frame - t0) / 9) * 6 * Math.exp(-(frame - t0) / 40) + (fk > 0 && fk < 1 ? Math.sin(fk * Math.PI) * 4 : 0);
+    const ty = Math.max(0.12, Math.min(y, (band ? band[0] : 0.85) - th / height / 2 - 0.02));
+    const txt = backSide ? p.back ?? p.text : p.text;
+    const longest = Math.max(...txt.split(" ").map((x) => x.length));
+    const fs = Math.min(th * (txt.length > 12 ? 0.2 : 0.28), (tw * 0.86) / Math.max(5, longest) / 0.78);
+    return (
+      <div style={{ position: "absolute", left: p.x * width - tw / 2, top: ty * height - th / 2, width: tw, height: th, transform: `scale(${s * out}) rotate(${(p.rotate ?? 0) + swing}deg)`, transformOrigin: "50% -40%" }}>
+        <svg width={tw} height={th * 1.6} style={{ position: "absolute", left: 0, top: -th * 0.6, overflow: "visible" }}>
+          <path d={`M${tw / 2},${-height} L${tw / 2},${th * 0.6 + th * 0.16}`} stroke={style.ink} strokeOpacity={0.75} strokeWidth={4} />
+        </svg>
+        <div style={{ position: "absolute", inset: 0, transform: `scaleX(${Math.max(0.02, sx)})` }}>
+          <svg width={tw} height={th} style={{ position: "absolute", inset: 0 }}>
+            <path d={`M${tw * 0.18},0 H${tw * 0.82} L${tw},${th * 0.22} V${th} H0 V${th * 0.22} Z`} fill={backSide ? accent : paper} stroke={inkT} strokeWidth={6} />
+            <path d={`M${tw * 0.06},${th * 0.3} H${tw * 0.94}`} stroke={backSide ? inkT : accent} strokeWidth={4} strokeDasharray="10 8" opacity={0.6} />
+            <circle cx={tw / 2} cy={th * 0.16} r={th * 0.055} fill={darker(style.bgTop, style.ink)} stroke={inkT} strokeWidth={3} />
+          </svg>
+          <div style={{ position: "absolute", left: tw * 0.07, right: tw * 0.07, top: th * 0.34, bottom: th * 0.06, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", ...displayCss(fs, inkT), lineHeight: 0.95 }}>{txt}</div>
+        </div>
+      </div>
+    );
+  }
   if (p.role && p.text) {
     // jerarquía por función: el acento pesa en énfasis y llamada; dato, contexto y transición respiran
     const grow = interpolate(frame - t0, [4, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

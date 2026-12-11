@@ -1,0 +1,1311 @@
+[
+ {
+  "text": "Si",
+  "startMs": 30,
+  "endMs": 260,
+  "timestampMs": 30,
+  "confidence": null
+ },
+ {
+  "text": " tú",
+  "startMs": 260,
+  "endMs": 359,
+  "timestampMs": 260,
+  "confidence": null
+ },
+ {
+  "text": " vendes",
+  "startMs": 359,
+  "endMs": 688,
+  "timestampMs": 359,
+  "confidence": null
+ },
+ {
+  "text": " ropa",
+  "startMs": 688,
+  "endMs": 962,
+  "timestampMs": 688,
+  "confidence": null
+ },
+ {
+  "text": " nunca",
+  "startMs": 1236,
+  "endMs": 1477,
+  "timestampMs": 1236,
+  "confidence": null
+ },
+ {
+  "text": " escribas",
+  "startMs": 1477,
+  "endMs": 1916,
+  "timestampMs": 1477,
+  "confidence": null
+ },
+ {
+  "text": " precio⁣",
+  "startMs": 1916,
+  "endMs": 2234,
+  "timestampMs": 1916,
+  "confidence": null
+ },
+ {
+  "text": " por⁣",
+  "startMs": 2234,
+  "endMs": 2387,
+  "timestampMs": 2234,
+  "confidence": null
+ },
+ {
+  "text": " interno⁣",
+  "startMs": 2387,
+  "endMs": 2859,
+  "timestampMs": 2387,
+  "confidence": null
+ },
+ {
+  "text": " Ni",
+  "startMs": 3119,
+  "endMs": 3294,
+  "timestampMs": 3119,
+  "confidence": null
+ },
+ {
+  "text": " ya",
+  "startMs": 3294,
+  "endMs": 3437,
+  "timestampMs": 3294,
+  "confidence": null
+ },
+ {
+  "text": " no",
+  "startMs": 3437,
+  "endMs": 3568,
+  "timestampMs": 3437,
+  "confidence": null
+ },
+ {
+  "text": " hay",
+  "startMs": 3568,
+  "endMs": 3722,
+  "timestampMs": 3568,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 3722,
+  "endMs": 3832,
+  "timestampMs": 3722,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 3832,
+  "endMs": 3941,
+  "timestampMs": 3832,
+  "confidence": null
+ },
+ {
+  "text": " talla",
+  "startMs": 3941,
+  "endMs": 4292,
+  "timestampMs": 3941,
+  "confidence": null
+ },
+ {
+  "text": " Ni",
+  "startMs": 4552,
+  "endMs": 4728,
+  "timestampMs": 4552,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 4728,
+  "endMs": 4826,
+  "timestampMs": 4728,
+  "confidence": null
+ },
+ {
+  "text": " mando",
+  "startMs": 4826,
+  "endMs": 5100,
+  "timestampMs": 4826,
+  "confidence": null
+ },
+ {
+  "text": " fotos",
+  "startMs": 5100,
+  "endMs": 5462,
+  "timestampMs": 5100,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 5462,
+  "endMs": 5627,
+  "timestampMs": 5462,
+  "confidence": null
+ },
+ {
+  "text": " WhatsApp",
+  "startMs": 5627,
+  "endMs": 6065,
+  "timestampMs": 5627,
+  "confidence": null
+ },
+ {
+  "text": " Las",
+  "startMs": 6325,
+  "endMs": 6556,
+  "timestampMs": 6325,
+  "confidence": null
+ },
+ {
+  "text": " tres",
+  "startMs": 6556,
+  "endMs": 6797,
+  "timestampMs": 6556,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 6797,
+  "endMs": 6906,
+  "timestampMs": 6797,
+  "confidence": null
+ },
+ {
+  "text": " quitan",
+  "startMs": 6906,
+  "endMs": 7246,
+  "timestampMs": 6906,
+  "confidence": null
+ },
+ {
+  "text": " ventas",
+  "startMs": 7246,
+  "endMs": 7751,
+  "timestampMs": 7246,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 8011,
+  "endMs": 8142,
+  "timestampMs": 8011,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 8142,
+  "endMs": 8274,
+  "timestampMs": 8142,
+  "confidence": null
+ },
+ {
+  "text": " última",
+  "startMs": 8274,
+  "endMs": 8636,
+  "timestampMs": 8274,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 8636,
+  "endMs": 8767,
+  "timestampMs": 8636,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 8767,
+  "endMs": 8855,
+  "timestampMs": 8767,
+  "confidence": null
+ },
+ {
+  "text": " peor",
+  "startMs": 8855,
+  "endMs": 9239,
+  "timestampMs": 8855,
+  "confidence": null
+ },
+ {
+  "text": " Precio",
+  "startMs": 9499,
+  "endMs": 9839,
+  "timestampMs": 9499,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 9839,
+  "endMs": 9970,
+  "timestampMs": 9839,
+  "confidence": null
+ },
+ {
+  "text": " interno",
+  "startMs": 9970,
+  "endMs": 10420,
+  "timestampMs": 9970,
+  "confidence": null
+ },
+ {
+  "text": " Para",
+  "startMs": 10680,
+  "endMs": 10910,
+  "timestampMs": 10680,
+  "confidence": null
+ },
+ {
+  "text": " ti",
+  "startMs": 10910,
+  "endMs": 11107,
+  "timestampMs": 10910,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 11107,
+  "endMs": 11250,
+  "timestampMs": 11107,
+  "confidence": null
+ },
+ {
+  "text": " estrategia",
+  "startMs": 11250,
+  "endMs": 11842,
+  "timestampMs": 11250,
+  "confidence": null
+ },
+ {
+  "text": " Para",
+  "startMs": 12102,
+  "endMs": 12398,
+  "timestampMs": 12102,
+  "confidence": null
+ },
+ {
+  "text": " ella",
+  "startMs": 12398,
+  "endMs": 12628,
+  "timestampMs": 12398,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 12628,
+  "endMs": 12760,
+  "timestampMs": 12628,
+  "confidence": null
+ },
+ {
+  "text": " tarea⁣",
+  "startMs": 12760,
+  "endMs": 13144,
+  "timestampMs": 12760,
+  "confidence": null
+ },
+ {
+  "text": " Tiene",
+  "startMs": 13404,
+  "endMs": 13667,
+  "timestampMs": 13404,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 13667,
+  "endMs": 13777,
+  "timestampMs": 13667,
+  "confidence": null
+ },
+ {
+  "text": " escribirte",
+  "startMs": 13777,
+  "endMs": 14347,
+  "timestampMs": 13777,
+  "confidence": null
+ },
+ {
+  "text": " esperar",
+  "startMs": 14566,
+  "endMs": 14972,
+  "timestampMs": 14566,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 15235,
+  "endMs": 15279,
+  "timestampMs": 15235,
+  "confidence": null
+ },
+ {
+  "text": " si",
+  "startMs": 15279,
+  "endMs": 15432,
+  "timestampMs": 15279,
+  "confidence": null
+ },
+ {
+  "text": " contestas",
+  "startMs": 15432,
+  "endMs": 16002,
+  "timestampMs": 15432,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 16002,
+  "endMs": 16057,
+  "timestampMs": 16002,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 16057,
+  "endMs": 16222,
+  "timestampMs": 16057,
+  "confidence": null
+ },
+ {
+  "text": " diez",
+  "startMs": 16222,
+  "endMs": 16430,
+  "timestampMs": 16222,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 16430,
+  "endMs": 16507,
+  "timestampMs": 16430,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 16507,
+  "endMs": 16584,
+  "timestampMs": 16507,
+  "confidence": null
+ },
+ {
+  "text": " noche",
+  "startMs": 16584,
+  "endMs": 16912,
+  "timestampMs": 16584,
+  "confidence": null
+ },
+ {
+  "text": " ya",
+  "startMs": 17176,
+  "endMs": 17307,
+  "timestampMs": 17176,
+  "confidence": null
+ },
+ {
+  "text": " compró",
+  "startMs": 17307,
+  "endMs": 17658,
+  "timestampMs": 17307,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 17658,
+  "endMs": 17768,
+  "timestampMs": 17658,
+  "confidence": null
+ },
+ {
+  "text": " blusa",
+  "startMs": 17768,
+  "endMs": 18097,
+  "timestampMs": 17768,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 18097,
+  "endMs": 18206,
+  "timestampMs": 18097,
+  "confidence": null
+ },
+ {
+  "text": " otro",
+  "startMs": 18206,
+  "endMs": 18437,
+  "timestampMs": 18206,
+  "confidence": null
+ },
+ {
+  "text": " lado",
+  "startMs": 18437,
+  "endMs": 18766,
+  "timestampMs": 18437,
+  "confidence": null
+ },
+ {
+  "text": " Qué",
+  "startMs": 19026,
+  "endMs": 19168,
+  "timestampMs": 19026,
+  "confidence": null
+ },
+ {
+  "text": " talla",
+  "startMs": 19168,
+  "endMs": 19497,
+  "timestampMs": 19168,
+  "confidence": null
+ },
+ {
+  "text": " eres",
+  "startMs": 19497,
+  "endMs": 19903,
+  "timestampMs": 19497,
+  "confidence": null
+ },
+ {
+  "text": " Ella",
+  "startMs": 20163,
+  "endMs": 20426,
+  "timestampMs": 20163,
+  "confidence": null
+ },
+ {
+  "text": " dice",
+  "startMs": 20426,
+  "endMs": 20766,
+  "timestampMs": 20426,
+  "confidence": null
+ },
+ {
+  "text": " eme",
+  "startMs": 20766,
+  "endMs": 21051,
+  "timestampMs": 20766,
+  "confidence": null
+ },
+ {
+  "text": " Tú",
+  "startMs": 21311,
+  "endMs": 21431,
+  "timestampMs": 21311,
+  "confidence": null
+ },
+ {
+  "text": " buscas",
+  "startMs": 21431,
+  "endMs": 21815,
+  "timestampMs": 21431,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 21815,
+  "endMs": 21903,
+  "timestampMs": 21815,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 21903,
+  "endMs": 21969,
+  "timestampMs": 21903,
+  "confidence": null
+ },
+ {
+  "text": " bodega",
+  "startMs": 21969,
+  "endMs": 22407,
+  "timestampMs": 21969,
+  "confidence": null
+ },
+ {
+  "text": " Ya⁣",
+  "startMs": 22667,
+  "endMs": 22865,
+  "timestampMs": 22667,
+  "confidence": null
+ },
+ {
+  "text": " no⁣",
+  "startMs": 22865,
+  "endMs": 23018,
+  "timestampMs": 22865,
+  "confidence": null
+ },
+ {
+  "text": " hay⁣",
+  "startMs": 23018,
+  "endMs": 23237,
+  "timestampMs": 23018,
+  "confidence": null
+ },
+ {
+  "text": " Acabas",
+  "startMs": 23497,
+  "endMs": 23925,
+  "timestampMs": 23497,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 23925,
+  "endMs": 24002,
+  "timestampMs": 23925,
+  "confidence": null
+ },
+ {
+  "text": " ilusionarla",
+  "startMs": 24002,
+  "endMs": 24583,
+  "timestampMs": 24002,
+  "confidence": null
+ },
+ {
+  "text": " solo",
+  "startMs": 24583,
+  "endMs": 24890,
+  "timestampMs": 24583,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 24890,
+  "endMs": 25065,
+  "timestampMs": 24890,
+  "confidence": null
+ },
+ {
+  "text": " decirle",
+  "startMs": 25065,
+  "endMs": 25515,
+  "timestampMs": 25065,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 25515,
+  "endMs": 25625,
+  "timestampMs": 25515,
+  "confidence": null
+ },
+ {
+  "text": " no.",
+  "startMs": 25625,
+  "endMs": 25866,
+  "timestampMs": 25625,
+  "confidence": null
+ },
+ {
+  "text": " Pero",
+  "startMs": 26126,
+  "endMs": 26312,
+  "timestampMs": 26126,
+  "confidence": null
+ },
+ {
+  "text": " ninguna",
+  "startMs": 26312,
+  "endMs": 26663,
+  "timestampMs": 26312,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 26663,
+  "endMs": 26773,
+  "timestampMs": 26663,
+  "confidence": null
+ },
+ {
+  "text": " cuesta",
+  "startMs": 26773,
+  "endMs": 27091,
+  "timestampMs": 26773,
+  "confidence": null
+ },
+ {
+  "text": " tanto",
+  "startMs": 27091,
+  "endMs": 27420,
+  "timestampMs": 27091,
+  "confidence": null
+ },
+ {
+  "text": " como",
+  "startMs": 27420,
+  "endMs": 27628,
+  "timestampMs": 27420,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 27628,
+  "endMs": 27738,
+  "timestampMs": 27628,
+  "confidence": null
+ },
+ {
+  "text": " tercera",
+  "startMs": 27738,
+  "endMs": 28209,
+  "timestampMs": 27738,
+  "confidence": null
+ },
+ {
+  "text": " Te",
+  "startMs": 28469,
+  "endMs": 28579,
+  "timestampMs": 28469,
+  "confidence": null
+ },
+ {
+  "text": " mando",
+  "startMs": 28579,
+  "endMs": 28864,
+  "timestampMs": 28579,
+  "confidence": null
+ },
+ {
+  "text": " fotos",
+  "startMs": 28864,
+  "endMs": 29226,
+  "timestampMs": 28864,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 29226,
+  "endMs": 29390,
+  "timestampMs": 29226,
+  "confidence": null
+ },
+ {
+  "text": " WhatsApp",
+  "startMs": 29390,
+  "endMs": 29829,
+  "timestampMs": 29390,
+  "confidence": null
+ },
+ {
+  "text": " Quince",
+  "startMs": 30089,
+  "endMs": 30407,
+  "timestampMs": 30089,
+  "confidence": null
+ },
+ {
+  "text": " fotos",
+  "startMs": 30407,
+  "endMs": 30725,
+  "timestampMs": 30407,
+  "confidence": null
+ },
+ {
+  "text": " oscuras",
+  "startMs": 30725,
+  "endMs": 31372,
+  "timestampMs": 30725,
+  "confidence": null
+ },
+ {
+  "text": " sin",
+  "startMs": 31372,
+  "endMs": 31613,
+  "timestampMs": 31372,
+  "confidence": null
+ },
+ {
+  "text": " precio",
+  "startMs": 31613,
+  "endMs": 31986,
+  "timestampMs": 31613,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 32194,
+  "endMs": 32337,
+  "timestampMs": 32194,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 32337,
+  "endMs": 32468,
+  "timestampMs": 32337,
+  "confidence": null
+ },
+ {
+  "text": " chat",
+  "startMs": 32468,
+  "endMs": 32720,
+  "timestampMs": 32468,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 32720,
+  "endMs": 32918,
+  "timestampMs": 32720,
+  "confidence": null
+ },
+ {
+  "text": " otros",
+  "startMs": 32918,
+  "endMs": 33181,
+  "timestampMs": 32918,
+  "confidence": null
+ },
+ {
+  "text": " cuarenta",
+  "startMs": 33181,
+  "endMs": 33652,
+  "timestampMs": 33181,
+  "confidence": null
+ },
+ {
+  "text": " Ella",
+  "startMs": 33912,
+  "endMs": 34176,
+  "timestampMs": 33912,
+  "confidence": null
+ },
+ {
+  "text": " no",
+  "startMs": 34176,
+  "endMs": 34285,
+  "timestampMs": 34176,
+  "confidence": null
+ },
+ {
+  "text": " está",
+  "startMs": 34285,
+  "endMs": 34494,
+  "timestampMs": 34285,
+  "confidence": null
+ },
+ {
+  "text": " comprando",
+  "startMs": 34494,
+  "endMs": 35020,
+  "timestampMs": 34494,
+  "confidence": null
+ },
+ {
+  "text": " Está⁣",
+  "startMs": 35280,
+  "endMs": 35576,
+  "timestampMs": 35280,
+  "confidence": null
+ },
+ {
+  "text": " trabajando⁣",
+  "startMs": 35576,
+  "endMs": 36058,
+  "timestampMs": 35576,
+  "confidence": null
+ },
+ {
+  "text": " para⁣",
+  "startMs": 36058,
+  "endMs": 36256,
+  "timestampMs": 36058,
+  "confidence": null
+ },
+ {
+  "text": " ti⁣",
+  "startMs": 36256,
+  "endMs": 36486,
+  "timestampMs": 36256,
+  "confidence": null
+ },
+ {
+  "text": " Más",
+  "startMs": 36746,
+  "endMs": 37009,
+  "timestampMs": 36746,
+  "confidence": null
+ },
+ {
+  "text": " del",
+  "startMs": 37009,
+  "endMs": 37141,
+  "timestampMs": 37009,
+  "confidence": null
+ },
+ {
+  "text": " setenta",
+  "startMs": 37141,
+  "endMs": 37557,
+  "timestampMs": 37141,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 37557,
+  "endMs": 37722,
+  "timestampMs": 37557,
+  "confidence": null
+ },
+ {
+  "text": " ciento",
+  "startMs": 37722,
+  "endMs": 38018,
+  "timestampMs": 37722,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 38018,
+  "endMs": 38117,
+  "timestampMs": 38018,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 38117,
+  "endMs": 38259,
+  "timestampMs": 38117,
+  "confidence": null
+ },
+ {
+  "text": " compradoras",
+  "startMs": 38259,
+  "endMs": 38807,
+  "timestampMs": 38259,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 38807,
+  "endMs": 38884,
+  "timestampMs": 38807,
+  "confidence": null
+ },
+ {
+  "text": " ropa",
+  "startMs": 38884,
+  "endMs": 39169,
+  "timestampMs": 38884,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 39169,
+  "endMs": 39246,
+  "timestampMs": 39169,
+  "confidence": null
+ },
+ {
+  "text": " Suramérica",
+  "startMs": 39246,
+  "endMs": 39805,
+  "timestampMs": 39246,
+  "confidence": null
+ },
+ {
+  "text": " consulta",
+  "startMs": 39805,
+  "endMs": 40266,
+  "timestampMs": 39805,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 40266,
+  "endMs": 40353,
+  "timestampMs": 40266,
+  "confidence": null
+ },
+ {
+  "text": " internet",
+  "startMs": 40353,
+  "endMs": 40847,
+  "timestampMs": 40353,
+  "confidence": null
+ },
+ {
+  "text": " antes",
+  "startMs": 40847,
+  "endMs": 41165,
+  "timestampMs": 40847,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 41165,
+  "endMs": 41242,
+  "timestampMs": 41165,
+  "confidence": null
+ },
+ {
+  "text": " decidir",
+  "startMs": 41242,
+  "endMs": 41746,
+  "timestampMs": 41242,
+  "confidence": null
+ },
+ {
+  "text": " O",
+  "startMs": 42006,
+  "endMs": 42116,
+  "timestampMs": 42006,
+  "confidence": null
+ },
+ {
+  "text": " sea",
+  "startMs": 42116,
+  "endMs": 42434,
+  "timestampMs": 42116,
+  "confidence": null
+ },
+ {
+  "text": " ya",
+  "startMs": 42686,
+  "endMs": 42817,
+  "timestampMs": 42686,
+  "confidence": null
+ },
+ {
+  "text": " escogió",
+  "startMs": 42817,
+  "endMs": 43267,
+  "timestampMs": 42817,
+  "confidence": null
+ },
+ {
+  "text": " antes",
+  "startMs": 43267,
+  "endMs": 43563,
+  "timestampMs": 43267,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 43563,
+  "endMs": 43651,
+  "timestampMs": 43563,
+  "confidence": null
+ },
+ {
+  "text": " escribirte",
+  "startMs": 43651,
+  "endMs": 44254,
+  "timestampMs": 43651,
+  "confidence": null
+ },
+ {
+  "text": " La",
+  "startMs": 44744,
+  "endMs": 44908,
+  "timestampMs": 44744,
+  "confidence": null
+ },
+ {
+  "text": " pregunta",
+  "startMs": 44908,
+  "endMs": 45358,
+  "timestampMs": 44908,
+  "confidence": null
+ },
+ {
+  "text": " es",
+  "startMs": 45358,
+  "endMs": 45500,
+  "timestampMs": 45358,
+  "confidence": null
+ },
+ {
+  "text": " dónde⁣",
+  "startMs": 45500,
+  "endMs": 45709,
+  "timestampMs": 45500,
+  "confidence": null
+ },
+ {
+  "text": " escogió",
+  "startMs": 45709,
+  "endMs": 46213,
+  "timestampMs": 45709,
+  "confidence": null
+ },
+ {
+  "text": " Una",
+  "startMs": 46473,
+  "endMs": 46681,
+  "timestampMs": 46473,
+  "confidence": null
+ },
+ {
+  "text": " página",
+  "startMs": 46681,
+  "endMs": 47065,
+  "timestampMs": 46681,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 47065,
+  "endMs": 47241,
+  "timestampMs": 47065,
+  "confidence": null
+ },
+ {
+  "text": " precios",
+  "startMs": 47241,
+  "endMs": 47668,
+  "timestampMs": 47241,
+  "confidence": null
+ },
+ {
+  "text": " tallas",
+  "startMs": 47909,
+  "endMs": 48194,
+  "timestampMs": 47909,
+  "confidence": null
+ },
+ {
+  "text": " disponibles",
+  "startMs": 48194,
+  "endMs": 48776,
+  "timestampMs": 48194,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 48776,
+  "endMs": 48830,
+  "timestampMs": 48776,
+  "confidence": null
+ },
+ {
+  "text": " fotos",
+  "startMs": 48830,
+  "endMs": 49159,
+  "timestampMs": 48830,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 49159,
+  "endMs": 49236,
+  "timestampMs": 49159,
+  "confidence": null
+ },
+ {
+  "text": " verdad",
+  "startMs": 49236,
+  "endMs": 49565,
+  "timestampMs": 49236,
+  "confidence": null
+ },
+ {
+  "text": " responde",
+  "startMs": 49565,
+  "endMs": 50026,
+  "timestampMs": 49565,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 50026,
+  "endMs": 50190,
+  "timestampMs": 50026,
+  "confidence": null
+ },
+ {
+  "text": " tres",
+  "startMs": 50190,
+  "endMs": 50464,
+  "timestampMs": 50190,
+  "confidence": null
+ },
+ {
+  "text": " antes",
+  "startMs": 50464,
+  "endMs": 50782,
+  "timestampMs": 50464,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 50782,
+  "endMs": 50870,
+  "timestampMs": 50782,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 50870,
+  "endMs": 50991,
+  "timestampMs": 50870,
+  "confidence": null
+ },
+ {
+  "text": " pregunten",
+  "startMs": 50991,
+  "endMs": 51528,
+  "timestampMs": 50991,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 51788,
+  "endMs": 51930,
+  "timestampMs": 51788,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 51930,
+  "endMs": 52051,
+  "timestampMs": 51930,
+  "confidence": null
+ },
+ {
+  "text": " WhatsApp",
+  "startMs": 52051,
+  "endMs": 52490,
+  "timestampMs": 52051,
+  "confidence": null
+ },
+ {
+  "text": " queda",
+  "startMs": 52490,
+  "endMs": 52742,
+  "timestampMs": 52490,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 52742,
+  "endMs": 52939,
+  "timestampMs": 52742,
+  "confidence": null
+ },
+ {
+  "text": " lo",
+  "startMs": 52939,
+  "endMs": 53049,
+  "timestampMs": 52939,
+  "confidence": null
+ },
+ {
+  "text": " que",
+  "startMs": 53049,
+  "endMs": 53147,
+  "timestampMs": 53049,
+  "confidence": null
+ },
+ {
+  "text": " sí",
+  "startMs": 53147,
+  "endMs": 53312,
+  "timestampMs": 53147,
+  "confidence": null
+ },
+ {
+  "text": " vende",
+  "startMs": 53312,
+  "endMs": 53630,
+  "timestampMs": 53312,
+  "confidence": null
+ },
+ {
+  "text": " cerrar⁣",
+  "startMs": 53838,
+  "endMs": 54277,
+  "timestampMs": 53838,
+  "confidence": null
+ },
+ {
+  "text": " Comenta",
+  "startMs": 54537,
+  "endMs": 54943,
+  "timestampMs": 54537,
+  "confidence": null
+ },
+ {
+  "text": " TALLA",
+  "startMs": 54943,
+  "endMs": 55206,
+  "timestampMs": 54943,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 55206,
+  "endMs": 55282,
+  "timestampMs": 55206,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 55282,
+  "endMs": 55381,
+  "timestampMs": 55282,
+  "confidence": null
+ },
+ {
+  "text": " muestro",
+  "startMs": 55381,
+  "endMs": 55743,
+  "timestampMs": 55381,
+  "confidence": null
+ },
+ {
+  "text": " cómo",
+  "startMs": 55743,
+  "endMs": 55951,
+  "timestampMs": 55743,
+  "confidence": null
+ },
+ {
+  "text": " se",
+  "startMs": 55951,
+  "endMs": 56083,
+  "timestampMs": 55951,
+  "confidence": null
+ },
+ {
+  "text": " vería",
+  "startMs": 56083,
+  "endMs": 56379,
+  "timestampMs": 56083,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 56379,
+  "endMs": 56467,
+  "timestampMs": 56379,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 56467,
+  "endMs": 56587,
+  "timestampMs": 56467,
+  "confidence": null
+ },
+ {
+  "text": " tu",
+  "startMs": 56587,
+  "endMs": 56708,
+  "timestampMs": 56587,
+  "confidence": null
+ },
+ {
+  "text": " tienda",
+  "startMs": 56708,
+  "endMs": 57092,
+  "timestampMs": 56708,
+  "confidence": null
+ }
+]

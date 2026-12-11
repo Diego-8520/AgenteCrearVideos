@@ -16,7 +16,7 @@ import { ThreeScene } from "./three";
 import { CommentCta } from "./cta";
 import { PhoneFace, type ObjFace } from "./phoneFace";
 import { DiagramPro } from "./diagram";
-import { ChatScreen, NotifStack, ScanScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
+import { ChatScreen, NotifStack, ScanScreen, ShopScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
@@ -423,7 +423,7 @@ const ImageScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
 };
 
 /* ---------- PHONE: pantalla de celular (búsqueda, resultados, mapa, chat) ----------
- * props: mode "search" | "map" | "chat" | "face" | "scan" (scanAt, savedAt, contact {name, sub, icon, button, done}); shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
+ * props: mode "search" | "map" | "chat" | "face" | "scan" | "shop" (shop {name, url, products [{name, price, kind, color, sizes, out}], pick {product, size, at}, button}; resultsAt = entrada de tarjetas) (scanAt, savedAt, contact {name, sub, icon, button, done}); shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
  *        resultsAt (s); pins [{x, y, label, highlight}]; messages [{text, me, at}]; caption; tilt */
 const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
@@ -523,7 +523,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
             {p.backSticker && <div style={{ position: "absolute", left: "50%", top: "62%", transform: "translate(-50%,-50%) rotate(-6deg)", background: accent, padding: "10px 18px", ...monoCss(pw * 0.06, "#111"), whiteSpace: "nowrap" }}>{p.backSticker}</div>}
           </div>
         ) : (
-        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: screenBg, display: "flex", flexDirection: "column", gap: 20, padding: isFace || p.mode === "chat" || p.mode === "scan" ? 0 : "70px 26px 26px", filter: glowK > 0 ? `brightness(${1 + glowK * 0.6})` : undefined }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: pw * 0.09, overflow: "hidden", background: screenBg, display: "flex", flexDirection: "column", gap: 20, padding: isFace || p.mode === "chat" || p.mode === "scan" || p.mode === "shop" ? 0 : "70px 26px 26px", filter: glowK > 0 ? `brightness(${1 + glowK * 0.6})` : undefined }}>
           {isFace && (
             <div style={{ position: "absolute", inset: 0 }}>
               <StatusBar c={ui} clock={p.clock} w={pw * 0.93} />
@@ -535,7 +535,8 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
           )}
           {p.mode === "chat" && <ChatScreen c={ui} t={t} w={pw * 0.93} messages={p.messages ?? []} contact={p.contact} clock={p.clock} maxVisible={p.maxVisible ?? 4} />}
           {p.mode === "scan" && <ScanScreen c={ui} t={t} w={pw * 0.93} h={ph * 0.93} clock={p.clock} scanAt={p.scanAt ?? 0.3} savedAt={p.savedAt ?? (p.scanAt ?? 0.3) + 1.2} contact={p.contact} />}
-          {p.mode !== "chat" && p.mode !== "scan" && !isFace && (
+          {p.mode === "shop" && <ShopScreen c={ui} t={t} w={pw * 0.93} h={ph * 0.93} shop={p.shop ?? { products: [] }} at={p.resultsAt ?? 0.2} clock={p.clock} lw={style.lineWidth * 0.4} />}
+          {p.mode !== "chat" && p.mode !== "scan" && p.mode !== "shop" && !isFace && (
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 22px", borderRadius: 40, background: style.bgBottom, border: `3px solid ${accent}` }}>
               <Icon name="search" size={50} color={accent} stroke={2.4} />
               <div style={{ ...bodyCss(42, style.text) }}>{typed}{t < resultsAt && caret ? "|" : ""}</div>
@@ -559,7 +560,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
               })}
             </div>
           )}
-          {p.mode !== "chat" && p.mode !== "scan" && !isFace && (p.results ?? []).map(row)}
+          {p.mode !== "chat" && p.mode !== "scan" && p.mode !== "shop" && !isFace && (p.results ?? []).map(row)}
           {/* isla de la cámara frontal y reflejo del vidrio (se desliza con la inclinación) */}
           <div style={{ position: "absolute", left: "50%", top: pw * 0.022, width: pw * 0.26, height: pw * 0.07, transform: "translateX(-50%)", borderRadius: pw * 0.035, background: "#000", zIndex: 5, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: pw * 0.03 }}>
             <div style={{ width: pw * 0.03, height: pw * 0.03, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #4a5a80, #0d1220 70%)" }} />

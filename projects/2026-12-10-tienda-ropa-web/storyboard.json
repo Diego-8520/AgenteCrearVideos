@@ -1,0 +1,1126 @@
+{
+ "meta": {
+  "title": "3 frases que espantan clientas",
+  "slug": "2026-12-10-tienda-ropa-web",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca",
+  "platform": "multi",
+  "durationSeconds": 57.8
+ },
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "grade": [
+  {
+   "at": 0,
+   "color": "muted",
+   "strength": 0.12
+  },
+  {
+   "color": "highlight",
+   "strength": 0.12,
+   "at": 1.84
+  },
+  {
+   "color": "muted",
+   "strength": 0.12,
+   "at": 18.95
+  },
+  {
+   "color": "cold",
+   "strength": 0.16,
+   "at": 26.05
+  },
+  {
+   "color": "highlight",
+   "strength": 0.12,
+   "at": 37.06
+  },
+  {
+   "color": "warm",
+   "strength": 0.12,
+   "at": 46.6
+  },
+  {
+   "color": "signal",
+   "strength": 0.16,
+   "at": 54.46
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 3.04,
+   "template": "character",
+   "overlay": {
+    "text": "3 frases que *espantan* clientas",
+    "position": "top"
+   },
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "hogar"
+   },
+   "characters": [
+    {
+     "id": "clienta",
+     "color": "warm",
+     "accessory": "hair-long",
+     "outfit": "coat",
+     "hold": "phone",
+     "x": 0.75,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "neutral",
+       "facing": "left"
+      },
+      {
+       "pose": "worried",
+       "face": "worried",
+       "facing": "front",
+       "at": 2.39
+      }
+     ]
+    },
+    {
+     "id": "duena",
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "vest",
+     "hold": "none",
+     "x": 1.55,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "happy",
+       "facing": "left",
+       "hold": "phone"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "entero",
+     "subject": "clienta",
+     "at": 1.24
+    }
+   ],
+   "popups": [
+    {
+     "kind": "tag",
+     "text": "Precio por interno",
+     "x": 0.5,
+     "y": 0.56,
+     "rotate": -4,
+     "size": 0.78,
+     "at": 1.92
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "volume": 0.6,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.92,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 3.04,
+   "end": 9.42,
+   "template": "list",
+   "transitionIn": "whip",
+   "style": "marca-ui",
+   "props": {
+    "title": "Nunca escribas",
+    "numbered": true,
+    "surface": "kraft",
+    "captions": false,
+    "items": [
+     {
+      "text": "Precio por *interno*",
+      "icon": "x",
+      "at": 0
+     },
+     {
+      "text": "Ya no hay en tu *talla*",
+      "icon": "x",
+      "at": 0.9
+     },
+     {
+      "text": "Te mando *fotos* por WhatsApp",
+      "icon": "x",
+      "at": 2.06
+     }
+    ]
+   },
+   "popups": [
+    {
+     "text": "−ventas",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "until": 1.6,
+     "at": 4.21
+    },
+    {
+     "text": "La peor",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -6,
+     "x": 0.62,
+     "y": 0.74,
+     "at": 5.82
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.21,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.7,
+     "at": 5.82,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 9.42,
+   "end": 13.32,
+   "template": "character",
+   "transitionIn": "slide",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "calido"
+   },
+   "characters": [
+    {
+     "id": "duena",
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "vest",
+     "hold": "none",
+     "x": 1.6,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "happy",
+       "facing": "left",
+       "hold": "phone"
+      },
+      {
+       "pose": "proud",
+       "face": "happy",
+       "facing": "front",
+       "hold": "phone",
+       "at": 1.83
+      }
+     ]
+    },
+    {
+     "id": "clienta",
+     "color": "warm",
+     "accessory": "hair-long",
+     "outfit": "coat",
+     "hold": "phone",
+     "x": 0.6,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "pose": "facepalm",
+       "face": "worried",
+       "facing": "right",
+       "at": 3.34
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general",
+     "angle": "picado"
+    },
+    {
+     "type": "medio",
+     "subject": "duena",
+     "at": 1.49
+    },
+    {
+     "type": "medio",
+     "subject": "clienta",
+     "at": 2.98
+    }
+   ],
+   "popups": [
+    {
+     "at": 0.1,
+     "kind": "tag",
+     "text": "Precio por interno",
+     "back": "Tarea para ella",
+     "x": 0.5,
+     "y": 0.56,
+     "rotate": 3,
+     "size": 0.78,
+     "flip": 3.34
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.6,
+     "at": 3.34,
+     "src": "audio/sfx/whoosh.wav"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 13.32,
+   "end": 18.95,
+   "template": "phone",
+   "transitionIn": "zoom",
+   "style": "marca-ui",
+   "set": {
+    "preset": "hogar",
+    "ambiente": "tecno",
+    "dim": 0.35
+   },
+   "props": {
+    "mode": "chat",
+    "clock": "10:04 p.m.",
+    "bgDim": 0.4,
+    "contact": {
+     "name": "Tienda de ropa",
+     "status": "en línea"
+    },
+    "messages": [
+     {
+      "text": "Hola, ¿precio de la blusa blanca?",
+      "me": true,
+      "time": "6:12 p.m.",
+      "read": false,
+      "at": 0
+     },
+     {
+      "text": "…",
+      "me": true,
+      "time": "7:30 p.m.",
+      "read": false,
+      "at": 1.25
+     },
+     {
+      "text": "Hola amor, ya te paso precio 🙏",
+      "time": "10:04 p.m.",
+      "typing": 0.4,
+      "at": 2.9
+     }
+    ]
+   },
+   "popups": [
+    {
+     "text": "4 horas después",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.16,
+     "until": 1.4,
+     "size": 0.9,
+     "at": 1.25
+    },
+    {
+     "text": "Ya compró en otro lado",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -5,
+     "x": 0.5,
+     "y": 0.42,
+     "at": 3.99
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.25,
+     "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 2.9,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.7,
+     "at": 3.99,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start": 18.95,
+   "end": 26.05,
+   "template": "character",
+   "transitionIn": "wipe",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "fresco"
+   },
+   "characters": [
+    {
+     "id": "duena",
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "vest",
+     "hold": "none",
+     "x": 1.5,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "talk",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "left",
+       "toX": 0.62,
+       "at": 2.48
+      },
+      {
+       "pose": "shrug",
+       "face": "sad",
+       "facing": "right",
+       "at": 4.07
+      }
+     ]
+    },
+    {
+     "id": "clienta",
+     "color": "warm",
+     "accessory": "hair-long",
+     "outfit": "coat",
+     "hold": "bag",
+     "x": 1.05,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle",
+       "face": "happy",
+       "facing": "left"
+      },
+      {
+       "pose": "point",
+       "face": "happy",
+       "facing": "left",
+       "at": 1.82
+      },
+      {
+       "pose": "sad",
+       "face": "sad",
+       "facing": "right",
+       "at": 4.55
+      },
+      {
+       "pose": "walk",
+       "face": "sad",
+       "facing": "right",
+       "toX": 1.9,
+       "at": 6.12
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "medio",
+     "subject": "duena",
+     "at": 1.21
+    },
+    {
+     "type": "medio",
+     "subject": "clienta",
+     "at": 1.82
+    },
+    {
+     "type": "general",
+     "at": 2.48
+    },
+    {
+     "type": "detalle",
+     "subject": "duena",
+     "at": 4.07
+    },
+    {
+     "type": "entero",
+     "subject": "clienta",
+     "angle": "picado",
+     "at": 5.05
+    }
+   ],
+   "popups": [
+    {
+     "kind": "tag",
+     "text": "Talla M",
+     "back": "Agotada",
+     "x": 0.5,
+     "y": 0.56,
+     "rotate": -3,
+     "until": 4.3,
+     "size": 0.78,
+     "at": 1.82,
+     "flip": 4.07
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.82,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.6,
+     "at": 4.07,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "start": 26.05,
+   "end": 28.39,
+   "template": "kinetic",
+   "transitionIn": "zoom",
+   "style": "marca-ui",
+   "props": {
+    "lines": [
+     "Pero ninguna",
+     "te cuesta tanto",
+     "como *la tercera*"
+    ],
+    "align": "center",
+    "captions": false,
+    "surface": "tiquete"
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "volume": 0.6,
+     "src": "audio/sfx/whoosh.wav"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "start": 28.39,
+   "end": 33.83,
+   "template": "phone",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca-ui",
+   "set": {
+    "preset": "hogar",
+    "ambiente": "hogar",
+    "dim": 0.4
+   },
+   "props": {
+    "mode": "chat",
+    "clock": "11:47 p.m.",
+    "bgDim": 0.45,
+    "maxVisible": 3,
+    "contact": {
+     "name": "Tienda de ropa",
+     "status": "en línea"
+    },
+    "messages": [
+     {
+      "at": 0,
+      "text": "Te mando fotos 📸",
+      "time": "11:46 p.m."
+     },
+     {
+      "kind": "photos",
+      "count": 15,
+      "dark": true,
+      "time": "11:47 p.m.",
+      "at": 1.7
+     },
+     {
+      "text": "¿Y cuánto vale la tercera? 😩",
+      "me": true,
+      "time": "11:52 p.m.",
+      "read": false,
+      "at": 3.22
+     }
+    ],
+    "shakes": [
+     1.7
+    ]
+   },
+   "popups": [
+    {
+     "text": "Sin precio · sin talla",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.16,
+     "until": 1.6,
+     "size": 0.9,
+     "at": 2.34
+    },
+    {
+     "text": "+40 chats",
+     "role": "dato",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 4.79
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.8,
+     "at": 1.7,
+     "src": "audio/sfx/vibracion.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.34,
+     "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 3.22,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.79,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "start": 33.83,
+   "end": 36.67,
+   "template": "kinetic",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "lines": [
+     "Ella no está…"
+    ],
+    "align": "center",
+    "captions": false,
+    "surface": "kraft"
+   },
+   "popups": [
+    {
+     "at": 0.2,
+     "kind": "tag",
+     "text": "Comprando",
+     "back": "Trabajando para ti",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.9,
+     "flip": 1.75
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.2,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "start": 36.67,
+   "end": 41.93,
+   "template": "stat",
+   "transitionIn": "crossfade",
+   "style": "marca-ui",
+   "props": {
+    "value": 70,
+    "prefix": "+",
+    "suffix": "%",
+    "label": "consulta en internet antes de decidir",
+    "sub": "Compradoras de ropa en Suramérica",
+    "source": "Estudio Personalización del proceso de compra, 2025",
+    "duration": 1.2
+   },
+   "popups": [
+    {
+     "text": "Antes de escribirte",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.78,
+     "until": 1.3,
+     "at": 3.13
+    },
+    {
+     "text": "Ya decidió",
+     "kind": "stamp",
+     "role": "enfasis",
+     "rotate": -5,
+     "x": 0.5,
+     "y": 0.8,
+     "at": 4.57
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 3.13,
+     "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 4.57,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 41.93,
+   "end": 46.39,
+   "template": "phone",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "set": {
+    "preset": "hogar",
+    "ambiente": "hogar",
+    "dim": 0.3
+   },
+   "props": {
+    "mode": "search",
+    "clock": "7:15 p.m.",
+    "query": "blusa lino talla M",
+    "typeAt": 0.19,
+    "resultsAt": 0.89,
+    "results": [
+     {
+      "title": "Tienda A · blusa lino",
+      "sub": "$89.000 · S M L · envío hoy",
+      "icon": "shopping-bag",
+      "highlight": true
+     },
+     {
+      "title": "Tienda B",
+      "sub": "precio por interno",
+      "icon": "message-circle",
+      "missing": true
+     },
+     {
+      "title": "Tienda C",
+      "sub": "sin web · solo DM",
+      "icon": "message-circle",
+      "missing": true
+     }
+    ]
+   },
+   "popups": [
+    {
+     "text": "¿Dónde?",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.55,
+     "at": 3.57
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.19,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.32,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.44,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.56,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.69,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.81,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 0.94,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.06,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/tic.wav",
+     "at": 1.19,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.7,
+     "at": 3.57,
+     "src": "audio/sfx/tic.wav"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 46.39,
+   "end": 51.71,
+   "template": "phone",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "style": "marca-ui",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "fresco",
+    "dim": 0.35
+   },
+   "props": {
+    "mode": "shop",
+    "clock": "7:16 p.m.",
+    "resultsAt": 0.85,
+    "shop": {
+     "name": "Tu tienda",
+     "url": "tutienda.com",
+     "button": "Agregar",
+     "pick": {
+      "product": 0,
+      "size": "M",
+      "at": 3.17
+     },
+     "products": [
+      {
+       "name": "Blusa lino",
+       "price": "$89.000",
+       "kind": "blusa",
+       "color": "warm",
+       "sizes": [
+        "S",
+        "M",
+        "L"
+       ]
+      },
+      {
+       "name": "Camisa oxford",
+       "price": "$95.000",
+       "kind": "camisa",
+       "color": "cold",
+       "sizes": [
+        "S",
+        "M",
+        "L"
+       ],
+       "out": [
+        "S"
+       ]
+      },
+      {
+       "name": "Vestido midi",
+       "price": "$129.000",
+       "kind": "vestido",
+       "color": "ok",
+       "sizes": [
+        "S",
+        "M",
+        "L"
+       ],
+       "out": [
+        "L"
+       ]
+      },
+      {
+       "name": "Chaqueta denim",
+       "price": "$149.000",
+       "kind": "chaqueta",
+       "color": "muted",
+       "sizes": [
+        "M",
+        "L"
+       ]
+      }
+     ]
+    }
+   },
+   "popups": [
+    {
+     "text": "Tallas reales",
+     "role": "contexto",
+     "x": 0.5,
+     "y": 0.08,
+     "until": 1.4,
+     "size": 0.9,
+     "at": 1.52
+    },
+    {
+     "text": "Sin preguntar",
+     "role": "enfasis",
+     "x": 0.5,
+     "y": 0.08,
+     "at": 4.6
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.52,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.7,
+     "at": 3.17,
+     "src": "audio/sfx/exito.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 4.6,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 51.71,
+   "end": 54.46,
+   "template": "character",
+   "transitionIn": "crossfade",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "fresco"
+   },
+   "characters": [
+    {
+     "id": "duena",
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "vest",
+     "hold": "none",
+     "x": 1.55,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "happy",
+       "facing": "left",
+       "hold": "phone"
+      },
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "facing": "front",
+       "hold": "phone",
+       "at": 2.13
+      }
+     ]
+    },
+    {
+     "id": "clienta",
+     "color": "warm",
+     "accessory": "hair-long",
+     "outfit": "coat",
+     "hold": "bag",
+     "x": 0.9,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.25
+      },
+      {
+       "pose": "wave",
+       "face": "happy",
+       "facing": "right",
+       "at": 1.6
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "medio",
+     "subject": "duena",
+     "angle": "contrapicado",
+     "at": 1.6
+    }
+   ],
+   "popups": [
+    {
+     "at": 0.1,
+     "kind": "tag",
+     "text": "$89.000 · Talla M",
+     "back": "Vendida",
+     "x": 0.5,
+     "y": 0.56,
+     "rotate": -3,
+     "size": 0.78,
+     "flip": 2.13
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "volume": 0.6,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "volume": 0.7,
+     "at": 2.13,
+     "src": "audio/sfx/exito.wav"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 54.46,
+   "end": 57.8,
+   "template": "character",
+   "transitionIn": "slide",
+   "set": {
+    "preset": "tienda-ropa",
+    "ambiente": "calido",
+    "wall": "liso"
+   },
+   "characters": [
+    {
+     "id": "duena",
+     "color": "cold",
+     "accessory": "hair-bun",
+     "outfit": "vest",
+     "hold": "none",
+     "x": 1.6,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "face": "happy",
+       "facing": "left",
+       "hold": "none"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "entero",
+     "subject": "duena"
+    }
+   ],
+   "popups": [
+    {
+     "at": 0.1,
+     "text": "Comenta TALLA",
+     "role": "llamada",
+     "x": 0.5,
+     "y": 0.22,
+     "size": 1.3
+    }
+   ],
+   "signature": {
+    "x": 0.36,
+    "y": 0.6,
+    "size": 1.2,
+    "kind": "sticker",
+    "rotate": -4,
+    "at": 0.92
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    }
+   ]
+  }
+ ]
+}

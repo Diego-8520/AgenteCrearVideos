@@ -3,6 +3,8 @@ import { interpolate } from "remotion";
 import type { VisualStyle } from "../styles";
 import { bodyCss, clamp, darker, displayCss, Icon, monoCss } from "./common";
 import { QrGlyph } from "../sets/items/qr";
+import { Prenda, PRENDAS, type PrendaKind } from "../sets/items/prenda";
+import { resolveColor, shade } from "../styles";
 
 /**
  * Interfaz de mensajería dentro del celular (plantilla `phone`): barra de estado, cabecera de chat,
@@ -19,7 +21,10 @@ export type ChatMsg = {
   /** Segundos de "escribiendo…" antes de que aparezca. */
   typing?: number;
   /** "menu": tarjeta con platos y precios + botón. */
-  kind?: "text" | "menu";
+  kind?: "text" | "menu" | "photos";
+  /** kind "photos": cuántas fotos (se ven 6 y "+N"); `dark`: fotos oscuras y mal iluminadas. */
+  count?: number;
+  dark?: boolean;
   title?: string;
   items?: { name: string; price?: string; note?: string }[];
   button?: string;
@@ -82,6 +87,30 @@ const MenuCard: React.FC<{ m: ChatMsg; c: UiColors; since: number; w: number }> 
   );
 };
 
+/** Ráfaga de fotos en el chat: cuadrícula 3×2, prendas pequeñas, oscuras si `dark`, y "+N" en la última. */
+const PhotosCard: React.FC<{ m: ChatMsg; c: UiColors; since: number; w: number }> = ({ m, c, since, w }) => {
+  const n = m.count ?? 6;
+  const cell = w * 0.2;
+  const tela = ["#8C5A4A", "#4F6F8F", "#7A7F5A", "#9A7B5C", "#5D5470", "#6E6E6E"];
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: `repeat(3, ${cell}px)`, gap: w * 0.01 }}>
+      {Array.from({ length: Math.min(6, n) }).map((_, i) => {
+        const k = interpolate(since - i * 0.07, [0, 0.15], [0, 1], clamp);
+        const last = i === 5 && n > 6;
+        return (
+          <div key={i} style={{ position: "relative", width: cell, height: cell, borderRadius: w * 0.015, overflow: "hidden", background: m.dark ? "#2a2622" : "#d8d2c6", opacity: k, transform: `scale(${0.8 + 0.2 * k}) rotate(${m.dark ? ((i * 37) % 7) - 3 : 0}deg)` }}>
+            <svg width={cell} height={cell} style={{ position: "absolute", inset: 0, filter: m.dark ? "brightness(0.42) blur(0.6px)" : undefined }}>
+              <g transform={`translate(${cell * 0.18} ${cell * 0.1})`}><Prenda kind={PRENDAS[i % PRENDAS.length]} w={cell * 0.64} h={cell * 0.8} fill={tela[i % tela.length]} line="#1b1b1b" lw={2} hanger /></g>
+            </svg>
+            {m.dark && <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 70% 25%, #fff3 0, transparent 35%)" }} />}
+            {last && <div style={{ position: "absolute", inset: 0, background: "#000a", display: "flex", alignItems: "center", justifyContent: "center", ...displayCss(cell * 0.32, "#fff") }}>+{n - 5}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const ChatScreen: React.FC<{
   c: UiColors; t: number; w: number; messages: ChatMsg[]; contact?: { name?: string; status?: string; initial?: string }; clock?: string; maxVisible?: number;
 }> = ({ c, t, w, messages, contact, clock, maxVisible = 4 }) => {
@@ -109,10 +138,10 @@ export const ChatScreen: React.FC<{
           const since = t - at;
           const k = interpolate(since, [0, 0.22], [0, 1], clamp);
           const old = visible.length === maxVisible && i === 0 ? interpolate(t - (visible[1]?.at ?? at), [0, 0.3], [1, 0.35], clamp) : 1;
-          const menu = m.kind === "menu";
+          const menu = m.kind === "menu" || m.kind === "photos";
           return (
             <div key={`${at}-${i}`} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: menu ? "92%" : "80%", width: menu ? "92%" : undefined, opacity: k * old, transform: `translateY(${(1 - k) * 24}px) scale(${0.92 + k * 0.08})`, transformOrigin: m.me ? "100% 100%" : "0 100%", padding: `${w * 0.026}px ${w * 0.04}px ${w * 0.018}px`, borderRadius: w * 0.05, borderBottomRightRadius: m.me ? w * 0.012 : w * 0.05, borderBottomLeftRadius: m.me ? w * 0.05 : w * 0.012, background: m.me ? c.accent : c.panel, border: m.me ? "none" : `2px solid ${c.line}`, display: "flex", flexDirection: "column", gap: w * 0.008 }}>
-              {menu ? <MenuCard m={m} c={c} since={since} w={w} /> : <div style={{ ...bodyCss(fs, m.me ? c.onAccent : c.text), fontWeight: 600, lineHeight: 1.2 }}>{m.text}</div>}
+              {m.kind === "photos" ? <PhotosCard m={m} c={c} since={since} w={w} /> : menu ? <MenuCard m={m} c={c} since={since} w={w} /> : <div style={{ ...bodyCss(fs, m.me ? c.onAccent : c.text), fontWeight: 600, lineHeight: 1.2 }}>{m.text}</div>}
               <div style={{ alignSelf: "flex-end", display: "flex", alignItems: "center", gap: w * 0.008 }}>
                 {m.time && <div style={{ ...bodyCss(fs * 0.58, m.me ? c.onAccent + "aa" : c.sub) }}>{m.time}</div>}
                 {m.me && <Icon name="check-check" size={fs * 0.75} color={m.read === false ? c.onAccent + "88" : c.onAccent} stroke={2.6} />}
@@ -226,6 +255,63 @@ export const ScanScreen: React.FC<{
           </div>
         </div>
       )}
+    </div>
+  );
+};
+
+export type ShopProduct = { name: string; price: string; kind?: PrendaKind; color?: string; sizes?: string[]; out?: string[] };
+export type Shop = { name?: string; url?: string; products: ShopProduct[]; pick?: { product?: number; size: string; at: number }; button?: string };
+
+/**
+ * Catálogo de tienda en el celular (modo "shop"): barra con dominio, tarjetas con prenda, precio y tallas
+ * (agotadas tachadas). `pick`: en `at` se elige la talla de un producto y el botón confirma ("Agregar · M").
+ */
+export const ShopScreen: React.FC<{ c: UiColors; t: number; w: number; h: number; shop: Shop; at: number; clock?: string; lw: number }> = ({ c, t, w, h, shop, at, clock, lw }) => {
+  const fs = w * 0.045;
+  const pick = shop.pick;
+  const picked = pick && t >= pick.at;
+  const pk = pick ? interpolate(t - pick.at, [0, 0.25], [0, 1], clamp) : 0;
+  return (
+    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", background: c.screen }}>
+      <StatusBar c={c} clock={clock} w={w} />
+      <div style={{ margin: `${w * 0.01}px ${w * 0.04}px`, borderRadius: 999, background: c.panel, border: `2px solid ${c.line}`, padding: `${w * 0.016}px ${w * 0.04}px`, display: "flex", alignItems: "center", gap: w * 0.02, ...monoCss(fs * 0.62, c.sub) }}>
+        <Icon name="lock" size={fs * 0.7} color={c.sub} stroke={2.4} />{shop.url ?? "tutienda.com"}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: `${w * 0.02}px ${w * 0.05}px` }}>
+        <div style={{ ...displayCss(fs * 1.05, c.text), lineHeight: 1 }}>{shop.name ?? "Tu tienda"}</div>
+        <Icon name="shopping-bag" size={fs * 1.2} color={c.text} stroke={2.2} />
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: w * 0.03, padding: `0 ${w * 0.04}px`, flex: 1, alignContent: "start" }}>
+        {shop.products.slice(0, 4).map((pr, i) => {
+          const k = interpolate(t - at - i * 0.15, [0, 0.25], [0, 1], clamp);
+          const sel = picked && (pick?.product ?? 0) === i;
+          const imgH = h * 0.17;
+          const fill = resolveColor(pr.color) ?? ["#B5654A", "#4F7AA8", "#7E8F5A", "#C59A4A"][i % 4];
+          return (
+            <div key={i} style={{ borderRadius: w * 0.03, background: c.panel, border: `${sel ? 4 : 2}px solid ${sel ? c.accent : c.line}`, overflow: "hidden", opacity: k, transform: `translateY(${(1 - k) * 30}px) scale(${sel ? 1 + 0.04 * pk : 1})` }}>
+              <div style={{ height: imgH, background: shade(c.screen, 0.06), display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={imgH * 0.78} height={imgH * 0.92}><Prenda kind={pr.kind ?? PRENDAS[i % PRENDAS.length]} w={imgH * 0.78} h={imgH * 0.92} fill={fill} line="#1b1b1b" lw={lw} hanger /></svg>
+              </div>
+              <div style={{ padding: `${w * 0.018}px ${w * 0.025}px`, display: "flex", flexDirection: "column", gap: w * 0.008 }}>
+                <div style={{ ...bodyCss(fs * 0.7, c.text), fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pr.name}</div>
+                <div style={{ ...displayCss(fs * 0.85, c.text), lineHeight: 1 }}>{pr.price}</div>
+                <div style={{ display: "flex", gap: w * 0.01, flexWrap: "wrap" }}>
+                  {(pr.sizes ?? ["S", "M", "L"]).map((sz) => {
+                    const off = pr.out?.includes(sz);
+                    const on = sel && pick?.size === sz;
+                    return (
+                      <div key={sz} style={{ minWidth: fs * 1.1, textAlign: "center", padding: `${w * 0.004}px ${w * 0.008}px`, borderRadius: w * 0.012, border: `2px solid ${on ? c.accent : c.line}`, background: on ? c.accent : "transparent", ...monoCss(fs * 0.55, on ? c.onAccent : off ? c.sub : c.text), textDecoration: off ? "line-through" : undefined, opacity: off ? 0.55 : 1 }}>{sz}</div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ margin: `${w * 0.03}px ${w * 0.04}px ${w * 0.06}px`, borderRadius: w * 0.03, background: picked ? c.accent : c.panel, border: `2px solid ${picked ? c.accent : c.line}`, padding: `${w * 0.03}px 0`, textAlign: "center", ...displayCss(fs * 0.8, picked ? c.onAccent : c.sub), transform: `scale(${1 + Math.sin(pk * Math.PI) * 0.06})` }}>
+        {picked ? `${shop.button ?? "Agregar"} · ${pick?.size}` : "Elige tu talla"}
+      </div>
     </div>
   );
 };
