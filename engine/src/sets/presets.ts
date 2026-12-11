@@ -6,7 +6,7 @@
 import type { ItemFx, Layer } from "./items/types";
 import type { FloorKind, WallKind } from "./walls";
 
-export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; fx?: ItemFx; color?: string; text?: string };
+export type PlacedItem = { id?: string; item: string; x: number; y?: number; scale?: number; flip?: boolean; layer?: Layer; at?: number; until?: number; fx?: ItemFx; color?: string; text?: string };
 /** `hero`: pieza protagonista de la receta (detalle por defecto en catálogo y muestras). */
 export type Preset = { wall: WallKind; floor: FloorKind; width: number; items: PlacedItem[]; outdoor?: boolean; horizon?: number; hero?: string };
 export type SetSpec = {
@@ -47,6 +47,11 @@ export const PRESETS: Record<string, Preset> = {
 
   "hamburgueseria": { hero: "parrilla", wall: "franja", floor: "tablas", width: 2, items: [i("letrero", 0.55, { y: 0.14, scale: 0.7, color: "warm" }), i("pizarra-menu", 1.45, { y: 0.4 }), i("mostrador", 0.55), i("parrilla", 1.05, { y: 0.66, scale: 0.9 }), i("caja-registradora", 0.35, { y: 0.63 }), i("mesa-sillas", 1.65), i("lampara", 1.0, { y: 0.16 }), i("planta", 1.95, { layer: "frente" })] },
   "empanaderia": { hero: "reloj", wall: "azulejo", floor: "liso", width: 2, items: [i("letrero", 0.5, { y: 0.14, scale: 0.7, color: "warm" }), i("reloj", 1.25, { y: 0.28, scale: 1.2 }), i("pizarra-menu", 1.75, { y: 0.42 }), i("horno", 0.25), i("vitrina", 0.8), i("mostrador", 1.3), i("caja-registradora", 1.45, { y: 0.63 }), i("lampara", 1.0, { y: 0.16 }), i("planta", 1.95, { layer: "frente" })] },
+  "estudio-tatuajes": { hero: "maquina-tatuaje", wall: "ladrillo", floor: "liso", width: 2, items: [i("flash-tatuajes", 0.45, { y: 0.44 }), i("letrero", 0.95, { y: 0.24, scale: 0.9 }), i("camilla", 0.55), i("lampara", 0.55, { y: 0.16 }), i("lampara", 1.4, { y: 0.16 }), i("estante", 0.12), i("escritorio", 1.35), i("maquina-tatuaje", 1.25, { y: 0.62 }), i("calendario", 1.62, { y: 0.42, scale: 0.8 }), i("ventana", 1.0, { y: 0.48, scale: 0.8 }), i("perchero", 0.02, { layer: "frente" }), i("planta", 1.92, { layer: "frente" })] },
+  "fachada-estudio-tatuajes": fachada([i("flash-tatuajes", 0.6, { y: 0.7, scale: 0.7 }), i("persiana", 1.45, { y: 0.8, scale: 0.95 })], "signal"),
+  "anden": { hero: "banco", wall: "azulejo", floor: "liso", width: 2, horizon: 0.66, items: [i("reloj", 1, { y: 0.26 }), i("letrero", 0.45, { y: 0.3, scale: 0.8 }), i("banco", 1), i("lampara", 0.5, { y: 0.14 }), i("lampara", 1.5, { y: 0.14 }), i("vagon", 1.75, { y: 0.66, scale: 0.9 })] },
+  "habitacion": { hero: "cama", wall: "liso", floor: "tablas", width: 2, items: [i("ventana", 0.55, { y: 0.44 }), i("cama", 1), i("cuadro", 1.45, { y: 0.4 }), i("lampara", 1.6, { y: 0.18 }), i("planta", 1.92, { layer: "frente" })] },
+
   "vacio": { wall: "ninguna", floor: "ninguno", width: 1, items: [] },
   "plano-tecnico": { wall: "reticula", floor: "ninguno", width: 2, items: [] },
   "mapa": { hero: "casa", wall: "mapa", floor: "ninguno", width: 2, items: [i("casa", 0.4, { y: 0.45, scale: 0.6 }), i("edificio", 1.5, { y: 0.4, scale: 0.4 }), i("torre-antena", 1, { y: 0.62, scale: 0.5 })] },

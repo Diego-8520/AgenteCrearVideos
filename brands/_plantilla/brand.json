@@ -8,36 +8,184 @@
   "url": "marcademo.com",
   "location": "Ciudad, País",
   "color": {
-    "paper": "#14161F", "surface": "#1C1F2B", "elevated": "#252937", "highlight": "#2F3445",
-    "ink": "#F4F1EA", "muted": "#B5B2AA", "subtle": "#8C8A84", "line": "#333847", "lineFocus": "#4A5063",
-    "signal": "#FF6B4A", "signalInk": "#14161F"
+    "paper": "#14161F",
+    "surface": "#1C1F2B",
+    "elevated": "#252937",
+    "highlight": "#2F3445",
+    "ink": "#F4F1EA",
+    "muted": "#B5B2AA",
+    "subtle": "#8C8A84",
+    "line": "#333847",
+    "lineFocus": "#4A5063",
+    "signal": "#FF6B4A",
+    "signalInk": "#14161F"
   },
   "font": {
-    "display": { "family": "Archivo", "file": "fonts/archivo.ttf", "weight": 800, "weightRange": "100 900", "width": 100, "uppercase": false, "lineHeight": 0.95, "tracking": "-0.03em" },
-    "body": { "family": "Archivo", "file": "fonts/archivo.ttf", "weight": 400 },
-    "serif": { "family": "Instrument Serif", "file": "fonts/iserif.ttf", "weight": 400, "italic": true },
-    "mono": { "family": "JetBrains Mono", "file": "fonts/jbmono.ttf", "weight": 500, "weightRange": "100 800", "tracking": "0.05em" }
+    "display": {
+      "family": "Archivo",
+      "file": "fonts/archivo.ttf",
+      "weight": 800,
+      "weightRange": "100 900",
+      "width": 100,
+      "uppercase": false,
+      "lineHeight": 0.95,
+      "tracking": "-0.03em"
+    },
+    "body": {
+      "family": "Archivo",
+      "file": "fonts/archivo.ttf",
+      "weight": 400
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "file": "fonts/iserif.ttf",
+      "weight": 400,
+      "italic": true
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "fonts/jbmono.ttf",
+      "weight": 500,
+      "weightRange": "100 800",
+      "tracking": "0.05em"
+    }
   },
-  "motion": { "easeOut": [0.22, 1, 0.36, 1], "easeInOut": [0.65, 0, 0.35, 1], "forbidden": [] },
-  "shape": { "radius": 18, "grain": 0.03, "gradients": true, "shadows": true },
-  "logo": { "symbol": "logo/simbolo.svg", "symbolOnDark": "logo/simbolo.svg", "horizontal": "logo/simbolo.svg" },
-  "captions": { "style": "karaoke", "uppercase": false, "font": "display", "activeColor": "signal", "textColor": "ink", "outline": 8, "background": true, "position": "lower", "maxWordsPerPage": 4 },
+  "motion": {
+    "easeOut": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "easeInOut": [
+      0.65,
+      0,
+      0.35,
+      1
+    ],
+    "forbidden": []
+  },
+  "shape": {
+    "radius": 18,
+    "grain": 0.03,
+    "gradients": true,
+    "shadows": true
+  },
+  "logo": {
+    "symbol": "logo/simbolo.svg",
+    "symbolOnDark": "logo/simbolo.svg",
+    "horizontal": "logo/simbolo.svg"
+  },
+  "captions": {
+    "style": "karaoke",
+    "uppercase": false,
+    "font": "display",
+    "activeColor": "signal",
+    "textColor": "ink",
+    "outline": 8,
+    "background": true,
+    "position": "lower",
+    "maxWordsPerPage": 4
+  },
   "voice": {
-    "language": "es-MX", "address": "tuteo",
-    "tts": { "engine": "edge", "voice": "es-MX-JorgeNeural", "rate": "+5%", "pitch": "+0Hz" },
-    "tone": "cercano, curioso, claro", "never": ["inventar datos"]
+    "language": "es-MX",
+    "address": "tuteo",
+    "tts": {
+      "engine": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "+5%",
+      "pitch": "+0Hz"
+    },
+    "tone": "cercano, curioso, claro",
+    "never": [
+      "inventar datos"
+    ]
   },
   "business": {
     "offer": "Ejemplo de marca para probar que el agente no depende de ninguna marca real.",
-    "services": [{ "slug": "servicio-demo", "name": "Servicio de ejemplo", "url": "/" }],
-    "audience": { "instagram": "público general", "tiktok": "público general", "youtube": "público general" },
-    "ctas": ["¿Y tú qué harías?", "Comenta DEMO y te paso la guía"],
+    "services": [
+      {
+        "slug": "servicio-demo",
+        "name": "Servicio de ejemplo",
+        "url": "/"
+      }
+    ],
+    "audience": {
+      "instagram": "público general",
+      "tiktok": "público general",
+      "youtube": "público general"
+    },
+    "ctas": [
+      "¿Y tú qué harías?",
+      "Comenta DEMO y te paso la guía"
+    ],
     "promise": "",
-    "pillars": [{ "name": "Curiosidades", "weight": 100, "link": "/" }],
+    "pillars": [
+      {
+        "name": "Curiosidades",
+        "weight": 100,
+        "link": "/"
+      }
+    ],
     "utm": "https://marcademo.com/?utm_source={red}&utm_medium=social&utm_campaign={campana}",
     "contact": {}
   },
-  "socials": { "instagram": "marcademo", "tiktok": "marcademo", "youtube": "marcademo" },
-  "hashtags": ["#Curiosidades", "#SabíasQue"],
-  "rules": []
+  "socials": {
+    "instagram": "marcademo",
+    "tiktok": "marcademo",
+    "youtube": "marcademo"
+  },
+  "hashtags": [
+    "#Curiosidades",
+    "#SabíasQue"
+  ],
+  "rules": [],
+  "illustration": {
+    "_note": "Paleta solo para ilustración (personajes y escenarios de las variantes marca-cine). Las piezas de marca (títulos, subtítulos, CTA) siguen usando solo color + signal.",
+    "line": "#17141C",
+    "shadow": "#1B2147",
+    "night": {
+      "skyTop": "#080C1F",
+      "skyBottom": "#1A2350",
+      "haze": "#3A4A8C",
+      "light": "#FFB24A",
+      "celestial": "#EFE8D6",
+      "wall": "#1C2346",
+      "floor": "#121834",
+      "rim": "#D4FF3A"
+    },
+    "day": {
+      "skyTop": "#FFE9CC",
+      "skyBottom": "#F7C79C",
+      "haze": "#FFF4E0",
+      "light": "#FFCF7A",
+      "celestial": "#FFE08A",
+      "wall": "#EFDDC4",
+      "floor": "#D9BF9C",
+      "rim": "#FFF6E6"
+    },
+    "skin": {
+      "clara": "#F4D0B1",
+      "triguena": "#DEAA80",
+      "morena": "#B67A51",
+      "oscura": "#7A4B32"
+    },
+    "hair": {
+      "negro": "#1B1615",
+      "castano": "#4A2E1F",
+      "cobre": "#9B5533",
+      "rubio": "#D3AA67",
+      "canoso": "#AAAEB4"
+    },
+    "cloth": {
+      "petroleo": "#22646C",
+      "indigo": "#3D52A0",
+      "terracota": "#BA573C",
+      "mostaza": "#D9A33D",
+      "hueso": "#E7E0D1",
+      "carbon": "#2A2A30",
+      "vino": "#702C3C",
+      "oliva": "#5F6C3A"
+    }
+  }
 }

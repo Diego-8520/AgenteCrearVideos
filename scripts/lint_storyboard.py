@@ -333,6 +333,15 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
     if len(tr) == 1:
         warn.append(f"todas las transiciones son '{next(iter(tr))}'")
 
+    # foco cerca del texto (Diego 2026-12-10): nada que capte la atención junto a los bordes; usa la cámara
+    for i, x in enumerate(sc):
+        for q in x.get("popups", []) or []:
+            if q.get("y", 0.5) > 0.8 or not 0.12 <= q.get("x", 0.5) <= 0.88:
+                warn.append(f"s{i}: rótulo '{q.get('text', '')}' pegado al borde (x={q.get('x', 0.5)}, y={q.get('y', 0.5)}): acércalo al texto o mueve la cámara")
+        for it in ((x.get("props") or {}).get("items") or []):
+            if it.get("y", 0.6) > 0.82:
+                warn.append(f"s{i}: pieza '{it.get('item')}' muy abajo (y={it.get('y')}): el foco se aleja del texto")
+
     # look
     if not sb.get("grade"):
         warn.append("sin color script (grade): el look.md debe definir el tinte por acto")
@@ -355,10 +364,13 @@ def revisar(sb: dict, prev: dict | None = None, proj: Path | None = None, brand:
     # frente al video anterior
     if prev:
         pm = prev.get("meta", {})
-        if pm.get("style", "marca") == meta.get("style", "marca"):
+        cine = str(meta.get("style", "")).startswith("marca-cine")  # look base de todos los videos (Diego 2026-12-10): la variedad va en grade/personajes/mundo
+        if pm.get("style", "marca") == meta.get("style", "marca") and not cine:
             warn.append(f"misma variante visual que el video anterior ({meta.get('style', 'marca')})")
         sets = lambda s: Counter((x.get("set") or {}).get("kind") for x in s.get("scenes", []) if (x.get("set") or {}).get("kind"))  # noqa: E731
         a_set, p_set = sets(sb).most_common(1), sets(prev).most_common(1)
+        if cine and json.dumps(sb.get("grade")) == json.dumps(prev.get("grade")):
+            warn.append("mismo color script (grade) que el video anterior: con el look cine, la variedad va en la luz por acto")
         if a_set and p_set and a_set[0][0] == p_set[0][0]:
             warn.append(f"mismo mundo principal que el video anterior (set {a_set[0][0]})")
         pa, pp = protagonista(sb), protagonista(prev)

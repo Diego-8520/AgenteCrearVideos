@@ -1,0 +1,1664 @@
+{
+ "meta": {
+  "title": "Soy un audio de 38 segundos",
+  "slug": "2026-12-10-audio-de-medianoche",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-cine",
+  "platform": "multi",
+  "durationSeconds": 73.56
+ },
+ "grade": [
+  {
+   "at": 0,
+   "color": "signal",
+   "strength": 0.04,
+   "blend": "soft-light"
+  },
+  {
+   "at": 54.5,
+   "color": "warn",
+   "strength": 0.06,
+   "blend": "soft-light"
+  },
+  {
+   "at": 59.5,
+   "color": "signal",
+   "strength": 0.04,
+   "blend": "soft-light"
+  }
+ ],
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 2.21,
+   "template": "objects",
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.66,
+      "scale": 2.0,
+      "fx": "glow"
+     }
+    ]
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "onda"
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05
+   },
+   "popups": [
+    {
+     "text": "0:38",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "chip",
+     "at": 0.82
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 0.03,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.82,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 2.21,
+   "end": 4.34,
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.72,
+      "scale": 1.3,
+      "fx": "shake"
+     },
+     {
+      "id": "reloj",
+      "item": "reloj",
+      "x": 0.5,
+      "y": 0.46,
+      "scale": 2.0
+     }
+    ]
+   },
+   "shot": {
+    "type": "general"
+   },
+   "popups": [
+    {
+     "text": "Antes de las 9:00",
+     "x": 0.5,
+     "y": 0.77,
+     "kind": "stamp",
+     "color": "warn",
+     "at": 1.66
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.8,
+     "at": 1.12,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.8,
+     "at": 1.66,
+     "src": "audio/sfx/tic.wav"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04
+   }
+  },
+  {
+   "id": "s3",
+   "start": 4.34,
+   "end": 6.24,
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "fachada-estudio-tatuajes",
+    "remove": [
+     "persiana"
+    ],
+    "items": [
+     {
+      "id": "abierto",
+      "item": "puerta",
+      "x": 1.45,
+      "y": 0.8,
+      "color": "danger"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.4,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.35
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "general"
+   },
+   "popups": [
+    {
+     "text": "Otro estudio · abre 9 a. m.",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "color": "danger",
+     "at": 1.06
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.06,
+     "volume": 0.9
+    },
+    {
+     "volume": 1.0,
+     "at": 1.26,
+     "src": "audio/sfx/puerta.wav"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 6.24,
+   "end": 9.74,
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "fachada-estudio-tatuajes"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "reloj",
+      "item": "reloj",
+      "x": 1.0,
+      "y": 0.2,
+      "scale": 1.4
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "medio",
+     "subject": "persiana",
+     "change": "zoom",
+     "at": 2.85
+    }
+   ],
+   "popups": [
+    {
+     "text": "23:47",
+     "x": 0.5,
+     "y": 0.46,
+     "kind": "chip",
+     "until": 2.2,
+     "at": 0.89
+    },
+    {
+     "text": "Cerrado",
+     "x": 0.5,
+     "y": 0.46,
+     "kind": "stamp",
+     "color": "muted",
+     "at": 2.85
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.89,
+     "volume": 0.44
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 2.85,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start": 9.74,
+   "end": 11.32,
+   "template": "route",
+   "transitionIn": "zoom",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "lit": false,
+    "reveal": true
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.02
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.7,
+     "at": 0.54,
+     "src": "audio/sfx/campanita.wav"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "start": 11.32,
+   "end": 13.96,
+   "template": "route",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "lit": false,
+    "focus": {
+     "station": 2,
+     "mystery": true,
+     "at": 0.33
+    }
+   },
+   "sfx": [
+    {
+     "volume": 0.8,
+     "at": 2.05,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "start": 13.96,
+   "end": 17.48,
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "habitacion",
+    "items": [
+     {
+      "id": "nota",
+      "item": "nota-voz",
+      "x": 1.25,
+      "y": 0.5,
+      "scale": 0.8,
+      "at": 2.36
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.78,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "chair": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit-phone",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "pose": "sit-phone",
+       "face": "happy",
+       "facing": "right",
+       "at": 1.11
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "americano",
+     "subject": "mateo",
+     "change": "zoom",
+     "at": 1.11
+    }
+   ],
+   "popups": [
+    {
+     "text": "Tatuaje pequeño",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip",
+     "until": 1.4,
+     "at": 1.11
+    },
+    {
+     "text": "¿Cita?",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip",
+     "at": 2.96
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.11,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.8,
+     "at": 2.36,
+     "src": "audio/sfx/mensaje.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.96,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "start": 17.48,
+   "end": 20.52,
+   "template": "objects",
+   "transitionIn": "iris",
+   "set": {
+    "preset": "anden"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz-triste",
+      "x": 1.0,
+      "y": 0.6,
+      "scale": 0.9
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 0.55,
+      "y": 0.66,
+      "scale": 0.6,
+      "at": 1.05
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 1.4,
+      "y": 0.66,
+      "scale": 0.6,
+      "at": 1.4
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 0.75,
+      "y": 0.72,
+      "scale": 0.5,
+      "at": 1.92
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "primer-plano",
+     "subject": "onda"
+    },
+    {
+     "type": "general",
+     "change": "zoom",
+     "at": 1.05
+    }
+   ],
+   "popups": [
+    {
+     "text": "Sin responder",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "muted",
+     "at": 2.31
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.31,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "start": 20.52,
+   "end": 23.52,
+   "template": "character",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "anden"
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.7,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.9,
+       "at": 1.22
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "entero",
+    "subject": "mateo"
+   },
+   "popups": [
+    {
+     "text": "Reservó en otro lugar",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "color": "danger",
+     "at": 1.86
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 1.22,
+     "src": "audio/sfx/whoosh.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.86,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 23.52,
+   "end": 24.51,
+   "template": "kinetic",
+   "transitionIn": "cut",
+   "props": {
+    "lines": [
+     "Esta vez",
+     "*no.*"
+    ],
+    "size": 150,
+    "align": "center"
+   },
+   "sfx": [
+    {
+     "volume": 1.0,
+     "at": 0.6,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 24.51,
+   "end": 27.08,
+   "template": "objects",
+   "transitionIn": "wipe",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 1.0,
+      "y": 0.66,
+      "scale": 1.6
+     }
+    ],
+    "journey": {
+     "station": 0,
+     "at": 0.42
+    }
+   },
+   "shot": {
+    "type": "medio",
+    "subject": "onda"
+   },
+   "popups": [
+    {
+     "text": "Parada 1 · Texto",
+     "x": 0.5,
+     "y": 0.42,
+     "kind": "chip",
+     "color": "signal",
+     "at": 0.42
+    },
+    {
+     "text": "“Quiero un tatuaje",
+     "x": 0.5,
+     "y": 0.7,
+     "kind": "chip",
+     "at": 1.61
+    },
+    {
+     "text": "pequeño. ¿Hay cita?”",
+     "x": 0.5,
+     "y": 0.76,
+     "kind": "chip",
+     "at": 1.86
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.7,
+     "at": 0.42,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 0.93,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 1.61,
+     "src": "audio/sfx/tic.wav"
+    },
+    {
+     "volume": 0.6,
+     "at": 1.97,
+     "src": "audio/sfx/tic.wav"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 27.08,
+   "end": 29.5,
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "lupa",
+      "item": "lupa",
+      "x": 1.0,
+      "y": 0.62,
+      "scale": 1.5,
+      "fx": "pulse"
+     }
+    ],
+    "journey": {
+     "station": 1,
+     "at": 0.4
+    }
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "lupa"
+   },
+   "popups": [
+    {
+     "text": "Parada 2 · Intención",
+     "x": 0.5,
+     "y": 0.4,
+     "kind": "chip",
+     "color": "signal",
+     "at": 0.4
+    },
+    {
+     "text": "Tatuaje pequeño",
+     "x": 0.5,
+     "y": 0.5,
+     "kind": "stamp",
+     "at": 1.43
+    },
+    {
+     "text": "Quiere cita",
+     "x": 0.5,
+     "y": 0.6,
+     "kind": "stamp",
+     "at": 1.57
+    },
+    {
+     "text": "Esta semana",
+     "x": 0.5,
+     "y": 0.7,
+     "kind": "stamp",
+     "at": 1.81
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.7,
+     "at": 0.4,
+     "src": "audio/sfx/campanita.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.43,
+     "volume": 0.9
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 1.81,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 29.5,
+   "end": 31.74,
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 1
+     },
+     {
+      "station": 2,
+      "at": 0.42
+     }
+    ],
+    "focus": {
+     "station": 2,
+     "at": 0.72
+    },
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "volume": 0.7,
+     "at": 0.42,
+     "src": "audio/sfx/campanita.wav"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "start": 31.74,
+   "end": 34.45,
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 1.0,
+      "y": 0.47,
+      "scale": 0.8
+     },
+     {
+      "id": "carpeta",
+      "item": "carpeta",
+      "x": 0.62,
+      "y": 0.6,
+      "scale": 1.5
+     },
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.38,
+      "y": 0.62,
+      "scale": 1.1
+     }
+    ],
+    "links": [
+     {
+      "from": "onda",
+      "to": "carpeta",
+      "kind": "cable",
+      "flow": "pulso",
+      "at": 0.21
+     },
+     {
+      "from": "onda",
+      "to": "calendario",
+      "kind": "cable",
+      "flow": "pulso",
+      "at": 1.95
+     }
+    ],
+    "journey": {
+     "station": 2
+    }
+   },
+   "popups": [
+    {
+     "text": "Precios reales",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "until": 1.3,
+     "at": 0.21
+    },
+    {
+     "text": "Horarios libres",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "at": 0.77
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 0.21,
+     "src": "audio/sfx/pop.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 0.77,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.6,
+     "at": 1.95,
+     "src": "audio/sfx/pop.wav"
+    }
+   ],
+   "shot": {
+    "type": "general"
+   }
+  },
+  {
+   "id": "s15",
+   "start": 34.45,
+   "end": 38.65,
+   "template": "versus",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "left": {
+     "icon": "bot",
+     "title": "Bot genérico",
+     "items": [
+      "“Ya te atendemos”"
+     ]
+    },
+    "right": {
+     "icon": "calendar-check",
+     "title": "Sabe qué ofrecer",
+     "items": [
+      "Precio real",
+      "2 horarios libres"
+     ]
+    },
+    "winner": "right",
+    "vs": false,
+    "journey": {
+     "station": 2
+    }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.6,
+     "at": 2.08,
+     "src": "audio/sfx/error.wav"
+    },
+    {
+     "volume": 0.7,
+     "at": 3.08,
+     "src": "audio/sfx/exito.wav"
+    }
+   ],
+   "popups": []
+  },
+  {
+   "id": "s16",
+   "start": 38.65,
+   "end": 40.53,
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 2
+     },
+     {
+      "station": 3,
+      "at": 0.42
+     }
+    ],
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "volume": 0.7,
+     "at": 0.42,
+     "src": "audio/sfx/campanita.wav"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "start": 40.53,
+   "end": 44.19,
+   "template": "phone",
+   "transitionIn": "match",
+   "props": {
+    "mode": "chat",
+    "header": "Estudio de tatuajes",
+    "clock": "23:49",
+    "messages": [
+     {
+      "audio": "0:38",
+      "me": true,
+      "at": 0
+     },
+     {
+      "text": "Tatuaje pequeño: $180.000",
+      "at": 0.3
+     },
+     {
+      "text": "Horarios libres:",
+      "buttons": [
+       "Jue · 4:00 p. m.",
+       "Vie · 11:00 a. m."
+      ],
+      "pick": {
+       "index": 0,
+       "at": 2.51
+      },
+      "at": 0.38
+     }
+    ],
+    "journey": {
+     "station": 3
+    }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0.3,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.8,
+     "at": 2.51,
+     "src": "audio/sfx/tic.wav"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "start": 44.19,
+   "end": 46.02,
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.78,
+      "scale": 1.6,
+      "fx": "blink"
+     }
+    ],
+    "journey": {
+     "station": 3
+    }
+   },
+   "shot": {
+    "type": "detalle",
+    "subject": "calendario"
+   },
+   "popups": [
+    {
+     "text": "Aún sin cita",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "warn",
+     "at": 1.28
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.28,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "start": 46.02,
+   "end": 48.02,
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 3
+     },
+     {
+      "station": 4,
+      "at": 0.39
+     }
+    ],
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "volume": 0.7,
+     "at": 0.39,
+     "src": "audio/sfx/campanita.wav"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": 48.02,
+   "end": 50.23,
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.78,
+      "scale": 1.6
+     },
+     {
+      "id": "lupa",
+      "item": "lupa",
+      "x": 1.25,
+      "y": 0.6,
+      "scale": 0.8,
+      "until": 1.02
+     },
+     {
+      "id": "candado",
+      "item": "candado",
+      "x": 1.18,
+      "y": 0.66,
+      "scale": 0.7,
+      "at": 1.02
+     }
+    ],
+    "journey": {
+     "station": 4
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "medio",
+     "subject": "calendario"
+    },
+    {
+     "type": "detalle",
+     "subject": "candado",
+     "change": "zoom",
+     "at": 1.02
+    }
+   ],
+   "popups": [
+    {
+     "text": "Jue 4:00 · libre",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "ok",
+     "until": 0.9,
+     "at": 0.36
+    },
+    {
+     "text": "Apartada · Mateo",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "at": 1.02
+    }
+   ],
+   "sfx": [
+    {
+     "volume": 0.6,
+     "at": 0.36,
+     "src": "audio/sfx/exito.wav"
+    },
+    {
+     "volume": 0.9,
+     "at": 1.02,
+     "src": "audio/sfx/golpe.wav"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "start": 50.23,
+   "end": 51.84,
+   "template": "phone",
+   "transitionIn": "cut",
+   "props": {
+    "mode": "chat",
+    "header": "Estudio de tatuajes",
+    "clock": "23:51",
+    "messages": [
+     {
+      "text": "Jue · 4:00 p. m.",
+      "me": true,
+      "at": 0
+     },
+     {
+      "text": "✓ Cita confirmada",
+      "at": 0.71
+     }
+    ],
+    "journey": {
+     "station": 4
+    }
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "volume": 0.8,
+     "at": 0.71,
+     "src": "audio/sfx/notificacion.wav"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "start": 51.84,
+   "end": 54.47,
+   "template": "character",
+   "transitionIn": "iris",
+   "set": {
+    "preset": "habitacion"
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.78,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "chair": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit-phone",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "pose": "sit-sleep",
+       "face": "sleep",
+       "facing": "front",
+       "hold": "none",
+       "at": 2.06
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "americano",
+    "subject": "mateo"
+   },
+   "popups": [
+    {
+     "text": "Confirmada",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip",
+     "color": "ok",
+     "at": 1.02
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.02,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "start": 54.47,
+   "end": 57.72,
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca-cine-dia",
+   "set": {
+    "preset": "estudio-tatuajes"
+   },
+   "characters": [
+    {
+     "id": "tatuador",
+     "x": 0.35,
+     "outfit": "vest",
+     "hold": "cup",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 1.15
+      },
+      {
+       "pose": "phone",
+       "face": "surprised",
+       "facing": "front",
+       "hold": "phone",
+       "at": 1.64
+      }
+     ],
+     "skin": "morena",
+     "hair": "mono",
+     "hairColor": "castano",
+     "color": "hueso",
+     "pants": "oliva"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "type": "americano",
+     "subject": "tatuador",
+     "change": "zoom",
+     "at": 1.64
+    }
+   ],
+   "popups": [
+    {
+     "text": "0 pendientes",
+     "x": 0.7,
+     "y": 0.34,
+     "kind": "chip",
+     "color": "ok",
+     "at": 2.52
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "volume": 0.6,
+     "src": "audio/sfx/puerta.wav"
+    },
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 2.52,
+     "volume": 0.44
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "start": 57.72,
+   "end": 59.48,
+   "template": "objects",
+   "transitionIn": "cut",
+   "style": "marca-cine-dia",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.76,
+      "scale": 1.7
+     }
+    ]
+   },
+   "shot": {
+    "type": "medio",
+    "subject": "calendario"
+   },
+   "popups": [
+    {
+     "text": "Jue 4:00 · Mateo",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "at": 0.73
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 0.73,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "start": 59.48,
+   "end": 63.68,
+   "template": "objects",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.66,
+      "scale": 2.2,
+      "until": 2.48
+     },
+     {
+      "id": "cita",
+      "item": "calendario",
+      "x": 0.5,
+      "y": 0.72,
+      "scale": 1.3,
+      "at": 2.48
+     }
+    ]
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "onda"
+   },
+   "popups": [
+    {
+     "text": "0:38",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "chip",
+     "at": 1.01,
+     "until": 2.48
+    },
+    {
+     "text": "Jue 4:00",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "stamp",
+     "at": 3.53
+    }
+   ],
+   "sfx": [
+    {
+     "src": "audio/sfx/pop.wav",
+     "at": 1.01,
+     "volume": 0.44
+    },
+    {
+     "volume": 0.6,
+     "at": 2.48,
+     "src": "audio/sfx/whoosh.wav"
+    },
+    {
+     "src": "audio/sfx/golpe.wav",
+     "at": 3.53,
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "start": 63.68,
+   "end": 72.12,
+   "template": "phone",
+   "transitionIn": "slide",
+   "props": {
+    "mode": "chat",
+    "maxVisible": 5,
+    "header": "Tu WhatsApp",
+    "clock": "23:47",
+    "messages": [
+     {
+      "audio": "0:12",
+      "pending": true,
+      "lit": {
+       "at": 5.92
+      },
+      "at": 0.42
+     },
+     {
+      "audio": "0:41",
+      "pending": true,
+      "lit": {
+       "at": 4.28
+      },
+      "at": 0.93
+     },
+     {
+      "text": "¿Tienen cita mañana?",
+      "pending": true,
+      "lit": {
+       "at": 4.95
+      },
+      "at": 1.43
+     },
+     {
+      "audio": "0:08",
+      "pending": true,
+      "lit": {
+       "at": 6.46
+      },
+      "at": 2.26
+     },
+     {
+      "text": "¿Cuánto cuesta?",
+      "pending": true,
+      "lit": {
+       "at": 7.76
+      },
+      "at": 3.05
+     }
+    ]
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.015
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0.42,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 0.93,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 1.43,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 2.26,
+     "volume": 0.6
+    },
+    {
+     "src": "audio/sfx/mensaje.wav",
+     "at": 3.05,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "start": 72.12,
+   "end": 73.56,
+   "template": "cta",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "Hablemos: *WhatsApp + agenda*",
+    "button": "Escríbeme",
+    "sub": "Integraciones y automatización para negocios"
+   },
+   "sfx": [
+    {
+     "src": "audio/sfx/whoosh.wav",
+     "at": 0,
+     "volume": 0.6
+    }
+   ]
+  }
+ ]
+}

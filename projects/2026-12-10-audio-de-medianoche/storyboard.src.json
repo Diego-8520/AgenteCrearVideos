@@ -1,0 +1,1447 @@
+{
+ "meta": {
+  "title": "Soy un audio de 38 segundos",
+  "slug": "2026-12-10-audio-de-medianoche",
+  "format": "vertical",
+  "fps": 30,
+  "style": "marca-cine",
+  "platform": "multi"
+ },
+ "grade": [
+  {
+   "at": 0,
+   "color": "signal",
+   "strength": 0.04,
+   "blend": "soft-light"
+  },
+  {
+   "at": 54.5,
+   "color": "warn",
+   "strength": 0.06,
+   "blend": "soft-light"
+  },
+  {
+   "at": 59.5,
+   "color": "signal",
+   "strength": 0.04,
+   "blend": "soft-light"
+  }
+ ],
+ "audio": {},
+ "captions": {
+  "style": "keyword"
+ },
+ "progressBar": true,
+ "watermark": true,
+ "scenes": [
+  {
+   "from": "^",
+   "template": "objects",
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.66,
+      "scale": 2.0,
+      "fx": "glow"
+     }
+    ]
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "onda"
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.05
+   },
+   "popups": [
+    {
+     "word": "treinta",
+     "text": "0:38",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "chip"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "Soy",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Si nadie me responde",
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.72,
+      "scale": 1.3,
+      "fx": "shake"
+     },
+     {
+      "id": "reloj",
+      "item": "reloj",
+      "x": 0.5,
+      "y": 0.46,
+      "scale": 2.0
+     }
+    ]
+   },
+   "shot": {
+    "type": "general"
+   },
+   "popups": [
+    {
+     "word": "nueve",
+     "text": "Antes de las 9:00",
+     "x": 0.5,
+     "y": 0.77,
+     "kind": "stamp",
+     "color": "warn"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "antes",
+     "volume": 0.4
+    },
+    {
+     "name": "tic",
+     "word": "nueve",
+     "volume": 0.4
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "rate": 0.04
+   }
+  },
+  {
+   "from": "Mateo se tatúa",
+   "template": "character",
+   "transitionIn": "whip",
+   "set": {
+    "preset": "fachada-estudio-tatuajes",
+    "remove": [
+     "persiana"
+    ],
+    "items": [
+     {
+      "id": "abierto",
+      "item": "puerta",
+      "x": 1.45,
+      "y": 0.8,
+      "color": "danger"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.4,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.35
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "general"
+   },
+   "popups": [
+    {
+     "word": "otro",
+     "text": "Otro estudio · abre 9 a. m.",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "color": "danger"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "puerta",
+     "word": "estudio",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "from": "Me grabaron",
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "fachada-estudio-tatuajes"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "reloj",
+      "item": "reloj",
+      "x": 1.0,
+      "y": 0.2,
+      "scale": 1.4
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "cerrado",
+     "type": "medio",
+     "subject": "persiana",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "once",
+     "text": "23:47",
+     "x": 0.5,
+     "y": 0.46,
+     "kind": "chip",
+     "until": 2.2
+    },
+    {
+     "word": "cerrado",
+     "text": "Cerrado",
+     "x": 0.5,
+     "y": 0.46,
+     "kind": "stamp",
+     "color": "muted"
+    }
+   ]
+  },
+  {
+   "from": "Pasé por cinco paradas",
+   "template": "route",
+   "transitionIn": "zoom",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "lit": false,
+    "reveal": true
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.02
+   },
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "cinco",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Y la tercera",
+   "template": "route",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "lit": false,
+    "focus": {
+     "word": "tercera",
+     "station": 2,
+     "mystery": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "golpe",
+     "word": "vender",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Mateo pregunta",
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "habitacion",
+    "items": [
+     {
+      "id": "nota",
+      "item": "nota-voz",
+      "x": 1.25,
+      "y": 0.5,
+      "scale": 0.8,
+      "word": "reservar"
+     }
+    ]
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.78,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "chair": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit-phone",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "word": "tatuaje",
+       "pose": "sit-phone",
+       "face": "happy",
+       "facing": "right"
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "tatuaje",
+     "type": "americano",
+     "subject": "mateo",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "tatuaje",
+     "text": "Tatuaje pequeño",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip",
+     "until": 1.4
+    },
+    {
+     "word": "cita",
+     "text": "¿Cita?",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "mensaje",
+     "word": "reservar",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Otras noches",
+   "template": "objects",
+   "transitionIn": "iris",
+   "set": {
+    "preset": "anden"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz-triste",
+      "x": 1.0,
+      "y": 0.6,
+      "scale": 0.9
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 0.55,
+      "y": 0.66,
+      "scale": 0.6,
+      "word": "audios"
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 1.4,
+      "y": 0.66,
+      "scale": 0.6,
+      "word": "como"
+     },
+     {
+      "item": "nota-voz-triste",
+      "x": 0.75,
+      "y": 0.72,
+      "scale": 0.5,
+      "word": "quedaban"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "primer-plano",
+     "subject": "onda"
+    },
+    {
+     "word": "audios",
+     "type": "general",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "esperando",
+     "text": "Sin responder",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "muted"
+    }
+   ]
+  },
+  {
+   "from": "Y el cliente terminaba",
+   "template": "character",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "anden"
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.7,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone",
+       "face": "neutral",
+       "facing": "right"
+      },
+      {
+       "word": "reservando",
+       "pose": "walk",
+       "face": "happy",
+       "facing": "right",
+       "toX": 1.9
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "entero",
+    "subject": "mateo"
+   },
+   "popups": [
+    {
+     "word": "otro",
+     "text": "Reservó en otro lugar",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp",
+     "color": "danger"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "word": "reservando",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Esta vez no",
+   "template": "kinetic",
+   "transitionIn": "cut",
+   "props": {
+    "lines": [
+     "Esta vez",
+     "*no.*"
+    ],
+    "size": 150,
+    "align": "center"
+   },
+   "sfx": [
+    {
+     "name": "golpe",
+     "word": "no",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "from": "Parada uno",
+   "template": "objects",
+   "transitionIn": "wipe",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 1.0,
+      "y": 0.66,
+      "scale": 1.6
+     }
+    ],
+    "journey": {
+     "station": 0,
+     "word": "uno"
+    }
+   },
+   "shot": {
+    "type": "medio",
+    "subject": "onda"
+   },
+   "popups": [
+    {
+     "word": "uno",
+     "text": "Parada 1 · Texto",
+     "x": 0.5,
+     "y": 0.42,
+     "kind": "chip",
+     "color": "signal"
+    },
+    {
+     "word": "audio",
+     "text": "“Quiero un tatuaje",
+     "x": 0.5,
+     "y": 0.7,
+     "kind": "chip"
+    },
+    {
+     "word": "audio",
+     "offset": 0.25,
+     "text": "pequeño. ¿Hay cita?”",
+     "x": 0.5,
+     "y": 0.76,
+     "kind": "chip"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "uno",
+     "volume": 0.35
+    },
+    {
+     "name": "tic",
+     "word": "convierten",
+     "volume": 0.3
+    },
+    {
+     "name": "tic",
+     "word": "audio",
+     "volume": 0.3
+    },
+    {
+     "name": "tic",
+     "word": "texto",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Parada dos",
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "lupa",
+      "item": "lupa",
+      "x": 1.0,
+      "y": 0.62,
+      "scale": 1.5,
+      "fx": "pulse"
+     }
+    ],
+    "journey": {
+     "station": 1,
+     "word": "dos"
+    }
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "lupa"
+   },
+   "popups": [
+    {
+     "word": "dos",
+     "text": "Parada 2 · Intención",
+     "x": 0.5,
+     "y": 0.4,
+     "kind": "chip",
+     "color": "signal"
+    },
+    {
+     "word": "qué",
+     "text": "Tatuaje pequeño",
+     "x": 0.5,
+     "y": 0.5,
+     "kind": "stamp"
+    },
+    {
+     "word": "quiere",
+     "text": "Quiere cita",
+     "x": 0.5,
+     "y": 0.6,
+     "kind": "stamp"
+    },
+    {
+     "word": "Mateo",
+     "text": "Esta semana",
+     "x": 0.5,
+     "y": 0.7,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "dos",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "Parada tres",
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 1
+     },
+     {
+      "word": "tres",
+      "station": 2
+     }
+    ],
+    "focus": {
+     "word": "tres",
+     "offset": 0.3,
+     "station": 2
+    },
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "tres",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "en Drive",
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 1.0,
+      "y": 0.47,
+      "scale": 0.8
+     },
+     {
+      "id": "carpeta",
+      "item": "carpeta",
+      "x": 0.62,
+      "y": 0.6,
+      "scale": 1.5
+     },
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.38,
+      "y": 0.62,
+      "scale": 1.1
+     }
+    ],
+    "links": [
+     {
+      "from": "onda",
+      "to": "carpeta",
+      "kind": "cable",
+      "flow": "pulso",
+      "word": "Drive"
+     },
+     {
+      "from": "onda",
+      "to": "calendario",
+      "kind": "cable",
+      "flow": "pulso",
+      "word": "calendario"
+     }
+    ],
+    "journey": {
+     "station": 2
+    }
+   },
+   "popups": [
+    {
+     "word": "Drive",
+     "text": "Precios reales",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "until": 1.3
+    },
+    {
+     "word": "horarios",
+     "text": "Horarios libres",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "word": "Drive",
+     "volume": 0.3
+    },
+    {
+     "name": "pop",
+     "word": "calendario",
+     "volume": 0.3
+    }
+   ],
+   "shot": {
+    "type": "general"
+   }
+  },
+  {
+   "from": "Aquí está la diferencia",
+   "template": "versus",
+   "transitionIn": "slide",
+   "style": "marca-ui",
+   "props": {
+    "left": {
+     "icon": "bot",
+     "title": "Bot genérico",
+     "items": [
+      "“Ya te atendemos”"
+     ]
+    },
+    "right": {
+     "icon": "calendar-check",
+     "title": "Sabe qué ofrecer",
+     "items": [
+      "Precio real",
+      "2 horarios libres"
+     ]
+    },
+    "winner": "right",
+    "vs": false,
+    "journey": {
+     "station": 2
+    }
+   },
+   "sfx": [
+    {
+     "name": "error",
+     "word": "cualquier",
+     "volume": 0.3
+    },
+    {
+     "name": "exito",
+     "word": "Saben",
+     "volume": 0.35
+    }
+   ],
+   "popups": []
+  },
+  {
+   "from": "Parada cuatro",
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 2
+     },
+     {
+      "word": "cuatro",
+      "station": 3
+     }
+    ],
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "cuatro",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "y dos horarios",
+   "template": "phone",
+   "transitionIn": "match",
+   "props": {
+    "mode": "chat",
+    "header": "Estudio de tatuajes",
+    "clock": "23:49",
+    "messages": [
+     {
+      "audio": "0:38",
+      "me": true,
+      "at": 0
+     },
+     {
+      "text": "Tatuaje pequeño: $180.000",
+      "at": 0.3
+     },
+     {
+      "text": "Horarios libres:",
+      "word": "horarios",
+      "buttons": [
+       "Jue · 4:00 p. m.",
+       "Vie · 11:00 a. m."
+      ],
+      "pick": {
+       "index": 0,
+       "word": "jueves"
+      }
+     }
+    ],
+    "journey": {
+     "station": 3
+    }
+   },
+   "sfx": [
+    {
+     "name": "tic",
+     "word": "jueves",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Pero todavía",
+   "template": "objects",
+   "transitionIn": "cut",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.78,
+      "scale": 1.6,
+      "fx": "blink"
+     }
+    ],
+    "journey": {
+     "station": 3
+    }
+   },
+   "shot": {
+    "type": "detalle",
+    "subject": "calendario"
+   },
+   "popups": [
+    {
+     "word": "cita",
+     "text": "Aún sin cita",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "warn"
+    }
+   ]
+  },
+  {
+   "from": "Parada cinco",
+   "template": "route",
+   "transitionIn": "cut",
+   "props": {
+    "stations": [
+     {
+      "label": "Texto",
+      "icon": "texto"
+     },
+     {
+      "label": "Intención",
+      "icon": "intencion"
+     },
+     {
+      "label": "Precios y agenda",
+      "icon": "precios"
+     },
+     {
+      "label": "Respuesta",
+      "icon": "respuesta"
+     },
+     {
+      "label": "Reserva",
+      "icon": "reserva"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "station": 3
+     },
+     {
+      "word": "cinco",
+      "station": 4
+     }
+    ],
+    "pull": true,
+    "dive": true
+   },
+   "sfx": [
+    {
+     "name": "campanita",
+     "word": "cinco",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "from": "siga libre",
+   "template": "objects",
+   "transitionIn": "match",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.78,
+      "scale": 1.6
+     },
+     {
+      "id": "lupa",
+      "item": "lupa",
+      "x": 1.25,
+      "y": 0.6,
+      "scale": 0.8,
+      "untilWord": "apartan"
+     },
+     {
+      "id": "candado",
+      "item": "candado",
+      "x": 1.18,
+      "y": 0.66,
+      "scale": 0.7,
+      "word": "apartan"
+     }
+    ],
+    "journey": {
+     "station": 4
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "type": "medio",
+     "subject": "calendario"
+    },
+    {
+     "word": "apartan",
+     "type": "detalle",
+     "subject": "candado",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "libre",
+     "text": "Jue 4:00 · libre",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "chip",
+     "color": "ok",
+     "until": 0.9
+    },
+    {
+     "word": "apartan",
+     "text": "Apartada · Mateo",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "exito",
+     "word": "libre",
+     "volume": 0.3
+    },
+    {
+     "name": "golpe",
+     "word": "apartan",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "from": "y le envían la confirmación",
+   "template": "phone",
+   "transitionIn": "cut",
+   "props": {
+    "mode": "chat",
+    "header": "Estudio de tatuajes",
+    "clock": "23:51",
+    "messages": [
+     {
+      "text": "Jue · 4:00 p. m.",
+      "me": true,
+      "at": 0
+     },
+     {
+      "text": "✓ Cita confirmada",
+      "word": "confirmación"
+     }
+    ],
+    "journey": {
+     "station": 4
+    }
+   },
+   "sfx": [
+    {
+     "name": "notificacion",
+     "word": "confirmación",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "from": "Mateo lee",
+   "template": "character",
+   "transitionIn": "iris",
+   "set": {
+    "preset": "habitacion"
+   },
+   "characters": [
+    {
+     "id": "mateo",
+     "x": 0.78,
+     "outfit": "hoodie",
+     "accessory": "none",
+     "hold": "phone",
+     "chair": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit-phone",
+       "face": "happy",
+       "facing": "right"
+      },
+      {
+       "word": "duerme",
+       "pose": "sit-sleep",
+       "face": "sleep",
+       "facing": "front",
+       "hold": "none"
+      }
+     ],
+     "skin": "triguena",
+     "hair": "rizado",
+     "hairColor": "negro",
+     "color": "petroleo",
+     "pants": "indigo"
+    }
+   ],
+   "shot": {
+    "type": "americano",
+    "subject": "mateo"
+   },
+   "popups": [
+    {
+     "word": "confirmada",
+     "text": "Confirmada",
+     "x": 0.72,
+     "y": 0.36,
+     "kind": "chip",
+     "color": "ok"
+    }
+   ]
+  },
+  {
+   "from": "A las nueve",
+   "template": "character",
+   "transitionIn": "iris",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "style": "marca-cine-dia",
+   "set": {
+    "preset": "estudio-tatuajes"
+   },
+   "characters": [
+    {
+     "id": "tatuador",
+     "x": 0.35,
+     "outfit": "vest",
+     "hold": "cup",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk",
+       "face": "neutral",
+       "facing": "right",
+       "toX": 1.15
+      },
+      {
+       "word": "encuentra",
+       "pose": "phone",
+       "face": "surprised",
+       "facing": "front",
+       "hold": "phone"
+      }
+     ],
+     "skin": "morena",
+     "hair": "mono",
+     "hairColor": "castano",
+     "color": "hueso",
+     "pants": "oliva"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "general"
+    },
+    {
+     "word": "encuentra",
+     "type": "americano",
+     "subject": "tatuador",
+     "change": "zoom"
+    }
+   ],
+   "popups": [
+    {
+     "word": "pendiente",
+     "text": "0 pendientes",
+     "x": 0.7,
+     "y": 0.34,
+     "kind": "chip",
+     "color": "ok"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "puerta",
+     "at": 0.1,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Encuentra una cita",
+   "template": "objects",
+   "transitionIn": "cut",
+   "style": "marca-cine-dia",
+   "set": {
+    "preset": "plano-tecnico"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "calendario",
+      "item": "calendario",
+      "x": 1.0,
+      "y": 0.76,
+      "scale": 1.7
+     }
+    ]
+   },
+   "shot": {
+    "type": "medio",
+    "subject": "calendario"
+   },
+   "popups": [
+    {
+     "word": "cita",
+     "text": "Jue 4:00 · Mateo",
+     "x": 0.5,
+     "y": 0.44,
+     "kind": "stamp"
+    }
+   ]
+  },
+  {
+   "from": "Yo era un audio",
+   "template": "objects",
+   "transitionIn": "match",
+   "focus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "set": {
+    "preset": "vacio"
+   },
+   "props": {
+    "items": [
+     {
+      "id": "onda",
+      "item": "nota-voz",
+      "x": 0.5,
+      "y": 0.66,
+      "scale": 2.2,
+      "untilWord": "Ahora"
+     },
+     {
+      "id": "cita",
+      "item": "calendario",
+      "x": 0.5,
+      "y": 0.72,
+      "scale": 1.3,
+      "word": "Ahora"
+     }
+    ]
+   },
+   "shot": {
+    "type": "primer-plano",
+    "subject": "onda"
+   },
+   "popups": [
+    {
+     "word": "treinta",
+     "text": "0:38",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "chip",
+     "untilWord": "Ahora"
+    },
+    {
+     "word": "jueves",
+     "text": "Jue 4:00",
+     "x": 0.5,
+     "y": 0.68,
+     "kind": "stamp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "word": "Ahora",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "from": "Cuántos clientes",
+   "template": "phone",
+   "transitionIn": "slide",
+   "props": {
+    "mode": "chat",
+    "maxVisible": 5,
+    "header": "Tu WhatsApp",
+    "clock": "23:47",
+    "messages": [
+     {
+      "audio": "0:12",
+      "pending": true,
+      "word": "clientes",
+      "lit": {
+       "word": "responder"
+      }
+     },
+     {
+      "audio": "0:41",
+      "pending": true,
+      "word": "escriben",
+      "lit": {
+       "word": "WhatsApp"
+      }
+     },
+     {
+      "text": "¿Tienen cita mañana?",
+      "pending": true,
+      "word": "noche",
+      "lit": {
+       "word": "agenda"
+      }
+     },
+     {
+      "audio": "0:08",
+      "pending": true,
+      "word": "reservando",
+      "lit": {
+       "word": "agendar"
+      }
+     },
+     {
+      "text": "¿Cuánto cuesta?",
+      "pending": true,
+      "word": "estudio",
+      "lit": {
+       "word": "durmiendo"
+      }
+     }
+    ]
+   },
+   "camera": {
+    "move": "push",
+    "rate": 0.015
+   }
+  },
+  {
+   "from": "Hablemos",
+   "template": "cta",
+   "transitionIn": "zoom",
+   "props": {
+    "text": "Hablemos: *WhatsApp + agenda*",
+    "button": "Escríbeme",
+    "sub": "Integraciones y automatización para negocios"
+   }
+  }
+ ]
+}

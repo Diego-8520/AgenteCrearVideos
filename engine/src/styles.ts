@@ -1,4 +1,6 @@
 import { brand, color } from "./kit/tokens";
+import defaultBrand from "../../brands/_plantilla/brand.json";
+import type { Illustration } from "./brand-types";
 
 /**
  * Estilos visuales de animación (capa distinta a la marca).
@@ -42,6 +44,14 @@ export type VisualStyle = {
   /** Subtítulos: tinta y fondo/contorno si la variante invierte la marca (si no, los de la marca). */
   captionInk?: string;
   captionPaper?: string;
+  /** Variantes ilustradas (marca-cine): pieles, cabello, ropa, luz y sombreado de personajes y escenarios. */
+  illus?: IllusStyle;
+};
+
+export type IllusStyle = {
+  mode: "noche" | "dia";
+  line: string; shadow: string; rim: string; light: string; haze: string; celestial: string; floor: string;
+  skin: Record<string, string>; hair: Record<string, string>; cloth: Record<string, string>;
 };
 
 /**
@@ -66,6 +76,13 @@ export const shade = (hex: string, amt: number): string => {
 const base = {
   lineWidth: 9,
   vignette: 0.35,
+};
+
+/** Paleta de ilustración del brand pack (o la de la plantilla si la marca no la define). */
+const IL: Illustration = brand.illustration ?? (defaultBrand as unknown as { illustration: Illustration }).illustration;
+const illus = (mode: "noche" | "dia"): IllusStyle => {
+  const L = mode === "noche" ? IL.night : IL.day;
+  return { mode, line: IL.line, shadow: IL.shadow, rim: L.rim, light: L.light, haze: L.haze, celestial: L.celestial, floor: L.floor, skin: IL.skin, hair: IL.hair, cloth: IL.cloth };
 };
 
 export const STYLES: Record<string, VisualStyle> = {
@@ -165,6 +182,54 @@ export const STYLES: Record<string, VisualStyle> = {
     text: color.ink,
   },
   /** Claro: la marca invertida (fondo hueso, tinta oscura). Contraste fuerte con los videos oscuros; explicativos y casos reales. */
+  /**
+   * Cine (noche): ilustración con volumen. Cielo índigo profundo, luz práctica cálida (lámparas, pantallas),
+   * borde de luz lima en personajes (el acento de marca como luz), pieles y ropa con color propio y
+   * sombreado en dos tonos. Piezas de marca (títulos, CTA) siguen en negro + lima.
+   */
+  "marca-cine": {
+    ...base,
+    id: "marca-cine",
+    label: "Marca · cine noche",
+    lineWidth: 6,
+    bgTop: IL.night.skyTop,
+    bgBottom: IL.night.skyBottom,
+    ground: IL.night.wall,
+    groundLine: IL.line,
+    ink: IL.line,
+    skin: IL.skin.triguena,
+    charLine: IL.line,
+    palette: [color.signal, IL.cloth.hueso, IL.cloth.carbon, IL.line],
+    glow: IL.night.light,
+    glowStrength: 0.16,
+    vignette: 0.5,
+    warm: IL.night.light,
+    cold: IL.night.haze,
+    text: color.ink,
+    illus: illus("noche"),
+  },
+  /** Cine (día): la misma ilustración con luz de mañana cálida; subtítulos invertidos. */
+  "marca-cine-dia": {
+    ...base,
+    id: "marca-cine-dia",
+    label: "Marca · cine día",
+    lineWidth: 6,
+    bgTop: IL.day.skyTop,
+    bgBottom: IL.day.skyBottom,
+    ground: IL.day.wall,
+    groundLine: IL.line,
+    ink: IL.line,
+    skin: IL.skin.triguena,
+    charLine: IL.line,
+    palette: [color.signal, IL.cloth.hueso, IL.cloth.carbon, IL.line],
+    glow: IL.day.light,
+    glowStrength: 0.22,
+    vignette: 0.18,
+    warm: IL.day.light,
+    cold: IL.day.haze,
+    text: color.paper,
+    illus: illus("dia"),
+  },
   "marca-claro": {
     ...base,
     id: "marca-claro",

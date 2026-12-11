@@ -16,6 +16,7 @@ import { useGsap } from "./anim/gsap";
 import { isSurface, useSheetTransform, SurfaceContext, SurfaceSheet, surfaceInfo, surfaceStyle } from "./scenes/surfaces";
 import { VoiceContext, type VoiceWord } from "./voice-context";
 import { KEY_MARK } from "./captions/Captions";
+import { RouteHud } from "./RouteHud";
 
 export type VideoProps = {
   storyboard: Storyboard;
@@ -309,6 +310,10 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
   const capMode = sb.captions.style ?? brand.captions?.style ?? "karaoke";
   const capPos = sb.captions.position ?? (f.name === "landscape" && (capMode === "karaoke" || capMode === "block") ? "lower" : undefined);
   const band = captionBand(sb.captions.style, capPos, f.name === "landscape", f.height, f.safe.bottom);
+  // los subtítulos siguen la variante de la escena activa (p. ej. una escena "marca-claro" invierte tinta y fondo)
+  const now = useCurrentFrame() / fps;
+  const active = sb.scenes.find((sc) => now >= sc.start && now < sc.end);
+  const capStyle = active?.style ? getStyle(active.style) : style;
   return (
     <AbsoluteFill style={{ background: style.bgTop }}>
       {sb.scenes.map((sc, i) => {
@@ -328,7 +333,8 @@ export const Video: React.FC<VideoProps> = ({ storyboard, captions = [] }) => {
         );
       })}
       {sb.grade && sb.grade.length > 0 && <Grade keys={sb.grade} />}
-      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={style.captionInk} paper={style.captionPaper} plates={plates} />}
+      <RouteHud scenes={sb.scenes} style={style} />
+      {sb.captions.style !== "none" && <Captions captions={visibleCaptions} position={capPos} style={sb.captions.style} ink={capStyle.captionInk} paper={capStyle.captionPaper} plates={plates} />}
       {sb.watermark && <Watermark />}
       {sb.progressBar && <ProgressBar />}
       <Grain opacity={0.04} />

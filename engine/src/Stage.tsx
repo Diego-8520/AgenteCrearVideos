@@ -6,7 +6,7 @@ import type { VisualStyle } from "./styles";
 import { Floor } from "./sets/walls";
 import { frameShot, protegerSubtitulos, unionBox, type Box, type Framing, type Shot, type ShotType } from "./framing";
 import { CaptionBandContext } from "./captions/Captions";
-import { mix, Glow, ItemNode, Location, SetBackground, Sky, Vignette, itemBox, resolveSet, type ResolvedSet, type SetKind } from "./sets";
+import { mix, Glow, LightPass, ItemNode, Location, SetBackground, Sky, Vignette, itemBox, resolveSet, type ResolvedSet, type SetKind } from "./sets";
 
 export type ShotKey = { at: number; type: ShotType; subject?: string; angle?: Shot["angle"]; side?: Shot["side"]; change?: "corte" | "barrido" | "zoom" };
 export type StageState = {
@@ -161,6 +161,7 @@ export const Stage: React.FC<{
       {foreground && <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>{foreground}</svg>}
       {rs && scene.set?.tint && <AbsoluteFill style={{ background: scene.set.tint, mixBlendMode: "multiply", opacity: 0.6 }} />}
       {rs && scene.set?.dim ? <AbsoluteFill style={{ background: "#000", opacity: scene.set.dim }} /> : null}
+      {rs && <LightPass style={style} />}
       {rs && <Vignette strength={style.vignette} />}
       {insertEl && <AbsoluteFill style={{ opacity: st.insertK }}>{insertEl}</AbsoluteFill>}
     </AbsoluteFill>

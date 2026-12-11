@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 import subprocess
 import sys
@@ -137,8 +138,16 @@ def split_sentences(text: str) -> list[tuple[str, bool]]:
     return out
 
 
+# Detrás de un proxy HTTPS (p. ej. sesiones en la nube): aiohttp no lo usa solo, y el proxy
+# re-firma TLS con su propia CA (SSL_CERT_FILE), que edge-tts no carga (usa solo certifi).
+_PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+if os.environ.get("SSL_CERT_FILE") and Path(os.environ["SSL_CERT_FILE"]).is_file():
+    import edge_tts.communicate as _etc
+    _etc.SSL_CTX.load_verify_locations(cafile=os.environ["SSL_CERT_FILE"])
+
+
 async def synth_one(text: str, voice: str, rate: str, pitch: str) -> tuple[bytes, list[dict]]:
-    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary", proxy=_PROXY)
     audio = bytearray()
     words: list[dict] = []
     async for chunk in com.stream():

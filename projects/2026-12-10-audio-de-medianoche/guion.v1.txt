@@ -1,0 +1,27 @@
+# GANCHO: confesión del objeto + hora exacta + promesa de 4 paradas con bucle abierto
+Soy un audio de treinta y ocho segundos.
+Me grabaron a las *once y cuarenta y siete* de la noche.
+El estudio de tatuajes ya había cerrado.
+Antes de que alguien despertara, pasé por *cuatro paradas*.
+La tercera es la que separa contestar de *vender*.
+# CONTEXTO: quién lo grabó y qué pide
+Mateo quiere un tatuaje pequeño y saber cuándo hay cita.
+Otras noches, yo me quedaba aquí. Hasta mañana.
+[pausa]
+Esta vez no.
+# RECORRIDO: las cuatro paradas
+Parada uno: me convierten en *texto*.
+Parada dos: entienden qué quiere Mateo.
+Parada tres: buscan la respuesta donde el estudio la guarda.
+Los precios, en su *Drive*. Los horarios libres, en su *calendario*.
+Sin esta parada, un bot solo sabe decir: ya te atendemos.
+Parada cuatro: le responden con el precio, dos horarios y un *enlace* para reservar.
+Mateo elige el jueves a las cuatro. Y se duerme.
+# MAÑANA SIGUIENTE: contraste
+A las nueve, el tatuador no encuentra un audio pendiente.
+Encuentra una *cita en la agenda*.
+# TESIS + CALLBACK + CTA
+La diferencia no es contestar rápido. Es dejar al cliente *un paso más cerca*.
+Yo era un audio de treinta y ocho segundos.
+Ahora soy una cita el jueves.
+Estas paradas se construyen. ¿Armamos las de tu negocio?

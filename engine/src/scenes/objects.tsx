@@ -99,7 +99,7 @@ export const ObjectsScene: React.FC<{ scene: Scene; style: VisualStyle; frames: 
     items.filter((it) => (it.layer === "frente") === front).map((it) => {
         const b = itemBox({ ...it, y: it.y ?? 0.6 }, rs, W, H);
         if (!b) return null;
-        return <ItemNode key={it.id} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={itemStyle} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={(it as any).text} />;
+        return <ItemNode key={it.id} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={itemStyle} frame={frame} fx={it.fx} color={it.color} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={(it as any).text} disappear={it.until !== undefined ? it.until * fps : undefined} />;
       });
   const mid = (
     <g>

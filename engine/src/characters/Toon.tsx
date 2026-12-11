@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { interpolate, random, spring, useVideoConfig } from "remotion";
 import { useCurrentFrame } from "../kit/primitives";
 import type { CharacterSpec } from "../storyboard";
-import { resolveColor, type VisualStyle } from "../styles";
+import { resolveColor, shade, type VisualStyle } from "../styles";
 import { VoiceContext, wordAt } from "../voice-context";
 
 /**
@@ -34,13 +34,17 @@ export const TOON_POSES: Record<string, J> = {
   sit: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, fU: 40, fL: 85, bU: 30, bL: 80 }),
   fall: P({ lean: 70, head: 20, fU: 140, fL: 160, bU: -120, bL: -100, flU: 40, flL: 70, blU: -10, blL: 20, crouch: 0.3 }),
   surprised: P({ lean: -8, head: -6, fU: 140, fL: 168, bU: -140, bL: -168 }),
+  /** Sentado mirando el celular frente a la cara (leer, escribir de noche). */
+  "sit-phone": P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, head: 12, lean: 4, fU: 52, fL: 128, bU: 30, bL: 110 }),
+  /** Sentado dormido: cabeza caída, manos en el regazo. */
+  "sit-sleep": P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, head: 16, lean: 5, fU: 22, fL: 70, bU: 18, bL: 70 }),
   type: P({ crouch: 0.48, flU: 88, flL: 4, blU: 84, blL: 0, lean: 8, head: 8, fU: 70, fL: 100, bU: 62, bL: 96 }),
   facepalm: P({ lean: 6, head: 14, fU: 38, fL: 172 }),
   "arms-crossed": P({ lean: -3, fU: 22, fL: -78, bU: -22, bL: 78 }),
   sad: P({ lean: 9, head: 20, fU: 3, fL: 0, bU: -3, bL: 0, crouch: 0.04 }),
   proud: P({ lean: -6, head: -9, fU: 42, fL: -28, bU: -42, bL: 28 }),
   decide: P({ lean: 6, head: 2, fU: 62, fL: 150, bU: -14, bL: -4, flU: 14, blU: -10, crouch: 0.03 }),
-  phone: P({ head: 8, fU: 30, fL: 176, bU: -10, bL: -4 }),
+  phone: P({ head: 8, fU: 48, fL: 138, bU: -10, bL: -4 }), // celular frente al pecho: no tapa la cara
   worried: P({ head: 4, fU: 16, fL: 72, bU: 24, bL: 76, crouch: 0.02 }),
   /** De pie cortando pelo: brazo delantero a la altura de la cabeza del cliente sentado, el otro sujeta (peine). */
   cut: P({ lean: 10, head: 8, fU: 145, fL: 160, bU: 120, bL: 150 }),
@@ -128,11 +132,17 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   const front = cur.facing === "front";
 
   // ---- geometría ----
+  const il = style.illus;
+  const pick = (o: Record<string, string>, k: number) => Object.values(o)[k % Object.values(o).length];
   // trazo fino (Diego, 2026-12-09: "las líneas negras de cada personaje son muy gruesas"): 3,5–5,5 px a escala 1
   const lw = Math.max(3.5, Math.min(5.5, style.lineWidth * 0.45));
   const line = style.charLine;
-  const skin = style.skin;
-  const cloth = resolveColor(spec.color) ?? style.palette[0];
+  // ilustrado: piel, ropa y pantalón con color propio (nombres de brand.illustration); si no, los del estilo
+  const skin = il ? (spec.skin && il.skin[spec.skin]) || pick(il.skin, seed) : style.skin;
+  const cloth = il ? (spec.color && (il.cloth[spec.color] ?? resolveColor(spec.color))) || pick(il.cloth, seed >> 3) : resolveColor(spec.color) ?? style.palette[0];
+  // luz del mundo desde la izquierda: en coordenadas locales (el grupo se espeja con facing) la sombra cae hacia `sdir`
+  const sdir = cur.facing === "left" ? -1 : 1;
+  const uid = `${spec.id}-${seed}`;
   const hipY = -98 + j.crouch * 46 + bob;
   const torsoH = 80;
   const top = hipY - torsoH;
@@ -162,11 +172,12 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
       <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" />
     </>
   );
-  const Hand: React.FC<{ p: readonly [number, number] }> = ({ p }) => <circle cx={p[0]} cy={p[1]} r={12} fill={skin} stroke={line} strokeWidth={lw} />;
+  const Hand: React.FC<{ p: readonly [number, number]; dark?: boolean }> = ({ p, dark }) => <circle cx={p[0]} cy={p[1]} r={12} fill={dark ? back(skin) : skin} stroke={line} strokeWidth={lw} />;
   const Shoe: React.FC<{ p: readonly [number, number] }> = ({ p }) => (
-    <ellipse cx={p[0] + (front ? 0 : 9)} cy={p[1] + 2} rx={front ? 15 : 20} ry={10} fill={style.palette[3] ?? line} stroke={line} strokeWidth={lw} />
+    <ellipse cx={p[0] + (front ? 0 : 9)} cy={p[1] + 2} rx={front ? 15 : 20} ry={10} fill={il ? il.cloth.carbon : style.palette[3] ?? line} stroke={line} strokeWidth={lw} />
   );
-  const pants = style.palette[2] ?? line;
+  const pants = il ? (spec.pants && il.cloth[spec.pants]) || (seed % 2 ? il.cloth.carbon : il.cloth.indigo) : style.palette[2] ?? line;
+  const back = (c: string) => (il ? shade(c, -0.28) : c); // miembros traseros más oscuros: profundidad
   const torso = `M${-38},${hipY + 6} C${-50},${hipY - 34} ${-36},${top + 8} ${-24},${top} Q0,${top - 10} 24,${top} C${36},${top + 8} ${50},${hipY - 34} ${38},${hipY + 6} Q0,${hipY + 20} ${-38},${hipY + 6} Z`;
 
   const px = x * width;
@@ -196,19 +207,20 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
       {seatIdx < 0 && (
         <g>
           <defs><filter id={`toon-sh-${seed}`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={7} /></filter></defs>
-          <ellipse cx={10} cy={5} rx={92 - j.crouch * 10} ry={17} fill="#000" opacity={0.2} filter={`url(#toon-sh-${seed})`} />
-          <ellipse cx={0} cy={3} rx={50 - j.crouch * 8} ry={8} fill="#000" opacity={0.42} />
+          <ellipse cx={10} cy={5} rx={92 - j.crouch * 10} ry={17} fill={il ? il.shadow : "#000"} opacity={il ? 0.35 : 0.2} filter={`url(#toon-sh-${seed})`} />
+          <ellipse cx={0} cy={3} rx={50 - j.crouch * 8} ry={8} fill={il ? il.shadow : "#000"} opacity={il ? 0.6 : 0.42} />
         </g>
       )}
       {/* brazo y pierna traseros */}
-      <Limb d={legB.d} w={20} color={pants} />
+      <Limb d={legB.d} w={20} color={back(pants)} />
       <Shoe p={legB.end} />
       <Limb d={legF.d} w={20} color={pants} />
       <Shoe p={legF.end} />
       <g transform={`rotate(${j.lean} 0 ${hipY}) translate(0 ${hipY}) scale(${sx} ${sy}) translate(0 ${-hipY})`}>
-        <Limb d={armB.d} w={17} color={cloth} />
-        <Hand p={armB.end} />
+        <Limb d={armB.d} w={17} color={back(cloth)} />
+        <Hand p={armB.end} dark />
         <path d={torso} fill={cloth} stroke={line} strokeWidth={lw} strokeLinejoin="round" />
+        {il && <Shading id={`t-${uid}`} d={torso} sdir={sdir} cx={0} cy={(top + hipY) / 2} rx={44} ry={80} shadow={il.shadow} rim={il.rim} night={il.mode === "noche"} lw={lw} />}
         {spec.accessory === "apron" && (
           <path d={`M-22,${top + 26} h44 v${torsoH - 10} q-22,12 -44,0 Z M-22,${top + 26} L-14,${top + 6} M22,${top + 26} L14,${top + 6}`} fill={skin} stroke={line} strokeWidth={lw * 0.7} />
         )}
@@ -225,7 +237,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
         <path d={`M-13,${top - 14} L-13,${top + 6} Q0,${top + 11} 13,${top + 6} L13,${top - 14} Z`} fill={skin} stroke={line} strokeWidth={lw * 0.8} strokeLinejoin="round" />
         <path d={`M-13,${top + 1} Q0,${top + 6} 13,${top + 1}`} stroke="#000" strokeOpacity={0.14} strokeWidth={5} fill="none" />
         <g transform={`rotate(${j.head} ${neck[0]} ${neck[1]})`}>
-          <Head cx={0} cy={top - headR + 2} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} />
+          <Head cx={0} cy={top - headR + 2} r={headR} spec={spec} pose={cur} style={style} lw={lw} frame={frame} t={t} seed={seed} front={front} voiceMs={(voice.sceneStart + t) * 1000} words={voice.words} skin={skin} sdir={sdir} uid={uid} />
         </g>
         {!spec.cape && <Limb d={armF.d} w={17} color={cloth} />}
         <HeldProp kind={cur.hold ?? spec.hold ?? "none"} p={armF.end} angle={armF.angle} line={line} lw={lw} accent={style.palette[0]} light={skin} dark={style.palette[3] ?? line} />
@@ -236,7 +248,7 @@ export const Toon: React.FC<{ spec: CharacterSpec; style: VisualStyle; sceneFram
   );
 };
 
-const SEATED = new Set(["sit", "type"]);
+const SEATED = new Set(["sit", "sit-phone", "sit-sleep", "type"]);
 
 /** Vestuario sobre el torso: delantal, bata, chaleco, buzo con capucha, uniforme con bolsillo. */
 const Outfit: React.FC<{ kind: string; top: number; hipY: number; torsoH: number; skin: string; line: string; lw: number; cloth: string; dark: string }> = ({ kind, top, hipY, torsoH, skin, line, lw, cloth, dark }) => {
@@ -372,10 +384,63 @@ function prevX(poses: CharacterSpec["poses"], upto: number, x0: number) {
 
 const VOWELS = /[aeiouáéíóú]+/gi;
 
+/** Sombreado en dos tonos + borde de luz (rim) dentro de una forma: sombra hacia `sdir`, luz por el lado contrario. */
+const Shading: React.FC<{ id: string; d: string; sdir: number; cx: number; cy: number; rx: number; ry: number; shadow: string; rim: string; night: boolean; lw: number }> = ({ id, d, sdir, cx, cy, rx, ry, shadow, rim, night, lw }) => (
+  <g>
+    <defs><clipPath id={id}><path d={d} /></clipPath></defs>
+    <g clipPath={`url(#${id})`}>
+      {/* sombra propia: media luna en el lado opuesto a la luz, más un oscurecido suave en la base */}
+      <ellipse cx={cx + sdir * rx * 1.55} cy={cy + ry * 0.15} rx={rx * 0.95} ry={ry * 1.4} fill={shadow} opacity={night ? 0.34 : 0.2} />
+      <ellipse cx={cx} cy={cy + ry * 1.25} rx={rx * 1.6} ry={ry * 0.55} fill={shadow} opacity={night ? 0.18 : 0.1} />
+      <path d={d} transform={`translate(${sdir * 6} 4)`} fill="none" stroke={rim} strokeWidth={lw} opacity={night ? 0.85 : 0.55} />
+    </g>
+  </g>
+);
+
+const circleD = (cx: number, cy: number, r: number) => `M${cx - r},${cy} a${r},${r} 0 1,0 ${r * 2},0 a${r},${r} 0 1,0 ${-r * 2},0 Z`;
+
+/** Peinados del modo ilustrado. `layer` "atras" dibuja lo que va detrás de la cabeza (melena, moño). */
+const Hair: React.FC<{ kind: string; layer: "atras" | "frente"; cx: number; cy: number; r: number; color: string; line: string; lw: number; front: boolean }> = ({ kind, layer, cx, cy, r, color, line, lw, front }) => {
+  const st = { fill: color, stroke: line, strokeWidth: lw * 0.8, strokeLinejoin: "round" as const };
+  const hi = shade(color, 0.25);
+  const cap = `M${cx - r + 1},${cy - 2} Q${cx - r - 4},${cy - r - 8} ${cx + 4},${cy - r - 10} Q${cx + r + 6},${cy - r - 6} ${cx + r - 1},${cy - 4} Q${cx + r * 0.55},${cy - r * 0.62} ${cx + 8},${cy - r * 0.6} Q${cx - r * 0.35},${cy - r * 0.42} ${cx - r + 1},${cy - 2} Z`;
+  if (layer === "atras") {
+    if (kind === "largo") return <path d={`M${cx - r - 2},${cy - 10} Q${cx - r - 14},${cy + r * 1.1} ${cx - r * 0.5},${cy + r * 1.25} H${cx + r * 0.5} Q${cx + r + 14},${cy + r * 1.1} ${cx + r + 2},${cy - 10} Z`} {...st} />;
+    if (kind === "mono") return <circle cx={cx - (front ? 0 : 14)} cy={cy - r - 12} r={r * 0.36} {...st} />;
+    return null;
+  }
+  switch (kind) {
+    case "none":
+      return null;
+    case "rapado":
+      return <path d={cap} fill={color} opacity={0.55} />;
+    case "rizado":
+      return (
+        <g>
+          {Array.from({ length: 9 }).map((_, i) => {
+            const a = Math.PI * (1.05 + (i / 8) * 0.9);
+            return <circle key={i} cx={cx + Math.cos(a) * r * 0.92} cy={cy + Math.sin(a) * r * 0.92} r={r * 0.26} {...st} />;
+          })}
+          <circle cx={cx} cy={cy - r * 0.75} r={r * 0.32} {...st} />
+        </g>
+      );
+    case "flequillo":
+      return <path d={`${cap} M${cx - r * 0.6},${cy - r * 0.45} Q${cx - r * 0.1},${cy - r * 0.05} ${cx + r * 0.55},${cy - r * 0.42}`} {...st} />;
+    default: // corto, largo y moño comparten el casco con raya
+      return (
+        <g>
+          <path d={cap} {...st} />
+          <path d={`M${cx - r * 0.35},${cy - r * 0.86} Q${cx + r * 0.1},${cy - r * 1.02} ${cx + r * 0.55},${cy - r * 0.78}`} stroke={hi} strokeWidth={lw * 0.9} fill="none" strokeLinecap="round" opacity={0.8} />
+        </g>
+      );
+  }
+};
+
 const Head: React.FC<{
   cx: number; cy: number; r: number; spec: CharacterSpec; pose: CharacterSpec["poses"][number]; style: VisualStyle; lw: number;
   frame: number; t: number; seed: number; front: boolean; voiceMs: number; words: { text: string; startMs: number; endMs: number }[];
-}> = ({ cx, cy, r, spec, pose, style, lw, frame, t, seed, front, voiceMs, words }) => {
+  skin: string; sdir: number; uid: string;
+}> = ({ cx, cy, r, spec, pose, style, lw, frame, t, seed, front, voiceMs, words, skin, sdir, uid }) => {
   const line = style.charLine;
   const face = pose.face;
   const fx = cx + (front ? 0 : 12);
@@ -417,7 +482,7 @@ const Head: React.FC<{
       open > 1.5 ? (
         <g>
           <ellipse cx={fx} cy={my} rx={rx} ry={open} fill={line} />
-          <ellipse cx={fx} cy={my + open * 0.45} rx={rx * 0.55} ry={open * 0.4} fill={style.palette[0]} opacity={0.8} />
+          <ellipse cx={fx} cy={my + open * 0.45} rx={rx * 0.55} ry={open * 0.4} fill={style.illus ? style.illus.cloth.vino : style.palette[0]} opacity={0.8} />
         </g>
       ) : (
         <path d={`M${fx - 11},${my} Q${fx},${my + 4} ${fx + 11},${my}`} stroke={line} strokeWidth={lw * 0.8} fill="none" strokeLinecap="round" />
@@ -460,6 +525,61 @@ const Head: React.FC<{
 
   const acc = spec.accessory;
   const accent = style.palette[0];
+  const il = style.illus;
+  if (il) {
+    const HAIRS = ["corto", "rizado", "corto", "flequillo", "largo"];
+    const kind = spec.hair && spec.hair !== "auto" ? spec.hair : acc === "hair-long" ? "largo" : acc === "hair-bun" ? "mono" : HAIRS[seed % HAIRS.length];
+    const hc = (spec.hairColor && il.hair[spec.hairColor]) || Object.values(il.hair)[(seed >> 2) % 4];
+    const iris = shade(il.hair.castano, 0.15);
+    const blushC = shade(skin, -0.18);
+    return (
+      <g>
+        <Hair kind={kind} layer="atras" cx={cx} cy={cy} r={r} color={hc} line={line} lw={lw} front={front} />
+        {/* orejas */}
+        {front ? [-1, 1].map((s2) => <ellipse key={s2} cx={cx + s2 * (r - 2)} cy={cy + 6} rx={9} ry={13} fill={skin} stroke={line} strokeWidth={lw * 0.8} />)
+          : <ellipse cx={cx - r * 0.35} cy={cy + 6} rx={9} ry={13} fill={skin} stroke={line} strokeWidth={lw * 0.8} />}
+        <circle cx={cx} cy={cy} r={r} fill={skin} stroke={line} strokeWidth={lw} />
+        <Shading id={`h-${uid}`} d={circleD(cx, cy, r)} sdir={sdir} cx={cx} cy={cy} rx={r * 0.8} ry={r} shadow={il.shadow} rim={il.rim} night={il.mode === "noche"} lw={lw} />
+        <Hair kind={kind} layer="frente" cx={cx} cy={cy} r={r} color={hc} line={line} lw={lw} front={front} />
+        <ellipse cx={fx - ex - 8} cy={cy + 17} rx={10} ry={5.5} fill={blushC} opacity={face === "happy" ? 0.55 : 0.32} />
+        <ellipse cx={fx + ex + 8} cy={cy + 17} rx={10} ry={5.5} fill={blushC} opacity={face === "happy" ? 0.55 : 0.32} />
+        {face === "dead" ? (
+          <g stroke={line} strokeWidth={lw * 0.8} strokeLinecap="round">
+            <path d={`M${fx - ex - 7},${eyeY - 7} l14,14 m0,-14 l-14,14`} />
+            <path d={`M${fx + ex - 7},${eyeY - 7} l14,14 m0,-14 l-14,14`} />
+          </g>
+        ) : face === "sleep" ? (
+          [-1, 1].map((s2) => <path key={s2} d={`M${fx + s2 * ex - 10},${eyeY + 2} Q${fx + s2 * ex},${eyeY + 9} ${fx + s2 * ex + 10},${eyeY + 2}`} stroke={line} strokeWidth={lw * 0.9} fill="none" strokeLinecap="round" />)
+        ) : (
+          [-1, 1].map((s2) => (
+            <g key={s2} transform={`translate(${fx + s2 * ex} ${eyeY}) scale(1 ${blink * eyeR}) translate(${-(fx + s2 * ex)} ${-eyeY})`}>
+              <ellipse cx={fx + s2 * ex} cy={eyeY} rx={11 * eyeR} ry={14 * eyeR} fill="#FBF8F1" stroke={line} strokeWidth={lw * 0.6} />
+              <circle cx={fx + s2 * ex + look} cy={eyeY + 2 + pupil} r={7.5} fill={iris} />
+              <circle cx={fx + s2 * ex + look} cy={eyeY + 2 + pupil} r={4} fill={line} />
+              <circle cx={fx + s2 * ex + look + 2.5} cy={eyeY - 1 + pupil} r={2.2} fill="#fff" />
+              <circle cx={fx + s2 * ex + look - 2} cy={eyeY + 5 + pupil} r={1.1} fill="#fff" opacity={0.8} />
+              {/* párpado superior: línea de pestañas */}
+              <path d={`M${fx + s2 * ex - 11 * eyeR},${eyeY - 4} Q${fx + s2 * ex},${eyeY - 16 * eyeR} ${fx + s2 * ex + 11 * eyeR},${eyeY - 4}`} stroke={line} strokeWidth={lw * 0.9} fill="none" strokeLinecap="round" />
+            </g>
+          ))
+        )}
+        {face !== "dead" && face !== "sleep" && [brow(-1), brow(1)].map((b, i) => <React.Fragment key={i}>{b}</React.Fragment>)}
+        {/* nariz */}
+        <path d={`M${fx + (front ? 0 : 6)},${cy + 4} q${front ? 5 : 9},8 ${front ? 0 : -2},12`} stroke={shade(skin, -0.35)} strokeWidth={lw * 0.7} fill="none" strokeLinecap="round" />
+        {acc === "beard" && <path d={`M${cx - r + 2},${cy + 12} Q${cx - r + 6},${cy + r + 14} ${cx},${cy + r + 16} Q${cx + r - 6},${cy + r + 14} ${cx + r - 2},${cy + 12} Q${cx + 24},${cy + 26} ${cx},${cy + 22} Q${cx - 24},${cy + 26} ${cx - r + 2},${cy + 12} Z`} fill={hc} stroke={line} strokeWidth={lw * 0.6} strokeLinejoin="round" />}
+        {mouthEl}
+        {acc === "mustache" && <path d={`M${fx - 18},${my - 8} Q${fx - 8},${my - 16} ${fx},${my - 9} Q${fx + 8},${my - 16} ${fx + 18},${my - 8} Q${fx},${my - 2} ${fx - 18},${my - 8} Z`} fill={hc} />}
+        {acc === "glasses" && (
+          <g stroke={line} strokeWidth={lw * 0.6} fill="none">
+            <circle cx={fx - ex} cy={eyeY} r={18} />
+            <circle cx={fx + ex} cy={eyeY} r={18} />
+            <path d={`M${fx - 3},${eyeY} h6`} />
+          </g>
+        )}
+        {acc === "cap" && <path d={`M${cx - r},${cy - 14} Q${cx},${cy - r - 34} ${cx + r},${cy - 14} Z M${cx + r - 10},${cy - 16} h40`} fill={il.cloth.terracota} stroke={line} strokeWidth={lw} strokeLinejoin="round" />}
+      </g>
+    );
+  }
   return (
     <g>
       {acc === "hair-long" && <path d={`M${cx - r - 4},${cy + 40} Q${cx - r - 10},${cy - r} ${cx},${cy - r - 8} Q${cx + r + 10},${cy - r} ${cx + r + 4},${cy + 40} Z`} fill={style.palette[1]} stroke={line} strokeWidth={5} />}

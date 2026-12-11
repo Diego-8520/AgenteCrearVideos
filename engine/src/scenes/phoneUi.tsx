@@ -30,6 +30,15 @@ export type ChatMsg = {
   button?: string;
   /** Leído (dos checks de acento) en mensajes propios. */
   read?: boolean;
+  /** Nota de voz: duración visible ("0:38") con onda. */
+  audio?: string;
+  /** Sin responder (burbuja punteada + etiqueta `badge`) hasta `lit.at`, cuando pasa a atendida (acento). */
+  pending?: boolean;
+  badge?: string | false;
+  lit?: { at: number };
+  /** Botones de respuesta rápida; `pick` marca el elegido en `pick.at`. */
+  buttons?: string[];
+  pick?: { index: number; at: number };
 };
 
 export type UiColors = { screen: string; panel: string; text: string; sub: string; line: string; accent: string; onAccent: string };
@@ -139,9 +148,30 @@ export const ChatScreen: React.FC<{
           const k = interpolate(since, [0, 0.22], [0, 1], clamp);
           const old = visible.length === maxVisible && i === 0 ? interpolate(t - (visible[1]?.at ?? at), [0, 0.3], [1, 0.35], clamp) : 1;
           const menu = m.kind === "menu" || m.kind === "photos";
+          const lit = !!m.lit && t >= m.lit.at;
+          const pending = !!m.pending && !lit;
+          const hot = m.me || lit;
+          const fg = pending ? c.sub : hot ? c.onAccent : c.text;
+          const picked = m.pick && t >= m.pick.at ? m.pick.index : -1;
           return (
-            <div key={`${at}-${i}`} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: menu ? "92%" : "80%", width: menu ? "92%" : undefined, opacity: k * old, transform: `translateY(${(1 - k) * 24}px) scale(${0.92 + k * 0.08})`, transformOrigin: m.me ? "100% 100%" : "0 100%", padding: `${w * 0.026}px ${w * 0.04}px ${w * 0.018}px`, borderRadius: w * 0.05, borderBottomRightRadius: m.me ? w * 0.012 : w * 0.05, borderBottomLeftRadius: m.me ? w * 0.05 : w * 0.012, background: m.me ? c.accent : c.panel, border: m.me ? "none" : `2px solid ${c.line}`, display: "flex", flexDirection: "column", gap: w * 0.008 }}>
-              {m.kind === "photos" ? <PhotosCard m={m} c={c} since={since} w={w} /> : menu ? <MenuCard m={m} c={c} since={since} w={w} /> : <div style={{ ...bodyCss(fs, m.me ? c.onAccent : c.text), fontWeight: 600, lineHeight: 1.2 }}>{m.text}</div>}
+            <div key={`${at}-${i}`} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: menu ? "92%" : "80%", width: menu ? "92%" : undefined, opacity: k * old, transform: `translateY(${(1 - k) * 24}px) scale(${0.92 + k * 0.08})`, transformOrigin: m.me ? "100% 100%" : "0 100%", padding: `${w * 0.026}px ${w * 0.04}px ${w * 0.018}px`, borderRadius: w * 0.05, borderBottomRightRadius: m.me ? w * 0.012 : w * 0.05, borderBottomLeftRadius: m.me ? w * 0.05 : w * 0.012, background: pending ? c.screen : hot ? c.accent : c.panel, border: pending ? `2px dashed ${c.sub}` : hot ? "none" : `2px solid ${c.line}`, display: "flex", flexDirection: "column", gap: w * 0.008 }}>
+              {m.audio && (
+                <div style={{ display: "flex", alignItems: "center", gap: w * 0.02 }}>
+                  <Icon name="play" size={fs * 1.1} color={fg} stroke={2.6} />
+                  <svg width={w * 0.36} height={fs * 1.2}>
+                    {Array.from({ length: 14 }).map((_, j) => {
+                      const hh = fs * (0.25 + 0.75 * Math.abs(Math.sin(j * 1.9 + m.audio!.length)));
+                      return <rect key={j} x={j * w * 0.026} y={(fs * 1.2 - hh) / 2} width={w * 0.013} height={hh} rx={w * 0.0065} fill={fg} opacity={pending ? 0.6 : 0.9} />;
+                    })}
+                  </svg>
+                  <span style={{ ...monoCss(fs * 0.7, fg) }}>{m.audio}</span>
+                </div>
+              )}
+              {m.kind === "photos" ? <PhotosCard m={m} c={c} since={since} w={w} /> : menu ? <MenuCard m={m} c={c} since={since} w={w} /> : m.text ? <div style={{ ...bodyCss(fs, fg), fontWeight: 600, lineHeight: 1.2 }}>{m.text}</div> : null}
+              {(m.buttons ?? []).map((b, j) => (
+                <div key={j} style={{ marginTop: w * 0.01, padding: `${w * 0.02}px ${w * 0.03}px`, borderRadius: w * 0.035, textAlign: "center", border: `2px solid ${j === picked ? c.accent : c.line}`, background: j === picked ? c.accent : c.screen, ...bodyCss(fs * 0.85, j === picked ? c.onAccent : c.text), fontWeight: 700 }}>{b}</div>
+              ))}
+              {pending && m.badge !== false && <div style={{ ...monoCss(fs * 0.55, c.sub) }}>{m.badge ?? "sin responder"}</div>}
               <div style={{ alignSelf: "flex-end", display: "flex", alignItems: "center", gap: w * 0.008 }}>
                 {m.time && <div style={{ ...bodyCss(fs * 0.58, m.me ? c.onAccent + "aa" : c.sub) }}>{m.time}</div>}
                 {m.me && <Icon name="check-check" size={fs * 0.75} color={m.read === false ? c.onAccent + "88" : c.onAccent} stroke={2.6} />}

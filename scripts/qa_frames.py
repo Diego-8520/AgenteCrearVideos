@@ -47,6 +47,31 @@ def tile(video: Path, times: list[float], out: Path, cols: int, width: int = 270
     run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", vf, "-frames:v", "1", "-fps_mode", "passthrough", str(out)])
 
 
+def duplicated_frames(video: Path) -> list[float]:
+    """Cuadros con la imagen duplicada a media altura (fallo de captura del navegador; Diego 2026-12-10:
+    "los frames se duplican en una milésima"). Firma: la franja superior (barra de progreso/borde) reaparece
+    a media altura. Devuelve los segundos afectados."""
+    try:
+        import numpy as np
+    except ImportError:
+        return []
+    w, h = 108, 192
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"scale={w}:{h}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True)
+    fr = np.frombuffer(r.stdout, np.uint8)
+    if fr.size == 0:
+        return []
+    fr = fr.reshape(-1, h, w, 3).astype(int)
+    fps = 30.0
+    bad = []
+    for i, f in enumerate(fr):
+        top = f[0:3]
+        best = min(np.abs(f[y:y + 3] - top).mean() for y in range(h // 2 - 20, h // 2 + 20))
+        base = np.abs(f[h // 2 - 20:h // 2 + 20] - top.mean(axis=(0, 1))).mean()
+        if best < 12 and base > 25:
+            bad.append(round(i / fps, 2))
+    return bad
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -100,6 +125,9 @@ def main() -> None:
     # la cola final (tras la última palabra) no cuenta como silencio de ritmo
     silences = [d for st, d in zip(starts, durs) if st + d < dur - 0.05 and d > 0.7]
     pares = list(zip(starts, durs))
+    dups = duplicated_frames(video)
+    if dups:
+        issues.append(f"{len(dups)} cuadro(s) con imagen duplicada (render con Chromium completo; usa chrome-headless-shell): {dups[:10]}")
     if blacks:
         issues.append(f"{len(blacks)} tramo(s) negro(s): {blacks[:5]}")
     if silences:

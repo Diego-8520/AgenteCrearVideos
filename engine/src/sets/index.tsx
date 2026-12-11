@@ -23,7 +23,46 @@ const PATTERN: Record<string, (c: string) => { backgroundImage: string; backgrou
   lines: (c) => ({ backgroundImage: `repeating-linear-gradient(0deg, ${c} 0 1px, transparent 1px 24px)`, backgroundSize: "auto" }),
 };
 
-export const Sky: React.FC<{ style: VisualStyle; flat?: boolean }> = ({ style, flat }) => (
+/** Cielo ilustrado (variantes marca-cine): degradado, estrellas que titilan y luna de noche, sol y bruma de día. */
+const IllusSky: React.FC<{ style: VisualStyle }> = ({ style }) => {
+  const frame = useCurrentFrame();
+  const il = style.illus!;
+  const night = il.mode === "noche";
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${style.bgTop} 0%, ${style.bgBottom} 70%, ${il.haze} 130%)` }}>
+      {night && (
+        <svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 70 }).map((_, i) => {
+            const x = (Math.abs(Math.sin(i * 91.7)) * 1000) | 0, y = (Math.abs(Math.cos(i * 37.3)) * 620) | 0;
+            const tw = 0.35 + 0.65 * Math.abs(Math.sin(frame / 22 + i));
+            return <circle key={i} cx={x} cy={y} r={i % 9 === 0 ? 2.2 : 1.1} fill={il.celestial} opacity={tw * (i % 9 === 0 ? 0.9 : 0.55)} />;
+          })}
+        </svg>
+      )}
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${night ? "78% 14%" : "22% 18%"}, ${il.celestial} 0%, ${il.celestial} ${night ? 3.2 : 5}%, transparent ${night ? 3.6 : 6}%)`, opacity: night ? 0.95 : 0.9 }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${night ? "78% 14%" : "22% 18%"}, ${il.celestial} 0%, transparent ${night ? 22 : 45}%)`, opacity: night ? 0.22 : 0.45, mixBlendMode: "screen" }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent 55%, ${il.haze} 100%)`, opacity: night ? 0.35 : 0.5 }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Pase de luz ilustrado sobre la escena: luz principal cálida desde arriba a la izquierda y sombra fría hacia el piso. */
+export const LightPass: React.FC<{ style: VisualStyle }> = ({ style }) => {
+  const il = style.illus;
+  if (!il) return null;
+  const night = il.mode === "noche";
+  return (
+    <>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 18% 8%, ${il.light} 0%, transparent 62%)`, opacity: night ? 0.16 : 0.28, mixBlendMode: "screen", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent 40%, ${il.shadow} 100%)`, opacity: night ? 0.55 : 0.22, mixBlendMode: "multiply", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 85% 95%, ${il.haze} 0%, transparent 55%)`, opacity: night ? 0.18 : 0.12, mixBlendMode: "screen", pointerEvents: "none" }} />
+      {/* de día, sombra suave arriba: los subtítulos (banda 0,27–0,38 H) conservan contraste sobre paredes claras */}
+      {!night && <AbsoluteFill style={{ background: `linear-gradient(180deg, ${il.shadow} 0%, ${il.shadow} 30%, transparent 46%)`, opacity: 0.62, pointerEvents: "none" }} />}
+    </>
+  );
+};
+
+export const Sky: React.FC<{ style: VisualStyle; flat?: boolean }> = ({ style, flat }) => style.illus ? <IllusSky style={style} /> : (
   <AbsoluteFill style={{ background: flat ? style.bgTop : `linear-gradient(180deg, ${style.bgTop} 0%, ${style.bgBottom} 100%)` }}>
     {style.pattern && style.pattern !== "none" && (
       <AbsoluteFill style={{ ...PATTERN[style.pattern](style.ink), opacity: style.patternOpacity ?? 0.05 }} />

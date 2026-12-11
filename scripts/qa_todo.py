@@ -35,7 +35,7 @@ def main() -> None:
     a = ap.parse_args()
     proj = Path(a.project).resolve()
     rel = proj.relative_to(ROOT).as_posix()
-    video = proj / a.video if a.video else next((proj / "out" / n for n in ("borrador.mp4", "video.mp4") if (proj / "out" / n).exists()), None)
+    video = proj / a.video if a.video else max((proj / "out" / n for n in ("borrador.mp4", "video.mp4") if (proj / "out" / n).exists()), key=lambda f: f.stat().st_mtime, default=None)  # el render más reciente
     if not video or not video.exists():
         sys.exit("No encuentro el video: pasa --video out/<archivo>.mp4")
     brand = ["--brand", a.brand] if a.brand else []

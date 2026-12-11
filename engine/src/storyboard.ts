@@ -62,6 +62,11 @@ export const CharacterSchema = z.object({
   /** "toon" (cabezón con volumen, por defecto) o "stick" (palitos). */
   rig: z.enum(["toon", "stick"]).default("toon"),
   accessory: z.enum(["none", "cap", "glasses", "tie", "laptop", "helmet", "bow", "beard", "hair-long", "hair-bun", "chef", "apron", "mustache"]).default("none"),
+  /** Variantes ilustradas (marca-cine): tono de piel, peinado, color de cabello y pantalón (nombres de brand.illustration). */
+  skin: z.string().optional(),
+  hair: z.enum(["auto", "none", "corto", "rizado", "largo", "mono", "rapado", "flequillo"]).optional(),
+  hairColor: z.string().optional(),
+  pants: z.string().optional(),
   /** Vestuario sobre el torso (se combina con `accessory`): dice el oficio de un vistazo. */
   outfit: z.enum(["none", "apron", "coat", "vest", "hoodie", "uniform"]).default("none"),
   /** Objeto en la mano delantera (utilería de oficio). */
@@ -71,7 +76,7 @@ export const CharacterSchema = z.object({
     .array(
       z.object({
         at: z.number().default(0),
-        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried", "cut"]).default("idle"),
+        pose: z.enum(["idle", "talk", "point", "wave", "think", "shrug", "celebrate", "walk", "run", "sit", "sit-phone", "sit-sleep", "fall", "surprised", "type", "facepalm", "arms-crossed", "sad", "proud", "decide", "phone", "worried", "cut"]).default("idle"),
         face: z.enum(["neutral", "happy", "sad", "angry", "surprised", "worried", "smirk", "dead", "sleep"]).default("neutral"),
         facing: z.enum(["left", "right", "front"]).default("front"),
         /** Desplazamiento hasta x destino durante la pose (para walk/run). */
@@ -102,6 +107,8 @@ export const PlacedItemSchema = z.object({
   flip: z.boolean().optional(),
   layer: z.enum(["fondo", "medio", "frente"]).optional(),
   at: z.number().optional(),
+  /** Desaparece desde este segundo (relativo a la escena): transformaciones, objetos que se van. */
+  until: z.number().optional(),
   fx: z.enum(["pulse", "blink", "spin", "emit", "shake", "glow", "off", "close", "open", "half"]).optional(),
   color: z.string().optional(),
   /** Texto corto que algunas piezas muestran (aviso-luminoso, letrero). */
@@ -120,7 +127,7 @@ export const SceneSchema = z.object({
   start: z.number(),
   end: z.number(),
   /** Plantilla de escena; ver src/scenes/index.ts. */
-  template: z.enum(["hook", "kinetic", "character", "versus", "list", "stat", "icon", "diagram", "code", "quote", "chart", "cta", "title-card", "image", "phone", "objects", "three"]),
+  template: z.enum(["hook", "kinetic", "character", "versus", "list", "stat", "icon", "diagram", "code", "quote", "chart", "cta", "title-card", "image", "phone", "objects", "three", "route"]),
   /** Props específicas de la plantilla (validadas por cada plantilla). */
   props: z.record(z.string(), z.any()).default({}),
   characters: z.array(CharacterSchema).optional(),

@@ -17,6 +17,7 @@ import { CommentCta } from "./cta";
 import { PhoneFace, type ObjFace } from "./phoneFace";
 import { DiagramPro } from "./diagram";
 import { ChatScreen, NotifStack, ScanScreen, ShopScreen, StatusBar, uiColors, useNotifs } from "./phoneUi";
+import { RouteScene } from "./route";
 import { Stage, useStage, shotsOf } from "../Stage";
 import type { Box } from "../framing";
 import { Stick } from "../characters/Stick";
@@ -203,7 +204,7 @@ const Versus: React.FC<SceneProps> = ({ scene, style, flat, frames }) => {
       {/* El VS va en el flujo, entre las dos tarjetas: nunca las tapa */}
       <AbsoluteFill style={{ flexDirection: vertical ? "column" : "row", padding: stagePad(f), gap: 24, alignItems: "stretch" }}>
         <Side side={sides[0]} accent={colors[0]} delay={0} style={style} winner={p.winner === "left"} />
-        <div style={{ alignSelf: "center", ...displayCss(64, onBadge(surf, style)), background: style.palette[0], padding: "6px 22px", borderRadius: 999, flex: "none" }}>VS</div>
+        {p.vs !== false && <div style={{ alignSelf: "center", ...displayCss(64, onBadge(surf, style)), background: style.palette[0], padding: "6px 22px", borderRadius: 999, flex: "none" }}>VS</div>}
         <Side side={sides[1]} accent={colors[1]} delay={Math.min(20, frames / 4)} style={style} winner={p.winner === "right"} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -424,6 +425,7 @@ const ImageScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
 
 /* ---------- PHONE: pantalla de celular (búsqueda, resultados, mapa, chat) ----------
  * props: mode "search" | "map" | "chat" | "face" | "scan" | "shop" (shop {name, url, products [{name, price, kind, color, sizes, out}], pick {product, size, at}, button}; resultsAt = entrada de tarjetas) (scanAt, savedAt, contact {name, sub, icon, button, done}); shakes [s] (vibra); query; typeAt (s); results [{title, sub, icon, highlight, missing}];
+ *        chat: header (o contact {name}), clock, maxVisible; messages [{text, me, at, audio "0:38", pending, badge, lit {at}, buttons [..], pick {index, at}}];
  *        resultsAt (s); pins [{x, y, label, highlight}]; messages [{text, me, at}]; caption; tilt */
 const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
   const p = P(scene);
@@ -533,7 +535,7 @@ const PhoneScene: React.FC<SceneProps> = ({ scene, style, flat }) => {
               <NotifStack items={notifs} c={ui} w={pw * 0.93} top={pw * 0.1} />
             </div>
           )}
-          {p.mode === "chat" && <ChatScreen c={ui} t={t} w={pw * 0.93} messages={p.messages ?? []} contact={p.contact} clock={p.clock} maxVisible={p.maxVisible ?? 4} />}
+          {p.mode === "chat" && <ChatScreen c={ui} t={t} w={pw * 0.93} messages={p.messages ?? []} contact={p.contact ?? (p.header ? { name: p.header } : undefined)} clock={p.clock} maxVisible={p.maxVisible ?? 4} />}
           {p.mode === "scan" && <ScanScreen c={ui} t={t} w={pw * 0.93} h={ph * 0.93} clock={p.clock} scanAt={p.scanAt ?? 0.3} savedAt={p.savedAt ?? (p.scanAt ?? 0.3) + 1.2} contact={p.contact} />}
           {p.mode === "shop" && <ShopScreen c={ui} t={t} w={pw * 0.93} h={ph * 0.93} shop={p.shop ?? { products: [] }} at={p.resultsAt ?? 0.2} clock={p.clock} lw={style.lineWidth * 0.4} />}
           {p.mode !== "chat" && p.mode !== "scan" && p.mode !== "shop" && !isFace && (
@@ -592,4 +594,5 @@ export const TEMPLATES: Record<Scene["template"], React.FC<SceneProps>> = {
   phone: PhoneScene,
   objects: ObjectsScene,
   three: ThreeScene,
+  route: RouteScene,
 };

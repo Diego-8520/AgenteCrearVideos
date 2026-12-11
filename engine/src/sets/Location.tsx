@@ -54,7 +54,7 @@ export const Location: React.FC<{
       // sombra de contacto: lo que se apoya en el piso proyecta una elipse (ancla la pieza al suelo)
       const onFloor = it.y === undefined && l !== "frente";
       const shadow = onFloor ? <ellipse key={`sh-${l}-${k}`} cx={b.cx} cy={b.baseY + 2} rx={b.hPx * 0.42} ry={Math.max(6, b.hPx * 0.06)} fill="#000" opacity={0.22} /> : null;
-      return [shadow, <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={local} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} />];
+      return [shadow, <ItemNode key={`${l}-${k}`} name={it.item} x={b.cx} y={b.baseY} hPx={b.hPx} style={s} frame={frame} fx={it.fx} color={local} flip={it.flip} appear={it.at !== undefined ? it.at * fps : undefined} text={it.text} disappear={it.until !== undefined ? it.until * fps : undefined} />];
     });
   const top = H * 0.18;
   // luz de contexto (no el acento de marca): el exterior respira con cielo propio; la marca queda en el letrero
@@ -95,7 +95,7 @@ export const Location: React.FC<{
             </g>
           )}
           {/* la pared sigue hacia arriba fuera de cuadro: en planos abiertos no queda un vacío negro arriba */}
-          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={-H} width={locW} height={horizon + H} fill={s.bgBottom} opacity={0.55} />}
+          {!spec.outdoor && spec.wall !== "ninguna" && !spec.conceptual && <rect x={0} y={-H} width={locW} height={horizon + H} fill={s.illus ? s.ground : s.bgBottom} opacity={s.illus ? 1 : 0.55} />}
           <g clipPath={spec.conceptual ? undefined : `url(#${cid})`}>
             {spec.outdoor ? (
               <Wall kind={spec.wall} style={s} W={locW} horizon={horizon} H={horizon} />
@@ -113,7 +113,7 @@ export const Location: React.FC<{
               ))}
             </g>
           )}
-          <Floor kind={spec.floor} style={s} W={locW} H={H * 2} horizon={horizon} />
+          <Floor kind={spec.floor} style={s.illus ? { ...s, ground: s.illus.floor } : s} W={locW} H={H * 2} horizon={horizon} />
           {/* profundidad (Diego, 2026-12-09: "agrega efectos de profundidad a cada escena"): el piso se oscurece hacia
               la cámara y una oclusión ambiental marca el encuentro pared-piso (sin ella todo parece flotar) */}
           {!spec.conceptual && spec.floor !== "ninguno" && (

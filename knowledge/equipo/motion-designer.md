@@ -5,6 +5,9 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 ## Reglas vigentes
 - **Un solo CTA, prohibido "sígueme"** (Diego, directiva 2026-12-06): error detectado "SÍGUEME PARA más + SEGUIR > + COMENTA". La plantilla `cta` ya no tiene botón de seguir. Texto del gancho legible en móvil, sin micro-etiquetas. Puerta `cta_single_action_check`.
 - **Guía de color** (Diego, 2026-12-06): colores con intención y contraste en elemento, cuadro y video según `knowledge/color.md`; `lint_color` sin avisos o con justificación.
+- **Rótulos que acompañan a un objeto** (transcripciones, etiquetas): debajo o al lado del objeto, dentro de 0,3–0,78 H; aparecen con la palabra que los introduce (no con la última) para quedar ≥ 1 s en pantalla.
+- **La ruta se integra al video** (Diego 2026-12-10): mini mapa (`RouteHud`, `props.journey` por escena) bajo los subtítulos en las escenas de detalle; en la ruta, `pull` (entra desde la estación) y `dive` (sale zambulléndose en ella) para una sola cámara continua; el estado inicial de cada tramo se coloca sin animar (nunca recorrer otra vez paradas ya pasadas).
+- **Procesos por pasos = viaje, no lista** (Diego 2026-12-10: "mejora la representación de los 5 pasos, más dinamismo, más creatividad"). Plantilla `route`: vía de metro en zigzag con rieles y durmientes, estaciones ilustradas con ícono propio (`icon`), carteles que entran deslizándose, viajero que acelera, se inclina, deja estelas y frena con rebote; la estación se enciende con onda y chispas; la cámara sigue al viajero con vaivén. Nada de lista vertical estática.
 - **Nunca hex en el storyboard** (principio de marca independiente): popups y `grade` usan tokens (`signal`, `ink`, `muted`, `highlight`…) o semánticos (`danger`, `ok`, `warn`), que la marca puede redefinir en `brand.color`. El lint lo marca como ERROR (2026-12-06: barbería y panadería traían `#ff5a4f` y `#2b3a78`).
 - **Las plantillas siguen la variante visual** (`style`): usa `style.*` en vez de `color.*` de la marca, salvo en plantillas de marca (code, cta, title-card).
 - **Popups nunca sobre los subtítulos** (feedback de Diego: "algunas animaciones se sobreponen con los subtítulos"): el motor los aparta con `captionBand`; varios popups seguidos con y distinta (≥ 0,06 H); texto largo centrado (x = 0,5).
@@ -14,6 +17,10 @@ Memoria viva del rol. La lee antes de trabajar y la actualiza después.
 - **Marca como firma + doble criterio** (Diego, 2026-12-06, `knowledge/marca-firma.md`): ¿se reconoce la marca sin ahogar el contenido? ¿se sostiene interés, claridad y variedad? Placas con jerarquía por función (`role`: enfasis, dato, contexto, llamada, transicion); el acento es escaso (énfasis y llamadas), los datos y el contexto respiran en ink/muted; la etiqueta inclinada máx. 2 por video; contraste y lectura rápida siempre.
 
 ## Lecciones
+
+### 2026-12-10 · plantilla route y mini mapa
+- v1 (lista vertical) → Diego: "más dinamismo, más creatividad". v2 (vía en zigzag, estaciones con ícono, viajero con inercia) → "me encanta", pero "se podría incorporar mejor" y "pasa por dos paradas de manera antinatural" (el estado inicial se animaba desde el principio de la línea). v3: estado inicial sin animar, `pull`/`dive`, `RouteHud`, cámara que sigue la estación activa y máscara bajo los subtítulos → aprobado.
+- `@remotion/paths` (getPointAtLength/getTangentAtLength) y `@remotion/noise` ya están en el motor: úsalos para recorridos y vaivén de cámara.
 
 - 2026-12-06, rediseño: `resolveColor` en `styles.ts` (tokens + semánticos), popups y grade ya los usan. Brechas abiertas: #3 pill de cifra, #4 chips/tachado, #7 tarjetas A/B (F11), #8 mockups UI, #12 gráficas; #13 sets por oficio; #14 revisar `phone` chat en `marca-claro`.
 
